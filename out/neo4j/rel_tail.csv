@@ -1,0 +1,1842 @@
+:START_ID,:END_ID,op,value,negated,quote,:TYPE
+AF-R001-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R002-0,diagnostic_testing,eq,True,false,patients with newly diagnosed AF,TAIL
+AF-R002-0,af_present,eq,True,false,AF,TAIL
+AF-R003-0,diagnostic_testing,eq,True,false,newly diagnosed AF,TAIL
+AF-R003-0,additional_signs_or_symptoms,eq,False,false,unless there are additional signs or symptoms,TAIL
+AF-R003-0,acs_present,eq,True,false,acute coronary syndrome,TAIL
+AF-R003-0,af_present,eq,True,false,AF,TAIL
+AF-R004-0,known_af_history,eq,False,false,without a known history of AF,TAIL
+AF-R004-0,af_present,eq,True,false,AF,TAIL
+AF-R005-0,intracardiac_rhythm_device,eq,True,false,an intracardiac rhythm device capable of a diagnosis of AF,TAIL
+AF-R005-0,af_present,eq,True,false,AF,TAIL
+AF-R006-0,systemic_thromboembolic_event,eq,True,false,a systemic thromboembolic event,TAIL
+AF-R006-0,known_af_history,eq,False,false,without a known history of AF,TAIL
+AF-R006-0,maximum_sensitivity_sought,eq,True,false,maximum sensitivity to detect AF is sought,TAIL
+AF-R006-0,af_present,eq,True,false,AF,TAIL
+AF-R007-0,af_present,eq,True,false,patients with a diagnosis of AF,TAIL
+AF-R008-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R008-0,monitoring,eq,True,false,in whom cardiac monitoring is advised,TAIL
+AF-R009-0,af_risk,eq,increased,false,increased risk of AF,TAIL
+AF-R009-0,diabetes,eq,True,false,diabetes,TAIL
+AF-R009-0,hypertension,eq,True,false,hypertension,TAIL
+AF-R009-0,af_present,eq,True,false,AF,TAIL
+AF-R010-0,af_present,eq,True,false,individuals with AF,TAIL
+AF-R011-0,af_present,eq,True,false,history of AF,TAIL
+AF-R011-0,lifestyle,eq,True,false,who smoke cigarettes,TAIL
+AF-R012-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R012-0,rhythm_control,eq,True,false,seeking a rhythm-control strategy,TAIL
+AF-R013-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R013-0,hypertension,eq,True,false,hypertension,TAIL
+AF-R014-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R015-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R016-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R017-0,af_present,eq,True,false,Patients with AF,TAIL
+AF-R018-0,af_present,eq,True,false,Patients with AF,TAIL
+AF-R018-0,bleeding_history,eq,True,false,previous bleeding,TAIL
+AF-R019-0,af_present,eq,True,false,Patients with AF,TAIL
+AF-R019-0,stroke_risk,eq,intermediate,false,intermediate annual risk of thromboembolic events by risk scores,TAIL
+AF-R019-0,oac_recommended,eq,True,false,who remain uncertain about the benefit of anti-coagulation,TAIL
+AF-R019-0,cha2ds2_vasc,gte,1,false,CHA2DS2-VASc score of 1,TAIL
+AF-R020-0,stroke_risk,eq,high,false,at high risk for stroke,TAIL
+AF-R021-0,af_present,eq,True,false,patients diagnosed with AF,TAIL
+AF-R021-0,stroke_risk,gte,2,false,estimated annual risk of stroke or thromboembolic events ≥2%,TAIL
+AF-R022-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R022-0,stroke_risk,eq,True,false,at risk for stroke,TAIL
+AF-R023-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R023-0,stroke_risk,gte,2,false,estimated annual thromboembolic risk of ≥2% per year,TAIL
+AF-R024-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R024-0,rheumatic_mitral_stenosis,eq,False,false,do not have a history of moderate to severe rheumatic mitral stenosis,TAIL
+AF-R024-0,mechanical_heart_valve,eq,False,false,or a mechanical heart valve,TAIL
+AF-R024-0,oac_candidate,eq,True,false,who are candidates for anticoagulation,TAIL
+AF-R025-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R025-0,stroke_risk,gte,1,false,≥1%,TAIL
+AF-R025-0,stroke_risk,lt,2,false,<2%,TAIL
+AF-R025-0,cha2ds2_vasc,in,"[1, 2]",false,CHA2DS2-VASc score of 1 in men and 2 in women,TAIL
+AF-R026-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R026-0,oac_candidate,eq,True,false,candidates for anticoagulation,TAIL
+AF-R026-0,antiplatelet_therapy,eq,False,false,without an indication for antiplatelet therapy,TAIL
+AF-R027-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R027-0,stroke_risk_factors,eq,False,false,without risk factors for stroke,TAIL
+AF-R028-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R028-0,doac_use,eq,True,false,receiving DOACs,TAIL
+AF-R028-0,interacting_drug_concomitant,eq,True,false,receiving concomitant therapy with interacting drugs,TAIL
+AF-R028-0,interacting_drug_class,in,"['CYP3A4 inhibitors', 'CYP3A4 inducers', 'p-glycoprotein inhibitors', 'p-glycoprotein inducers']",false,especially CYP3A4 and/or p-glycoprotein inhibitors or inducers,TAIL
+AF-R029-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R029-0,oac_recommended,eq,True,false,receiving warfarin,TAIL
+AF-R030-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R031-0,device_detected_ahre,eq,True,false,device-detected atrial high-rate episode (AHRE),TAIL
+AF-R031-0,ahre_duration_hours,gte,24,false,lasting ≥24 hours,TAIL
+AF-R031-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2,TAIL
+AF-R032-0,device_detected_ahre,eq,True,false,device-detected AHRE,TAIL
+AF-R032-0,ahre_duration_minutes,gte,5,false,between 5 minutes,TAIL
+AF-R032-0,ahre_duration_hours,lte,24,false,24 hours,TAIL
+AF-R032-0,cha2ds2_vasc,gte,3,false,CHA2DS2-VASc score ≥3,TAIL
+AF-R033-0,ahre_detected,eq,True,false,device-detected AHRE,TAIL
+AF-R033-0,ahre_duration_minutes,lt,5,false,<5 minutes,TAIL
+AF-R033-0,other_oac_indication,eq,False,false,without another indication for oral anti-coagulation,TAIL
+AF-R034-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R034-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2,TAIL
+AF-R034-0,contraindication,eq,True,false,a contraindication (Table 14) to long-term oral anticoagulation due to a nonreversible cause,TAIL
+AF-R034-0,stroke_risk,eq,high,false,high risk of stroke,TAIL
+AF-R035-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R035-0,stroke_risk,eq,moderate to high,false,moderate to high risk of stroke,TAIL
+AF-R035-0,bleeding_risk,eq,high,false,a high risk of major bleeding on oral anticoagulation,TAIL
+AF-R035-0,patient_preference,eq,True,false,based on patient preference,TAIL
+AF-R036-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R036-0,cardiac_surgery,eq,True,false,undergoing cardiac surgery,TAIL
+AF-R036-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2 or equivalent stroke risk,TAIL
+AF-R037-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R037-0,cardiac_surgery,eq,True,false,undergoing cardiac surgery,TAIL
+AF-R037-0,laao_exclusion,eq,True,false,and LAA exclusion,TAIL
+AF-R038-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R038-0,cardiac_surgery,eq,True,false,undergoing cardiac surgery,TAIL
+AF-R038-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2 or equivalent stroke risk,TAIL
+AF-R038-0,oac_recommended,eq,False,false,in the absence of continued anticoagulation,TAIL
+AF-R039-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R039-0,oac_recommended,eq,True,false,receiving dabigatran,TAIL
+AF-R039-0,life_threatening_bleeding,eq,True,false,develop life-threatening bleeding,TAIL
+AF-R040-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R040-0,oac_recommended,eq,True,false,receiving dabigatran,TAIL
+AF-R040-0,life_threatening_bleeding,eq,True,false,develop life-threatening bleeding,TAIL
+AF-R040-0,idarucizumab_unavailable,eq,True,false,if idarucizumab is unavailable,TAIL
+AF-R041-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R041-0,factor_xa_inhibitor_use,eq,True,false,receiving factor Xa inhibitors,TAIL
+AF-R041-0,life_threatening_bleeding,eq,True,false,life-threatening bleeding,TAIL
+AF-R042-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R042-0,oac_recommended,eq,True,false,receiving warfarin,TAIL
+AF-R042-0,life_threatening_bleeding,eq,True,false,life-threatening bleeding,TAIL
+AF-R043-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R043-0,major_gi_bleeding,eq,True,false,major gastrointestinal bleeding,TAIL
+AF-R043-0,reversible_causes_corrected,eq,True,false,correction of reversible causes of bleeding,TAIL
+AF-R043-0,monitoring,eq,True,false,reassessment of its long-term benefits and risks,TAIL
+AF-R044-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R044-0,stroke_risk,gt,5,false,>5%/year,TAIL
+AF-R044-0,very_high_risk_condition,in,"['rheumatic heart disease', 'mechanical heart valve']",false,such as rheumatic heart disease or a mechanical heart valve,TAIL
+AF-R044-0,ich_present,eq,True,false,after ICH,TAIL
+AF-R045-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R045-0,ich_present,eq,True,false,ICH,TAIL
+AF-R045-0,risk_benefit_assessment_done,eq,True,false,careful risk benefit assessment,TAIL
+AF-R046-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R046-0,recurrent_ich_risk,eq,high,false,high risk of recurrent ICH,TAIL
+AF-R047-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R047-0,oac_recommended,eq,True,false,on warfarin anticoagulation,TAIL
+AF-R047-0,annual_thromboembolism_risk,gte,5,false,annual predicted risk of thromboembolism of ≥5%,TAIL
+AF-R047-0,device_procedure,eq,True,false,undergoing pacemaker or defibrillator implantation or generator change,TAIL
+AF-R048-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R048-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2,TAIL
+AF-R048-0,doac_use,eq,True,false,on DOAC anticoagulation,TAIL
+AF-R048-0,device_procedure,eq,True,false,undergoing pacemaker or defibrillator implantation or generator change,TAIL
+AF-R049-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R049-0,doac_therapy,eq,True,false,on DOAC,TAIL
+AF-R049-0,procedure_scheduled,eq,True,false,scheduled to undergo an invasive procedure or surgery,TAIL
+AF-R049-0,uninterrupted_unsafe,eq,True,false,cannot be performed safely on uninterrupted anticoagulation,TAIL
+AF-R050-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R050-0,doac_interrupted,eq,True,false,on DOAC that has been interrupted,TAIL
+AF-R050-0,hemostasis_achieved,eq,True,false,hemostasis has been achieved,TAIL
+AF-R050-0,further_bleeding_not_anticipated,eq,True,false,further bleeding is not anticipated,TAIL
+AF-R051-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R051-0,oac_recommended,eq,True,false,on warfarin anticoagulation,TAIL
+AF-R051-0,oac_recommended,eq,True,false,holding warfarin,TAIL
+AF-R051-0,mechanical_valve_or_recent_stroke_tia,eq,True,true,except in patients with mechanical valve or recent stroke or TIA,TAIL
+AF-R052-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R052-0,stroke_risk_increased,eq,True,false,increased risk for stroke,TAIL
+AF-R052-0,pci_undergone,eq,True,false,who undergo PCI,TAIL
+AF-R053-0,most_patients,eq,True,false,In most patients with AF,TAIL
+AF-R053-0,oac_therapy,eq,True,false,who take oral anticoagulation,TAIL
+AF-R053-0,pci_undergone,eq,True,false,undergo PCI,TAIL
+AF-R053-0,af_present,eq,True,false,AF,TAIL
+AF-R054-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R054-0,ccd_present,eq,True,false,AF and CCD,TAIL
+AF-R054-0,revascularization,eq,True,false,beyond 1 year after revascularization or CAD not requiring coronary revascularization,TAIL
+AF-R054-0,revascularization,eq,True,false,without history of stent thrombosis,TAIL
+AF-R055-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R055-0,stable_pad_present,eq,True,false,concomitant stable PAD,TAIL
+AF-R056-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R056-0,stroke_risk_elevated,eq,True,false,at elevated risk for stroke,TAIL
+AF-R056-0,ckd_stage_3,eq,True,false,CKD stage 3,TAIL
+AF-R056-0,ckd,eq,True,false,CKD,TAIL
+AF-R057-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R057-0,stroke_risk,eq,elevated,false,elevated risk for stroke,TAIL
+AF-R057-0,ckd_stage,eq,4,false,CKD stage 4,TAIL
+AF-R057-0,ckd,eq,True,false,CKD,TAIL
+AF-R058-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R058-0,stroke_risk,eq,elevated,false,elevated risk for stroke,TAIL
+AF-R058-0,egfr,lt,15,false,CrCl <15 mL/min,TAIL
+AF-R058-0,dialysis,exists,True,false,on dialysis,TAIL
+AF-R058-0,ckd,eq,True,false,CKD,TAIL
+AF-R059-0,af_history,eq,True,false,history of AF,TAIL
+AF-R059-0,ms_severity,in,"['moderate', 'severe']",false,moderate or greater severity,TAIL
+AF-R059-0,af_present,eq,True,false,AF,TAIL
+AF-R060-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R060-0,valve_disease,eq,True,false,valve disease,TAIL
+AF-R060-0,ms_moderate_or_greater,eq,True,true,other than moderate or greater mitral stenosis,TAIL
+AF-R060-0,mechanical_heart_valve,eq,True,true,or a mechanical heart valve,TAIL
+AF-R061-0,afl_present,eq,True,false,patients with AFL,TAIL
+AF-R061-0,af_present,eq,True,false,AF,TAIL
+AF-R062-0,afl_present,eq,True,false,patients with AFL,TAIL
+AF-R062-0,procedure_successful,eq,True,false,successful cardioversion or ablation,TAIL
+AF-R062-0,rhythm_control,eq,True,false,restoration of sinus rhythm,TAIL
+AF-R063-0,afl_present,eq,True,false,typical AFL,TAIL
+AF-R063-0,cti_ablation_successful,eq,True,false,successful CTI ablation,TAIL
+AF-R063-0,af_history,eq,True,false,AF previously detected before AFL ablation,TAIL
+AF-R063-0,af_present,eq,True,false,AF,TAIL
+AF-R064-0,afl_present,eq,True,false,typical AFL,TAIL
+AF-R064-0,cti_ablation_successful,eq,True,false,successful CTI ablation,TAIL
+AF-R064-0,stroke_risk,eq,high,false,high thromboembolic risk,TAIL
+AF-R064-0,af_history,eq,False,false,without any known previous history of AF,TAIL
+AF-R064-0,oac_recommended,eq,False,false,not receiving ongoing anticoagulation,TAIL
+AF-R064-0,af_present,eq,True,false,AF,TAIL
+AF-R065-0,afl_present,eq,True,false,typical AFL,TAIL
+AF-R065-0,cti_ablation_success,eq,True,false,successful CTI ablation,TAIL
+AF-R065-0,previous_af_history,eq,False,false,without any known previous history of AF,TAIL
+AF-R065-0,high_risk_af_development,eq,True,false,at high risk for development of AF,TAIL
+AF-R065-0,annual_stroke_risk,gt,2,false,>2% annual risk,TAIL
+AF-R065-0,af_present,eq,True,false,AF,TAIL
+AF-R067-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R067-0,hf_present,eq,False,false,without HF,TAIL
+AF-R067-0,rate_control,eq,True,false,candidates for select rate-control strategies,TAIL
+AF-R068-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R068-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+AF-R068-0,hemodynamically_stable,eq,True,false,hemodynamically stable,TAIL
+AF-R068-0,lvef,gt,40,false,EF >40%,TAIL
+AF-R069-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R069-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+AF-R069-0,contraindication,eq,True,false,beta blockers and nondihydropyridine calcium channel blockers are ineffective or contraindicated,TAIL
+AF-R070-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R070-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+AF-R071-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R071-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+AF-R071-0,critically_ill_or_decompensated_hf,eq,True,false,critically ill and/or in decompensated HF,TAIL
+AF-R071-0,contraindication,eq,True,false,beta blockers and nondihydropyridine calcium channel blockers are ineffective or contraindicated,TAIL
+AF-R072-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R072-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+AF-R072-0,moderate_or_severe_lv_systolic_dysfunction,eq,True,false,known moderate or severe LV systolic dysfunction,TAIL
+AF-R073-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R074-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R074-0,digoxin_level_measurement_indicated,eq,True,false,measuring serum digoxin levels is indicated,TAIL
+AF-R075-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R075-0,hf_present,eq,True,false,HF symptoms,TAIL
+AF-R076-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R076-0,lvef,lt,40,false,LVEF <40%,TAIL
+AF-R077-0,af_type,eq,permanent,false,permanent AF,TAIL
+AF-R077-0,cardiovascular_risk_factors,eq,True,false,risk factors for cardiovascular events,TAIL
+AF-R077-0,af_present,eq,True,false,AF,TAIL
+AF-R078-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R078-0,revascularization,eq,True,false,persistently rapid ventricular response,TAIL
+AF-R078-0,avna_planned,eq,True,false,undergo AVNA,TAIL
+AF-R079-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R079-0,rv_uncontrolled,eq,True,false,uncontrolled rapid ventricular response,TAIL
+AF-R079-0,rate_control,eq,True,false,refractory to rate-control medications,TAIL
+AF-R079-0,rhythm_control,eq,True,false,not candidates for or in whom rhythm control has been unsuccessful,TAIL
+AF-R080-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R080-0,avna_planned,eq,True,false,planned to undergo AVNA,TAIL
+AF-R081-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R081-0,lvef,eq,normal,false,normal EF,TAIL
+AF-R081-0,avna_undergoing,eq,True,false,undergoing AVNA,TAIL
+AF-R082-0,af_present,eq,True,false,patients with,TAIL
+AF-R082-0,lvef,eq,reduced,false,reduced LV function,TAIL
+AF-R082-0,af_burden,in,"['persistent', 'high burden']",false,persistent (or high burden) AF,TAIL
+AF-R083-0,af_present,eq,True,false,patients with symptomatic AF,TAIL
+AF-R083-0,symptoms_present,eq,True,false,symptomatic AF,TAIL
+AF-R084-0,af_present,eq,True,false,patients with a recent diagnosis of AF,TAIL
+AF-R084-0,diagnostic_testing,eq,True,false,recent diagnosis of AF (<1 year),TAIL
+AF-R085-0,af_present,eq,True,false,patients with AF and HF,TAIL
+AF-R085-0,hf_present,eq,True,false,AF and HF,TAIL
+AF-R086-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R087-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R087-0,symptoms_uncertain,eq,True,false,symptoms associated with AF are uncertain,TAIL
+AF-R089-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R089-0,af_duration,gte,48,false,AF duration of ≥48 hours,TAIL
+AF-R090-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R090-0,rhythm_control,eq,True,false,undergoing cardioversion,TAIL
+AF-R091-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R091-0,rhythm_control,eq,True,false,cardioversion is deferred,TAIL
+AF-R091-0,laa_thrombus_detected,eq,True,false,LAA thrombus detected on precardioversion imaging,TAIL
+AF-R092-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R092-0,laao_history,eq,True,false,previous LAAO,TAIL
+AF-R092-0,oac_recommended,eq,True,false,who are not on anticoagulation,TAIL
+AF-R093-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R093-0,laao_history,eq,True,false,previous LAAO,TAIL
+AF-R093-0,residual_leak,eq,True,false,with residual leak,TAIL
+AF-R094-0,af_present,eq,True,false,patients with reported AF,TAIL
+AF-R094-0,af_duration,lt,48,false,AF duration of <48 hours,TAIL
+AF-R094-0,cardiac_surgery_setting,eq,False,false,not in the setting of cardiac surgery,TAIL
+AF-R094-0,oac_recommended,eq,True,false,who are not on anticoagulation,TAIL
+AF-R094-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2,TAIL
+AF-R095-0,cha2ds2_vasc,lte,1,false,CHA2DS2-VASc 0-1,TAIL
+AF-R095-0,af_duration,lt,12,false,AF duration of <12 hours,TAIL
+AF-R095-0,af_present,eq,True,false,AF,TAIL
+AF-R096-0,af_present,eq,True,false,patients with hemodynamic instability attributable to AF,TAIL
+AF-R096-0,hemodynamic_instability_attributable_to_af,eq,True,false,hemodynamic instability attributable to AF,TAIL
+AF-R097-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R097-0,hemodynamically_stable,eq,True,false,hemodynamically stable,TAIL
+AF-R098-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R098-0,rhythm_control,eq,True,false,undergoing electrical cardioversion,TAIL
+AF-R099-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R099-0,rhythm_control,eq,True,false,elective electrical cardioversion,TAIL
+AF-R100-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R100-0,rhythm_control,eq,True,false,elective cardioversion,TAIL
+AF-R100-0,af_duration_longer_or_initial_shock_unsuccessful,eq,True,false,longer duration of AF or unsuccessful initial shock,TAIL
+AF-R101-0,obesity,eq,True,false,obesity,TAIL
+AF-R101-0,af_present,eq,True,false,AF,TAIL
+AF-R102-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R102-0,rhythm_control,eq,True,false,hemodynamically stable or in situations when electrical cardioversion is preferred but cannot be performed,TAIL
+AF-R103-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R103-0,depressed_lv_function,eq,False,false,without depressed LV function,TAIL
+AF-R103-0,lvef,lte,40,false,LVEF <40%,TAIL
+AF-R104-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R105-0,af_present,eq,True,false,patients with recurrent AF,TAIL
+AF-R105-0,recurrent_af,eq,True,false,recurrent AF,TAIL
+AF-R105-0,hospitalization,eq,True,false,outside the setting of a hospital,TAIL
+AF-R105-0,monitoring,eq,True,false,previously tested in a monitored setting,TAIL
+AF-R106-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R106-0,contraindication,eq,True,false,when other intravenous agents are contraindicated or not preferred,TAIL
+AF-R107-0,af_present,eq,True,false,Patients with AF,TAIL
+AF-R107-0,dofetilide_initiating_increasing_reinitiating,eq,True,false,"initiating, increasing the dose of, or reinitiating dofetilide therapy",TAIL
+AF-R108-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R109-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R109-0,initiating_pitp_flecainide_propafenone,eq,True,false,initiating PITP dosing of flecainide and propafenone,TAIL
+AF-R109-0,concomitant_av_nodal_blocking_drugs,eq,True,false,with concomitant atrioventricular nodal blocking drugs,TAIL
+AF-R110-0,af_present,eq,True,false,symptomatic AF,TAIL
+AF-R110-0,contraindication,eq,True,false,"antiarrhythmic drugs have been ineffective, contraindicated, not tolerated or not preferred",TAIL
+AF-R110-0,rhythm_control,eq,True,false,continued rhythm control is desired,TAIL
+AF-R111-0,af_present,eq,True,false,paroxysmal AF,TAIL
+AF-R111-0,symptomatic_paroxysmal_af,eq,True,false,symptomatic paroxysmal AF,TAIL
+AF-R111-0,selected_patients_younger_few_comorbidities,eq,True,false,selected patients (generally younger with few comorbidities),TAIL
+AF-R111-0,rhythm_control,eq,True,false,rhythm control is desired,TAIL
+AF-R112-0,afl_present,eq,True,false,AFL,TAIL
+AF-R112-0,symptomatic_or_clinically_significant_afl,eq,True,false,symptomatic or clinically significant AFL,TAIL
+AF-R113-0,af_present,eq,True,false,AF,TAIL
+AF-R113-0,undergoing_ablation,eq,True,false,undergoing ablation,TAIL
+AF-R114-0,af_present,eq,True,false,AF,TAIL
+AF-R114-0,symptomatic,eq,True,false,symptomatic,TAIL
+AF-R114-0,af_type,in,"['paroxysmal', 'persistent']",false,paroxysmal or persistent AF,TAIL
+AF-R114-0,rhythm_control,eq,True,false,rhythm-control strategy,TAIL
+AF-R114-0,younger_few_comorbidities,eq,True,true,younger with few comorbidities,TAIL
+AF-R115-0,af_present,eq,True,false,AF,TAIL
+AF-R115-0,symptomatic_status,in,"['asymptomatic', 'minimally symptomatic']",false,asymptomatic or minimally symptomatic AF,TAIL
+AF-R115-0,selected,eq,True,false,selected,TAIL
+AF-R116-0,af_present,eq,True,false,AF,TAIL
+AF-R116-0,undergoing_ablation,eq,True,false,undergoing ablation,TAIL
+AF-R117-0,af_present,eq,True,false,AF,TAIL
+AF-R117-0,undergoing_ablation,eq,True,false,undergoing ablation,TAIL
+AF-R118-0,af_present,eq,True,false,AF,TAIL
+AF-R118-0,symptomatic,eq,True,false,symptomatic,TAIL
+AF-R118-0,recurrent,eq,True,false,recurrent,TAIL
+AF-R118-0,rhythm_control,eq,True,false,after catheter ablation,TAIL
+AF-R119-0,af_present,eq,True,false,AF,TAIL
+AF-R119-0,rhythm_control,eq,True,false,undergone catheter ablation,TAIL
+AF-R119-0,some_patients,eq,True,false,some patients,TAIL
+AF-R120-0,oac_recommended,eq,True,false,on warfarin,TAIL
+AF-R120-0,undergoing_ablation,eq,True,false,undergoing catheter ablation,TAIL
+AF-R120-0,af_present,eq,True,false,AF,TAIL
+AF-R121-0,af_present,eq,True,false,catheter ablation of AF,TAIL
+AF-R121-0,on_doac,eq,True,false,patients on a DOAC,TAIL
+AF-R121-0,rhythm_control,eq,True,false,undergoing catheter ablation of AF,TAIL
+AF-R122-0,af_present,eq,True,false,catheter ablation of AF,TAIL
+AF-R122-0,rhythm_control,eq,True,false,who have undergone catheter ablation of AF,TAIL
+AF-R123-0,af_present,eq,True,false,catheter ablation of AF,TAIL
+AF-R123-0,rhythm_control,eq,True,false,who have undergone catheter ablation of AF,TAIL
+AF-R123-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score ≥2,TAIL
+AF-R124-0,bradycardia,eq,True,false,bradycardia,TAIL
+AF-R124-0,requires_cardiac_implanted_electronic_device,eq,True,false,requiring cardiac-implanted electronic devices,TAIL
+AF-R124-0,normal_av_conduction,eq,True,false,normal atrioventricular conduction,TAIL
+AF-R125-0,pacemaker,eq,True,false,with a pacemaker,TAIL
+AF-R125-0,symptomatic_atrial_tachyarrhythmias,eq,True,false,symptomatic atrial tachyarrhythmias,TAIL
+AF-R125-0,selected_patients,eq,True,false,selected patients,TAIL
+AF-R126-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R126-0,significant_ventricular_pacing_required,eq,True,false,require significant ventricular pacing,TAIL
+AF-R127-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R128-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R128-0,undergoing_cardiac_surgery,eq,True,false,undergoing cardiac surgery,TAIL
+AF-R129-0,surgical_ablation_undergoing,exists,True,false,undergoing surgical ablation,TAIL
+AF-R130-0,af_present,eq,True,false,AF,TAIL
+AF-R130-0,symptomatic,eq,True,false,symptomatic,TAIL
+AF-R130-0,revascularization,eq,True,false,persistent,TAIL
+AF-R130-0,refractory_to_antiarrhythmic_drug_therapy,exists,True,false,refractory to antiarrhythmic drug therapy,TAIL
+AF-R131-0,hf_present,eq,True,false,HFrEF,TAIL
+AF-R131-0,af_present,eq,True,false,AF,TAIL
+AF-R131-0,diagnostic_testing,exists,True,false,new diagnosis,TAIL
+AF-R131-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+AF-R132-0,af_present,eq,True,false,AF,TAIL
+AF-R132-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+AF-R132-0,gdmt,eq,True,false,on GDMT,TAIL
+AF-R132-0,reasonable_expectation_of_procedural_benefit,exists,True,false,reasonable expectation of procedural benefit,TAIL
+AF-R133-0,af_present,eq,True,false,AF,TAIL
+AF-R133-0,symptomatic,eq,True,false,symptomatic,TAIL
+AF-R133-0,hf_type,eq,HFpEF,false,HFpEF,TAIL
+AF-R133-0,reasonable_expectation_of_benefit,exists,True,false,reasonable expectation of benefit,TAIL
+AF-R134-0,af_present,eq,True,false,AF,TAIL
+AF-R134-0,hf_present,eq,True,false,HF,TAIL
+AF-R135-0,af_present,eq,True,false,AF,TAIL
+AF-R135-0,hf_present,eq,True,false,HF,TAIL
+AF-R135-0,rapid_ventricular_rates,exists,True,false,rapid ventricular rates,TAIL
+AF-R135-0,contraindication,exists,True,false,beta blockers or calcium channel blockers are contraindicated or ineffective,TAIL
+AF-R136-0,af_present,eq,True,false,AF,TAIL
+AF-R136-0,hf_present,eq,True,false,HFrEF,TAIL
+AF-R136-0,lvef,lt,50,false,LVEF <50%,TAIL
+AF-R136-0,refractory_rapid_ventricular_response,exists,True,false,refractory rapid ventricular response,TAIL
+AF-R136-0,rhythm_control,exists,True,false,not candidates for or in whom rhythm control has failed,TAIL
+AF-R136-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+AF-R137-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R137-0,hf_present,eq,True,false,HF,TAIL
+AF-R137-0,biventricular_pacing_implanted,eq,True,false,implanted biventricular pacing therapy,TAIL
+AF-R137-0,effective_pacing_percentage_not_achieved_pharmacologic,eq,True,false,an effective pacing percentage cannot be achieved with pharmacological therapy,TAIL
+AF-R138-0,af_induced_cardiomyopathy,eq,True,false,AF-induced cardiomyopathy,TAIL
+AF-R138-0,lv_function_recovered,eq,True,false,recovered LV function,TAIL
+AF-R138-0,af_present,eq,True,false,AF,TAIL
+AF-R139-0,symptom_context,in,"['suspected_af_induced_cardiomyopathy', 'refractory_hf_symptoms']",false,suspected AF-induced cardiomyopathy or refractory HF symptoms,TAIL
+AF-R139-0,rate_control,eq,True,false,undergoing pharmacological rate-control therapy for AF,TAIL
+AF-R139-0,af_present,eq,True,false,AF,TAIL
+AF-R140-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R140-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+AF-R140-0,avna_undergone,eq,True,false,who undergo AVNA,TAIL
+AF-R141-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R141-0,lvef,lt,40,false,LVEF <40%,TAIL
+AF-R142-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R142-0,hf_present,in,"['nyha_class_iii_iv', 'decompensated_hf_past_4_weeks']",false,NYHA class III and IV HF or patients who have had an episode of decompensated HF in the past 4 weeks,TAIL
+AF-R142-0,nyha_class,eq,III,false,NYHA class III,TAIL
+AF-R143-0,af_present,eq,True,false,AF,TAIL
+AF-R143-0,unexplained_af,eq,True,false,unexplained AF,TAIL
+AF-R143-0,age_at_onset,lt,30,false,before 30 years of age,TAIL
+AF-R143-0,age,gte,30,false,30 years of age,TAIL
+AF-R144-0,af_present,eq,True,false,AF,TAIL
+AF-R144-0,age_at_onset,lt,45,false,before 45 years of age,TAIL
+AF-R144-0,obvious_risk_factors_absent,eq,False,true,without obvious risk factors for AF,TAIL
+AF-R144-0,age,gte,45,false,45 years of age,TAIL
+AF-R145-0,athlete,eq,True,false,athletes,TAIL
+AF-R145-0,af_present,eq,True,false,develop AF,TAIL
+AF-R146-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R146-0,obesity_class,eq,III,false,class III obesity,TAIL
+AF-R146-0,bmi,gte,40,false,BMI ≥40 kg/m2,TAIL
+AF-R147-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R147-0,bariatric_surgery_history,eq,True,false,undergone bariatric surgery,TAIL
+AF-R148-0,af_present,eq,True,false,AF with rapid anterograde conduction,TAIL
+AF-R148-0,preexcited_af,eq,True,false,preexcited AF,TAIL
+AF-R148-0,hemodynamic_instability,eq,True,false,hemodynamic instability,TAIL
+AF-R149-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R149-0,preexcited_af,eq,True,false,rapid anterograde conduction (preexcited AF),TAIL
+AF-R150-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R150-0,preexcited_af,eq,True,false,rapid anterograde conduction (preexcited AF),TAIL
+AF-R150-0,hemodynamic_stability,eq,True,false,hemodynamic stability,TAIL
+AF-R151-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R151-0,preexcited_af,eq,True,false,anterograde accessory pathway conduction (preexcited AF),TAIL
+AF-R152-0,age,eq,adult,false,adults,TAIL
+AF-R152-0,congenital_heart_disease,eq,True,false,congenital heart disease,TAIL
+AF-R152-0,af_present,eq,True,false,AF,TAIL
+AF-R153-0,age,gte,18,false,adults,TAIL
+AF-R153-0,af_present,eq,True,false,AF,TAIL
+AF-R153-0,chd_severity,in,"['moderate', 'complex']",false,moderate or complex congenital heart disease,TAIL
+AF-R154-0,age,gte,18,false,adults,TAIL
+AF-R154-0,chd_present,eq,True,false,congenital heart disease,TAIL
+AF-R154-0,af_present,eq,True,false,AF,TAIL
+AF-R154-0,af_type,in,"['paroxysmal', 'persistent']",false,paroxysmal or persistent AF,TAIL
+AF-R154-0,af_symptomatic_or_hemodynamically_significant,eq,True,false,symptomatic or hemodynamically significant,TAIL
+AF-R155-0,af_symptomatic,eq,True,false,symptomatic patients,TAIL
+AF-R155-0,chd_severity,eq,simple,false,simple congenital heart disease,TAIL
+AF-R155-0,af_present,eq,True,false,AF,TAIL
+AF-R155-0,antiarrhythmic_refractory,eq,True,false,antiarrhythmic drug-refractory AF,TAIL
+AF-R156-0,age,gte,18,false,adults,TAIL
+AF-R156-0,chd_present,eq,True,false,congenital heart disease,TAIL
+AF-R156-0,af_present,eq,True,false,AF,TAIL
+AF-R156-0,pvi_undergoing,eq,True,false,undergoing PVI,TAIL
+AF-R157-0,age,gte,18,false,adults,TAIL
+AF-R157-0,af_present,eq,True,false,AF,TAIL
+AF-R157-0,chd_severity,in,"['moderate', 'severe']",false,moderate or severe forms of congenital heart disease,TAIL
+AF-R158-0,cardiac_surgery_undergoing,eq,True,false,undergoing cardiac surgery,TAIL
+AF-R158-0,high_risk_postoperative_af,eq,True,false,at high risk for postoperative AF,TAIL
+AF-R158-0,af_present,eq,True,false,AF,TAIL
+AF-R159-0,surgery_type,in,"['CABG', 'aortic valve', 'ascending aortic aneurysm']",false,"undergoing CABG, aortic valve, or ascending aortic aneurysm operations",TAIL
+AF-R159-0,af_present,eq,True,false,AF,TAIL
+AF-R160-0,postoperative_cardiac_surgery,eq,True,false,postoperative cardiac surgery patients,TAIL
+AF-R160-0,af_present,eq,True,false,for AF,TAIL
+AF-R161-0,af_present,eq,True,false,postoperative AF,TAIL
+AF-R161-0,hemodynamically_stable,eq,True,false,hemodynamically stable,TAIL
+AF-R161-0,cardiac_surgery,eq,True,false,cardiac surgery,TAIL
+AF-R162-0,af_present,eq,True,false,AF after cardiac surgery,TAIL
+AF-R162-0,poorly_tolerated,eq,True,false,poorly tolerated AF,TAIL
+AF-R162-0,cardiac_surgery,eq,True,false,after cardiac surgery,TAIL
+AF-R163-0,af_present,eq,True,false,postoperative AF,TAIL
+AF-R163-0,cardiac_surgery,eq,True,false,after cardiac surgery,TAIL
+AF-R163-0,surgical_bleeding_safe,eq,True,false,when deemed safe in regard to surgical bleeding,TAIL
+AF-R164-0,af_present,eq,True,false,AF after cardiac surgery,TAIL
+AF-R164-0,cardiac_surgery,eq,True,false,after cardiac surgery,TAIL
+AF-R164-0,rate_control,eq,True,false,treated with rate-control strategy,TAIL
+AF-R164-0,monitoring,eq,30-60 days,false,30- to 60-day follow-up,TAIL
+AF-R165-0,af_present,eq,True,false,Patients with AF,TAIL
+AF-R165-0,acute_illness_or_surgery,eq,True,false,acute medical illness or surgery,TAIL
+AF-R166-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R166-0,acute_illness_or_surgery,eq,True,false,acute medical illness or surgery,TAIL
+AF-R167-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R167-0,critical_illness_sepsis,eq,True,false,critical illness due to sepsis,TAIL
+AF-R168-0,hyperthyroidism,eq,True,false,hyperthyroidism,TAIL
+AF-R168-0,af_present,eq,True,false,AF,TAIL
+AF-R168-0,stroke_risk,eq,elevated,false,elevated risk of stroke,TAIL
+AF-R169-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R169-0,copd_present,eq,True,false,COPD,TAIL
+AF-R170-0,ph_present,eq,True,false,pulmonary hypertension (PH),TAIL
+AF-R170-0,pulmonary_vascular_disease,eq,True,false,pulmonary vascular disease,TAIL
+AF-R170-0,arrhythmia,in,"['AF', 'AFL']",false,AF or AFL,TAIL
+AF-R170-0,hypertension,eq,True,false,hypertension,TAIL
+AF-R170-0,af_present,eq,True,false,AF,TAIL
+AF-R171-0,pregnant,eq,True,false,pregnant patients,TAIL
+AF-R171-0,af_present,eq,True,false,AF,TAIL
+AF-R172-0,pregnant,eq,True,false,pregnant individuals,TAIL
+AF-R172-0,af_present,eq,True,false,AF,TAIL
+AF-R172-0,structural_heart_disease,eq,False,false,structurally normal hearts,TAIL
+AF-R172-0,hemodynamically_stable,eq,True,false,hemodynamically stable AF,TAIL
+AF-R173-0,pregnant,eq,True,false,pregnant individuals,TAIL
+AF-R173-0,af_present,eq,True,false,AF,TAIL
+AF-R173-0,structural_heart_disease,eq,False,false,without structural heart disease,TAIL
+AF-R174-0,pregnant,eq,True,false,pregnant individuals,TAIL
+AF-R174-0,af_present,eq,True,false,AF,TAIL
+AF-R174-0,af_type,eq,persistent,false,persistent AF,TAIL
+AF-R175-0,pregnant,eq,True,false,Pregnant individuals,TAIL
+AF-R175-0,af_present,eq,True,false,AF,TAIL
+AF-R175-0,stroke_risk,eq,elevated,false,elevated risk of stroke,TAIL
+AF-R176-0,cancer_present,eq,True,false,cancer,TAIL
+AF-R176-0,af_present,eq,True,false,AF,TAIL
+AF-R177-0,cancer_therapy_initiation,exists,True,false,to be initiated on cancer therapies,TAIL
+AF-R177-0,af_risk_increased,eq,True,false,associated with an increased risk of developing AF,TAIL
+AF-R177-0,af_present,eq,True,false,AF,TAIL
+AF-R178-0,af_present,eq,True,false,patients with AF,TAIL
+AF-R178-0,cancer_present,eq,True,false,AF and cancer,TAIL
+AF-R178-0,cancer_status,in,"['remote history', 'active treatment']",false,remote history or receiving active cancer treatment,TAIL
+CAD-R001-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R001-0,revascularization,eq,True,false,a change in symptoms or functional capacity that persists despite GDMT,TAIL
+CAD-R001-0,gdmt_ongoing,eq,True,false,despite GDMT,TAIL
+CAD-R002-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R002-0,revascularization,eq,True,false,a change in symptoms or functional capacity that persists despite GDMT,TAIL
+CAD-R002-0,gdmt_ongoing,eq,True,false,despite GDMT,TAIL
+CAD-R003-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R003-0,revascularization,eq,True,false,a change in symptoms or functional capacity that persists despite GDMT,TAIL
+CAD-R003-0,selected_for_nuclear_mpi,eq,True,false,when selected for rest/stress nuclear MPI,TAIL
+CAD-R003-0,pet_available,eq,True,false,if available,TAIL
+CAD-R004-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R004-0,revascularization,eq,True,false,a change in symptoms or functional capacity that persists despite GDMT,TAIL
+CAD-R004-0,gdmt_ongoing,eq,True,false,despite GDMT,TAIL
+CAD-R005-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R005-0,stress_pet_or_cmr,eq,True,false,undergoing stress PET MPI or stress CMR imaging,TAIL
+CAD-R006-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R006-0,revascularization,eq,True,false,a change in symptoms or functional capacity that persists despite GDMT,TAIL
+CAD-R006-0,revascularization,eq,True,false,who have had previous coronary revascularization,TAIL
+CAD-R006-0,revascularization,gte,3,false,for stents ≥3 mm,TAIL
+CAD-R007-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R008-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R009-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R009-0,lv_systolic_function_reduced_or_hf,eq,True,false,"newly reduced LV systolic function, clinical heart failure, or both",TAIL
+CAD-R009-0,hf_present,eq,True,false,heart failure,TAIL
+CAD-R010-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R010-0,lv_systolic_dysfunction,eq,False,false,without LV systolic dysfunction,TAIL
+CAD-R010-0,hf_present,eq,False,false,heart failure,TAIL
+CAD-R010-0,stable_chest_pain_refractory_to_gdmt,eq,False,false,stable chest pain refractory to GDMT,TAIL
+CAD-R010-0,noninvasive_testing_significant_left_main,eq,False,false,noninvasive testing suggestive of significant (>50%) left main disease,TAIL
+CAD-R011-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R011-0,follow_up_interval,lte,1,false,at least annually,TAIL
+CAD-R012-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R013-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R013-0,ascvd,eq,True,false,ASCVD,TAIL
+CAD-R014-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R015-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R016-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R016-0,evidence_unclear_or_tradeoff,eq,True,false,"evidence is unclear on the optimal diagnostic or treatment strategy, or when a significant risk or benefit tradeoff exists",TAIL
+CAD-R017-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R017-0,angina_present,eq,True,false,angina,TAIL
+CAD-R017-0,gdmt,eq,True,false,on GDMT,TAIL
+CAD-R017-0,revascularization,eq,True,false,engaged in shared decision-making regarding revascularization,TAIL
+CAD-R018-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R019-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R020-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R021-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R022-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R023-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R024-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R025-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R026-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R026-0,mental_health_condition,exists,True,false,mental health conditions,TAIL
+CAD-R027-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R028-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R028-0,tobacco_use_regular,eq,True,false,regularly smoke tobacco,TAIL
+CAD-R029-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R029-0,tobacco_use_regular,eq,True,false,regularly smoke tobacco,TAIL
+CAD-R030-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R030-0,tobacco_use_regular,eq,True,false,regularly smoke tobacco,TAIL
+CAD-R031-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R031-0,lifestyle,eq,True,false,regularly smoke tobacco,TAIL
+CAD-R032-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R033-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R033-0,ascvd,eq,True,false,ASCVD,TAIL
+CAD-R034-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R034-0,lifestyle,eq,True,false,who consume alcohol,TAIL
+CAD-R035-0,ccd_present,eq,True,false,Patients with CCD,TAIL
+CAD-R036-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R038-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R038-0,nitrate_medication,exists,True,false,nitrate medications,TAIL
+CAD-R039-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R040-0,contraindication,eq,True,false,high-intensity statin therapy is contraindicated or not tolerated,TAIL
+CAD-R041-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R042-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R042-0,very_high_risk,eq,True,false,very high risk,TAIL
+CAD-R042-0,statin,eq,True,false,on maximally tolerated statin therapy,TAIL
+CAD-R042-0,ldl,gte,70,false,LDL-C level ≥70 mg/dL,TAIL
+CAD-R043-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R043-0,very_high_risk,eq,True,false,very high risk,TAIL
+CAD-R043-0,statin,eq,True,false,on maximally tolerated statin and ezetimibe,TAIL
+CAD-R043-0,ldl,gte,70,false,LDL-C level ≥70 mg/dL,TAIL
+CAD-R044-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R044-0,statin,eq,True,false,on maximally tolerated statin therapy,TAIL
+CAD-R044-0,ldl,lt,100,false,LDL-C level <100 mg/dL,TAIL
+CAD-R044-0,triglyceride,gte,150,false,150 to 499 mg/dL,TAIL
+CAD-R044-0,triglyceride,lte,499,false,150 to 499 mg/dL,TAIL
+CAD-R045-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R045-0,very_high_risk,eq,True,true,not at very high risk,TAIL
+CAD-R045-0,statin,eq,True,false,on maximally tolerated statin therapy,TAIL
+CAD-R045-0,ldl,gte,70,false,LDL-C level ≥70 mg/dL,TAIL
+CAD-R046-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R046-0,statin,eq,True,false,on maximally tolerated statin therapy,TAIL
+CAD-R046-0,ldl,gte,70,false,LDL-C level ≥70 mg/dL,TAIL
+CAD-R046-0,ezetimibe_pcsk9_insufficient_or_not_tolerated,eq,True,false,ezetimibe and PCSK9 monoclonal antibody are deemed insufficient or not tolerated,TAIL
+CAD-R047-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R047-0,statin,eq,True,false,receiving statin therapy,TAIL
+CAD-R048-0,age,gte,18,false,adults,TAIL
+CAD-R048-0,ccd_present,eq,True,false,adults with CCD,TAIL
+CAD-R048-0,bp_category,eq,elevated,false,elevated BP (120-129/<80 mm Hg),TAIL
+CAD-R049-0,age,gte,18,false,adults,TAIL
+CAD-R049-0,ccd_present,eq,True,false,adults with CCD,TAIL
+CAD-R049-0,hypertension,eq,True,false,who have hypertension,TAIL
+CAD-R050-0,age,gte,18,false,adults,TAIL
+CAD-R050-0,ccd_present,eq,True,false,adults with CCD,TAIL
+CAD-R050-0,hypertension,eq,True,false,hypertension (systolic BP ≥130 and/or diastolic BP ≥80 mm Hg),TAIL
+CAD-R050-0,compelling_indication,exists,True,false,"compelling indications (eg, recent MI or angina)",TAIL
+CAD-R051-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R051-0,diabetes,eq,True,false,type 2 diabetes,TAIL
+CAD-R052-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R052-0,hf_present,eq,True,false,heart failure,TAIL
+CAD-R052-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+CAD-R052-0,diabetes,eq,True,false,diabetes,TAIL
+CAD-R053-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R053-0,hf_present,eq,True,false,heart failure,TAIL
+CAD-R053-0,lvef,gt,40,false,LVEF >40%,TAIL
+CAD-R053-0,diabetes,eq,True,false,diabetes,TAIL
+CAD-R054-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R056-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R056-0,lifestyle,eq,True,false,overweight or obesity,TAIL
+CAD-R056-0,pharmacologic_therapy_warranted,eq,True,false,pharmacologic therapy is warranted,TAIL
+CAD-R057-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R057-0,severe_obesity,eq,True,false,severe obesity,TAIL
+CAD-R057-0,lifestyle,eq,True,false,have not met weight loss goals,TAIL
+CAD-R057-0,acceptable_surgical_risk,eq,True,false,acceptable surgical risk,TAIL
+CAD-R059-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R059-0,appropriate_indications,eq,True,false,appropriate indications,TAIL
+CAD-R060-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R060-0,contraindication,eq,True,false,do not have contraindications,TAIL
+CAD-R061-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R061-0,contraindication,eq,True,false,do not have contraindications,TAIL
+CAD-R062-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R062-0,contraindication,eq,True,false,do not have contraindications,TAIL
+CAD-R062-0,low_habitual_leisure_time_physical_activity,eq,True,false,low levels of habitual leisure time physical activity,TAIL
+CAD-R063-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R064-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R065-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R065-0,oac_indication,eq,False,false,no indication for oral anticoagulant therapy,TAIL
+CAD-R066-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R066-0,pci_status,eq,True,false,treated with PCI,TAIL
+CAD-R067-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R067-0,pci_status,eq,True,false,treated with PCI,TAIL
+CAD-R067-0,des_present,eq,True,false,drug-eluting stent (DES),TAIL
+CAD-R067-0,dapt_course_completed,eq,1-3 months,false,completed a 1- to 3-month course of DAPT,TAIL
+CAD-R068-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R068-0,mi_history,eq,True,false,previous MI,TAIL
+CAD-R068-0,bleeding_risk,eq,low,false,low bleeding risk,TAIL
+CAD-R069-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R069-0,mi_history,eq,True,false,previous history of MI,TAIL
+CAD-R069-0,stroke_tia_ich_history,eq,False,false,"without a history of stroke, transient ischemic attack (TIA), or ICH",TAIL
+CAD-R070-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R070-0,cabg_status,eq,True,false,after CABG,TAIL
+CAD-R071-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R071-0,recent_acs,eq,False,true,without recent ACS,TAIL
+CAD-R071-0,pci_related_dapt_indication,eq,False,true,or a PCI-related indication for DAPT,TAIL
+CAD-R071-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R072-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R072-0,prior_stroke_tia_ich,eq,True,false,"previous stroke, TIA, or ICH",TAIL
+CAD-R073-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R073-0,prior_stroke_tia_ich,eq,True,false,"previous stroke, TIA, or ICH",TAIL
+CAD-R074-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R075-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R075-0,elective_pci,eq,True,false,undergone elective PCI,TAIL
+CAD-R075-0,oac_recommended,eq,True,false,require oral anticoagulant therapy,TAIL
+CAD-R076-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R076-0,pci_status,eq,True,false,undergone PCI,TAIL
+CAD-R076-0,oac_recommended,eq,True,false,require oral anticoagulant therapy,TAIL
+CAD-R076-0,thrombotic_risk,eq,high,false,high thrombotic risk,TAIL
+CAD-R076-0,bleeding_risk,eq,low,false,low bleeding risk,TAIL
+CAD-R077-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R077-0,oac_recommended,eq,True,false,require oral anticoagulation,TAIL
+CAD-R077-0,atherothrombotic_risk,eq,low,false,low atherothrombotic risk,TAIL
+CAD-R078-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R078-0,oac_recommended,eq,True,false,require oral anticoagulation,TAIL
+CAD-R078-0,antiplatelet_therapy,eq,False,true,no acute indication for concomitant antiplatelet therapy,TAIL
+CAD-R079-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R079-0,therapeutic_doac_or_dapt_indication,eq,False,false,without an indication for therapeutic DOAC or DAPT,TAIL
+CAD-R079-0,recurrent_ischemic_risk,eq,high,false,high risk of recurrent ischemic events,TAIL
+CAD-R079-0,bleeding_risk,eq,low_to_moderate,false,low-to-moderate bleeding risk,TAIL
+CAD-R080-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R080-0,dapt,eq,True,false,on DAPT,TAIL
+CAD-R081-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R081-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+CAD-R082-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R082-0,lvef,lt,50,false,LVEF <50%,TAIL
+CAD-R083-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R083-0,gdmt,eq,True,false,initiated on beta-blocker therapy for previous MI,TAIL
+CAD-R083-0,lvef_lte_50,eq,False,false,without a history of or current LVEF ≤50%,TAIL
+CAD-R083-0,other_bb_indication,eq,False,false,"angina, arrhythmias, or uncontrolled hypertension",TAIL
+CAD-R083-0,lvef,lte,50,false,LVEF ≤50%,TAIL
+CAD-R083-0,hypertension,eq,True,false,hypertension,TAIL
+CAD-R084-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R084-0,previous_mi,eq,False,false,without previous MI,TAIL
+CAD-R084-0,lvef_lte_50,eq,False,false,LVEF ≤50%,TAIL
+CAD-R084-0,other_primary_bb_indication,eq,False,false,in the absence of another primary indication for beta-blocker therapy,TAIL
+CAD-R084-0,lvef,lte,50,false,LVEF ≤50%,TAIL
+CAD-R085-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R085-0,ace_arb_indication,in,"['hypertension', 'diabetes', 'lvef_lte_40', 'ckd']",false,"hypertension, diabetes, LVEF ≤40%, or CKD",TAIL
+CAD-R085-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+CAD-R085-0,ckd,eq,True,false,CKD,TAIL
+CAD-R085-0,diabetes,eq,True,false,diabetes,TAIL
+CAD-R085-0,hypertension,eq,True,false,hypertension,TAIL
+CAD-R086-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R086-0,hypertension,eq,False,false,without hypertension,TAIL
+CAD-R086-0,diabetes,eq,False,false,"without hypertension, diabetes",TAIL
+CAD-R086-0,ckd,eq,False,false,or CKD,TAIL
+CAD-R086-0,lvef,gt,40,false,LVEF >40%,TAIL
+CAD-R087-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R087-0,ascvd,eq,True,false,ASCVD,TAIL
+CAD-R088-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R089-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R090-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R091-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R091-0,angina_present,eq,True,false,CCD and angina,TAIL
+CAD-R092-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R092-0,angina_present,eq,True,false,CCD and angina,TAIL
+CAD-R092-0,symptomatic_after_initial_treatment,eq,True,false,who remain symptomatic after initial treatment,TAIL
+CAD-R093-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R093-0,symptomatic_despite_initial_antianginal_therapy,eq,True,false,"who remain symptomatic despite treatment with beta blockers, CCB, or long-acting nitrate therapies",TAIL
+CAD-R094-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R095-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R095-0,lv_function,eq,normal,false,normal LV function,TAIL
+CAD-R096-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R096-0,refractory_angina,eq,True,false,refractory angina,TAIL
+CAD-R096-0,no_other_treatment_options,eq,True,false,no other treatment options,TAIL
+CAD-R097-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R097-0,lifestyle,eq,True,false,lifestyle-limiting angina,TAIL
+CAD-R097-0,angina_despite_gdmt,eq,True,false,despite GDMT,TAIL
+CAD-R097-0,revascularization,eq,True,false,significant coronary artery stenoses amenable to revascularization,TAIL
+CAD-R098-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R098-0,significant_left_main_or_multivessel,eq,True,false,significant left main disease or multivessel disease,TAIL
+CAD-R098-0,lvef,lte,35,false,LVEF ≤ 35%,TAIL
+CAD-R099-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R099-0,multivessel_cad,eq,True,false,multivessel CAD,TAIL
+CAD-R099-0,appropriate_for_cabg_or_pci,eq,True,false,appropriate for either CABG or PCI,TAIL
+CAD-R100-0,selected,eq,True,false,selected patients,TAIL
+CAD-R100-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R100-0,significant_left_main_stenosis,eq,True,false,significant left main stenosis,TAIL
+CAD-R100-0,pci_equivalent_to_cabg,eq,True,false,PCI can provide equivalent revascularization to that possible with CABG,TAIL
+CAD-R101-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R101-0,angina_or_equivalent,eq,True,false,angina or an anginal equivalent,TAIL
+CAD-R101-0,no_previous_ischemia_evaluation,eq,True,false,no previous evaluation for ischemia,TAIL
+CAD-R101-0,intermediate_stenoses,eq,True,false,angiographically intermediate stenoses,TAIL
+CAD-R102-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R102-0,complex_3_vessel_or_unclear_strategy,eq,True,false,complex 3-vessel disease or for whom the optimal treatment strategy is unclear,TAIL
+CAD-R103-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R103-0,revascularization,eq,True,false,require revascularization,TAIL
+CAD-R103-0,left_main_involvement,eq,True,false,significant left main involvement,TAIL
+CAD-R103-0,cad_complexity,eq,high,false,high-complexity CAD,TAIL
+CAD-R104-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R104-0,revascularization,eq,True,false,require revascularization,TAIL
+CAD-R104-0,multivessel_cad,eq,True,false,multivessel CAD,TAIL
+CAD-R104-0,complex_diffuse_cad,eq,True,false,complex and diffuse CAD,TAIL
+CAD-R104-0,syntax_score,gt,33,false,SYNTAX score >33,TAIL
+CAD-R105-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R105-0,revascularization,eq,True,false,appropriate for revascularization,TAIL
+CAD-R105-0,poor_surgical_candidate,eq,True,false,poor candidates for surgery,TAIL
+CAD-R106-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R106-0,diabetes,eq,True,false,diabetes,TAIL
+CAD-R106-0,multivessel_cad,eq,True,false,multivessel CAD,TAIL
+CAD-R106-0,lad_involvement,eq,True,false,involvement of the left anterior descending artery,TAIL
+CAD-R106-0,cabg_candidate,eq,True,false,appropriate candidates for CABG,TAIL
+CAD-R107-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R107-0,diabetes,eq,True,false,diabetes,TAIL
+CAD-R107-0,left_main_stenosis,eq,True,false,left main stenosis,TAIL
+CAD-R107-0,syntax_score,lte,33,false,SYNTAX score ≤33,TAIL
+CAD-R108-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R108-0,scad_experienced,eq,True,false,who have experienced SCAD,TAIL
+CAD-R109-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R109-0,scad_experienced,eq,True,false,who have experienced SCAD,TAIL
+CAD-R110-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R110-0,scad_experienced,eq,True,false,who have experienced SCAD,TAIL
+CAD-R111-0,symptomatic,eq,True,false,symptomatic patients,TAIL
+CAD-R111-0,nonobstructive_cad,eq,True,false,nonobstructive CAD,TAIL
+CAD-R112-0,young_adult,eq,True,false,young adults,TAIL
+CAD-R112-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R112-0,traditional_risk_factors_optimized,eq,True,false,after optimization of traditional cardiovascular risk factors,TAIL
+CAD-R113-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R113-0,cancer_present,eq,True,false,and cancer,TAIL
+CAD-R114-0,sex,eq,female,false,Women,TAIL
+CAD-R114-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R114-0,pregnant,in,"['contemplating pregnancy', 'pregnant']",false,contemplating pregnancy or who are pregnant,TAIL
+CAD-R115-0,sex,eq,female,false,Women,TAIL
+CAD-R115-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R115-0,pregnant,in,"['contemplating pregnancy', 'pregnant']",false,contemplating pregnancy or who are pregnant,TAIL
+CAD-R116-0,sex,eq,female,false,Women,TAIL
+CAD-R116-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R116-0,pregnant,eq,pregnant,false,during pregnancy,TAIL
+CAD-R117-0,sex,eq,female,false,Women,TAIL
+CAD-R117-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R117-0,pregnant,in,"['contemplating pregnancy', 'pregnant']",false,contemplating pregnancy or who are pregnant,TAIL
+CAD-R117-0,during_pregnancy,eq,True,false,during pregnancy,TAIL
+CAD-R118-0,sex,eq,female,false,Women,TAIL
+CAD-R118-0,ccd_present,eq,True,false,with CCD,TAIL
+CAD-R118-0,postmenopausal,eq,True,false,postmenopausal,TAIL
+CAD-R119-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R119-0,ckd,eq,True,false,CKD,TAIL
+CAD-R120-0,age,gte,18,false,adults,TAIL
+CAD-R120-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R120-0,hiv_present,eq,True,false,HIV,TAIL
+CAD-R121-0,age,gte,18,false,adults,TAIL
+CAD-R121-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R121-0,hiv_present,eq,True,false,HIV,TAIL
+CAD-R122-0,age,gte,18,false,adults,TAIL
+CAD-R122-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R122-0,hiv_present,eq,True,false,HIV,TAIL
+CAD-R122-0,protease_inhibitor_use,eq,True,false,protease inhibitors,TAIL
+CAD-R123-0,age,gte,18,false,adults,TAIL
+CAD-R123-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R123-0,ra_present,eq,True,false,rheumatoid arthritis,TAIL
+CAD-R124-0,age,gte,18,false,adults,TAIL
+CAD-R124-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R124-0,autoimmune_disease_present,eq,True,false,autoimmune diseases,TAIL
+CAD-R125-0,ccd_present,eq,True,false,CCD,TAIL
+CAD-R125-0,ra_present,eq,True,false,rheumatoid arthritis,TAIL
+CAD-R125-0,alternative_therapies_available,eq,True,false,if alternative therapies are available,TAIL
+CAD-R126-0,cardiac_allograft_vasculopathy_present,eq,True,false,cardiac allograft vasculopathy,TAIL
+CAD-R127-0,cav_present,eq,True,false,patients with cardiac allograft vasculopathy,TAIL
+CAD-R128-0,cav_present,eq,True,false,severe cardiac allograft vasculopathy,TAIL
+CAD-R128-0,suitable_anatomy,eq,True,false,suitable anatomy,TAIL
+CAD-R129-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R129-0,stable,eq,True,false,stable patients,TAIL
+CAD-R129-0,revascularization,eq,True,false,previous ACS or coronary revascularization,TAIL
+CAD-R129-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R130-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R130-0,no_change_status,eq,True,false,without a change in clinical or functional status,TAIL
+CAD-R130-0,optimized_gdmt,eq,True,false,on optimized GDMT,TAIL
+CAD-R131-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R131-0,no_change_status,eq,True,false,without a change in clinical or functional status,TAIL
+CAD-R132-0,ccd_present,eq,True,false,patients with CCD,TAIL
+CAD-R132-0,no_change_status,eq,True,false,without a change in clinical or functional status,TAIL
+CAD-R133-0,ccd_present,eq,True,false,patients who have CCD,TAIL
+CAD-R134-0,suspected_acs,eq,True,false,patients with suspected ACS,TAIL
+CAD-R134-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R135-0,suspected_acs,eq,True,false,patients with suspected ACS,TAIL
+CAD-R135-0,diagnostic_testing,eq,True,false,initial ECG is non-diagnostic of STEMI,TAIL
+CAD-R135-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R136-0,suspected_stemi,eq,True,false,patients with suspected STEMI,TAIL
+CAD-R136-0,fmc_to_first_device_time_goal,lte,90,false,≤90 minutes,TAIL
+CAD-R137-0,suspected_stemi,eq,True,false,patients with suspected STEMI,TAIL
+CAD-R138-0,suspected_acs,eq,True,false,patients with suspected ACS,TAIL
+CAD-R138-0,ecg_within_minutes,lte,10,false,within 10 minutes,TAIL
+CAD-R138-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R139-0,suspected_acs,eq,True,false,patients with suspected ACS,TAIL
+CAD-R139-0,diagnostic_testing,eq,True,false,initial ECG is non-diagnostic,TAIL
+CAD-R139-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R140-0,suspected_acs,eq,True,false,patients with suspected ACS,TAIL
+CAD-R140-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R141-0,suspected_acs,eq,True,false,patients with suspected ACS,TAIL
+CAD-R141-0,diagnostic_testing,eq,True,false,initial hs-cTn or cTn that is nondiagnostic,TAIL
+CAD-R141-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R142-0,cardiac_arrest,eq,True,false,cardiac arrest,TAIL
+CAD-R142-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R142-0,resuscitated,eq,True,false,who have been resuscitated,TAIL
+CAD-R143-0,cardiac_arrest_resuscitated,eq,True,false,resuscitated after cardiac arrest,TAIL
+CAD-R143-0,stemi_evidence,eq,True,false,evidence of STEMI,TAIL
+CAD-R143-0,prognostic_features,eq,favorable,false,favorable prognostic features,TAIL
+CAD-R144-0,cardiac_arrest_present,eq,True,false,patients with cardiac arrest,TAIL
+CAD-R144-0,comatose,eq,True,false,comatose,TAIL
+CAD-R144-0,prognostic_features,eq,unfavorable,false,unfavorable prognostic features,TAIL
+CAD-R144-0,stemi_evidence,eq,True,false,evidence of STEMI,TAIL
+CAD-R145-0,cardiac_arrest_resuscitated,eq,True,false,resuscitated patients who are comatose after cardiac arrest,TAIL
+CAD-R145-0,comatose,eq,True,false,comatose,TAIL
+CAD-R145-0,stable,eq,True,false,electrically and hemodynamically stable,TAIL
+CAD-R145-0,stemi_evidence,eq,False,true,without evidence of STEMI,TAIL
+CAD-R146-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R147-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R148-0,stroke_history_or_tia,eq,True,false,history of stroke or transient ischemic attack,TAIL
+CAD-R149-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R149-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R149-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R150-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R150-0,planned_invasive_evaluation,eq,False,true,managed without planned invasive evaluation,TAIL
+CAD-R150-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R151-0,acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R151-0,contraindication,eq,True,false,"prasugrel or ticagrelor are unavailable, cannot be tolerated, or are contraindicated",TAIL
+CAD-R152-0,acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R152-0,invasive_strategy_planned,eq,True,false,planned for an invasive strategy,TAIL
+CAD-R152-0,revascularization,gt,24,false,>24 hours,TAIL
+CAD-R153-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R153-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R153-0,antiplatelet_therapy,eq,False,false,who have not received a P2Y12 inhibitor,TAIL
+CAD-R154-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R154-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R154-0,thrombus_or_flow_abnormality,eq,large_thrombus_no_reflow_or_slow_flow,false,"large thrombus burden, no-reflow, or slow flow",TAIL
+CAD-R155-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R156-0,acs_present,eq,True,false,patients with NSTE-ACS,TAIL
+CAD-R157-0,acs_present,eq,True,false,patients with NSTE-ACS,TAIL
+CAD-R157-0,early_invasive_approach_anticipated,eq,False,false,in whom an early invasive approach is not anticipated,TAIL
+CAD-R158-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R158-0,revascularization,eq,True,false,undergoing coronary revascularization (CABG or PCI) in the same admission,TAIL
+CAD-R159-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R159-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R160-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R160-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R161-0,nste_acs_present,eq,True,false,patients with NSTE-ACS,TAIL
+CAD-R161-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R161-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R162-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R162-0,pci_status,eq,True,false,at the time of PCI,TAIL
+CAD-R163-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R164-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R164-0,fibrinolytic_therapy,eq,True,false,treated with fibrinolytic therapy,TAIL
+CAD-R164-0,max_duration_days,lte,8,false,maximum of 8 days,TAIL
+CAD-R165-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R165-0,fibrinolytic_therapy,eq,True,false,treated with fibrinolytic therapy,TAIL
+CAD-R165-0,invasive_approach,eq,False,false,not intended to undergo an invasive approach,TAIL
+CAD-R166-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R166-0,fibrinolytic_therapy,eq,True,false,treated with fibrinolytic therapy,TAIL
+CAD-R166-0,invasive_approach,eq,False,false,not intended to undergo an invasive approach,TAIL
+CAD-R167-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R168-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R168-0,statin,eq,True,false,maximally tolerated statin therapy,TAIL
+CAD-R168-0,ldl,gte,70,false,LDL-C ≥70 mg/dL,TAIL
+CAD-R169-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R169-0,statin,eq,True,false,statin intolerant,TAIL
+CAD-R170-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R170-0,statin,eq,True,false,maximally tolerated statin therapy,TAIL
+CAD-R170-0,ldl,gte,55,false,LDL-C 55 to 69 mg/dL,TAIL
+CAD-R170-0,ldl,lte,69,false,LDL-C 55 to 69 mg/dL,TAIL
+CAD-R171-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R171-0,statin,eq,True,false,maximally tolerated statin,TAIL
+CAD-R172-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R172-0,high_risk_acs,eq,True,false,high-risk patients with ACS,TAIL
+CAD-R172-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+CAD-R172-0,diabetes,eq,True,false,diabetes mellitus,TAIL
+CAD-R172-0,hypertension,eq,True,false,hypertension,TAIL
+CAD-R173-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R173-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+CAD-R173-0,hf_symptoms_or_diabetes,eq,True,false,HF symptoms and/or diabetes mellitus,TAIL
+CAD-R173-0,diabetes,eq,True,false,diabetes mellitus,TAIL
+CAD-R174-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R174-0,high_risk_acs,eq,False,true,not considered high risk,TAIL
+CAD-R175-0,community,exists,True,false,All communities,TAIL
+CAD-R176-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R176-0,time_from_onset,lt,12,false,<12 hours after symptom onset,TAIL
+CAD-R177-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R177-0,hemodynamic_instability,eq,True,false,cardiogenic shock or hemodynamic instability,TAIL
+CAD-R178-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R178-0,time_from_onset,gte,12,false,12 to 24 hours after symptom onset,TAIL
+CAD-R178-0,time_from_onset,lte,24,false,12 to 24 hours after symptom onset,TAIL
+CAD-R179-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R179-0,time_from_onset,gt,24,false,>24 hours after symptom onset,TAIL
+CAD-R179-0,ongoing_ischemia_or_life_threatening_arrhythmia,eq,True,false,ongoing ischemia or life-threatening arrhythmia,TAIL
+CAD-R180-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R180-0,stable,eq,True,false,stable with STEMI,TAIL
+CAD-R180-0,time_from_onset,gt,24,false,>24 hours after symptom onset,TAIL
+CAD-R180-0,totally_occluded_ir_artery,eq,True,false,totally occluded infarct-related artery,TAIL
+CAD-R180-0,no_ongoing_ischemia_hf_arrhythmia,eq,True,false,"without evidence of ongoing ischemia, acute severe HF, or life-threatening arrhythmia",TAIL
+CAD-R181-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R181-0,pci_not_feasible_or_successful,eq,True,false,PCI is not feasible or successful,TAIL
+CAD-R181-0,large_area_myocardium_at_risk,eq,True,false,large area of myocardium at risk,TAIL
+CAD-R182-0,acs_present,eq,True,false,patients with STEMI,TAIL
+CAD-R182-0,transfer_indication,eq,True,false,estimated time from FMC to device activation of ≤120 minutes or those with a contraindication to fibrinolytic therapy,TAIL
+CAD-R183-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R183-0,symptom_onset_hours,lt,12,false,symptom onset of <12 hours,TAIL
+CAD-R183-0,ppci_delay_minutes,gt,120,false,anticipated delay to PPCI >120 minutes from FMC,TAIL
+CAD-R183-0,contraindication,eq,True,false,without contraindication,TAIL
+CAD-R184-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R184-0,symptom_onset_hours,gte,12,false,symptom onset of 12 to 24 hours,TAIL
+CAD-R184-0,symptom_onset_hours,lte,24,false,symptom onset of 12 to 24 hours,TAIL
+CAD-R185-0,st_segment_depression_only,eq,True,false,only ST-segment depression,TAIL
+CAD-R186-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R186-0,ischemic_risk,in,"['intermediate', 'high']",false,intermediate or high risk of ischemic events,TAIL
+CAD-R186-0,revascularization,eq,True,false,appropriate candidates for revascularization,TAIL
+CAD-R186-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R187-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R187-0,ischemic_risk,eq,low,false,low risk of ischemic events,TAIL
+CAD-R187-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R188-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R188-0,undergoing_pci,eq,True,false,undergoing PCI,TAIL
+CAD-R189-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R189-0,undergoing_ppci,eq,True,false,undergoing PPCI,TAIL
+CAD-R190-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R190-0,revascularization,eq,True,false,undergoing coronary stent implantation,TAIL
+CAD-R190-0,lesion_type,in,"['left_main_artery', 'complex_lesion']",false,left main artery or in complex lesions,TAIL
+CAD-R191-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R191-0,hemodynamically_stable,eq,True,false,hemodynamically stable,TAIL
+CAD-R191-0,mv_disease,eq,True,false,multivessel disease (MVD),TAIL
+CAD-R191-0,pci_infarct_related_artery_successful,eq,True,false,after successful PCI of the infarct-related artery,TAIL
+CAD-R191-0,noninfarct_related_artery_stenosed,eq,True,false,significantly stenosed* noninfarct-related arteries,TAIL
+CAD-R192-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R192-0,complex_mv_disease,eq,True,false,complex MVD,TAIL
+CAD-R192-0,pci_infarct_related_artery_successful,eq,True,false,after successful PCI of the infarct-related artery,TAIL
+CAD-R192-0,noninfarct_related_artery_lad_or_left_main_stenosed,eq,True,false,significantly stenosed noninfarct-related arteries involving the left anterior descending artery or left main disease,TAIL
+CAD-R193-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R193-0,hemodynamically_stable,eq,True,false,hemodynamically stable,TAIL
+CAD-R193-0,low_complexity_mv_disease,eq,True,false,low-complexity MVD,TAIL
+CAD-R193-0,not_intended_for_cabg,eq,True,false,those not intended for CABG surgery,TAIL
+CAD-R193-0,noninfarct_related_artery_stenosed,eq,True,false,significantly stenosed noninfarct-related arteries,TAIL
+CAD-R194-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R194-0,cardiogenic_shock,eq,True,false,cardiogenic shock,TAIL
+CAD-R195-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R195-0,mv_disease,eq,True,false,MVD,TAIL
+CAD-R195-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R196-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R196-0,mv_disease,eq,True,false,MVD,TAIL
+CAD-R196-0,no_left_main_stenosis,eq,True,false,without left main stenosis,TAIL
+CAD-R196-0,not_intended_for_cabg,eq,True,false,not intended for CABG surgery,TAIL
+CAD-R196-0,undergoing_culprit_lesion_pci,eq,True,false,undergoing culprit-lesion PCI,TAIL
+CAD-R196-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R197-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R197-0,multivessel_pci_considered,eq,True,false,multivessel PCI is being considered,TAIL
+CAD-R197-0,nonculprit_stenosis_present,eq,True,false,a nonculprit stenosis,TAIL
+CAD-R197-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R198-0,nste_acs_present,eq,True,false,NSTE-ACS,TAIL
+CAD-R198-0,cardiogenic_shock,eq,True,false,cardiogenic shock,TAIL
+CAD-R198-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R199-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R199-0,shock_or_instability,eq,True,false,cardiogenic shock or hemodynamic instability,TAIL
+CAD-R200-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R200-0,cardiogenic_shock,eq,True,false,complicated by cardiogenic shock,TAIL
+CAD-R201-0,selected,eq,True,false,selected patients,TAIL
+CAD-R201-0,acs_present,eq,True,false,STEMI,TAIL
+CAD-R201-0,cardiogenic_shock,eq,True,false,severe or refractory cardiogenic shock,TAIL
+CAD-R202-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R202-0,mechanical_complication,eq,True,false,mechanical complication of ACS,TAIL
+CAD-R203-0,ami_present,eq,True,false,patients with AMI,TAIL
+CAD-R203-0,cardiogenic_shock,eq,True,false,cardiogenic shock,TAIL
+CAD-R204-0,acs_present,eq,True,false,ACS,TAIL
+CAD-R204-0,mechanical_complication,eq,True,false,mechanical complication of ACS,TAIL
+CAD-R206-0,mi_present,eq,True,false,post MI,TAIL
+CAD-R206-0,selected,eq,True,false,selected patients,TAIL
+CAD-R206-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+CAD-R206-0,time_post_mi_days,gte,40,false,at least 40 days post MI,TAIL
+CAD-R206-0,revascularization,gte,90,false,at least 90 days postrevascularization,TAIL
+CAD-R207-0,acs_present,eq,True,false,post ACS,TAIL
+CAD-R207-0,ventricular_arrhythmia,exists,True,false,clinically relevant ventricular arrhythmias >48 hours,TAIL
+CAD-R207-0,days_post_mi,lte,40,false,within 40 days post MI,TAIL
+CAD-R208-0,mi_present,eq,True,false,early after MI,TAIL
+CAD-R208-0,lvef,lte,35,false,LVEF ≤35%,TAIL
+CAD-R209-0,ami_present,eq,True,false,presenting with an AMI,TAIL
+CAD-R209-0,av_block,in,"['second-degree Mobitz type II', 'high-grade', 'alternating bundle-branch block', 'third-degree']",false,"second-degree Mobitz type II atrioventricular block, high-grade atrioventricular block, alternating bundle-branch block, or third-degree atrioventricular block",TAIL
+CAD-R210-0,acs_present,eq,True,false,Patients with ACS,TAIL
+CAD-R210-0,cicu_indication,in,"['ongoing angina', 'hemodynamic instability', 'uncontrolled arrhythmias', 'suboptimal reperfusion', 'cardiogenic shock']",false,"ongoing angina, hemodynamic instability, uncontrolled arrhythmias, suboptimal reperfusion, or cardiogenic shock",TAIL
+CAD-R211-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R211-0,anemia,in,"['acute', 'chronic']",false,acute or chronic anemia,TAIL
+CAD-R212-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R213-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R214-0,acs_present,eq,True,false,Patients with ACS,TAIL
+CAD-R215-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R216-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R216-0,bleeding_risk,eq,not_high,false,not at high bleeding risk,TAIL
+CAD-R216-0,dapt_duration,gte,12,false,at least 1 year,TAIL
+CAD-R217-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R217-0,antiplatelet_therapy,eq,True,false,who have tolerated DAPT with ticagrelor,TAIL
+CAD-R217-0,post_pci_time_months,gte,1,false,≥1 month post PCI,TAIL
+CAD-R218-0,gi_bleeding_risk,eq,high,false,at high risk of gastrointestinal bleeding,TAIL
+CAD-R219-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R219-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R219-0,post_pci_time_months,gte,1,false,after 1 month,TAIL
+CAD-R220-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R220-0,pci_status,eq,True,false,undergoing PCI,TAIL
+CAD-R220-0,bleeding_risk,eq,high,false,at high bleeding risk,TAIL
+CAD-R220-0,post_pci_time_months,gte,1,false,after 1 month,TAIL
+CAD-R221-0,acs_present,eq,True,false,patients with ACS,TAIL
+CAD-R221-0,oac_required,eq,True,false,who require oral anticoagulant therapy,TAIL
+CAD-R221-0,triple_therapy,gte,1,false,1 to 4 weeks,TAIL
+CAD-R221-0,triple_therapy,lte,4,false,1 to 4 weeks,TAIL
+CAD-R222-0,acs_present,eq,True,false,patients after ACS,TAIL
+CAD-R222-0,lipid_therapy_time_weeks,gte,4,false,4 to 8 weeks,TAIL
+CAD-R222-0,lipid_therapy_time_weeks,lte,8,false,4 to 8 weeks,TAIL
+CAD-R223-0,acs_present,eq,True,false,after ACS,TAIL
+CAD-R224-0,acs_present,eq,True,false,with ACS,TAIL
+CAD-R224-0,contraindication,eq,False,false,without a contraindication,TAIL
+HF-R001-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R002-0,hf_present,eq,True,false,patients with symptomatic HF,TAIL
+HF-R002-0,symptomatic,eq,True,false,symptomatic HF,TAIL
+HF-R003-0,cardiomyopathy_present,eq,True,false,patients with cardiomyopathy,TAIL
+HF-R004-0,hf_present,eq,True,false,patients presenting with HF,TAIL
+HF-R005-0,hf_present,eq,True,false,patients presenting with HF,TAIL
+HF-R006-0,hf_present,eq,True,false,patients presenting with HF,TAIL
+HF-R007-0,hf_present,eq,True,false,patients who are diagnosed with HF,TAIL
+HF-R008-0,hf_present,eq,True,false,patients presenting with HF,TAIL
+HF-R008-0,encounter_timing,eq,initial,false,at the initial encounter,TAIL
+HF-R009-0,dyspnea_present,eq,True,false,patients presenting with dyspnea,TAIL
+HF-R010-0,hf_present,eq,True,false,patients with chronic HF,TAIL
+HF-R010-0,hf_chronic,eq,True,false,chronic HF,TAIL
+HF-R011-0,hf_present,eq,True,false,patients hospitalized for HF,TAIL
+HF-R011-0,hospitalization,eq,True,false,hospitalized for HF,TAIL
+HF-R011-0,timing,eq,admission,false,at admission,TAIL
+HF-R012-0,at_risk_hf,eq,True,false,patients at risk of developing HF,TAIL
+HF-R013-0,hf_present,eq,True,false,patients hospitalized for HF,TAIL
+HF-R013-0,timing,eq,predischarge,false,predischarge,TAIL
+HF-R014-0,first_degree_relative,eq,True,false,first-degree relatives,TAIL
+HF-R014-0,genetic_inherited_cardiomyopathy,eq,True,false,genetic or inherited cardiomyopathies,TAIL
+HF-R014-0,selected_patients,eq,True,false,selected patients,TAIL
+HF-R015-0,select_patients,eq,True,false,select patients,TAIL
+HF-R015-0,nonischemic_cardiomyopathy,eq,True,false,nonischemic cardiomyopathy,TAIL
+HF-R016-0,hf_present,eq,True,false,"suspected or new-onset HF, or those presenting with acute decompensated HF",TAIL
+HF-R017-0,hf_present,eq,True,false,suspected or newly diagnosed HF,TAIL
+HF-R018-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R018-0,significant_clinical_change,eq,True,false,"significant clinical change, or who have received GDMT and are being considered for invasive procedures or device therapy",TAIL
+HF-R019-0,diagnostic_testing,eq,True,false,for whom echocardiography is inadequate,TAIL
+HF-R020-0,hf_or_cardiomyopathy,eq,True,false,patients with HF or cardiomyopathy,TAIL
+HF-R021-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R022-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R022-0,diagnostic_testing,eq,True,false,a specific diagnosis is suspected that would influence therapy,TAIL
+HF-R023-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R023-0,revascularization,eq,True,false,persistent or worsening symptoms,TAIL
+HF-R023-0,hemodynamics_uncertain,eq,True,false,hemodynamics are uncertain,TAIL
+HF-R024-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R025-0,hf_present,eq,True,false,patients undergoing routine evaluation of HF,TAIL
+HF-R025-0,routine_evaluation,eq,True,false,routine evaluation of HF,TAIL
+HF-R026-0,adult,eq,True,false,adult patients,TAIL
+HF-R026-0,nyha_class,eq,III,false,NYHA class III HF,TAIL
+HF-R026-0,high_risk_feature,in,"['hf_hospitalization_past_year', 'elevated_natriuretic_peptide']",false,history of a HF hospitalization in the past year or elevated natriuretic peptide levels,TAIL
+HF-R026-0,gdmt_maximally_tolerated_stable,eq,True,false,maximally tolerated stable doses of GDMT,TAIL
+HF-R026-0,device_therapy,eq,True,false,optimal device therapy,TAIL
+HF-R027-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R028-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R028-0,ambulatory,eq,True,false,ambulatory patients,TAIL
+HF-R028-0,selected,eq,True,false,selected,TAIL
+HF-R029-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R029-0,ambulatory,eq,True,false,ambulatory patients,TAIL
+HF-R030-0,ambulatory,eq,True,false,ambulatory patients,TAIL
+HF-R030-0,unexplained_dyspnea,eq,True,false,unexplained dyspnea,TAIL
+HF-R031-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HF-R032-0,diabetes,eq,True,false,type 2 diabetes,TAIL
+HF-R032-0,established_cvd_or_high_cv_risk,eq,True,false,either established CVD or at high cardiovascular risk,TAIL
+HF-R033-0,general_population,eq,True,false,general population,TAIL
+HF-R034-0,hf_risk_present,eq,True,false,patients at risk of developing HF,TAIL
+HF-R035-0,general_population,eq,True,false,general population,TAIL
+HF-R036-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+HF-R037-0,mi_acs_history,eq,True,false,recent or remote history of MI or ACS,TAIL
+HF-R037-0,acs_present,eq,True,false,ACS,TAIL
+HF-R038-0,recent_mi,eq,True,false,recent MI,TAIL
+HF-R038-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+HF-R038-0,acei_intolerant,eq,True,false,intolerant to ACEi,TAIL
+HF-R039-0,mi_or_acs_history,exists,True,false,recent or remote history of MI or acute coronary syndrome (ACS),TAIL
+HF-R039-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+HF-R039-0,acs_present,eq,True,false,acute coronary syndrome,TAIL
+HF-R040-0,post_mi_days,gte,40,false,at least 40 days post-MI,TAIL
+HF-R040-0,lvef,lte,30,false,LVEF ≤30%,TAIL
+HF-R040-0,nyha_class,eq,I,false,NYHA class I symptoms,TAIL
+HF-R040-0,gdmt,eq,True,false,while receiving GDMT,TAIL
+HF-R040-0,meaningful_survival_gt_1yr,exists,True,false,reasonable expectation of meaningful survival for >1 year,TAIL
+HF-R041-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+HF-R042-0,lvef,lt,50,false,LVEF <50%,TAIL
+HF-R043-0,lvef,lt,50,false,LVEF <50%,TAIL
+HF-R044-0,hf_present,eq,True,false,Patients with HF,TAIL
+HF-R045-0,hf_present,eq,True,false,Patients with HF,TAIL
+HF-R046-0,hf_present,eq,True,false,In patients with HF,TAIL
+HF-R047-0,hf_present,eq,True,false,adults with HF,TAIL
+HF-R047-0,age,gte,18,false,adults,TAIL
+HF-R048-0,hf_present,eq,True,false,patients with stage C HF,TAIL
+HF-R048-0,hf_stage,eq,C,false,stage C HF,TAIL
+HF-R049-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R049-0,able_to_participate,eq,True,false,who are able to participate,TAIL
+HF-R050-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R051-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R051-0,fluid_retention,eq,True,false,who have fluid retention,TAIL
+HF-R052-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R052-0,congestive_symptoms,eq,True,false,HF and congestive symptoms,TAIL
+HF-R052-0,diuretic,eq,True,false,do not respond to moderate- or high-dose loop diuretics,TAIL
+HF-R053-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R053-0,nyha_class,in,"['II', 'III']",false,NYHA class II to III,TAIL
+HF-R053-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R054-0,hf_present,eq,True,false,chronic HFrEF,TAIL
+HF-R054-0,symptoms_present,eq,True,false,previous or current symptoms,TAIL
+HF-R054-0,arni_not_feasible,eq,True,false,when the use of ARNi is not feasible,TAIL
+HF-R054-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R055-0,hf_present,eq,True,false,chronic HFrEF,TAIL
+HF-R055-0,hf_symptomatic,eq,True,false,previous or current symptoms,TAIL
+HF-R055-0,acei_intolerant,eq,True,false,intolerant to ACEi because of cough or angioedema,TAIL
+HF-R055-0,arni_not_feasible,eq,True,false,when the use of ARNi is not feasible,TAIL
+HF-R055-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R056-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R056-0,hf_symptomatic,eq,True,false,current or previous symptoms,TAIL
+HF-R056-0,gdmt,in,"['bisoprolol', 'carvedilol', 'sustained-release metoprolol succinate']",false,1 of the 3 beta blockers proven to reduce mortality,TAIL
+HF-R056-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R057-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R057-0,nyha_class,in,"['II', 'III', 'IV']",false,NYHA class II to IV symptoms,TAIL
+HF-R057-0,egfr,gt,30,false,eGFR is >30 mL/min/1.73 m2,TAIL
+HF-R057-0,potassium,lt,5.0,false,serum potassium is <5.0 mEq/L,TAIL
+HF-R057-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R058-0,mra_therapy,eq,True,false,taking MRA,TAIL
+HF-R058-0,serum_potassium_uncontrolled,eq,True,false,whose serum potassium cannot be maintained at <5.5 mEq/L,TAIL
+HF-R059-0,hf_present,eq,True,false,chronic HFrEF,TAIL
+HF-R059-0,hf_symptomatic,eq,True,false,symptomatic,TAIL
+HF-R059-0,type2_diabetes_status,eq,any,false,irrespective of the presence of type 2 diabetes,TAIL
+HF-R059-0,diabetes,eq,True,false,diabetes,TAIL
+HF-R059-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R060-0,race_african_american,eq,True,false,self-identified as African American,TAIL
+HF-R060-0,nyha_class,in,"['III', 'IV']",false,NYHA class III-IV,TAIL
+HF-R060-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R060-0,optimal_medical_therapy,eq,True,false,receiving optimal medical therapy,TAIL
+HF-R060-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R061-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R061-0,hf_symptomatic,eq,True,false,current or previous symptomatic,TAIL
+HF-R061-0,first_line_agents_not_tolerated,eq,True,false,"cannot be given first-line agents, such as ARNi, ACEi, or ARB, because of drug intolerance or renal insufficiency",TAIL
+HF-R061-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R062-0,hf_present,eq,True,false,HF,TAIL
+HF-R062-0,nyha_class,in,"['II', 'III', 'IV']",false,HF class II to IV symptoms,TAIL
+HF-R063-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R063-0,potassium,gte,5.5,false,serum potassium level ≥5.5 mEq/L,TAIL
+HF-R063-0,taking_raasi,eq,True,false,while taking a renin-angiotensin-aldosterone system inhibitor (RAASi),TAIL
+HF-R064-0,hf_present,eq,True,false,patients with chronic HFrEF,TAIL
+HF-R064-0,hf_type,eq,HFrEF,false,chronic HFrEF,TAIL
+HF-R064-0,specific_indication,exists,True,true,without a specific indication,TAIL
+HF-R064-0,af_present,eq,True,false,AF,TAIL
+HF-R065-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R065-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R066-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R066-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R067-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R067-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R068-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R068-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R069-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R069-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R070-0,diabetes,eq,True,false,type 2 diabetes,TAIL
+HF-R070-0,high_cardiovascular_risk,eq,True,false,high cardiovascular risk,TAIL
+HF-R070-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R071-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R071-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R072-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R072-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R073-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R073-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R074-0,hf_present,eq,True,false,stable chronic HFrEF,TAIL
+HF-R074-0,lvef,lte,35,false,LVEF ≤35%,TAIL
+HF-R074-0,nyha_class,in,"['II', 'III']",false,NYHA class II to III,TAIL
+HF-R074-0,gdmt,eq,True,false,"receiving GDMT, including a beta blocker at maximum tolerated dose",TAIL
+HF-R074-0,rhythm_control,eq,True,false,in sinus rhythm with a heart rate of ≥70 bpm at rest,TAIL
+HF-R074-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R075-0,hf_present,eq,True,false,patients with symptomatic HFrEF,TAIL
+HF-R075-0,symptomatic_despite_gdmt,eq,True,false,symptomatic HFrEF despite GDMT (or who are unable to tolerate GDMT),TAIL
+HF-R075-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R076-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+HF-R076-0,high_risk,eq,True,false,selected high-risk patients,TAIL
+HF-R076-0,recent_worsening_hf,eq,True,false,recent worsening of HF,TAIL
+HF-R076-0,gdmt,eq,True,false,already on GDMT,TAIL
+HF-R076-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R077-0,dcm_or_ischemic_post_mi_40d,eq,True,false,nonischemic DCM or ischemic heart disease at least 40 days post-MI,TAIL
+HF-R077-0,lvef,lte,35,false,LVEF ≤35%,TAIL
+HF-R077-0,nyha_class,in,"['II', 'III']",false,NYHA class II or III symptoms,TAIL
+HF-R077-0,gdmt_chronic,eq,True,false,on chronic GDMT,TAIL
+HF-R077-0,survival_expectation_gt_1yr,eq,True,false,reasonable expectation of meaningful survival for >1 year,TAIL
+HF-R078-0,post_mi_days,gte,40,false,at least 40 days post-MI,TAIL
+HF-R078-0,lvef,lte,30,false,LVEF ≤30%,TAIL
+HF-R078-0,nyha_class,eq,I,false,NYHA class I symptoms,TAIL
+HF-R078-0,gdmt_receiving,eq,True,false,while receiving GDMT,TAIL
+HF-R078-0,survival_expectation_gt_1yr,eq,True,false,reasonable expectation of meaningful survival for >1 year,TAIL
+HF-R087-0,lvef,lte,30,false,LVEF ≤30%,TAIL
+HF-R087-0,hf_cause,eq,ischemic,false,ischemic cause of HF,TAIL
+HF-R087-0,rhythm,eq,sinus,false,sinus rhythm,TAIL
+HF-R087-0,lbbb_qrs_gte_150,gte,150,false,LBBB with a QRS duration ≥150 ms,TAIL
+HF-R087-0,nyha_i_on_gdmt,eq,True,false,NYHA class I symptoms on GDMT,TAIL
+HF-R087-0,nyha_class,eq,I,false,NYHA class I,TAIL
+HF-R088-0,qrs_duration,lt,120,false,QRS duration <120 ms,TAIL
+HF-R089-0,nyha_class,in,"['I', 'II']",false,NYHA class I or II symptoms,TAIL
+HF-R089-0,lbbb,eq,False,false,non-LBBB pattern,TAIL
+HF-R089-0,qrs_duration,lt,150,false,QRS duration <150 ms,TAIL
+HF-R090-0,survival_good_functional_capacity_years,lt,1,false,limit survival with good functional capacity to <1 year,TAIL
+HF-R091-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R091-0,lvef,lte,35,false,EF ≤35%,TAIL
+HF-R091-0,coronary_anatomy,eq,suitable,false,suitable coronary anatomy,TAIL
+HF-R092-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R092-0,vhd_present,eq,True,false,VHD,TAIL
+HF-R093-0,secondary_mr_present,eq,True,false,chronic severe secondary MR,TAIL
+HF-R093-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R094-0,hf_type,eq,HFmrEF,false,HFmrEF,TAIL
+HF-R095-0,hf_present,eq,True,false,current or previous symptomatic HFmrEF,TAIL
+HF-R095-0,lvef,gte,41,false,"LVEF, 41%-49%",TAIL
+HF-R095-0,lvef,lte,49,false,"LVEF, 41%-49%",TAIL
+HF-R095-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R096-0,hf_present,eq,True,false,patients with HFimpEF,TAIL
+HF-R096-0,post_treatment,eq,True,false,after treatment,TAIL
+HF-R097-0,hf_present,eq,True,false,Patients with HFpEF,TAIL
+HF-R097-0,hypertension,eq,True,false,and hypertension,TAIL
+HF-R098-0,hf_present,eq,True,false,patients with HFpEF,TAIL
+HF-R099-0,hf_present,eq,True,false,patients with HFpEF,TAIL
+HF-R099-0,af_present,eq,True,false,management of AF,TAIL
+HF-R100-0,hf_present,eq,True,false,patients with HFpEF,TAIL
+HF-R100-0,selected_patients,eq,True,false,selected patients,TAIL
+HF-R101-0,hf_present,eq,True,false,patients with HFpEF,TAIL
+HF-R101-0,selected_patients,eq,True,false,selected patients,TAIL
+HF-R102-0,hf_present,eq,True,false,patients with HFpEF,TAIL
+HF-R102-0,selected_patients,eq,True,false,selected patients,TAIL
+HF-R103-0,cardiac_amyloidosis_suspicion,eq,True,false,clinical suspicion for cardiac amyloidosis,TAIL
+HF-R104-0,cardiac_amyloidosis_suspicion,eq,high,false,high clinical suspicion for cardiac amyloidosis,TAIL
+HF-R104-0,monoclonal_light_chain_evidence,eq,False,false,without evidence of serum or urine monoclonal light chains,TAIL
+HF-R105-0,ttr_cardiac_amyloidosis_dx,eq,True,false,a diagnosis of transthyretin cardiac amyloidosis is made,TAIL
+HF-R106-0,ttr_cardiac_amyloidosis,eq,True,false,wild-type or variant transthyretin cardiac amyloidosis,TAIL
+HF-R106-0,nyha_class,in,"['I', 'II', 'III']",false,NYHA class I to III,TAIL
+HF-R106-0,select_patient,exists,True,false,select patients,TAIL
+HF-R107-0,cardiac_amyloidosis,eq,True,false,cardiac amyloidosis,TAIL
+HF-R107-0,af_present,eq,True,false,AF,TAIL
+HF-R107-0,age,gte,75,false,age ≥75,TAIL
+HF-R107-0,diabetes,eq,True,false,diabetes mellitus,TAIL
+HF-R107-0,hf_present,eq,True,false,heart failure,TAIL
+HF-R107-0,hypertension,eq,True,false,hypertension,TAIL
+HF-R108-0,advanced_hf,eq,True,false,advanced HF,TAIL
+HF-R108-0,revascularization,eq,True,false,consistent with the patient's goals of care,TAIL
+HF-R109-0,advanced_hf,eq,True,false,advanced HF,TAIL
+HF-R109-0,hyponatremia,eq,True,false,hyponatremia,TAIL
+HF-R110-0,advanced_hf,eq,True,false,advanced (stage D) HF,TAIL
+HF-R110-0,refractory_to_gdmt_device,eq,True,false,refractory to GDMT and device therapy,TAIL
+HF-R110-0,awaiting_mcs_or_transplant,eq,True,false,eligible for and awaiting MCS or cardiac transplantation,TAIL
+HF-R111-0,hf_stage,eq,D,false,stage D HF,TAIL
+HF-R111-0,gdmt_optimal,eq,True,false,optimal GDMT,TAIL
+HF-R111-0,device_therapy,eq,True,false,device therapy,TAIL
+HF-R111-0,ineligible_mcs_transplant,eq,True,false,ineligible for either MCS or cardiac transplantation,TAIL
+HF-R112-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R112-0,iv_inotrope_long_term,eq,True,false,long-term use of either continuous or intermittent intravenous inotropic agents,TAIL
+HF-R112-0,reason_other_than_palliative_or_bridge,eq,True,false,for reasons other than palliative care or as a bridge to advanced therapies,TAIL
+HF-R113-0,hf_type,eq,HFrEF,false,advanced HFrEF,TAIL
+HF-R113-0,nyha_class,eq,IV,false,NYHA class IV symptoms,TAIL
+HF-R113-0,dependent_on_continuous_iv_inotropes_or_temporary_mcs,eq,True,false,dependent on continuous intravenous inotropes or temporary MCS,TAIL
+HF-R114-0,hf_type,eq,HFrEF,false,advanced HFrEF,TAIL
+HF-R114-0,nyha_class,eq,IV,false,NYHA class IV symptoms,TAIL
+HF-R114-0,gdmt_received,eq,True,false,despite GDMT,TAIL
+HF-R115-0,hf_type,eq,HFrEF,false,advanced HFrEF,TAIL
+HF-R115-0,hemodynamic_compromise_shock,eq,True,false,hemodynamic compromise and shock,TAIL
+HF-R116-0,hf_present,eq,True,false,advanced HF,TAIL
+HF-R116-0,gdmt_received,eq,True,false,despite GDMT,TAIL
+HF-R117-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R117-0,hospitalization,eq,True,false,requiring hospitalization,TAIL
+HF-R118-0,hospitalization,eq,True,false,during HF hospitalization,TAIL
+HF-R118-0,mild_renal_function_decrease_or_asymptomatic_bp_reduction,eq,True,false,mild decrease of renal function or asymptomatic reduction of blood pressure,TAIL
+HF-R119-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R119-0,hospitalization,eq,True,false,during hospitalization,TAIL
+HF-R119-0,clinical_stability_achieved,eq,True,false,after clinical stability is achieved,TAIL
+HF-R119-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R120-0,hf_present,eq,True,false,HFrEF,TAIL
+HF-R120-0,hospitalization,eq,True,false,during hospitalization,TAIL
+HF-R120-0,gdmt_discontinued,eq,True,false,if discontinuation of GDMT is necessary,TAIL
+HF-R120-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R121-0,hf_present,eq,True,false,HF,TAIL
+HF-R121-0,hospitalization,eq,True,false,admitted,TAIL
+HF-R121-0,fluid_overload,exists,True,false,evidence of significant fluid overload,TAIL
+HF-R122-0,hf_present,eq,True,false,HF,TAIL
+HF-R122-0,hospitalization,eq,True,false,hospitalized with HF,TAIL
+HF-R123-0,hf_present,eq,True,false,HF,TAIL
+HF-R123-0,hospitalization,eq,True,false,during hospitalization for HF,TAIL
+HF-R123-0,diuretic,eq,True,false,requiring diuretic treatment,TAIL
+HF-R124-0,hf_present,eq,True,false,HF,TAIL
+HF-R124-0,hospitalization,eq,True,false,hospitalized with HF,TAIL
+HF-R124-0,diuresis_inadequate,eq,True,false,diuresis is inadequate to relieve symptoms and signs of congestion,TAIL
+HF-R125-0,hf_present,eq,True,false,HF,TAIL
+HF-R125-0,hospitalization,eq,True,false,hospitalized with HF,TAIL
+HF-R126-0,cardiogenic_shock,exists,True,false,cardiogenic shock,TAIL
+HF-R127-0,cardiogenic_shock_present,eq,True,false,patients with cardiogenic shock,TAIL
+HF-R127-0,end_organ_function_not_maintained_pharmacologic,eq,True,false,end-organ function cannot be maintained by pharmacologic means,TAIL
+HF-R128-0,cardiogenic_shock_present,eq,True,false,patients with cardiogenic shock,TAIL
+HF-R129-0,cardiogenic_shock_present,eq,True,false,patients presenting with cardiogenic shock,TAIL
+HF-R130-0,not_rapidly_responding_to_initial_shock_measures,eq,True,false,patients who are not rapidly responding to initial shock measures,TAIL
+HF-R131-0,high_risk_hf,eq,True,false,high-risk HF,TAIL
+HF-R131-0,hospitalization,eq,True,false,recurrent hospitalizations for HFrEF,TAIL
+HF-R131-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R132-0,hospitalization,eq,True,false,patients hospitalized with worsening HF,TAIL
+HF-R133-0,hospitalization,eq,True,false,patients hospitalized with worsening HF,TAIL
+HF-R134-0,hospitalization,eq,True,false,patients being discharged after hospitalization for worsening HF,TAIL
+HF-R135-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R135-0,iron_deficiency,exists,True,false,iron deficiency,TAIL
+HF-R136-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R136-0,anemia,exists,True,false,anemia,TAIL
+HF-R137-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R137-0,hypertension,eq,True,false,hypertension,TAIL
+HF-R138-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R138-0,sleep_disordered_breathing_suspicion,exists,True,false,suspicion of sleep-disordered breathing,TAIL
+HF-R139-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R139-0,osa_present,eq,True,false,obstructive sleep apnea,TAIL
+HF-R140-0,nyha_class,in,"['II', 'III', 'IV']",false,NYHA class II to IV,TAIL
+HF-R140-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+HF-R140-0,central_sleep_apnea,eq,True,false,central sleep apnea,TAIL
+HF-R141-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R141-0,diabetes,eq,True,false,type 2 diabetes,TAIL
+HF-R142-0,hf_present,eq,True,false,chronic HF,TAIL
+HF-R142-0,af_present,eq,True,false,permanent-persistent-paroxysmal AF,TAIL
+HF-R142-0,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc score of ≥2 (for men) and ≥3 (for women),TAIL
+HF-R143-0,hf_present,eq,True,false,chronic HF,TAIL
+HF-R143-0,af_present,eq,True,false,permanent-persistent-paroxysmal AF,TAIL
+HF-R143-0,eligible,eq,True,false,eligible patients,TAIL
+HF-R144-0,hf_present,eq,True,false,HF,TAIL
+HF-R144-0,af_present,eq,True,false,AF,TAIL
+HF-R144-0,af_symptoms,eq,True,false,symptoms caused by AF,TAIL
+HF-R145-0,af_present,eq,True,false,AF,TAIL
+HF-R145-0,lvef,lte,50,false,LVEF ≤50%,TAIL
+HF-R145-0,rhythm_control,eq,True,false,if a rhythm control strategy fails or is not desired,TAIL
+HF-R145-0,ventricular_rate_rapid,eq,True,false,ventricular rates remain rapid despite medical therapy,TAIL
+HF-R146-0,hf_present,eq,True,false,chronic HF,TAIL
+HF-R146-0,af_present,eq,True,false,permanent-persistent-paroxysmal AF,TAIL
+HF-R146-0,additional_risk_factors,eq,False,false,without additional risk factors,TAIL
+HF-R147-0,vulnerable_population,eq,True,false,vulnerable patient populations,TAIL
+HF-R147-0,at_risk_health_disparities,eq,True,false,at risk for health disparities,TAIL
+HF-R148-0,health_disparities_evidence,exists,True,false,Evidence of health disparities,TAIL
+HF-R149-0,cancer_therapy_related_cardiomyopathy_or_hf,eq,True,false,patients who develop cancer therapy-related cardiomyopathy or HF,TAIL
+HF-R150-0,asymptomatic,eq,True,false,asymptomatic patients,TAIL
+HF-R150-0,cancer_therapy_related_cardiomyopathy,eq,True,false,cancer therapy-related cardiomyopathy,TAIL
+HF-R150-0,lvef,lt,50,false,EF <50%,TAIL
+HF-R151-0,cardiovascular_risk_factors_or_known_cardiac_disease,eq,True,false,cardiovascular risk factors or known cardiac disease,TAIL
+HF-R151-0,considered_for_cardiotoxic_anticancer_therapy,eq,True,false,being considered for potentially cardiotoxic anticancer therapies,TAIL
+HF-R152-0,cardiovascular_risk_factors_or_known_cardiac_disease,eq,True,false,cardiovascular risk factors or known cardiac disease,TAIL
+HF-R152-0,receiving_cardiotoxic_anticancer_therapy,eq,True,false,receiving potentially cardiotoxic anticancer therapies,TAIL
+HF-R153-0,at_risk_of_cancer_therapy_related_cardiomyopathy,eq,True,false,at risk of cancer therapy-related cardiomyopathy,TAIL
+HF-R154-0,considered_for_cardiotoxic_therapies,eq,True,false,being considered for potentially cardiotoxic therapies,TAIL
+HF-R155-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R156-0,hf_present,eq,True,false,patients with HF,TAIL
+HF-R157-0,hf_present,eq,True,false,patients with HF,TAIL
+HTN-R001-0,adult,eq,True,false,In adults,TAIL
+HTN-R001-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R002-0,is_adult,eq,True,false,adults,TAIL
+HTN-R002-0,bp_category,eq,high,false,high BP,TAIL
+HTN-R003-0,is_adult,eq,True,false,adults,TAIL
+HTN-R003-0,in_office_bp,eq,True,false,in-office BP,TAIL
+HTN-R004-0,is_adult,eq,True,false,adults,TAIL
+HTN-R004-0,hypertension,eq,True,false,diagnosed with hypertension,TAIL
+HTN-R005-0,is_adult,eq,True,false,adults,TAIL
+HTN-R005-0,suspected_hypertension,eq,True,false,suspected hypertension,TAIL
+HTN-R005-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R006-0,is_adult,eq,True,false,adults,TAIL
+HTN-R006-0,bp_medication,eq,True,false,taking antihypertensive medication,TAIL
+HTN-R007-0,is_adult,eq,True,false,adults,TAIL
+HTN-R008-0,is_adult,eq,True,false,adults,TAIL
+HTN-R008-0,untreated,eq,True,false,untreated,TAIL
+HTN-R008-0,sbp,gte,130,false,SBP ≥130 mm Hg,TAIL
+HTN-R008-0,dbp,gte,80,false,DBP ≥80 mm Hg,TAIL
+HTN-R008-0,office_bp_below_160_100,eq,True,false,without office SBP ≥160 mm Hg or DBP ≥100 mm Hg,TAIL
+HTN-R008-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R009-0,is_adult,eq,True,false,adults,TAIL
+HTN-R009-0,hypertension_type,in,"['white-coat', 'masked']",false,white-coat hypertension or masked hypertension,TAIL
+HTN-R009-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R018-0,adult,eq,True,false,adults,TAIL
+HTN-R018-0,bp_category,eq,stage 2,false,stage 2 hypertension,TAIL
+HTN-R018-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R019-0,adult,eq,True,false,adults,TAIL
+HTN-R019-0,diagnostic_testing,eq,True,false,an indication for screening for primary aldosteronism,TAIL
+HTN-R020-0,adult,eq,True,false,adults,TAIL
+HTN-R020-0,diagnostic_testing,eq,True,false,an indication for screening for primary aldosteronism,TAIL
+HTN-R021-0,adult,eq,True,false,adults,TAIL
+HTN-R021-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R021-0,pa_positive_or_suspected,eq,True,false,a positive screening test for primary aldosteronism or continued suspicion for primary aldosteronism based on suppressed plasma renin or disproportionate target organ damage,TAIL
+HTN-R022-0,adult,eq,True,false,adults,TAIL
+HTN-R022-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R022-0,atherosclerotic_ras,eq,True,false,atherosclerotic renal artery stenosis,TAIL
+HTN-R023-0,adult,eq,True,false,adults,TAIL
+HTN-R023-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R023-0,atherosclerotic_ras,eq,True,false,atherosclerotic renal artery stenosis,TAIL
+HTN-R023-0,medical_management_failed,eq,True,false,"medical management hasfailed (eg, resistant hypertension,worsening kidney function, and/oracute HF",TAIL
+HTN-R024-0,adult,eq,True,false,adults,TAIL
+HTN-R024-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R024-0,nonatherosclerotic_ras,eq,True,false,"nonatherosclerotic renal artery stenosis, including fibromusculardysplasia",TAIL
+HTN-R025-0,adult,eq,True,false,adults,TAIL
+HTN-R025-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R025-0,osa,eq,True,false,OSA,TAIL
+HTN-R025-0,lifestyle,eq,True,false,overweight or obese,TAIL
+HTN-R026-0,age,gte,18,false,adults,TAIL
+HTN-R026-0,resistant_hypertension,eq,True,false,resistant hypertension,TAIL
+HTN-R026-0,osa_severity,in,"['moderate', 'severe']",false,moderate-to-severe OSA,TAIL
+HTN-R026-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R027-0,age,gte,18,false,adults,TAIL
+HTN-R027-0,hypertension,eq,True,true,hypertension,TAIL
+HTN-R028-0,age,gte,18,false,adults,TAIL
+HTN-R028-0,hypertension,eq,True,true,hypertension,TAIL
+HTN-R029-0,age,gte,18,false,adults,TAIL
+HTN-R029-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R029-0,sbp,gte,140,false,average SBP is ≥140 mm Hg,TAIL
+HTN-R030-0,age,gte,18,false,adults,TAIL
+HTN-R030-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R030-0,dbp,gte,90,false,average DBP is ≥90 mm Hg,TAIL
+HTN-R031-0,age,gte,18,false,adults,TAIL
+HTN-R031-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R031-0,ascvd,eq,True,false,clinical CVD,TAIL
+HTN-R031-0,sbp,gte,130,false,average SBP is ≥130 mm Hg,TAIL
+HTN-R032-0,age,gte,18,false,adults,TAIL
+HTN-R032-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R032-0,ascvd,eq,True,false,clinical CVD,TAIL
+HTN-R032-0,dbp,gte,80,false,average DBP is ≥80 mm Hg,TAIL
+HTN-R033-0,age,gte,18,false,adults,TAIL
+HTN-R033-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R033-0,ascvd,eq,True,true,without clinical CVD,TAIL
+HTN-R033-0,risk_or_comorbidity,eq,True,false,diabetes or CKD or at increased short-term CVD risk,TAIL
+HTN-R033-0,sbp,gte,130,false,average SBP is ≥130 mm Hg,TAIL
+HTN-R033-0,ckd,eq,True,false,CKD,TAIL
+HTN-R033-0,diabetes,eq,True,false,diabetes,TAIL
+HTN-R042-0,age,gte,18,false,adults,TAIL
+HTN-R042-0,hypertension,eq,True,false,adults with hypertension,TAIL
+HTN-R044-0,age,gte,18,false,adults,TAIL
+HTN-R044-0,hypertension,eq,True,false,confirmed hypertension,TAIL
+HTN-R044-0,cv_risk_increased,eq,True,false,at increased risk* for CVD,TAIL
+HTN-R045-0,age,gte,18,false,adults,TAIL
+HTN-R045-0,hypertension,eq,True,false,confirmed hypertension,TAIL
+HTN-R045-0,cv_risk_increased,eq,False,false,not at increased risk* for CVD,TAIL
+HTN-R046-0,age,gte,18,false,adults,TAIL
+HTN-R046-0,hypertension,eq,True,false,confirmed hypertension,TAIL
+HTN-R046-0,cv_risk_increased,eq,True,false,at increased risk* for CVD,TAIL
+HTN-R047-0,age,gte,18,false,adults,TAIL
+HTN-R047-0,hypertension,eq,True,false,confirmed hypertension,TAIL
+HTN-R047-0,cv_risk_increased,eq,False,false,not at increased risk* for CVD,TAIL
+HTN-R048-0,age,gte,18,false,adults,TAIL
+HTN-R048-0,diabetes,eq,True,false,T2D,TAIL
+HTN-R048-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R058-0,age,gte,18,false,adult patients,TAIL
+HTN-R058-0,ich_present,eq,True,false,acute spontaneous intracerebral hemorrhage (ICH),TAIL
+HTN-R058-0,sbp,gte,150,false,SBP between 150,TAIL
+HTN-R058-0,sbp,lte,220,false,220 mm Hg,TAIL
+HTN-R059-0,age,gte,18,false,adults,TAIL
+HTN-R059-0,ich_present,eq,True,false,acute spontaneous ICH,TAIL
+HTN-R059-0,bp_medication,eq,True,false,requiring acute BP lowering,TAIL
+HTN-R060-0,age,gte,18,false,adult patients,TAIL
+HTN-R060-0,ich_present,eq,True,false,acute spontaneous ICH,TAIL
+HTN-R060-0,sbp,gt,220,false,SBP >220 mm Hg,TAIL
+HTN-R061-0,ais_present,eq,True,false,acute ischemic stroke,TAIL
+HTN-R062-0,elevated_bp,eq,True,false,elevated BP,TAIL
+HTN-R062-0,iv_thrombolytic_eligible,eq,True,false,otherwise eligible for treatment with IV thrombolytics,TAIL
+HTN-R063-0,endovascular_treatment,eq,True,false,undergo endovascular treatment,TAIL
+HTN-R064-0,bp_severe,eq,True,false,BP of ≥220/120 mm Hg,TAIL
+HTN-R064-0,iv_thrombolytic_or_endovascular_absent,eq,True,false,did not receive IV thrombolytic or endovascular treatment,TAIL
+HTN-R064-0,bp_medication,eq,True,false,have no comorbid conditions requiring acute antihypertensive treatment,TAIL
+HTN-R065-0,bp_lt_220_120,eq,True,false,BP <220/120 mm Hg,TAIL
+HTN-R065-0,iv_thrombolysis_or_endovascular_absent,eq,True,false,do not receive IV thrombolysis or endovascular treatment,TAIL
+HTN-R065-0,bp_medication,eq,True,false,do not have a comorbid condition requiring urgent antihypertensive treatment,TAIL
+HTN-R065-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R066-0,endovascular_reperfusion,eq,True,false,successful brain reperfusion with endovascular treatment,TAIL
+HTN-R066-0,large_vessel_occlusion,eq,True,false,large vessel occlusion,TAIL
+HTN-R066-0,hours_post_reperfusion,gte,24,false,within the first 24,TAIL
+HTN-R066-0,hours_post_reperfusion,lte,72,false,72 hours after reperfusion,TAIL
+HTN-R067-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R067-0,stroke_or_tia_or_ich,eq,True,false,"ischemic stroke,transient ischemic attack (TIA), orICH",TAIL
+HTN-R068-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R068-0,stroke_or_tia_or_ich,eq,True,false,"ischemic stroke, TIA, or ICH",TAIL
+HTN-R069-0,hypertension,eq,False,false,no history of hypertension,TAIL
+HTN-R069-0,stroke_or_tia_or_ich,eq,True,false,"ischemic stroke, TIA, or ICH",TAIL
+HTN-R069-0,office_sbp,gte,130,false,≥130/80 mm Hg,TAIL
+HTN-R069-0,office_dbp,gte,80,false,≥130/80 mm Hg,TAIL
+HTN-R070-0,age,gte,18,false,adults,TAIL
+HTN-R070-0,hypertension,eq,True,false,adults with hypertension,TAIL
+HTN-R071-0,age,gte,18,false,adults,TAIL
+HTN-R071-0,hypertension,eq,True,false,uncontrolled hypertension,TAIL
+HTN-R071-0,bp_controlled,eq,False,false,uncontrolled hypertension,TAIL
+HTN-R072-0,age,gte,18,false,adults,TAIL
+HTN-R072-0,hypertension,eq,True,false,uncontrolled hypertension,TAIL
+HTN-R072-0,bp_controlled,eq,False,false,uncontrolled hypertension,TAIL
+HTN-R073-0,age,gte,18,false,adults,TAIL
+HTN-R073-0,hypertension,eq,True,false,uncontrolled hypertension,TAIL
+HTN-R073-0,bp_controlled,eq,False,false,uncontrolled hypertension,TAIL
+HTN-R074-0,hypertension,eq,uncontrolled,false,uncontrolled hypertension,TAIL
+HTN-R074-0,therapy_status,eq,new_or_intensified,false,new or intensifiedmedical therapy,TAIL
+HTN-R074-0,follow_up_interval,eq,monthly,false,monthly intervals untilcontrol is achieved,TAIL
+HTN-R075-0,adult,eq,True,false,adults,TAIL
+HTN-R075-0,hypertension,eq,uncontrolled,false,uncontrolled hypertension,TAIL
+HTN-R076-0,adult,eq,True,false,adults,TAIL
+HTN-R076-0,hypertension,eq,undiagnosed_or_uncontrolled,false,undiagnosed or uncontrolled hypertension,TAIL
+HTN-R077-0,adult,eq,True,false,adults,TAIL
+HTN-R077-0,hypertension,eq,uncontrolled,false,uncontrolled hypertension,TAIL
+HTN-R078-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R078-0,pregnancy_planned_or_pregnant,eq,True,false,planning a pregnancy or who become pregnant,TAIL
+HTN-R078-0,pregnant,eq,True,false,pregnancy,TAIL
+HTN-R079-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R079-0,pregnancy_planned_or_pregnant,eq,True,false,planning a pregnancy or who become pregnant,TAIL
+HTN-R079-0,pregnant,eq,True,false,pregnancy,TAIL
+HTN-R080-0,pregnant,eq,True,false,Pregnant individuals,TAIL
+HTN-R080-0,severe_bp,eq,sbp>=160_or_dbp>=110,false,SBP ≥160 mm Hg or DBP ≥110 mm Hg,TAIL
+HTN-R080-0,confirmed_repeat_within_15_min,eq,True,false,confirmed on repeat measurement within 15 minutes,TAIL
+HTN-R081-0,pregnant,eq,True,false,Pregnant individuals,TAIL
+HTN-R081-0,chronic_hypertension,eq,True,false,chronic hypertension,TAIL
+HTN-R081-0,chronic_hypertension_definition,eq,prepregnancy_or_sbp_140_159_and_or_dbp_90_109_prior_to_20_weeks,false,prepregnancy hypertension or SBP 140 to 159 mm Hg and/or DBP 90 to 109 mm Hg prior to 20 weeks' gestation,TAIL
+HTN-R081-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R082-0,hypertension,eq,True,false,with hypertension,TAIL
+HTN-R082-0,pregnant,in,"['planning_pregnancy', 'pregnant']",false,planning a pregnancy or who become pregnant,TAIL
+HTN-R083-0,adult,eq,True,false,adults,TAIL
+HTN-R083-0,resistant_hypertension,eq,True,false,resistant hypertension,TAIL
+HTN-R083-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R084-0,adult,eq,True,false,adults,TAIL
+HTN-R084-0,resistant_hypertension,eq,True,false,resistant hypertension,TAIL
+HTN-R084-0,bp_uncontrolled,eq,True,false,uncontrolled resistant hypertension,TAIL
+HTN-R084-0,optimal_first_line_therapy,eq,True,false,optimal treatment with first-line antihypertensive therapy,TAIL
+HTN-R084-0,egfr,gte,45,false,eGFR of ≥45 mL/min/1.73 m2,TAIL
+HTN-R084-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R085-0,adult,eq,True,false,adults,TAIL
+HTN-R085-0,resistant_hypertension,eq,True,false,resistant hypertension,TAIL
+HTN-R085-0,bp_uncontrolled,eq,True,false,uncontrolled resistant hypertension,TAIL
+HTN-R085-0,contraindication,eq,True,false,cannot tolerate or have contraindications to MRA,TAIL
+HTN-R085-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R086-0,carefully_selected,eq,True,false,carefully selected patients,TAIL
+HTN-R086-0,sbp,gte,140,false,office SBP 140-180 mm Hg,TAIL
+HTN-R086-0,dbp,gte,90,false,DBP ≥90 mm Hg,TAIL
+HTN-R086-0,egfr,gte,40,false,eGFR ≥40 mL/min/1.73 m2,TAIL
+HTN-R086-0,resistant_hypertension,eq,True,false,resistant hypertension despite optimal treatment,TAIL
+HTN-R086-0,hypertension,eq,True,false,hypertension,TAIL
+HTN-R087-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R087-0,rdn_considered,eq,True,false,being considered for RDN,TAIL
+HTN-R088-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R088-0,rdn_contemplated,eq,True,false,RDN is contemplated,TAIL
+HTN-R089-0,adult,eq,True,false,adults,TAIL
+HTN-R089-0,hypertension,eq,True,false,with hypertension,TAIL
+HTN-R098-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R098-0,scheduled_for_major_surgery,eq,True,false,scheduled for major surgery,TAIL
+HTN-R098-0,on_acei_or_arb,eq,True,false,ACEi or ARB,TAIL
+HTN-R099-0,scheduled_for_elective_major_surgery,eq,True,false,scheduled for elective major surgery,TAIL
+HTN-R099-0,sbp,gte,180,false,SBP geq 180 mm Hg,TAIL
+HTN-R099-0,dbp,gte,110,false,DBP geq 110 mm Hg,TAIL
+HTN-R099-0,high_risk,eq,True,false,high-risk patients,TAIL
+HTN-R100-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R100-0,scheduled_for_surgery,eq,True,false,scheduled for surgery,TAIL
+HTN-R100-0,abrupt_discontinuation_bb_clonidine,eq,True,false,abrupt pre-operative discontinuation of BB or clonidine,TAIL
+HTN-R101-0,hypertension,eq,True,false,patients with hypertension,TAIL
+HTN-R101-0,scheduled_for_surgery,eq,True,false,scheduled for surgery,TAIL
+HTN-R101-0,bb_naive,eq,True,false,BB-naïve patients,TAIL
+LNK-HTNHF-01,hypertension,eq,True,false,hypertension,TAIL
+LNK-HTNHF-01,sbp,gte,140,false,systolic blood pressure >=140 mmHg,TAIL
+LNK-HTNHF-02,hypertension,eq,True,false,hypertension,TAIL
+LNK-HTNHF-02,bp_category,eq,stage2,false,stage 2 hypertension,TAIL
+LNK-HTNHF-02,hf_present,eq,True,false,heart failure,TAIL
+LNK-HTHF-03,bp_target,eq,<130/80,false,BP target <130/80 mmHg,TAIL
+LNK-HTHF-03,hf_present,eq,True,false,heart failure,TAIL
+LNK-HFAF-01,hf_present,eq,True,false,heart failure,TAIL
+LNK-HFAF-01,lvef,lte,40,false,LVEF <=40%,TAIL
+LNK-HFAF-02,hf_present,eq,True,false,heart failure,TAIL
+LNK-HFAF-02,lvef,gte,50,false,LVEF >=50%,TAIL
+LNK-HFAF-03,hf_type,eq,HFrEF,false,HFrEF,TAIL
+LNK-HFAF-03,af_present,eq,True,false,atrial fibrillation,TAIL
+LNK-AFHF-01,af_present,eq,True,false,atrial fibrillation,TAIL
+LNK-AFHF-01,cha2ds2_vasc,gte,2,false,CHA2DS2-VASc >=2,TAIL
+LNK-AFHF-02,af_present,eq,True,false,atrial fibrillation,TAIL
+LNK-AFHF-02,age,gte,75,false,age >=75 years,TAIL
+LNK-AFHF-03,stroke_risk,eq,high,false,high risk of stroke,TAIL
+LNK-AFHF-03,af_present,eq,True,false,atrial fibrillation,TAIL
+LNK-AFHF-04,af_present,eq,True,false,atrial fibrillation,TAIL
+LNK-AFHF-04,hf_present,eq,True,false,heart failure,TAIL
+LNK-AFCAD-01,oac_recommended,eq,True,false,anticoagulation,TAIL
+LNK-AFCAD-01,antiplatelet_therapy,eq,True,false,antiplatelet therapy,TAIL
+LNK-AFCAD-02,oac_recommended,eq,True,false,anticoagulation,TAIL
+LNK-AFCAD-02,dapt,eq,True,false,dual antiplatelet therapy,TAIL
+LNK-AFCAD-03,triple_therapy,eq,True,false,triple therapy,TAIL
+LNK-AFCAD-04,af_present,eq,True,false,atrial fibrillation,TAIL
+LNK-AFCAD-04,ckd,eq,True,false,chronic kidney disease,TAIL
+LNK-CADHTN-01,acs_present,eq,True,false,acute coronary syndrome,TAIL
+LNK-CADHTN-02,ccd_present,eq,True,false,chronic coronary disease,TAIL
+LNK-CADHTN-03,ascvd,eq,True,false,ASCVD,TAIL
+LNK-CADHTN-03,hypertension,eq,True,false,hypertension,TAIL
+LNK-CADHTN-04,ascvd,eq,True,false,ASCVD,TAIL
+LNK-CADHTN-04,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-AFCAD-05,dapt_duration,eq,short,false,shorter DAPT,TAIL
+LNK-HTHF-04,bp_controlled,eq,False,false,BP not at target,TAIL
+LNK-HTHF-04,hypertension,eq,True,false,hypertension,TAIL
+LNK-HTHF-05,treatment_intensification,eq,True,false,treatment intensification,TAIL
+LNK-HTHF-05,hypertension,eq,True,false,hypertension,TAIL
+LNK-RENAL-01,ckd,eq,True,false,chronic kidney disease,TAIL
+LNK-RENAL-01,egfr,lte,30,false,eGFR <=30,TAIL
+LNK-RENAL-02,renal_dose_review,eq,True,false,renal dose review,TAIL
+LNK-RENAL-02,oac_recommended,eq,True,false,anticoagulation,TAIL
+LNK-SAFE-01,triple_therapy,eq,True,false,triple therapy,TAIL
+LNK-SAFE-01,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-SAFE-02,hf_type,eq,HFrEF,false,HFrEF,TAIL
+LNK-SAFE-02,egfr,lte,30,false,eGFR <=30,TAIL
+LNK-SAFE-03,bp_category,eq,crisis,false,hypertensive crisis,TAIL
+LNK-SAFE-04,contraindication,eq,True,false,a contraindication,TAIL
+LNK-SAFE-04,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-SAFE-05,oac_recommended,eq,True,false,anticoagulation,TAIL
+LNK-SAFE-05,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-SAFE-06,antiplatelet_therapy,eq,True,false,antiplatelet therapy,TAIL
+LNK-SAFE-06,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-SAFE-07,gdmt,eq,True,false,guideline-directed medical therapy,TAIL
+LNK-SAFE-07,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-SAFE-08,revascularization,eq,True,false,revascularisation,TAIL
+LNK-SAFE-08,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+LNK-SAFE-09,rhythm_control,eq,True,false,rhythm control,TAIL
+LNK-SAFE-09,bleeding_risk,eq,high,false,high bleeding risk,TAIL
+AF-R066-fallback,clinical_recommendation_pending,eq,True,false,"1. In patients with AF, SDM with the patient is recommended to discuss rhythm- versus rate-control strategies (taking into consideration clinical presentation, comorbidity burden,",TAIL
+AF-R088-fallback,clinical_recommendation_pending,eq,True,false,"7. In patients with AF, rhythm-control strategies may be useful to reduce the likelihood of development of dementia or worsening cardiac structural abnormalities.33-45",TAIL
+CAD-R037-fallback,clinical_recommendation_pending,eq,True,false,"2. In patients with CCD, cardiac rehabilitation and regular exercise can be useful to reduce the risk of cardiovascular complications with sexual activity.*3",TAIL
+CAD-R055-fallback,clinical_recommendation_pending,eq,True,false,"2. Patients with CCD and overweight or obesity should receive counseling on diet, lifestyle, and goals for weight loss.7-10",TAIL
+CAD-R058-fallback,clinical_recommendation_pending,eq,True,false,"5. In patients with CCD, use of sympathomimetic weight loss drugs is potentially harmful.19",TAIL
+CAD-R205-fallback,clinical_recommendation_pending,eq,True,false,"2. In patients with a mechanical complication of ACS, short-term MCS devices are reasonable for hemodynamic stabilization as a bridge to surgery.1-3",TAIL
+HF-R079-fallback,clinical_recommendation_pending,eq,True,false,"4. For patients who have LVEF ≤35%, sinus rhythm, left bundle branch block (LBBB) with a QRS duration ≥150 ms, and NYHA class II, III, or ambulatory IV symptoms on GDMT, CRT is ind",TAIL
+HF-R080-fallback,clinical_recommendation_pending,eq,True,false,"6. For patients who have LVEF ≤35%, sinus rhythm, a non-LBBB pattern with a QRS duration ≥150 ms, and NYHA class II, III, or ambulatory class IV symptoms on GDMT, CRT can be useful",TAIL
+HF-R081-fallback,clinical_recommendation_pending,eq,True,false,"7. In patients with high-degree or complete heart block and LVEF of 36% to 50%, CRT is reasonable to reduce total mortality, reduce hospitalizations, and improve symptoms and QOL (",TAIL
+HF-R082-fallback,clinical_recommendation_pending,eq,True,false,"8. For patients who have LVEF ≤35%, sinus rhythm, LBBB with a QRS duration of 120 to 149 ms, and NYHA class II, III, or ambulatory IV symptoms on GDMT, CRT can be useful to reduce",TAIL
+HF-R083-fallback,clinical_recommendation_pending,eq,True,false,"9. In patients with AF and LVEF ≤35% on GDMT, CRT can be useful to reduce total mortality, improve symptoms and QOL, and increase LVEF, if: a) the patient requires ventricular paci",TAIL
+HF-R084-fallback,clinical_recommendation_pending,eq,True,false,10. For patients on GDMT who have LVEF ≤35% and are undergoing placement of a new or replacement device implantation with anticipated requirement for significant (>40%) ventricular,TAIL
+HF-R085-fallback,clinical_recommendation_pending,eq,True,false,"11. In patients with genetic arrhythmogenic cardiomyopathy with high-risk features of sudden death, with EF ≤45%, implantation of ICD is reasonable to decrease sudden death (36,37)",TAIL
+HF-R086-fallback,clinical_recommendation_pending,eq,True,false,"12. For patients who have LVEF ≤35%, sinus rhythm, a non-LBBB pattern with QRS duration of 120 to 149 ms, and NYHA class III or ambulatory class IV on GDMT, CRT may be considered t",TAIL
+HTN-R010-fallback,clinical_recommendation_pending,eq,True,false,"3. In adults with apparent treatment-resistant hypertension on office BP, it is reasonable to exclude white-coat effect, a form of pseudoresistance, using out-of-office BP monitori",TAIL
+HTN-R011-fallback,clinical_recommendation_pending,eq,True,false,4. In adults who are taking antihypertensive medication and have elevated office BP (office SBP ≥130 mm Hg or DBP ≥80 mm Hg) but do not have resistant hypertension or office SBP ≥1,TAIL
+HTN-R012-fallback,clinical_recommendation_pending,eq,True,false,"5. In adults with untreated office SBP <130 mm Hg and DBP <80 mm Hg, it may be reasonable to exclude masked hypertension using out-of-office BP monitoring.5,13-15",TAIL
+HTN-R013-fallback,clinical_recommendation_pending,eq,True,false,"6. In adults who are taking antihypertensive medication and have office SBP <130 mm Hg and DBP <80 mm Hg, it may be reasonable to exclude masked uncontrolled hypertension using out",TAIL
+HTN-R014-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with hypertension, screening for specific forms of secondary hypertension is recommended when clinical suspicion is present (Table 10, Figure 5) to increase rates of d",TAIL
+HTN-R015-fallback,clinical_recommendation_pending,eq,True,false,"2. In adults with resistant hypertension, screening for primary aldosteronism is recommended regardless of whether hypokalemia is present to increase rates of detection, diagnosis,",TAIL
+HTN-R016-fallback,clinical_recommendation_pending,eq,True,false,"3. In adults who have a positive screening test for a form of secondary hypertension, referral to a clinician who has expertise in that form of hypertension is reasonable for diagn",TAIL
+HTN-R017-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with hypertension, screening for primary aldosteronism is recommended in the presence of any of the following conditions to increase rates of detection, diagnosis, and",TAIL
+HTN-R034-fallback,clinical_recommendation_pending,eq,True,false,"6. In adults with hypertension without clinical CVD but with diabetes or CKD or at increased 10-year CVD risk (ie, ≥7.5% based on PREVENT*), initiation of medications to lower BP i",TAIL
+HTN-R035-fallback,clinical_recommendation_pending,eq,True,false,"7. In adults with hypertension without clinical CVD and with estimated 10-year CVD risk <7.5% based on PREVENT,* initiation of medications to lower BP is recommended if average SBP",TAIL
+HTN-R036-fallback,clinical_recommendation_pending,eq,True,false,"8. In adults with hypertension without clinical CVD and with estimated 10-year CVD risk <7.5% based on PREVENT,* initiation of medications to lower BP is recommended if average DBP",TAIL
+HTN-R037-fallback,clinical_recommendation_pending,eq,True,false,"1. For adults initiating antihypertensive drug therapy, thiazide-type diuretics, long-acting dihydropyridine CCB, and ACEi or ARB are recommended as first-line therapy to prevent C",TAIL
+HTN-R038-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with stage 2 hypertension (SBP ≥140 mm Hg and DBP ≥90 mm Hg), initiation of antihypertensive drug therapy with 2 first-line agents of different classes, ideally in a s",TAIL
+HTN-R039-fallback,clinical_recommendation_pending,eq,True,false,"2. In adults with stage 1 hypertension (SBP 130-139 mm Hg and DBP 80-89 mm Hg), initiation of antihypertensive drug therapy with a single first-line antihypertensive drug is reason",TAIL
+HTN-R040-fallback,clinical_recommendation_pending,eq,True,false,"3. In adults with hypertension, simultaneous use of an ACEi, ARB, and/or renin inhibitor in combination is not recommended due to the potential for harm.7-9",TAIL
+HTN-R041-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with hypertension, antihypertensive medication dosing once daily rather than multiple times daily is beneficial to improve medication adherence.1-3",TAIL
+HTN-R043-fallback,clinical_recommendation_pending,eq,True,false,"3. In adults with hypertension, use of medication reminder aids and educational or self-management interventions can be useful to improve medication adherence.10-16",TAIL
+HTN-R049-fallback,clinical_recommendation_pending,eq,True,false,"2. In adults with T2D and hypertension, antihypertensive drug treatment should be initiated at a DBP of ≥80 mm Hg with a treatment goal of <80 mm Hg to reduce CVD morbidity and mor",TAIL
+HTN-R050-fallback,clinical_recommendation_pending,eq,True,false,"3. In adults with T2D and hypertension, all first-line classes of antihypertensive agents (ie, thiazide-type diuretics, long-acting CCB, ACEi, and ARB) are useful and effective for",TAIL
+HTN-R051-fallback,clinical_recommendation_pending,eq,True,false,"4. In adults with diabetes and hypertension, ACEi or ARB are recommended in the presence of CKD as identified by eGFR <60 mL/min/ 1.73 m2 or albuminuria ≥30 mg/g and should be cons",TAIL
+HTN-R052-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with hypertension who alsohave overweight or obesity with aBMI geq 27 kg/m2, incretin mimetics(eg, GLP-1 receptor agonists) whenused for weight management may beeffect",TAIL
+HTN-R053-fallback,clinical_recommendation_pending,eq,True,false,"2. In adults with hypertension who haveobesity with a BMI geq 35.0 kg/m2, bariatric surgery (when considered forweight loss) in combination withbehavioral interventions and antihyp",TAIL
+HTN-R054-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with hypertension, treating SBP to <130 mm Hg is recommended to lower the risk of developing HF.1-4",TAIL
+HTN-R055-fallback,clinical_recommendation_pending,eq,True,false,"2. In adults with hypertension, treating DBP to <80 mm Hg is recommended to lower the risk of developing HF.1-5",TAIL
+HTN-R056-fallback,clinical_recommendation_pending,eq,True,false,"1. For adults with hypertension and CKD as identified by eGFR <60 mL/min/1.73 m2 or albuminuria ≥30 mg albumin/g creatinine, treatment should target an SBP goal of <130 mm Hg to de",TAIL
+HTN-R057-fallback,clinical_recommendation_pending,eq,True,false,"2. For adults with hypertension and CKD as identified by eGFR <60 mL/min/1.73 m2 with albuminuria of ≥30 mg/g, RAASi (either with ACEi or ARB but not both) is recommended to decrea",TAIL
+HTN-R090-fallback,clinical_recommendation_pending,eq,True,false,"2. In adults receiving intensive BP-lowering therapy with asymptomatic OH, treatment with a goal of SBP <130 mm Hg is reasonable due to increased CVD and mortality benefit.3,5",TAIL
+HTN-R091-fallback,clinical_recommendation_pending,eq,True,false,"3. In adults with hypertension initiating treatment or adding medication with a goal of SBP <130 mm Hg, assessment for symptomatic OH is reasonable to detect other chronic conditio",TAIL
+HTN-R092-fallback,clinical_recommendation_pending,eq,True,false,"1. In adults with a hypertensive emergency (BP >180 and/or >120 mm Hg and evidence of acute target organ damage), admission to an intensive care unit is recommended for continuous",TAIL
+HTN-R093-fallback,clinical_recommendation_pending,eq,True,false,"2. For adults with a hypertensive emergency related to a compelling condition (eg, acute aortic syndrome or acute aortic dissection), SBP should be reduced to <140 mm Hg for most c",TAIL
+HTN-R094-fallback,clinical_recommendation_pending,eq,True,false,"3. For adults with a hypertensive emergency but without a compelling condition, SBP should be reduced with oral or parenteral therapy by no more than 25% within the first hour; the",TAIL
+HTN-R095-fallback,clinical_recommendation_pending,eq,True,false,"4. For adults with severe hypertension (>180/120 mm Hg) who are hospitalized for noncardiac conditions without evidence of acute target organ damage, intermittent use of additional",TAIL
+HTN-R096-fallback,clinical_recommendation_pending,eq,True,false,"1. In patients with hypertension scheduled for major surgery who have been on BBs chronically, BBs should be continued throughout the perioperative period to assist with BP control",TAIL
+HTN-R097-fallback,clinical_recommendation_pending,eq,True,false,"2. In patients with hypertension scheduled for elective major surgery, it is reasonable to continue most medications for hypertension throughout the perioperative period.",TAIL
+SAFE-AF-R039-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R039-0,oac_recommended,eq,True,false,receiving dabigatran,TAIL
+SAFE-AF-R039-0,life_threatening_bleeding,eq,True,false,develop life-threatening bleeding,TAIL
+SAFE-AF-R041-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R041-0,factor_xa_inhibitor_use,eq,True,false,receiving factor Xa inhibitors,TAIL
+SAFE-AF-R041-0,life_threatening_bleeding,eq,True,false,life-threatening bleeding,TAIL
+SAFE-AF-R051-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R051-0,oac_recommended,eq,True,false,on warfarin anticoagulation,TAIL
+SAFE-AF-R051-0,oac_recommended,eq,True,false,holding warfarin,TAIL
+SAFE-AF-R051-0,mechanical_valve_or_recent_stroke_tia,eq,True,true,except in patients with mechanical valve or recent stroke or TIA,TAIL
+SAFE-AF-R060-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R060-0,valve_disease,eq,True,false,valve disease,TAIL
+SAFE-AF-R060-0,ms_moderate_or_greater,eq,True,true,other than moderate or greater mitral stenosis,TAIL
+SAFE-AF-R060-0,mechanical_heart_valve,eq,True,true,or a mechanical heart valve,TAIL
+SAFE-AF-R071-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R071-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+SAFE-AF-R071-0,critically_ill_or_decompensated_hf,eq,True,false,critically ill and/or in decompensated HF,TAIL
+SAFE-AF-R071-0,contraindication,eq,True,false,beta blockers and nondihydropyridine calcium channel blockers are ineffective or contraindicated,TAIL
+SAFE-AF-R072-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R072-0,rapid_ventricular_response,eq,True,false,rapid ventricular response,TAIL
+SAFE-AF-R072-0,moderate_or_severe_lv_systolic_dysfunction,eq,True,false,known moderate or severe LV systolic dysfunction,TAIL
+SAFE-AF-R076-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R076-0,lvef,lt,40,false,LVEF <40%,TAIL
+SAFE-AF-R077-0,af_type,eq,permanent,false,permanent AF,TAIL
+SAFE-AF-R077-0,cardiovascular_risk_factors,eq,True,false,risk factors for cardiovascular events,TAIL
+SAFE-AF-R077-0,af_present,eq,True,false,AF,TAIL
+SAFE-AF-R078-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R078-0,revascularization,eq,True,false,persistently rapid ventricular response,TAIL
+SAFE-AF-R078-0,avna_planned,eq,True,false,undergo AVNA,TAIL
+SAFE-AF-R098-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-AF-R098-0,rhythm_control,eq,True,false,undergoing electrical cardioversion,TAIL
+SAFE-AF-R108-0,af_present,eq,True,false,patients with AF,TAIL
+SAFE-CAD-R002-0,ccd_present,eq,True,false,patients with CCD,TAIL
+SAFE-CAD-R002-0,revascularization,eq,True,false,a change in symptoms or functional capacity that persists despite GDMT,TAIL
+SAFE-CAD-R002-0,gdmt_ongoing,eq,True,false,despite GDMT,TAIL
+SAFE-CAD-R038-0,ccd_present,eq,True,false,patients with CCD,TAIL
+SAFE-CAD-R038-0,nitrate_medication,exists,True,false,nitrate medications,TAIL
+SAFE-CAD-R069-0,ccd_present,eq,True,false,patients with CCD,TAIL
+SAFE-CAD-R069-0,mi_history,eq,True,false,previous history of MI,TAIL
+SAFE-CAD-R069-0,stroke_tia_ich_history,eq,False,false,"without a history of stroke, transient ischemic attack (TIA), or ICH",TAIL
+SAFE-CAD-R072-0,ccd_present,eq,True,false,patients with CCD,TAIL
+SAFE-CAD-R072-0,prior_stroke_tia_ich,eq,True,false,"previous stroke, TIA, or ICH",TAIL
+SAFE-CAD-R074-0,ccd_present,eq,True,false,patients with CCD,TAIL
+SAFE-CAD-R143-0,cardiac_arrest_resuscitated,eq,True,false,resuscitated after cardiac arrest,TAIL
+SAFE-CAD-R143-0,stemi_evidence,eq,True,false,evidence of STEMI,TAIL
+SAFE-CAD-R143-0,prognostic_features,eq,favorable,false,favorable prognostic features,TAIL
+SAFE-CAD-R144-0,cardiac_arrest_present,eq,True,false,patients with cardiac arrest,TAIL
+SAFE-CAD-R144-0,comatose,eq,True,false,comatose,TAIL
+SAFE-CAD-R144-0,prognostic_features,eq,unfavorable,false,unfavorable prognostic features,TAIL
+SAFE-CAD-R144-0,stemi_evidence,eq,True,false,evidence of STEMI,TAIL
+SAFE-CAD-R185-0,st_segment_depression_only,eq,True,false,only ST-segment depression,TAIL
+SAFE-CAD-R203-0,ami_present,eq,True,false,patients with AMI,TAIL
+SAFE-CAD-R203-0,cardiogenic_shock,eq,True,false,cardiogenic shock,TAIL
+SAFE-CAD-R206-0,mi_present,eq,True,false,post MI,TAIL
+SAFE-CAD-R206-0,selected,eq,True,false,selected patients,TAIL
+SAFE-CAD-R206-0,lvef,lte,40,false,LVEF ≤40%,TAIL
+SAFE-CAD-R206-0,time_post_mi_days,gte,40,false,at least 40 days post MI,TAIL
+SAFE-CAD-R206-0,revascularization,gte,90,false,at least 90 days postrevascularization,TAIL
+SAFE-CAD-R209-0,ami_present,eq,True,false,presenting with an AMI,TAIL
+SAFE-CAD-R209-0,av_block,in,"['second-degree Mobitz type II', 'high-grade', 'alternating bundle-branch block', 'third-degree']",false,"second-degree Mobitz type II atrioventricular block, high-grade atrioventricular block, alternating bundle-branch block, or third-degree atrioventricular block",TAIL
+SAFE-HF-R025-0,hf_present,eq,True,false,patients undergoing routine evaluation of HF,TAIL
+SAFE-HF-R025-0,routine_evaluation,eq,True,false,routine evaluation of HF,TAIL
+SAFE-HF-R040-0,post_mi_days,gte,40,false,at least 40 days post-MI,TAIL
+SAFE-HF-R040-0,lvef,lte,30,false,LVEF ≤30%,TAIL
+SAFE-HF-R040-0,nyha_class,eq,I,false,NYHA class I symptoms,TAIL
+SAFE-HF-R040-0,gdmt,eq,True,false,while receiving GDMT,TAIL
+SAFE-HF-R040-0,meaningful_survival_gt_1yr,exists,True,false,reasonable expectation of meaningful survival for >1 year,TAIL
+SAFE-HF-R042-0,lvef,lt,50,false,LVEF <50%,TAIL
+SAFE-HF-R058-0,mra_therapy,eq,True,false,taking MRA,TAIL
+SAFE-HF-R058-0,serum_potassium_uncontrolled,eq,True,false,whose serum potassium cannot be maintained at <5.5 mEq/L,TAIL
+SAFE-HF-R065-0,hf_present,eq,True,false,patients with HFrEF,TAIL
+SAFE-HF-R065-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+SAFE-HF-R110-0,advanced_hf,eq,True,false,advanced (stage D) HF,TAIL
+SAFE-HF-R110-0,refractory_to_gdmt_device,eq,True,false,refractory to GDMT and device therapy,TAIL
+SAFE-HF-R110-0,awaiting_mcs_or_transplant,eq,True,false,eligible for and awaiting MCS or cardiac transplantation,TAIL
+SAFE-HF-R111-0,hf_stage,eq,D,false,stage D HF,TAIL
+SAFE-HF-R111-0,gdmt_optimal,eq,True,false,optimal GDMT,TAIL
+SAFE-HF-R111-0,device_therapy,eq,True,false,device therapy,TAIL
+SAFE-HF-R111-0,ineligible_mcs_transplant,eq,True,false,ineligible for either MCS or cardiac transplantation,TAIL
+SAFE-HF-R113-0,hf_type,eq,HFrEF,false,advanced HFrEF,TAIL
+SAFE-HF-R113-0,nyha_class,eq,IV,false,NYHA class IV symptoms,TAIL
+SAFE-HF-R113-0,dependent_on_continuous_iv_inotropes_or_temporary_mcs,eq,True,false,dependent on continuous intravenous inotropes or temporary MCS,TAIL
+SAFE-HF-R114-0,hf_type,eq,HFrEF,false,advanced HFrEF,TAIL
+SAFE-HF-R114-0,nyha_class,eq,IV,false,NYHA class IV symptoms,TAIL
+SAFE-HF-R114-0,gdmt_received,eq,True,false,despite GDMT,TAIL
+SAFE-HF-R115-0,hf_type,eq,HFrEF,false,advanced HFrEF,TAIL
+SAFE-HF-R115-0,hemodynamic_compromise_shock,eq,True,false,hemodynamic compromise and shock,TAIL
+SAFE-HF-R116-0,hf_present,eq,True,false,advanced HF,TAIL
+SAFE-HF-R116-0,gdmt_received,eq,True,false,despite GDMT,TAIL
+SAFE-HF-R126-0,cardiogenic_shock,exists,True,false,cardiogenic shock,TAIL
+SAFE-HF-R127-0,cardiogenic_shock_present,eq,True,false,patients with cardiogenic shock,TAIL
+SAFE-HF-R127-0,end_organ_function_not_maintained_pharmacologic,eq,True,false,end-organ function cannot be maintained by pharmacologic means,TAIL
+SAFE-HF-R136-0,hf_present,eq,True,false,patients with HF,TAIL
+SAFE-HF-R136-0,anemia,exists,True,false,anemia,TAIL
+SAFE-HF-R140-0,nyha_class,in,"['II', 'III', 'IV']",false,NYHA class II to IV,TAIL
+SAFE-HF-R140-0,hf_type,eq,HFrEF,false,HFrEF,TAIL
+SAFE-HF-R140-0,central_sleep_apnea,eq,True,false,central sleep apnea,TAIL
+SAFE-HTN-R058-0,age,gte,18,false,adult patients,TAIL
+SAFE-HTN-R058-0,ich_present,eq,True,false,acute spontaneous intracerebral hemorrhage (ICH),TAIL
+SAFE-HTN-R058-0,sbp,gte,150,false,SBP between 150,TAIL
+SAFE-HTN-R058-0,sbp,lte,220,false,220 mm Hg,TAIL
+SAFE-HTN-R059-0,age,gte,18,false,adults,TAIL
+SAFE-HTN-R059-0,ich_present,eq,True,false,acute spontaneous ICH,TAIL
+SAFE-HTN-R059-0,bp_medication,eq,True,false,requiring acute BP lowering,TAIL
+SAFE-HTN-R061-0,ais_present,eq,True,false,acute ischemic stroke,TAIL
+SAFE-HTN-R062-0,elevated_bp,eq,True,false,elevated BP,TAIL
+SAFE-HTN-R062-0,iv_thrombolytic_eligible,eq,True,false,otherwise eligible for treatment with IV thrombolytics,TAIL
+SAFE-HTN-R063-0,endovascular_treatment,eq,True,false,undergo endovascular treatment,TAIL
+SAFE-HTN-R066-0,endovascular_reperfusion,eq,True,false,successful brain reperfusion with endovascular treatment,TAIL
+SAFE-HTN-R066-0,large_vessel_occlusion,eq,True,false,large vessel occlusion,TAIL
+SAFE-HTN-R066-0,hours_post_reperfusion,gte,24,false,within the first 24,TAIL
+SAFE-HTN-R066-0,hours_post_reperfusion,lte,72,false,72 hours after reperfusion,TAIL
+SAFE-HTN-R078-0,hypertension,eq,True,false,hypertension,TAIL
+SAFE-HTN-R078-0,pregnancy_planned_or_pregnant,eq,True,false,planning a pregnancy or who become pregnant,TAIL
+SAFE-HTN-R078-0,pregnant,eq,True,false,pregnancy,TAIL
+SAFE-HTN-R082-0,hypertension,eq,True,false,with hypertension,TAIL
+SAFE-HTN-R082-0,pregnant,in,"['planning_pregnancy', 'pregnant']",false,planning a pregnancy or who become pregnant,TAIL
+SAFE-HTN-R086-0,carefully_selected,eq,True,false,carefully selected patients,TAIL
+SAFE-HTN-R086-0,sbp,gte,140,false,office SBP 140-180 mm Hg,TAIL
+SAFE-HTN-R086-0,dbp,gte,90,false,DBP ≥90 mm Hg,TAIL
+SAFE-HTN-R086-0,egfr,gte,40,false,eGFR ≥40 mL/min/1.73 m2,TAIL
+SAFE-HTN-R086-0,resistant_hypertension,eq,True,false,resistant hypertension despite optimal treatment,TAIL
+SAFE-HTN-R086-0,hypertension,eq,True,false,hypertension,TAIL
+SAFE-HTN-R100-0,hypertension,eq,True,false,patients with hypertension,TAIL
+SAFE-HTN-R100-0,scheduled_for_surgery,eq,True,false,scheduled for surgery,TAIL
+SAFE-HTN-R100-0,abrupt_discontinuation_bb_clonidine,eq,True,false,abrupt pre-operative discontinuation of BB or clonidine,TAIL
+SAFE-HTN-R101-0,hypertension,eq,True,false,patients with hypertension,TAIL
+SAFE-HTN-R101-0,scheduled_for_surgery,eq,True,false,scheduled for surgery,TAIL
+SAFE-HTN-R101-0,bb_naive,eq,True,false,BB-naïve patients,TAIL

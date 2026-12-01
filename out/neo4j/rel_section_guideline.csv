@@ -1,0 +1,207 @@
+:START_ID,:END_ID,:TYPE
+"AF::10.1. Management of Early Onset AF, Including Genetic Testing",AF,PART_OF
+AF::10.10. Acute Medical Illness or Surgery (Including AF in Critical Care),AF,PART_OF
+AF::10.11. Hyperthyroidism,AF,PART_OF
+AF::10.12. Pulmonary Disease,AF,PART_OF
+AF::10.13. Pregnancy,AF,PART_OF
+AF::10.14. Cardio-Oncology and Anticoagulation Considerations,AF,PART_OF
+AF::10.2. Athletes,AF,PART_OF
+AF::10.4. Anticoagulation Considerations in Patients With Class III Obesity,AF,PART_OF
+AF::10.6. WPW and Preexcitation Syndromes,AF,PART_OF
+AF::10.8. Adult Congenital Heart Disease (ACHD),AF,PART_OF
+AF::10.9.1. Prevention of AF After Cardiac Surgery,AF,PART_OF
+AF::10.9.2. Treatment of AF After Cardiac Surgery,AF,PART_OF
+AF::3. SHARED DECISION-MAKING (SDM) IN AF MANAGEMENT,AF,PART_OF
+"AF::3. The more frequent and longer monitoring for AF is deployed, the greater the sensitivity in detecting",AF,PART_OF
+AF::4.2.1. Basic Clinical Evaluation,AF,PART_OF
+AF::4.2.2. Rhythm Monitoring Tools and Methods,AF,PART_OF
+AF::5.2.10. Comprehensive Care,AF,PART_OF
+AF::5.2.2. Physical Fitness,AF,PART_OF
+AF::5.2.3. Smoking Cessation,AF,PART_OF
+AF::5.2.4. Alcohol Consumption,AF,PART_OF
+AF::5.2.8. Treatment of Hypertension,AF,PART_OF
+AF::5.2.9. Sleep,AF,PART_OF
+AF::6.1. Risk Stratification Schemes,AF,PART_OF
+AF::6.3.1. Antithrombotic Therapy,AF,PART_OF
+AF::6.3.1.1. Considerations in Managing Anticoagulants,AF,PART_OF
+AF::6.4.1. Oral Anticoagulation for Device-Detected Atrial High-Rate Episodes Among Patients Without a Previous Diagnosis of AF,AF,PART_OF
+AF::6.5.1. Percutaneous Approaches to Occlude the LAA,AF,PART_OF
+AF::6.5.2. Cardiac Surgery—LAA Exclusion/Excision,AF,PART_OF
+AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,AF,PART_OF
+AF::6.6.1. Management of Patients With AF and ICH,AF,PART_OF
+AF::6.7. Periprocedural Management,AF,PART_OF
+AF::6.8.1. AF Complicating ACS or Percutaneous Coronary Intervention (PCI),AF,PART_OF
+AF::6.8.3. Peripheral Artery Disease (PAD),AF,PART_OF
+AF::6.8.4. Chronic Kidney Disease (CKD)/Kidney Failure,AF,PART_OF
+AF::6.8.5. AF in VHD,AF,PART_OF
+AF::6.8.6. Anticoagulation of Typical AFL,AF,PART_OF
+AF::7.1. Broad Considerations for Rate Control,AF,PART_OF
+AF::7.2.1. Acute Rate Control,AF,PART_OF
+AF::7.2.2. Long-Term Rate Control,AF,PART_OF
+AF::7.3. Atrioventricular Nodal Ablation (AVNA),AF,PART_OF
+AF::8.1. Goals of Therapy With Rhythm Control,AF,PART_OF
+AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,AF,PART_OF
+AF::8.2.2. Electrical Cardioversion,AF,PART_OF
+AF::8.2.3. Pharmacological Cardioversion,AF,PART_OF
+AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,AF,PART_OF
+AF::8.4. AF Catheter Ablation,AF,PART_OF
+AF::8.4.2. Techniques and Technologies for AF Catheter Ablation,AF,PART_OF
+AF::8.4.3. Management of Recurrent AF After Catheter Ablation,AF,PART_OF
+AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,AF,PART_OF
+AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF,AF,PART_OF
+AF::8.6. Surgical Ablation,AF,PART_OF
+AF::9.2. Management of AF in Patients With HF,AF,PART_OF
+AF::Recommendation-Specific Supportive Text,AF,PART_OF
+AF::interface layer,AF,PART_OF
+CAD::10.1. Cardiac Intensive Care Unit,CAD,PART_OF
+CAD::10.2. Management of Anemia in ACS,CAD,PART_OF
+CAD::10.3. Telemetry and Length of Stay,CAD,PART_OF
+CAD::10.4. Noninvasive Diagnostic Testing Prior to Hospital Discharge,CAD,PART_OF
+CAD::10.5.3. Cardiac Rehabilitation,CAD,PART_OF
+CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,CAD,PART_OF
+CAD::11.1.1. Antiplatelet Therapy in Patients on Anticoagulation Postdischarge,CAD,PART_OF
+CAD::11.2. Reassessment of Lipid Levels Postdischarge,CAD,PART_OF
+CAD::11.4. Use of Chronic Colchicine,CAD,PART_OF
+CAD::11.5. Immunization,CAD,PART_OF
+CAD::3.1. Diagnostic Evaluation,CAD,PART_OF
+CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,CAD,PART_OF
+CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,CAD,PART_OF
+CAD::3.2. Management of Patients Presenting With Cardiac Arrest,CAD,PART_OF
+CAD::3.2. Risk Stratification and Relationship to Treatment Selection,CAD,PART_OF
+CAD::4.1. General Approach to Treatment Decisions,CAD,PART_OF
+CAD::4.1.1. Team-Based Approach,CAD,PART_OF
+CAD::4.1.2. Patient Education,CAD,PART_OF
+CAD::4.1.4. Social Determinants of Health,CAD,PART_OF
+"CAD::4.2.1. Nutrition, Including Supplements",CAD,PART_OF
+CAD::4.2.10. Cardiac Rehabilitation,CAD,PART_OF
+CAD::4.2.11. Physical Activity,CAD,PART_OF
+CAD::4.2.12. Environmental Exposures,CAD,PART_OF
+CAD::4.2.2. Mental Health Conditions,CAD,PART_OF
+CAD::4.2.3. Tobacco Products,CAD,PART_OF
+CAD::4.2.4. Alcohol and Substance Use,CAD,PART_OF
+CAD::4.2.5. Sexual Health and Activity,CAD,PART_OF
+CAD::4.2.6. Lipid Management,CAD,PART_OF
+CAD::4.2.7. Blood Pressure Management,CAD,PART_OF
+CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,CAD,PART_OF
+CAD::4.2.9. Weight Management,CAD,PART_OF
+CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,CAD,PART_OF
+CAD::4.3.1. Aspirin,CAD,PART_OF
+CAD::4.3.2. Beta Blockers,CAD,PART_OF
+CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,CAD,PART_OF
+CAD::4.3.3. Intravenous P2Y12 Inhibition,CAD,PART_OF
+CAD::4.3.3. Renin-Angiotensin-Aldosterone Inhibitors,CAD,PART_OF
+CAD::4.3.4. Colchicine,CAD,PART_OF
+CAD::4.3.4. Intravenous Glycoprotein IIb/IIIa Inhibitors,CAD,PART_OF
+CAD::4.3.5. Immunizations,CAD,PART_OF
+CAD::4.3.6. Medical Therapy for Relief of Angina,CAD,PART_OF
+CAD::4.3.7. Management of Refractory Angina,CAD,PART_OF
+CAD::4.4. Parenteral Anticoagulation,CAD,PART_OF
+CAD::4.5. Lipid Management,CAD,PART_OF
+CAD::4.7. Renin-Angiotensin-Aldosterone System Inhibitors,CAD,PART_OF
+CAD::5.1. Regional Systems of STEMI Care,CAD,PART_OF
+CAD::5.1. Revascularization,CAD,PART_OF
+CAD::5.2. Revascularization: PCI Versus CABG,CAD,PART_OF
+CAD::5.2.1. PPCI in STEMI,CAD,PART_OF
+CAD::5.2.2. Urgent CABG Surgery,CAD,PART_OF
+CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,CAD,PART_OF
+CAD::6.1. Rationale and Timing for a Routine Invasive or Selective Invasive Approach,CAD,PART_OF
+CAD::6.1.1. Chronic Management After SCAD,CAD,PART_OF
+CAD::6.1.2. Ischemia With Nonobstructive Coronary Arteries,CAD,PART_OF
+CAD::6.3. Young Adults,CAD,PART_OF
+"CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",CAD,PART_OF
+CAD::6.7. Chronic Kidney Disease,CAD,PART_OF
+CAD::6.8. HIV and Autoimmune Disorders,CAD,PART_OF
+CAD::6.9. Cardiac Allograft Vasculopathy in Heart Transplant Recipients,CAD,PART_OF
+CAD::7.1. Follow-Up Plan and Testing in Stable Patients,CAD,PART_OF
+CAD::7.2. Use of Aspiration Thrombectomy,CAD,PART_OF
+CAD::7.3. Use of Intracoronary Imaging,CAD,PART_OF
+CAD::7.4.1. Management of Multivessel CAD in STEMI,CAD,PART_OF
+CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS,CAD,PART_OF
+CAD::8.1. Cost and Value Considerations,CAD,PART_OF
+CAD::8.1. Revascularization in ACS With Cardiogenic Shock,CAD,PART_OF
+CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,CAD,PART_OF
+CAD::9.1. Mechanical Complications,CAD,PART_OF
+CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,CAD,PART_OF
+CAD::Recommendation-Specific Supportive Text,CAD,PART_OF
+CAD::interface layer,CAD,PART_OF
+HF::10.1. Management of Comorbidities in Patients With HF,HF,PART_OF
+HF::10.2. Management of AF in HF,HF,PART_OF
+HF::11.1. Disparities and Vulnerable Populations*,HF,PART_OF
+HF::11.2. Cardio-Oncology,HF,PART_OF
+HF::12.1. Performance Measurement,HF,PART_OF
+HF::14.1. Patient-Reported Outcomes,HF,PART_OF
+HF::4.1. Clinical Assessment: History and Physical Examination,HF,PART_OF
+HF::4.1.1. Initial Laboratory and Electrocardiographic Testing,HF,PART_OF
+"HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",HF,PART_OF
+HF::4.3. Genetic Evaluation and Testing,HF,PART_OF
+HF::4.4. Evaluation With Cardiac Imaging,HF,PART_OF
+HF::4.5. Invasive Evaluation,HF,PART_OF
+HF::4.6. Wearables and Remote Monitoring (Including Telemonitoring and Device Monitoring),HF,PART_OF
+HF::4.7. Exercise and Functional Capacity Testing,HF,PART_OF
+HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),HF,PART_OF
+HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,HF,PART_OF
+HF::7.1.1. Self-Care Support in HF,HF,PART_OF
+HF::7.1.2. Dietary Sodium Restriction,HF,PART_OF
+"HF::7.1.3. Management of Stage C HF: Activity, Exercise Prescription, and Cardiac Rehabilitation",HF,PART_OF
+HF::7.2. Diuretics and Decongestion Strategies in Patients With HF,HF,PART_OF
+HF::7.3.1. Renin-Angiotensin System Inhibition With ACEi or ARB or ARNi,HF,PART_OF
+HF::7.3.2. Beta Blockers,HF,PART_OF
+HF::7.3.3. Mineralocorticoid Receptor Antagonists (MRAs),HF,PART_OF
+HF::7.3.4. Sodium-Glucose Cotransporter 2 Inhibitors,HF,PART_OF
+HF::7.3.5. Hydralazine and Isosorbide Dinitrate,HF,PART_OF
+HF::7.3.6. Other Drug Treatment,HF,PART_OF
+HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,HF,PART_OF
+HF::7.3.8. GDMT Dosing: Sequencing and Uptitration,HF,PART_OF
+HF::7.3.9.1. Management of Stage C HF: Ivabradine,HF,PART_OF
+HF::7.3.9.2. Pharmacological Treatment for Stage C HFrEF: Digoxin,HF,PART_OF
+HF::7.3.9.3. Pharmacological Treatment for Stage C HFrEF: Soluble Guanylyl Cyclase Stimulators,HF,PART_OF
+HF::7.4.1. ICDs and CRTs,HF,PART_OF
+HF::7.4.2. Other Implantable Electrical Interventions,HF,PART_OF
+HF::7.5. Valvular Heart Disease,HF,PART_OF
+HF::7.6.1. HF With Mildly Reduced Ejection Fraction,HF,PART_OF
+HF::7.6.2. HF With Improved Ejection Fraction,HF,PART_OF
+HF::7.7.1. HF With Preserved Ejection Fraction,HF,PART_OF
+HF::7.8.1. Diagnosis of Cardiac Amyloidosis,HF,PART_OF
+HF::7.8.2. Treatment of Cardiac Amyloidosis,HF,PART_OF
+HF::8.1. Specialty Referral for Advanced HF,HF,PART_OF
+HF::8.2. Nonpharmacological Management: Advanced HF,HF,PART_OF
+HF::8.3. Inotropic Support,HF,PART_OF
+HF::8.4. Mechanical Circulatory Support,HF,PART_OF
+HF::8.5. Cardiac Transplantation,HF,PART_OF
+HF::9.2. Maintenance or Optimization of GDMT During Hospitalization,HF,PART_OF
+HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy,HF,PART_OF
+HF::9.4b. VTE Prophylaxis in Hospitalized Patients,HF,PART_OF
+HF::9.5. Evaluation and Management of Cardiogenic Shock,HF,PART_OF
+HF::9.6. Integration of Care: Transitions and Team-Based Approaches,HF,PART_OF
+HF::interface layer,HF,PART_OF
+HTN::2.1. Definition of High BP,HTN,PART_OF
+HTN::3.1.1. Accurate Measurement of In-Office BP,HTN,PART_OF
+"HTN::3.1.2. Patient Evaluation, Including Laboratory Tests and Other Diagnostic Procedures",HTN,PART_OF
+HTN::3.1.4. ABPM and HBPM,HTN,PART_OF
+HTN::3.1.4.1. Cuffless BP Devices,HTN,PART_OF
+"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",HTN,PART_OF
+HTN::3.2.3. Secondary Forms of Hypertension,HTN,PART_OF
+HTN::3.2.3.1. Primary Aldosteronism,HTN,PART_OF
+HTN::3.2.3.2. Renal Artery Stenosis,HTN,PART_OF
+HTN::3.2.3.3. Obstructive Sleep Apnea,HTN,PART_OF
+HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,HTN,PART_OF
+HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,HTN,PART_OF
+HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,HTN,PART_OF
+HTN::5.2.5. Antihypertensive Medication Adherence Strategies,HTN,PART_OF
+HTN::5.2.7. BP Goal for Patients With Hypertension,HTN,PART_OF
+HTN::5.3.1. Diabetes,HTN,PART_OF
+HTN::5.3.2. Obesity and Metabolic Syndrome,HTN,PART_OF
+HTN::5.3.4. Prevention of HF in Adults With Hypertension,HTN,PART_OF
+HTN::5.3.8. Hypertension Treatment in Patients With CKD,HTN,PART_OF
+HTN::5.3.9.1. Acute Intracerebral Hemorrhage,HTN,PART_OF
+HTN::5.3.9.2. Acute Ischemic Stroke,HTN,PART_OF
+HTN::5.3.9.3. Secondary Stroke Prevention,HTN,PART_OF
+HTN::5.3.9.4. Mild Cognitive Impairment and Dementia,HTN,PART_OF
+HTN::5.4. Plan of Care for Hypertension,HTN,PART_OF
+HTN::5.5. Hypertension and Pregnancy,HTN,PART_OF
+HTN::5.6. Resistant Hypertension and Renal Denervation,HTN,PART_OF
+HTN::6.1. Management of OH,HTN,PART_OF
+HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,HTN,PART_OF
+HTN::6.4. Patients Scheduled for Surgical Procedures,HTN,PART_OF
+HTN::Physical Activity,HTN,PART_OF
+HTN::interface layer,HTN,PART_OF

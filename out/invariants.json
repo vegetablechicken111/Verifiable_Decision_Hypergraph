@@ -1,0 +1,491 @@
+{
+  "graph_id": "58fed67eeae7f000",
+  "size": {
+    "hyperedges": 740,
+    "variables": 859,
+    "dependency_arcs": 2769,
+    "tail_atoms": 1841,
+    "mean_tail": 2.488
+  },
+  "scc": {
+    "nodes": 740,
+    "arcs": 2769,
+    "components": 697,
+    "non_trivial": 3,
+    "giant_size": 40,
+    "giant_share": 0.0541,
+    "largest_components": [
+      40,
+      3,
+      3
+    ],
+    "in_cycle": 46,
+    "negation_free_in_giant": true
+  },
+  "variable_scc": {
+    "variables": 859,
+    "arcs": 1409,
+    "components": 848,
+    "non_trivial": 2,
+    "in_cycle": 13,
+    "giant_size": 10,
+    "giant_share": 0.0116,
+    "largest": [
+      10,
+      3
+    ]
+  },
+  "I1_evidence_closure": {
+    "rules": 708,
+    "rules_closed": 708,
+    "closure_rate": 1.0,
+    "slots": 2489,
+    "slots_quoted": 2489,
+    "slot_rate": 1.0,
+    "offsets_checked": 2489,
+    "offsets_verified": 2489,
+    "offset_rate": 1.0,
+    "interface_rules": 32,
+    "interface_cited": 32,
+    "interface_citation_rate": 1.0,
+    "violations": []
+  },
+  "I2_context_legality": {
+    "total_cross_domain_reads": 71,
+    "patient_fact_exempt": 70,
+    "audited_reads": 1,
+    "interface_bridged": 1,
+    "explicit_license": 0,
+    "cross_domain_reads": 71,
+    "violations": 0,
+    "legality_rate": 1.0,
+    "sample_warning": true,
+    "examples": []
+  },
+  "I3_conflict_resolvability": {
+    "candidate_pairs": 261,
+    "resolved": 260,
+    "resolvability_rate": 0.9962,
+    "groups": 16,
+    "by_variable": {
+      "oac_recommended": {
+        "conflicts": 105,
+        "resolved": 105
+      },
+      "monitoring": {
+        "conflicts": 34,
+        "resolved": 34
+      },
+      "antiplatelet_therapy": {
+        "conflicts": 30,
+        "resolved": 30
+      },
+      "rhythm_control": {
+        "conflicts": 23,
+        "resolved": 23
+      },
+      "revascularization": {
+        "conflicts": 20,
+        "resolved": 20
+      },
+      "lifestyle": {
+        "conflicts": 12,
+        "resolved": 12
+      },
+      "statin": {
+        "conflicts": 9,
+        "resolved": 9
+      },
+      "risk_assessment": {
+        "conflicts": 8,
+        "resolved": 8
+      },
+      "gdmt": {
+        "conflicts": 7,
+        "resolved": 7
+      },
+      "oac_class": {
+        "conflicts": 5,
+        "resolved": 5
+      },
+      "stroke_risk": {
+        "conflicts": 2,
+        "resolved": 2
+      },
+      "crt_recommended": {
+        "conflicts": 2,
+        "resolved": 2
+      },
+      "pci_performed": {
+        "conflicts": 1,
+        "resolved": 1
+      },
+      "fibrinolytic_therapy": {
+        "conflicts": 1,
+        "resolved": 1
+      },
+      "bp_controlled": {
+        "conflicts": 1,
+        "resolved": 1
+      },
+      "hf_type": {
+        "conflicts": 1,
+        "resolved": 0
+      }
+    },
+    "unresolved_examples": [
+      {
+        "var": "hf_type",
+        "a": "LNK-HFAF-01",
+        "b": "LNK-HFAF-02",
+        "a_value": "HFrEF",
+        "b_value": "HFpEF",
+        "a_priority": 5,
+        "b_priority": 5,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HF"
+      }
+    ],
+    "naive_pairs": 273430,
+    "pruning_factor": 1047.6
+  },
+  "I4_safe_exit": {
+    "high_risk_rules": 122,
+    "covered": 122,
+    "coverage_rate": 1.0,
+    "extracted_covered": 47,
+    "extracted_coverage_rate": 0.3852,
+    "generated_covered": 75,
+    "generated_exits": 48,
+    "exit_rules": 68,
+    "uncovered": [],
+    "covered_examples": [
+      {
+        "rule": "AF-R023-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
+      {
+        "rule": "AF-R024-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
+      {
+        "rule": "AF-R026-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
+      {
+        "rule": "AF-R030-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-04",
+        "mode": "guards_action",
+        "generated": false
+      },
+      {
+        "rule": "AF-R039-0",
+        "guideline": "AF",
+        "exit": "SAFE-AF-R039-0",
+        "mode": "tail_subset",
+        "generated": true
+      },
+      {
+        "rule": "AF-R040-0",
+        "guideline": "AF",
+        "exit": "SAFE-AF-R039-0",
+        "mode": "tail_subset",
+        "generated": true
+      },
+      {
+        "rule": "AF-R041-0",
+        "guideline": "AF",
+        "exit": "SAFE-AF-R041-0",
+        "mode": "tail_subset",
+        "generated": true
+      },
+      {
+        "rule": "AF-R042-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
+      {
+        "rule": "AF-R046-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
+      {
+        "rule": "AF-R047-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      }
+    ]
+  },
+  "counterfactual_necessity": {
+    "rules_checked": 708,
+    "atoms_checked": 1781,
+    "necessary": 1496,
+    "redundant": 285,
+    "necessity_rate": 0.84,
+    "redundant_examples": [
+      {
+        "rule": "AF-R002-0",
+        "atom": "diagnostic_testing eq True",
+        "necessary": false,
+        "survives_via": "AF-R002-0"
+      },
+      {
+        "rule": "AF-R003-0",
+        "atom": "diagnostic_testing eq True",
+        "necessary": false,
+        "survives_via": "AF-R003-0"
+      },
+      {
+        "rule": "AF-R006-0",
+        "atom": "systemic_thromboembolic_event eq True",
+        "necessary": false,
+        "survives_via": "AF-R108-0"
+      },
+      {
+        "rule": "AF-R006-0",
+        "atom": "known_af_history eq False",
+        "necessary": false,
+        "survives_via": "AF-R108-0"
+      },
+      {
+        "rule": "AF-R006-0",
+        "atom": "maximum_sensitivity_sought eq True",
+        "necessary": false,
+        "survives_via": "AF-R108-0"
+      },
+      {
+        "rule": "AF-R008-0",
+        "atom": "monitoring eq True",
+        "necessary": false,
+        "survives_via": "AF-R008-0"
+      },
+      {
+        "rule": "AF-R011-0",
+        "atom": "lifestyle eq True",
+        "necessary": false,
+        "survives_via": "AF-R011-0"
+      },
+      {
+        "rule": "AF-R012-0",
+        "atom": "rhythm_control eq True",
+        "necessary": false,
+        "survives_via": "AF-R010-0"
+      },
+      {
+        "rule": "AF-R022-0",
+        "atom": "stroke_risk eq True",
+        "necessary": false,
+        "survives_via": "AF-R022-0"
+      },
+      {
+        "rule": "AF-R023-0",
+        "atom": "stroke_risk gte 2",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R024-0",
+        "atom": "rheumatic_mitral_stenosis eq False",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R024-0",
+        "atom": "mechanical_heart_valve eq False",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R024-0",
+        "atom": "oac_candidate eq True",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R025-0",
+        "atom": "stroke_risk gte 1",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R025-0",
+        "atom": "stroke_risk lt 2",
+        "necessary": false,
+        "survives_via": "AF-R023-0"
+      },
+      {
+        "rule": "AF-R025-0",
+        "atom": "cha2ds2_vasc in [1, 2]",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R029-0",
+        "atom": "oac_recommended eq True",
+        "necessary": false,
+        "survives_via": "AF-R029-0"
+      },
+      {
+        "rule": "AF-R034-0",
+        "atom": "contraindication eq True",
+        "necessary": false,
+        "survives_via": "AF-R034-0"
+      },
+      {
+        "rule": "AF-R034-0",
+        "atom": "stroke_risk eq high",
+        "necessary": false,
+        "survives_via": "AF-R034-0"
+      },
+      {
+        "rule": "AF-R039-0",
+        "atom": "oac_recommended eq True",
+        "necessary": false,
+        "survives_via": "AF-R039-0"
+      },
+      {
+        "rule": "AF-R040-0",
+        "atom": "oac_recommended eq True",
+        "necessary": false,
+        "survives_via": "AF-R040-0"
+      },
+      {
+        "rule": "AF-R042-0",
+        "atom": "oac_recommended eq True",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R043-0",
+        "atom": "monitoring eq True",
+        "necessary": false,
+        "survives_via": "AF-R043-0"
+      },
+      {
+        "rule": "AF-R044-0",
+        "atom": "stroke_risk gt 5",
+        "necessary": false,
+        "survives_via": "AF-R023-0"
+      },
+      {
+        "rule": "AF-R044-0",
+        "atom": "very_high_risk_condition in ['rheumatic heart disease', 'mechanical heart valve']",
+        "necessary": false,
+        "survives_via": "AF-R023-0"
+      },
+      {
+        "rule": "AF-R044-0",
+        "atom": "ich_present eq True",
+        "necessary": false,
+        "survives_via": "AF-R023-0"
+      },
+      {
+        "rule": "AF-R045-0",
+        "atom": "ich_present eq True",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R045-0",
+        "atom": "risk_benefit_assessment_done eq True",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R046-0",
+        "atom": "recurrent_ich_risk eq high",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      },
+      {
+        "rule": "AF-R047-0",
+        "atom": "oac_recommended eq True",
+        "necessary": false,
+        "survives_via": "AF-R090-0"
+      }
+    ],
+    "not_reproduced": [
+      "AF-R038-0",
+      "AF-R042-0",
+      "AF-R047-0",
+      "AF-R095-0",
+      "AF-R100-0",
+      "AF-R102-0",
+      "AF-R110-0",
+      "AF-R111-0",
+      "AF-R117-0",
+      "AF-R120-0",
+      "AF-R121-0",
+      "AF-R139-0",
+      "CAD-R010-0",
+      "CAD-R035-0",
+      "CAD-R071-0",
+      "CAD-R083-0",
+      "CAD-R084-0",
+      "CAD-R097-0",
+      "CAD-R131-0",
+      "CAD-R153-0"
+    ]
+  },
+  "coverage": {
+    "recommendations": 660,
+    "covered": 660,
+    "coverage_rate": 1.0,
+    "extracted_covered": 612,
+    "extraction_coverage_rate": 0.9273,
+    "fallback_covered": 48,
+    "fallback_rate": 0.0727,
+    "uncovered": 0,
+    "by_guideline": {
+      "AF": {
+        "covered": 176,
+        "total": 178,
+        "rate": 1.0,
+        "extracted": 176,
+        "fallback": 2
+      },
+      "CAD": {
+        "covered": 220,
+        "total": 224,
+        "rate": 1.0,
+        "extracted": 220,
+        "fallback": 4
+      },
+      "HF": {
+        "covered": 149,
+        "total": 157,
+        "rate": 1.0,
+        "extracted": 149,
+        "fallback": 8
+      },
+      "HTN": {
+        "covered": 67,
+        "total": 101,
+        "rate": 1.0,
+        "extracted": 67,
+        "fallback": 34
+      }
+    }
+  }
+}

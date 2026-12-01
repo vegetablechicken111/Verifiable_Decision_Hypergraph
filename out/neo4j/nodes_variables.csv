@@ -1,0 +1,860 @@
+varId,name,label,vtype,unit,domain,values,description
+ablation_additional_svt,ablation_additional_svt,ablation additional svt,boolean,,AF,,ablation of additional clinically significant supraventricular arrhythmias can be useful
+ablation_first_line,ablation_first_line,ablation first line,boolean,,AF,,catheter ablation as first-line therapy can be useful
+ablation_over_antiarrhythmic,ablation_over_antiarrhythmic,ablation over antiarrhythmic,boolean,,AF,,it is reasonable to choose ablation over long-term antiarrhythmic therapies
+ablation_recommended,ablation_recommended,ablation recommended,boolean,,AF,,Catheter ablation indicated
+ablation_useful,ablation_useful,ablation useful,boolean,,AF,,catheter ablation may be useful
+able_to_participate,able_to_participate,able to participate,boolean,,HF,,who are able to participate
+abrupt_discontinuation_bb_clonidine,abrupt_discontinuation_bb_clonidine,abrupt discontinuation bb clonidine,boolean,,HTN,,abrupt pre-operative discontinuation of BB or clonidine
+acceptable_surgical_risk,acceptable_surgical_risk,acceptable surgical risk,boolean,,CAD,,acceptable surgical risk
+ace_arb_dri_arni_aldosterone_antagonist_use,ace_arb_dri_arni_aldosterone_antagonist_use,ace arb dri arni aldosterone antagonist use,boolean,,CAD,,"should not use ACE inhibitors, ARBs, direct renin inhibitors, angiotensin receptor-neprilysin inhibitors, or aldosterone"
+ace_arb_indication,ace_arb_indication,ace arb indication,categorical,,CAD,"['hypertension', 'diabetes', 'lvef_lte_4","hypertension, diabetes, LVEF ≤40%, or CKD"
+ace_inhibitor_or_arb,ace_inhibitor_or_arb,ace inhibitor or arb,boolean,,CAD,,"the use of ACE inhibitors, or ARBs if ACE inhibitor-intolerant, is recommended"
+acei_arb_discontinuation,acei_arb_discontinuation,acei arb discontinuation,boolean,,HTN,,discontinuation of ACEi or ARB pre-operatively may be considered
+acei_intolerant,acei_intolerant,acei intolerant,boolean,,HF,,intolerant to ACEi
+acei_recommended,acei_recommended,acei recommended,boolean,,HF,,ACEi should be used
+achd_expert_operator,achd_expert_operator,achd expert operator,boolean,,AF,,electrophysiological procedures should be performed by operators with expertise in ACHD procedures
+acs_present,acs_present,acs present,boolean,,CAD,,Acute coronary syndrome
+acute_illness_or_surgery,acute_illness_or_surgery,acute illness or surgery,boolean,,AF,,acute medical illness or surgery
+adaptive_servo_ventilation,adaptive_servo_ventilation,adaptive servo ventilation,boolean,,HF,,adaptive servo-ventilation causes harm
+add_niacin_fenofibrate_omega3,add_niacin_fenofibrate_omega3,add niacin fenofibrate omega3,boolean,,CAD,,are not beneficial in reducing cardiovascular risk
+additional_risk_factors,additional_risk_factors,additional risk factors,boolean,,HF,,without additional risk factors
+additional_signs_or_symptoms,additional_signs_or_symptoms,additional signs or symptoms,boolean,,AF,,unless there are additional signs or symptoms
+adult,adult,adult,boolean,,HF+HTN,,adult patients
+advanced_hf,advanced_hf,advanced hf,boolean,,HF,,advanced HF
+advanced_hf_factors_sought,advanced_hf_factors_sought,advanced hf factors sought,boolean,,HF,,clinical factors indicating the presence of advanced HF should be sought
+advise_quit,advise_quit,advise quit,boolean,,CAD,,should be advised to quit at every visit
+af_burden,af_burden,af burden,categorical,,AF,"['persistent', 'high burden']",persistent (or high burden) AF
+af_duration,af_duration,af duration,categorical,,AF,12|48,AF duration of ≥48 hours
+af_duration_longer_or_initial_shock_unsuccessful,af_duration_longer_or_initial_shock_unsuccessful,af duration longer or initial shock unsuccessful,boolean,,AF,,longer duration of AF or unsuccessful initial shock
+af_history,af_history,af history,boolean,,AF,,history of AF
+af_induced_cardiomyopathy,af_induced_cardiomyopathy,af induced cardiomyopathy,boolean,,AF,,AF-induced cardiomyopathy
+af_management_useful,af_management_useful,af management useful,boolean,,HF,,management of AF can be useful
+af_present,af_present,af present,boolean,,AF,,Atrial fibrillation or flutter diagnosed
+af_risk,af_risk,af risk,categorical,,AF,increased,increased risk of AF
+af_risk_increased,af_risk_increased,af risk increased,boolean,,AF,,associated with an increased risk of developing AF
+af_symptomatic,af_symptomatic,af symptomatic,boolean,,AF,,symptomatic patients
+af_symptomatic_or_hemodynamically_significant,af_symptomatic_or_hemodynamically_significant,af symptomatic or hemodynamically significant,boolean,,AF,,symptomatic or hemodynamically significant
+af_symptoms,af_symptoms,af symptoms,boolean,,HF,,symptoms caused by AF
+af_type,af_type,af type,categorical,,AF,"['paroxysmal', 'persistent']|permanent|persistent",permanent AF
+afl_present,afl_present,afl present,boolean,,AF,,patients with AFL
+age,age,age,numeric,years,shared,18|30|45|75|adult,Patient age
+age_at_onset,age_at_onset,age at onset,categorical,,AF,30|45,before 30 years of age
+ahre_detected,ahre_detected,ahre detected,boolean,,AF,,device-detected AHRE
+ahre_duration_hours,ahre_duration_hours,ahre duration hours,categorical,,AF,24,lasting ≥24 hours
+ahre_duration_minutes,ahre_duration_minutes,ahre duration minutes,categorical,,AF,5,between 5 minutes
+ais_present,ais_present,ais present,boolean,,HTN,,acute ischemic stroke
+aki_risk_minimized,aki_risk_minimized,aki risk minimized,boolean,,CAD,,measures should be taken to minimize the risk of treatment-related acute kidney injury
+alternative_agent_addition,alternative_agent_addition,alternative agent addition,boolean,,HTN,,the addition of one of the following agents or classes
+alternative_therapies_available,alternative_therapies_available,alternative therapies available,boolean,,CAD,,if alternative therapies are available
+ambient_air_pollution_minimized,ambient_air_pollution_minimized,ambient air pollution minimized,boolean,,CAD,,minimization of exposure to ambient air pollution is reasonable
+ambulatory,ambulatory,ambulatory,boolean,,HF,,ambulatory patients
+ami_present,ami_present,ami present,boolean,,CAD,,patients with AMI
+anemia,anemia,anemia,categorical,,CAD+HF,"['acute', 'chronic']",acute or chronic anemia
+angina_despite_gdmt,angina_despite_gdmt,angina despite gdmt,boolean,,CAD,,despite GDMT
+angina_or_equivalent,angina_or_equivalent,angina or equivalent,boolean,,CAD,,angina or an anginal equivalent
+angina_present,angina_present,angina present,boolean,,CAD,,angina
+annual_stroke_risk,annual_stroke_risk,annual stroke risk,categorical,,AF,2,>2% annual risk
+annual_thromboembolism_risk,annual_thromboembolism_risk,annual thromboembolism risk,categorical,,AF,5,annual predicted risk of thromboembolism of ≥5%
+antianginal_therapy,antianginal_therapy,antianginal therapy,boolean,,CAD,,"antianginal therapy with either a beta blocker, CCB, or long-acting nitrate is recommended"
+antiarrhythmic_refractory,antiarrhythmic_refractory,antiarrhythmic refractory,boolean,,AF,,antiarrhythmic drug-refractory AF
+antiplatelet_therapy,antiplatelet_therapy,antiplatelet therapy,boolean,,shared,,Antiplatelet therapy in use
+antiretroviral_therapy,antiretroviral_therapy,antiretroviral therapy,boolean,,CAD,,antiretroviral therapy is beneficial
+antitachycardia_atrial_pacing_and_ventricular_pacing_minimization_useful,antitachycardia_atrial_pacing_and_ventricular_pacing_minimization_useful,antitachycardia atrial pacing and ventricular pacing minimization useful,boolean,,AF,,antitachycardia atrial pacing and ventricular pacing minimization may be useful for reducing symptoms
+appropriate_for_cabg_or_pci,appropriate_for_cabg_or_pci,appropriate for cabg or pci,boolean,,CAD,,appropriate for either CABG or PCI
+appropriate_indications,appropriate_indications,appropriate indications,boolean,,CAD,,appropriate indications
+arb_considered,arb_considered,arb considered,boolean,,HF,,the use of ARB may be considered
+arb_recommended,arb_recommended,arb recommended,boolean,,HF,,ARB should be used
+arni_considered,arni_considered,arni considered,boolean,,HF,,ARNi may be considered
+arni_not_feasible,arni_not_feasible,arni not feasible,boolean,,HF,,when the use of ARNi is not feasible
+arni_recommended,arni_recommended,arni recommended,boolean,,HF,,ARNI indicated
+arrhythmia,arrhythmia,arrhythmia,categorical,,AF,"['AF', 'AFL']",AF or AFL
+ascvd,ascvd,ascvd,boolean,,CAD,,Atherosclerotic cardiovascular disease
+aspirin_discontinued,aspirin_discontinued,aspirin discontinued,boolean,,CAD,,aspirin should be discontinued
+aspirin_discontinued_doac_alone_1_year_after_pci,aspirin_discontinued_doac_alone_1_year_after_pci,aspirin discontinued doac alone 1 year after pci,boolean,,CAD,,discontinuation of aspirin therapy with continuation of DOAC alone may be considered 1 year after PCI
+aspirin_loading_then_daily,aspirin_loading_then_daily,aspirin loading then daily,boolean,,CAD,,"an initial oral loading dose of aspirin, followed by daily low-dose aspirin, is recommended"
+aspirin_monotherapy_benefit,aspirin_monotherapy_benefit,aspirin monotherapy benefit,boolean,,AF,,aspirin monotherapy for prevention of thromboembolic events is of no benefit
+aspirin_secondary_prevention,aspirin_secondary_prevention,aspirin secondary prevention,boolean,,CAD,,aspirin can be beneficial for secondary prevention
+asymptomatic,asymptomatic,asymptomatic,boolean,,HF,,asymptomatic patients
+at_risk_health_disparities,at_risk_health_disparities,at risk health disparities,boolean,,HF,,at risk for health disparities
+at_risk_hf,at_risk_hf,at risk hf,boolean,,HF,,patients at risk of developing HF
+at_risk_of_cancer_therapy_related_cardiomyopathy,at_risk_of_cancer_therapy_related_cardiomyopathy,at risk of cancer therapy related cardiomyopathy,boolean,,HF,,at risk of cancer therapy-related cardiomyopathy
+atenolol_acei_arb_dri_nitroprusside_mra_treatment,atenolol_acei_arb_dri_nitroprusside_mra_treatment,atenolol acei arb dri nitroprusside mra treatment,boolean,,HTN,,"should not be treated with atenolol, ACEi, ARB, direct renin inhibitors, nitroprusside, or MRA"
+atherosclerotic_ras,atherosclerotic_ras,atherosclerotic ras,boolean,,HTN,,atherosclerotic renal artery stenosis
+atherothrombotic_risk,atherothrombotic_risk,atherothrombotic risk,categorical,,CAD,low,low atherothrombotic risk
+athlete,athlete,athlete,boolean,,AF,,athletes
+autoimmune_disease_present,autoimmune_disease_present,autoimmune disease present,boolean,,CAD,,autoimmune diseases
+automated_algorithms_reasonable,automated_algorithms_reasonable,automated algorithms reasonable,boolean,,AF,,"it is reasonable to infer AF frequency, duration, and burden"
+av_block,av_block,av block,categorical,,CAD,"['second-degree Mobitz type II', 'high-g","second-degree Mobitz type II atrioventricular block, high-grade atrioventricular block, alternating bundle-branch block,"
+av_nodal_ablation_crt,av_nodal_ablation_crt,av nodal ablation crt,boolean,,HF,,atrioventricular nodal ablation with implantation of a CRT device is reasonable
+avna_beneficial,avna_beneficial,avna beneficial,boolean,,AF,,AVNA can be beneficial
+avna_biventricular_pacing,avna_biventricular_pacing,avna biventricular pacing,boolean,,AF,,AVNA and biventricular pacing therapy can be useful
+avna_planned,avna_planned,avna planned,boolean,,AF,,undergo AVNA
+avna_undergoing,avna_undergoing,avna undergoing,boolean,,AF,,undergoing AVNA
+avna_undergone,avna_undergone,avna undergone,boolean,,AF,,who undergo AVNA
+avna_useful,avna_useful,avna useful,boolean,,AF,,AVNA can be useful to improve symptoms and QOL
+awaiting_mcs_or_transplant,awaiting_mcs_or_transplant,awaiting mcs or transplant,boolean,,HF,,eligible for and awaiting MCS or cardiac transplantation
+bariatric_surgery_history,bariatric_surgery_history,bariatric surgery history,boolean,,AF,,undergone bariatric surgery
+bb_naive,bb_naive,bb naive,boolean,,HTN,,BB-naïve patients
+bb_started_day_of_surgery,bb_started_day_of_surgery,bb started day of surgery,boolean,,HTN,,BB should not be started on the day of surgery
+behavioral_intervention_with_pharmacotherapy,behavioral_intervention_with_pharmacotherapy,behavioral intervention with pharmacotherapy,boolean,,CAD,,behavioral interventions are recommended
+bempedoic_acid_or_inclisiran_added,bempedoic_acid_or_inclisiran_added,bempedoic acid or inclisiran added,boolean,,CAD,,it may be reasonable to add bempedoic acid
+benchmarking_participation_reasonable,benchmarking_participation_reasonable,benchmarking participation reasonable,boolean,,HF,,participation in systems that allow benchmarking to performance measures is reasonable
+beta_blocker,beta_blocker,beta blocker,boolean,,HF,,Beta blocker indicated
+biologics_immune_modulating_therapy,biologics_immune_modulating_therapy,biologics immune modulating therapy,boolean,,CAD,,treatment with biologics and other immune modulating therapies that reduce disease activity may be considered
+biphasic_energy_initial_j,biphasic_energy_initial_j,biphasic energy initial j,categorical,,AF,200,biphasic energy of at least 200 J
+bivalirudin_reasonable,bivalirudin_reasonable,bivalirudin reasonable,boolean,,CAD,,bivalirudin may be reasonable as an alternative to UFH
+bivalirudin_recommended,bivalirudin_recommended,bivalirudin recommended,boolean,,CAD,,bivalirudin is useful as an alternative to UFH
+biventricular_pacing_implanted,biventricular_pacing_implanted,biventricular pacing implanted,boolean,,AF,,implanted biventricular pacing therapy
+bleeding_history,bleeding_history,bleeding history,boolean,,shared,,Prior major bleeding
+bleeding_risk,bleeding_risk,bleeding risk,categorical,,shared,high|low|low_to_moderate|moderate|not_high,Bleeding risk category
+bleeding_risk_factor_evaluation,bleeding_risk_factor_evaluation,bleeding risk factor evaluation,boolean,,AF,,should be evaluated for factors that specifically indicate a higher risk of bleeding
+blood_transfusion,blood_transfusion,blood transfusion,boolean,,CAD,,blood transfusion to achieve a hemoglobin level ≥10 g/dL may be reasonable
+bmi,bmi,bmi,categorical,,AF,40,BMI ≥40 kg/m2
+bmi_assessment,bmi_assessment,bmi assessment,boolean,,CAD,,assessment of BMI with or without waist circumference is recommended
+bnp_admission_measurement,bnp_admission_measurement,bnp admission measurement,boolean,,HF,,measurement of BNP or NT-proBNP levels at admission is recommended
+bnp_nt_pro_bnp_measurement,bnp_nt_pro_bnp_measurement,bnp nt pro bnp measurement,boolean,,HF,,measurement of B-type natriuretic peptide (BNP) or N-terminal prohormone of B-type natriuretic peptide (NT-proBNP) is us
+bnp_predischarge_measurement,bnp_predischarge_measurement,bnp predischarge measurement,boolean,,HF,,a predischarge BNP or NT-proBNP level can be useful
+bone_scintigraphy,bone_scintigraphy,bone scintigraphy,boolean,,HF,,bone scintigraphy should be performed
+bp_categorized,bp_categorized,bp categorized,boolean,,HTN,,"BP should be categorized as normal, elevated, or stage 1 or 2 hypertension"
+bp_category,bp_category,bp category,categorical,,HTN,crisis|elevated|high|normal|stage 2|stage1|stage2,ACC/AHA blood pressure category
+bp_control_optimal,bp_control_optimal,bp control optimal,boolean,,AF,,optimal BP control is recommended
+bp_controlled,bp_controlled,bp controlled,boolean,,HTN,,BP at target
+bp_lowered_before_thrombolysis,bp_lowered_before_thrombolysis,bp lowered before thrombolysis,boolean,,HTN,,BP lowered to SBP <185 mm Hg and DBP <110 mm Hg before IV thrombolytic therapy is initiated
+bp_lowered_by_15_percent,bp_lowered_by_15_percent,bp lowered by 15 percent,boolean,,HTN,,lower BP by 15% during the first 24 hours after onset of stroke
+bp_lt_220_120,bp_lt_220_120,bp lt 220 120,boolean,,HTN,,BP <220/120 mm Hg
+bp_maintained_during_endovascular,bp_maintained_during_endovascular,bp maintained during endovascular,boolean,,HTN,,maintain the BP at ≤180/105 mm Hg
+bp_medication,bp_medication,bp medication,categorical,,shared,"['thiazide-type diuretic', 'ACEi', 'ARB'",taking antihypertensive medication
+bp_severe,bp_severe,bp severe,boolean,,HTN,,BP of ≥220/120 mm Hg
+bp_target,bp_target,bp target,text,,shared,<130 (SBP)|<130/80|<80 (DBP),Individualised BP target
+bp_uncontrolled,bp_uncontrolled,bp uncontrolled,boolean,,HTN,,uncontrolled resistant hypertension
+bradycardia,bradycardia,bradycardia,boolean,,AF,,bradycardia
+cabg_candidate,cabg_candidate,cabg candidate,boolean,,CAD,,appropriate candidates for CABG
+cabg_noninfarct_related_artery,cabg_noninfarct_related_artery,cabg noninfarct related artery,boolean,,CAD,,elective CABG surgery for significantly stenosed noninfarct-related arteries involving the left anterior descending arte
+cabg_over_medical_alone,cabg_over_medical_alone,cabg over medical alone,boolean,,CAD,,CABG in addition to medical therapy is recommended over medical therapy alone
+cabg_over_pci,cabg_over_pci,cabg over pci,boolean,,CAD,,choose CABG over PCI
+cabg_performed,cabg_performed,cabg performed,boolean,,CAD,,emergency or urgent CABG surgery can be effective
+cabg_preferred_over_pci,cabg_preferred_over_pci,cabg preferred over pci,boolean,,CAD,,CABG is recommended in preference to PCI
+cabg_status,cabg_status,cabg status,categorical,,CAD,none|prior|recent,CABG status
+cad_complexity,cad_complexity,cad complexity,categorical,,CAD,high,high-complexity CAD
+cancer_present,cancer_present,cancer present,boolean,,AF+CAD,,cancer
+cancer_status,cancer_status,cancer status,categorical,,AF,"['remote history', 'active treatment']",remote history or receiving active cancer treatment
+cancer_therapy_initiation,cancer_therapy_initiation,cancer therapy initiation,boolean,,AF,,to be initiated on cancer therapies
+cancer_therapy_related_cardiomyopathy,cancer_therapy_related_cardiomyopathy,cancer therapy related cardiomyopathy,boolean,,HF,,cancer therapy-related cardiomyopathy
+cancer_therapy_related_cardiomyopathy_or_hf,cancer_therapy_related_cardiomyopathy_or_hf,cancer therapy related cardiomyopathy or hf,boolean,,HF,,patients who develop cancer therapy-related cardiomyopathy or HF
+cangrelor_iv_reasonable,cangrelor_iv_reasonable,cangrelor iv reasonable,boolean,,CAD,,intravenous cangrelor may be reasonable
+cardiac_allograft_vasculopathy_present,cardiac_allograft_vasculopathy_present,cardiac allograft vasculopathy present,boolean,,CAD,,cardiac allograft vasculopathy
+cardiac_amyloidosis,cardiac_amyloidosis,cardiac amyloidosis,boolean,,HF,,cardiac amyloidosis
+cardiac_amyloidosis_suspicion,cardiac_amyloidosis_suspicion,cardiac amyloidosis suspicion,categorical,,HF,high,clinical suspicion for cardiac amyloidosis
+cardiac_arrest,cardiac_arrest,cardiac arrest,boolean,,CAD,,cardiac arrest
+cardiac_arrest_present,cardiac_arrest_present,cardiac arrest present,boolean,,CAD,,patients with cardiac arrest
+cardiac_arrest_resuscitated,cardiac_arrest_resuscitated,cardiac arrest resuscitated,boolean,,CAD,,resuscitated after cardiac arrest
+cardiac_rehab_recommended,cardiac_rehab_recommended,cardiac rehab recommended,boolean,,HF,,a cardiac rehabilitation program can be useful
+cardiac_surgery,cardiac_surgery,cardiac surgery,boolean,,AF,,undergoing cardiac surgery
+cardiac_surgery_setting,cardiac_surgery_setting,cardiac surgery setting,boolean,,AF,,not in the setting of cardiac surgery
+cardiac_surgery_undergoing,cardiac_surgery_undergoing,cardiac surgery undergoing,boolean,,AF,,undergoing cardiac surgery
+cardiac_transplantation_indicated,cardiac_transplantation_indicated,cardiac transplantation indicated,boolean,,HF,,cardiac transplantation is indicated
+cardiogenic_shock,cardiogenic_shock,cardiogenic shock,boolean,,CAD+HF,,cardiogenic shock
+cardiogenic_shock_present,cardiogenic_shock_present,cardiogenic shock present,boolean,,HF,,patients with cardiogenic shock
+cardiomyopathy_present,cardiomyopathy_present,cardiomyopathy present,boolean,,HF,,patients with cardiomyopathy
+cardiovascular_risk_factors,cardiovascular_risk_factors,cardiovascular risk factors,boolean,,AF,,risk factors for cardiovascular events
+cardiovascular_risk_factors_or_known_cardiac_disease,cardiovascular_risk_factors_or_known_cardiac_disease,cardiovascular risk factors or known cardiac disease,boolean,,HF,,cardiovascular risk factors or known cardiac disease
+cardioversion,cardioversion,cardioversion,boolean,,AF,,Cardioversion indicated
+careful_bp_titration,careful_bp_titration,careful bp titration,boolean,,HTN,,careful titration
+carefully_selected,carefully_selected,carefully selected,boolean,,HTN,,carefully selected patients
+cav_present,cav_present,cav present,boolean,,CAD,,patients with cardiac allograft vasculopathy
+ccd_present,ccd_present,ccd present,boolean,,CAD,,Chronic coronary disease
+ccta_reasonable,ccta_reasonable,ccta reasonable,boolean,,CAD,,coronary CT angiography (CCTA) is reasonable
+central_sleep_apnea,central_sleep_apnea,central sleep apnea,boolean,,HF,,central sleep apnea
+cha2ds2_vasc,cha2ds2_vasc,cha2ds2 vasc,numeric,points,AF,"1|2|3|[1, 2]",CHA2DS2-VASc stroke risk score
+chd_present,chd_present,chd present,boolean,,AF,,congenital heart disease
+chd_severity,chd_severity,chd severity,categorical,,AF,"['moderate', 'complex']|['moderate', 'severe']|simple",moderate or complex congenital heart disease
+chest_xray_performed,chest_xray_performed,chest xray performed,boolean,,HF,,a chest x-ray should be performed
+chronic_hypertension,chronic_hypertension,chronic hypertension,boolean,,HTN,,chronic hypertension
+chronic_hypertension_definition,chronic_hypertension_definition,chronic hypertension definition,categorical,,HTN,prepregnancy_or_sbp_140_159_and_or_dbp_9,prepregnancy hypertension or SBP 140 to 159 mm Hg and/or DBP 90 to 109 mm Hg prior to 20 weeks' gestation
+chronic_nsaids_use,chronic_nsaids_use,chronic nsaids use,boolean,,CAD,,chronic nonsteroidal anti-inflammatory drugs should not be used
+cicu_admission,cicu_admission,cicu admission,boolean,,CAD,,should be admitted to a CICU
+cicu_indication,cicu_indication,cicu indication,categorical,,CAD,"['ongoing angina', 'hemodynamic instabil","ongoing angina, hemodynamic instability, uncontrolled arrhythmias, suboptimal reperfusion, or cardiogenic shock"
+ckd,ckd,ckd,boolean,,shared,,Chronic kidney disease
+ckd_stage,ckd_stage,ckd stage,categorical,,AF,4,CKD stage 4
+ckd_stage_3,ckd_stage_3,ckd stage 3,boolean,,AF,,CKD stage 3
+class_ic_antiarrhythmic_dronedarone_mortality_risk,class_ic_antiarrhythmic_dronedarone_mortality_risk,class ic antiarrhythmic dronedarone mortality risk,boolean,,HF,,class IC antiarrhythmic medications and dronedarone may increase the risk of mortality
+climate_related_exposures_minimized,climate_related_exposures_minimized,climate related exposures minimized,boolean,,CAD,,minimization of climate-related exposures
+clinical_care_pathways_reasonable,clinical_care_pathways_reasonable,clinical care pathways reasonable,boolean,,AF,,use of clinical care pathways
+clinical_recommendation_pending,clinical_recommendation_pending,clinical recommendation pending,boolean,,shared,,"1. In patients with AF, SDM with the patient is recommended to discuss rhythm- versus rate-control strategies (taking in"
+clinical_stability_achieved,clinical_stability_achieved,clinical stability achieved,boolean,,HF,,after clinical stability is achieved
+clinician_review_required,clinician_review_required,clinician review required,boolean,,shared,,"1. In patients with AF, SDM with the patient is recommended to discuss rhythm- versus rate-control strategies (taking in"
+clinician_visual_interpretation_recommended,clinician_visual_interpretation_recommended,clinician visual interpretation recommended,boolean,,AF,,an initial AF diagnosis be made by a clinician using visual interpretation of the electrocardiographic signals
+cmr_useful,cmr_useful,cmr useful,boolean,,HF,,CMR can be useful for diagnosis or management
+colchicine_addition,colchicine_addition,colchicine addition,boolean,,CAD,,the addition of colchicine for secondary prevention may be considered
+comatose,comatose,comatose,boolean,,CAD,,comatose
+community,community,community,boolean,,CAD,,All communities
+compelling_indication,compelling_indication,compelling indication,boolean,,CAD,,"compelling indications (eg, recent MI or angina)"
+complex_3_vessel_or_unclear_strategy,complex_3_vessel_or_unclear_strategy,complex 3 vessel or unclear strategy,boolean,,CAD,,complex 3-vessel disease or for whom the optimal treatment strategy is unclear
+complex_diffuse_cad,complex_diffuse_cad,complex diffuse cad,boolean,,CAD,,complex and diffuse CAD
+complex_mv_disease,complex_mv_disease,complex mv disease,boolean,,CAD,,complex MVD
+comprehensive_care_recommended,comprehensive_care_recommended,comprehensive care recommended,boolean,,AF,,should receive comprehensive care
+comprehensive_evaluation_and_treatment_nontraditional_risk_factors,comprehensive_evaluation_and_treatment_nontraditional_risk_factors,comprehensive evaluation and treatment nontraditional risk factors,boolean,,CAD,,a comprehensive evaluation and treatment of nontraditional cardiovascular risk factors can be beneficial
+concomitant_av_nodal_blocking_drugs,concomitant_av_nodal_blocking_drugs,concomitant av nodal blocking drugs,boolean,,AF,,with concomitant atrioventricular nodal blocking drugs
+concomitant_posterior_left_pericardiotomy,concomitant_posterior_left_pericardiotomy,concomitant posterior left pericardiotomy,boolean,,AF,,it is reasonable to perform concomitant posterior left pericardiotomy
+concomitant_surgical_ablation_beneficial,concomitant_surgical_ablation_beneficial,concomitant surgical ablation beneficial,boolean,,AF,,concomitant surgical ablation can be beneficial to reduce the risk of recurrent AF
+conduction_system_pacing,conduction_system_pacing,conduction system pacing,boolean,,AF,,"conduction system pacing of the His bundle10-13 or left bundle area12,13 may be reasonable"
+conduction_system_pacing_useful,conduction_system_pacing_useful,conduction system pacing useful,boolean,,AF,,conduction system pacing may be useful to reduce progression of AF
+confirmed_repeat_within_15_min,confirmed_repeat_within_15_min,confirmed repeat within 15 min,boolean,,HTN,,confirmed on repeat measurement within 15 minutes
+congenital_heart_disease,congenital_heart_disease,congenital heart disease,boolean,,AF,,congenital heart disease
+congestive_symptoms,congestive_symptoms,congestive symptoms,boolean,,HF,,HF and congestive symptoms
+considered_for_cardiotoxic_anticancer_therapy,considered_for_cardiotoxic_anticancer_therapy,considered for cardiotoxic anticancer therapy,boolean,,HF,,being considered for potentially cardiotoxic anticancer therapies
+considered_for_cardiotoxic_therapies,considered_for_cardiotoxic_therapies,considered for cardiotoxic therapies,boolean,,HF,,being considered for potentially cardiotoxic therapies
+consumer_accessible_ecg_device_reasonable,consumer_accessible_ecg_device_reasonable,consumer accessible ecg device reasonable,boolean,,AF,,it is reasonable to recommend use of a consumer-accessible electrocardiographic device
+continuous_iv_inotrope_palliative,continuous_iv_inotrope_palliative,continuous iv inotrope palliative,boolean,,HF,,continuous intravenous inotropic support may be considered as palliative therapy
+continuous_iv_inotropic_support,continuous_iv_inotropic_support,continuous iv inotropic support,boolean,,HF,,continuous intravenous inotropic support is reasonable
+contraindication,contraindication,contraindication,boolean,,shared,,nonevidence-based doses of DOACs should be avoided
+copd_present,copd_present,copd present,boolean,,AF,,COPD
+coronary_anatomy,coronary_anatomy,coronary anatomy,categorical,,HF,suitable,suitable coronary anatomy
+counsel_low_dose_aspirin,counsel_low_dose_aspirin,counsel low dose aspirin,boolean,,HTN,,should be counseled about the benefits of low-dose (81 mg/day) aspirin
+counseling_provided,counseling_provided,counseling provided,boolean,,CAD,,counseling should be provided
+counseling_recommended,counseling_recommended,counseling recommended,boolean,,AF,,should be counseled
+covid19_vaccination,covid19_vaccination,covid19 vaccination,boolean,,CAD,,coronavirus disease 2019 (COVID-19) vaccination is recommended
+cpap_recommended,cpap_recommended,cpap recommended,boolean,,HF,,continuous positive airway pressure may be reasonable
+cpap_treatment,cpap_treatment,cpap treatment,boolean,,HTN,,CPAP treatment can be useful
+cpet_recommended,cpet_recommended,cpet recommended,boolean,,HF,,cardiopulmonary exercise testing (CPET) is recommended
+critical_illness_sepsis,critical_illness_sepsis,critical illness sepsis,boolean,,AF,,critical illness due to sepsis
+critically_ill_or_decompensated_hf,critically_ill_or_decompensated_hf,critically ill or decompensated hf,boolean,,AF,,critically ill and/or in decompensated HF
+crt_recommended,crt_recommended,crt recommended,boolean,,HF,,CRT may be considered
+cti_ablation_success,cti_ablation_success,cti ablation success,boolean,,AF,,successful CTI ablation
+cti_ablation_successful,cti_ablation_successful,cti ablation successful,boolean,,AF,,successful CTI ablation
+ctn_measured_as_soon_as_possible,ctn_measured_as_soon_as_possible,ctn measured as soon as possible,boolean,,CAD,,cTn should be measured as soon as possible
+cuffless_bp_devices,cuffless_bp_devices,cuffless bp devices,boolean,,HTN,,the use of cuffless BP devices is not recommended
+cv_risk_increased,cv_risk_increased,cv risk increased,boolean,,HTN,,at increased risk* for CVD
+dapt,dapt,dapt,boolean,,CAD,,Dual antiplatelet therapy indicated
+dapt_after_cabg,dapt_after_cabg,dapt after cabg,boolean,,CAD,,the use of DAPT after CABG may be useful
+dapt_course_completed,dapt_course_completed,dapt course completed,categorical,,CAD,1-3 months,completed a 1- to 3-month course of DAPT
+dapt_deescalation,dapt_deescalation,dapt deescalation,boolean,,CAD,,de-escalation of DAPT
+dapt_duration,dapt_duration,dapt duration,categorical,,shared,12|extended|short|standard,Planned DAPT duration
+dapt_then_sapt,dapt_then_sapt,dapt then sapt,boolean,,CAD,,dual antiplatelet therapy (DAPT) consisting of aspirin and clopidogrel for 6 months post PCI followed by single antiplat
+days_post_mi,days_post_mi,days post mi,categorical,,CAD,40,within 40 days post MI
+dbp,dbp,dbp,numeric,mmHg,shared,110|80|90,Diastolic blood pressure
+dcm_or_ischemic_post_mi_40d,dcm_or_ischemic_post_mi_40d,dcm or ischemic post mi 40d,boolean,,HF,,nonischemic DCM or ischemic heart disease at least 40 days post-MI
+decision_aid_considered,decision_aid_considered,decision aid considered,boolean,,CAD,,a validated decision aid may be considered
+decision_aids_useful,decision_aids_useful,decision aids useful,boolean,,AF,,the use of evidence-based decision aids might be useful
+dependent_on_continuous_iv_inotropes_or_temporary_mcs,dependent_on_continuous_iv_inotropes_or_temporary_mcs,dependent on continuous iv inotropes or temporary mcs,boolean,,HF,,dependent on continuous intravenous inotropes or temporary MCS
+depressed_lv_function,depressed_lv_function,depressed lv function,boolean,,AF,,without depressed LV function
+des_present,des_present,des present,boolean,,CAD,,drug-eluting stent (DES)
+detailed_evaluation_secondary_causes,detailed_evaluation_secondary_causes,detailed evaluation secondary causes,boolean,,HTN,,a more detailed evaluation for secondary causes
+device_detected_ahre,device_detected_ahre,device detected ahre,boolean,,AF,,device-detected atrial high-rate episode (AHRE)
+device_procedure,device_procedure,device procedure,boolean,,AF,,undergoing pacemaker or defibrillator implantation or generator change
+device_selection_and_programming_av_synchrony_minimize_ventricular_pacing,device_selection_and_programming_av_synchrony_minimize_ventricular_pacing,device selection and programming av synchrony minimize ventricular pacing,boolean,,AF,,device selection and programming strategies to maintain atrioventricular synchrony and minimize ventricular pacing shoul
+device_therapy,device_therapy,device therapy,boolean,,shared,,ICD/CRT indicated
+diabetes,diabetes,diabetes,boolean,,shared,,Diabetes mellitus
+diagnostic_testing,diagnostic_testing,diagnostic testing,boolean,,shared,,patients with newly diagnosed AF
+dialysis,dialysis,dialysis,boolean,,AF,,on dialysis
+digoxin_considered,digoxin_considered,digoxin considered,boolean,,HF,,digoxin might be considered
+digoxin_level_measurement_indicated,digoxin_level_measurement_indicated,digoxin level measurement indicated,boolean,,AF,,measuring serum digoxin levels is indicated
+digoxin_level_target,digoxin_level_target,digoxin level target,categorical,,AF,<1.2 ng/mL,target levels <1.2 ng/mL
+digoxin_recommended,digoxin_recommended,digoxin recommended,boolean,,AF,,digoxin is reasonable for long-term rate control
+dihydropyridine_ccb_recommended,dihydropyridine_ccb_recommended,dihydropyridine ccb recommended,boolean,,HF,,dihydropyridine calcium channel-blocking drugs are not recommended treatment for HF
+discuss_out_of_pocket_costs,discuss_out_of_pocket_costs,discuss out of pocket costs,boolean,,CAD,,discuss out-of-pocket costs for medications
+diuresis_and_gdmt_not_routinely_discontinued,diuresis_and_gdmt_not_routinely_discontinued,diuresis and gdmt not routinely discontinued,boolean,,HF,,diuresis and other GDMT should not routinely be discontinued
+diuresis_inadequate,diuresis_inadequate,diuresis inadequate,boolean,,HF,,diuresis is inadequate to relieve symptoms and signs of congestion
+diuretic,diuretic,diuretic,boolean,,shared,,Diuretic indicated
+dmard_initiation_maintenance,dmard_initiation_maintenance,dmard initiation maintenance,boolean,,CAD,,initiation and maintenance of disease-modifying anti-rheumatoid drugs is beneficial
+doac_interrupted,doac_interrupted,doac interrupted,boolean,,AF,,on DOAC that has been interrupted
+doac_interruption_timing_guided,doac_interruption_timing_guided,doac interruption timing guided,boolean,,AF,,the timing of interruption of DOAC should be guided
+doac_monotherapy,doac_monotherapy,doac monotherapy,boolean,,CAD,,DOAC monotherapy may be considered
+doac_over_vka,doac_over_vka,doac over vka,boolean,,AF,,DOACs are reasonable to choose over VKAs
+doac_recommended,doac_recommended,doac recommended,boolean,,HF,,DOAC is recommended over warfarin
+doac_therapy,doac_therapy,doac therapy,boolean,,AF,,on DOAC
+doac_uninterrupted_or_interrupted,doac_uninterrupted_or_interrupted,doac uninterrupted or interrupted,boolean,,AF,,either uninterrupted or interrupted DOAC is reasonable
+doac_use,doac_use,doac use,boolean,,AF,,receiving DOACs
+doacs_preferred_over_vkas_with_apt,doacs_preferred_over_vkas_with_apt,doacs preferred over vkas with apt,boolean,,AF,,DOACs are preferred over VKAs in combination with APT
+doacs_recommended,doacs_recommended,doacs recommended,boolean,,AF,,DOACs are recommended over VKAs
+dofetilide_admission_min_3_days,dofetilide_admission_min_3_days,dofetilide admission min 3 days,boolean,,AF,,should be admitted for a minimum of 3 days
+dofetilide_initiating_increasing_reinitiating,dofetilide_initiating_increasing_reinitiating,dofetilide initiating increasing reinitiating,boolean,,AF,,"initiating, increasing the dose of, or reinitiating dofetilide therapy"
+dronedarone,dronedarone,dronedarone,boolean,,AF,,dronedarone should not be used for long-term rate control
+durable_lvad_implantation,durable_lvad_implantation,durable lvad implantation,boolean,,HF,,durable LVAD implantation is effective
+durable_mcs_beneficial,durable_mcs_beneficial,durable mcs beneficial,boolean,,HF,,durable MCS can be beneficial
+during_pregnancy,during_pregnancy,during pregnancy,boolean,,CAD,,during pregnancy
+dyspnea_present,dyspnea_present,dyspnea present,boolean,,HF,,patients presenting with dyspnea
+early_advance_notification_and_cath_team_activation,early_advance_notification_and_cath_team_activation,early advance notification and cath team activation,boolean,,CAD,,early advance notification of the receiving PCI-capable hospital by EMS personnel and activation of the cardiac catheter
+early_aspirin_discontinuation_dual_therapy_preferred,early_aspirin_discontinuation_dual_therapy_preferred,early aspirin discontinuation dual therapy preferred,boolean,,AF,,early discontinuation of aspirin (1-4 wk) and continuation of dual antithrombotic therapy with OAC and a P2Y12 inhibitor
+early_invasive_approach_anticipated,early_invasive_approach_anticipated,early invasive approach anticipated,boolean,,CAD,,in whom an early invasive approach is not anticipated
+ecg_12_lead,ecg_12_lead,ecg 12 lead,boolean,,HF,,a 12-lead ECG should be performed
+ecg_acquired_and_interpreted,ecg_acquired_and_interpreted,ecg acquired and interpreted,boolean,,CAD,,acquisition and interpretation of an ECG within 10 minutes is recommended
+ecg_within_10min_fmc,ecg_within_10min_fmc,ecg within 10min fmc,boolean,,CAD,,a 12-lead ECG should be acquired and interpreted within 10 minutes of first medical contact
+ecg_within_minutes,ecg_within_minutes,ecg within minutes,categorical,,CAD,10,within 10 minutes
+effective_pacing_percentage_not_achieved_pharmacologic,effective_pacing_percentage_not_achieved_pharmacologic,effective pacing percentage not achieved pharmacologic,boolean,,AF,,an effective pacing percentage cannot be achieved with pharmacological therapy
+egfr,egfr,egfr,numeric,mL/min/1.73m2,shared,15|30|40|45,Estimated glomerular filtration rate
+ehr_patient_registries_used,ehr_patient_registries_used,ehr patient registries used,boolean,,HTN,,use of the electronic health record (EHR) and patient registries is beneficial
+elective_pci,elective_pci,elective pci,boolean,,CAD,,undergone elective PCI
+electrophysiological_study_targeted_ablation,electrophysiological_study_targeted_ablation,electrophysiological study targeted ablation,boolean,,AF,,electrophysiological study to evaluate and treat reentrant supraventricular tachyarrhythmias with a targeted ablation ma
+elevated_bp,elevated_bp,elevated bp,boolean,,HTN,,elevated BP
+eligible,eligible,eligible,boolean,,HF,,eligible patients
+ems_transfer_to_ppci_capable_center,ems_transfer_to_ppci_capable_center,ems transfer to ppci capable center,boolean,,CAD,,should preferentially be transferred by EMS to a PPCI-capable center
+encounter_timing,encounter_timing,encounter timing,categorical,,HF,initial,at the initial encounter
+end_organ_function_not_maintained_pharmacologic,end_organ_function_not_maintained_pharmacologic,end organ function not maintained pharmacologic,boolean,,HF,,end-organ function cannot be maintained by pharmacologic means
+endomyocardial_biopsy,endomyocardial_biopsy,endomyocardial biopsy,boolean,,HF,,endomyocardial biopsy should not be performed
+endomyocardial_biopsy_useful,endomyocardial_biopsy_useful,endomyocardial biopsy useful,boolean,,HF,,endomyocardial biopsy may be useful
+endovascular_reperfusion,endovascular_reperfusion,endovascular reperfusion,boolean,,HTN,,successful brain reperfusion with endovascular treatment
+endovascular_treatment,endovascular_treatment,endovascular treatment,boolean,,HTN,,undergo endovascular treatment
+energy_synchronized_to_qrs,energy_synchronized_to_qrs,energy synchronized to qrs,boolean,,AF,,energy delivery should be confirmed to be synchronized to the QRS
+enhanced_external_counterpulsation,enhanced_external_counterpulsation,enhanced external counterpulsation,boolean,,CAD,,enhanced external counter-pulsation may be considered
+enoxaparin_considered,enoxaparin_considered,enoxaparin considered,boolean,,CAD,,intravenous enoxaparin may be considered as an alternative to UFH
+enoxaparin_or_fondaparinux_recommended_alternative_to_ufh,enoxaparin_or_fondaparinux_recommended_alternative_to_ufh,enoxaparin or fondaparinux recommended alternative to ufh,boolean,,CAD,,either enoxaparin or fondaparinux are recommended alternatives to UFH
+enoxaparin_recommended,enoxaparin_recommended,enoxaparin recommended,boolean,,CAD,,enoxaparin is the recommended anticoagulant
+esa_use,esa_use,esa use,boolean,,HF,,erythropoietin-stimulating agents should not be used
+established_cvd_or_high_cv_risk,established_cvd_or_high_cv_risk,established cvd or high cv risk,boolean,,HF,,either established CVD or at high cardiovascular risk
+evaluate_treat_precipitating_factors,evaluate_treat_precipitating_factors,evaluate treat precipitating factors,boolean,,AF,,it is recommended to evaluate for and treat precipitating factors and reversible causes of AF
+evaluation_underlying_vasculopathies,evaluation_underlying_vasculopathies,evaluation underlying vasculopathies,boolean,,CAD,,evaluation for underlying vasculopathies is reasonable
+evidence_based_care_plan_hbpm_team_based_sdoh,evidence_based_care_plan_hbpm_team_based_sdoh,evidence based care plan hbpm team based sdoh,boolean,,HTN,,"an evidence-based care planutilizing HBPM, and team-based carethat is responsive to addressingadverse SDOH, is recommend"
+evidence_unclear_or_tradeoff,evidence_unclear_or_tradeoff,evidence unclear or tradeoff,boolean,,CAD,,"evidence is unclear on the optimal diagnostic or treatment strategy, or when a significant risk or benefit tradeoff exis"
+extended_dapt_beyond_12_months,extended_dapt_beyond_12_months,extended dapt beyond 12 months,boolean,,CAD,,extended DAPT beyond 12 months for a period of up to 3 years may be reasonable
+ezetimibe_added,ezetimibe_added,ezetimibe added,boolean,,CAD,,it may be reasonable to add ezetimibe
+ezetimibe_concurrent_initiation,ezetimibe_concurrent_initiation,ezetimibe concurrent initiation,boolean,,CAD,,concurrent initiation of ezetimibe
+ezetimibe_pcsk9_insufficient_or_not_tolerated,ezetimibe_pcsk9_insufficient_or_not_tolerated,ezetimibe pcsk9 insufficient or not tolerated,boolean,,CAD,,ezetimibe and PCSK9 monoclonal antibody are deemed insufficient or not tolerated
+ezetimibe_recommended,ezetimibe_recommended,ezetimibe recommended,boolean,,CAD,,ezetimibe can be beneficial
+facility_with_cardiac_surgical_expertise,facility_with_cardiac_surgical_expertise,facility with cardiac surgical expertise,boolean,,CAD,,should be managed in a facility with cardiac surgical expertise
+factor_xa_inhibitor_use,factor_xa_inhibitor_use,factor xa inhibitor use,boolean,,AF,,receiving factor Xa inhibitors
+family_history_3_generation,family_history_3_generation,family history 3 generation,boolean,,HF,,a 3-generation family history should be obtained or updated
+fasting_lipid_panel,fasting_lipid_panel,fasting lipid panel,boolean,,CAD,,a fasting lipid panel is recommended
+favorable_art_regimen,favorable_art_regimen,favorable art regimen,boolean,,CAD,,it is reasonable to choose antiretroviral therapy regimens associated with more favorable lipid and cardiovascular risk 
+ffr_or_nonhyperemic_pressure_ratio,ffr_or_nonhyperemic_pressure_ratio,ffr or nonhyperemic pressure ratio,boolean,,CAD,,the use of FFR or other proven nonhyperemic pressure ratios
+fibrinolytic_therapy,fibrinolytic_therapy,fibrinolytic therapy,boolean,,CAD,,treated with fibrinolytic therapy
+first_degree_relative,first_degree_relative,first degree relative,boolean,,HF,,first-degree relatives
+first_line_agents_not_tolerated,first_line_agents_not_tolerated,first line agents not tolerated,boolean,,HF,,"cannot be given first-line agents, such as ARNi, ACEi, or ARB, because of drug intolerance or renal insufficiency"
+fluid_overload,fluid_overload,fluid overload,boolean,,HF,,evidence of significant fluid overload
+fluid_restriction_benefit,fluid_restriction_benefit,fluid restriction benefit,boolean,,HF,,the benefit of fluid restriction to reduce congestive symptoms is uncertain
+fluid_retention,fluid_retention,fluid retention,boolean,,HF,,who have fluid retention
+fmc_to_first_device_time_goal,fmc_to_first_device_time_goal,fmc to first device time goal,categorical,,CAD,90,≤90 minutes
+follow_up_interval,follow_up_interval,follow up interval,categorical,,shared,1|12_months|1_month|3_months|6_months|monthly,Scheduled follow-up interval
+fondaparinux_recommended,fondaparinux_recommended,fondaparinux recommended,boolean,,CAD,,fondaparinux is a recommended alternative
+fondaparinux_support_pci,fondaparinux_support_pci,fondaparinux support pci,boolean,,CAD,,fondaparinux should not be used to support PCI
+formal_sleep_assessment,formal_sleep_assessment,formal sleep assessment,boolean,,HF,,a formal sleep assessment is reasonable
+functional_capacity_assessment,functional_capacity_assessment,functional capacity assessment,boolean,,HF,,performing a CPET or 6-minute walk test is reasonable
+further_bleeding_not_anticipated,further_bleeding_not_anticipated,further bleeding not anticipated,boolean,,AF,,further bleeding is not anticipated
+gdmt,gdmt,gdmt,boolean,,shared,"['bisoprolol', 'carvedilol', 'sustained-|sustained release metoprolol succinate, ",Guideline-directed medical therapy
+gdmt_chronic,gdmt_chronic,gdmt chronic,boolean,,HF,,on chronic GDMT
+gdmt_continued,gdmt_continued,gdmt continued,boolean,,HF,,GDMT should be continued
+gdmt_continued_optimized,gdmt_continued_optimized,gdmt continued optimized,boolean,,HF,,preexisting GDMT should be continued and optimized
+gdmt_discontinued,gdmt_discontinued,gdmt discontinued,boolean,,HF,,if discontinuation of GDMT is necessary
+gdmt_first_line,gdmt_first_line,gdmt first line,boolean,,CAD,,are recommended as first-line therapy
+gdmt_initiated,gdmt_initiated,gdmt initiated,boolean,,HF,,GDMT should be initiated
+gdmt_maximally_tolerated_stable,gdmt_maximally_tolerated_stable,gdmt maximally tolerated stable,boolean,,HF,,maximally tolerated stable doses of GDMT
+gdmt_ongoing,gdmt_ongoing,gdmt ongoing,boolean,,CAD,,despite GDMT
+gdmt_optimal,gdmt_optimal,gdmt optimal,boolean,,HF,,optimal GDMT
+gdmt_optimization,gdmt_optimization,gdmt optimization,boolean,,CAD,,optimization of GDMT is recommended
+gdmt_optimization_before_intervention,gdmt_optimization_before_intervention,gdmt optimization before intervention,boolean,,HF,,optimization of GDMT is recommended before any intervention
+gdmt_received,gdmt_received,gdmt received,boolean,,HF,,despite GDMT
+gdmt_receiving,gdmt_receiving,gdmt receiving,boolean,,HF,,while receiving GDMT
+gdmt_reinitiated,gdmt_reinitiated,gdmt reinitiated,boolean,,HF,,it should be reinitiated and further optimized
+gdmt_titrated_to_target,gdmt_titrated_to_target,gdmt titrated to target,boolean,,HF,,titration of guideline-directed medication dosing to achieve target doses
+gdmt_titration_every_1_to_2_weeks,gdmt_titration_every_1_to_2_weeks,gdmt titration every 1 to 2 weeks,boolean,,HF,,titration and optimization of guideline-directed medications as frequently as every 1 to 2 weeks
+gdmt_uptitration,gdmt_uptitration,gdmt uptitration,boolean,,HF,,uptitration of GDMT to the maximally tolerated target dose is recommended
+general_population,general_population,general population,boolean,,HF,,general population
+genetic_inherited_cardiomyopathy,genetic_inherited_cardiomyopathy,genetic inherited cardiomyopathy,boolean,,HF,,genetic or inherited cardiomyopathies
+gi_bleeding_risk,gi_bleeding_risk,gi bleeding risk,categorical,,CAD,high,at high risk of gastrointestinal bleeding
+glp1_ra_beneficial,glp1_ra_beneficial,glp1 ra beneficial,boolean,,CAD,,a GLP-1 receptor agonist can be beneficial
+gp_iib_iiia_adjunctive_reasonable,gp_iib_iiia_adjunctive_reasonable,gp iib iiia adjunctive reasonable,boolean,,CAD,,adjunctive use of an intravenous or intracoronary glycoprotein IIb/IIIa inhibitor is reasonable
+gp_iib_iiia_routine,gp_iib_iiia_routine,gp iib iiia routine,boolean,,CAD,,glycoprotein IIb/IIIa inhibitors should not be administered routinely
+hbpm_for_titration,hbpm_for_titration,hbpm for titration,boolean,,HTN,,HBPM is recommended for monitoring the titration of BP-lowering medication
+health_disparities_evidence,health_disparities_evidence,health disparities evidence,boolean,,HF,,Evidence of health disparities
+heart_rate,heart_rate,heart rate,numeric,bpm,shared,<100 to 110 bpm,Heart rate
+heart_team_approach,heart_team_approach,heart team approach,boolean,,CAD,,a Heart Team approach
+hemodynamic_compromise_shock,hemodynamic_compromise_shock,hemodynamic compromise shock,boolean,,HF,,hemodynamic compromise and shock
+hemodynamic_instability,hemodynamic_instability,hemodynamic instability,boolean,,AF+CAD,,hemodynamic instability
+hemodynamic_instability_attributable_to_af,hemodynamic_instability_attributable_to_af,hemodynamic instability attributable to af,boolean,,AF,,hemodynamic instability attributable to AF
+hemodynamic_stability,hemodynamic_stability,hemodynamic stability,boolean,,AF,,hemodynamic stability
+hemodynamically_stable,hemodynamically_stable,hemodynamically stable,boolean,,AF+CAD,,hemodynamically stable
+hemodynamics_uncertain,hemodynamics_uncertain,hemodynamics uncertain,boolean,,HF,,hemodynamics are uncertain
+hemostasis_achieved,hemostasis_achieved,hemostasis achieved,boolean,,AF,,hemostasis has been achieved
+hf_cause,hf_cause,hf cause,categorical,,HF,ischemic,ischemic cause of HF
+hf_chronic,hf_chronic,hf chronic,boolean,,HF,,chronic HF
+hf_or_cardiomyopathy,hf_or_cardiomyopathy,hf or cardiomyopathy,boolean,,HF,,patients with HF or cardiomyopathy
+hf_present,hf_present,hf present,boolean,,HF,"['nyha_class_iii_iv', 'decompensated_hf_",Heart failure diagnosed
+hf_risk_present,hf_risk_present,hf risk present,boolean,,HF,,patients at risk of developing HF
+hf_self_care_education,hf_self_care_education,hf self care education,boolean,,HF,,should receive specific education and support to facilitate HF self-care
+hf_stage,hf_stage,hf stage,categorical,,HF,A|B|C|D,ACC/AHA HF stage
+hf_symptomatic,hf_symptomatic,hf symptomatic,boolean,,HF,,previous or current symptoms
+hf_symptoms_or_diabetes,hf_symptoms_or_diabetes,hf symptoms or diabetes,boolean,,CAD,,HF symptoms and/or diabetes mellitus
+hf_type,hf_type,hf type,categorical,,HF,HFimpEF|HFmrEF|HFpEF|HFrEF,HF phenotype by ejection fraction
+hfmr_gdmt_considered,hfmr_gdmt_considered,hfmr gdmt considered,boolean,,HF,,"use of evidence-based beta blockers for HFrEF, ARNi, ACEi, or ARB, and MRAs may be considered"
+high_cardiovascular_risk,high_cardiovascular_risk,high cardiovascular risk,boolean,,HF,,high cardiovascular risk
+high_dose_glucocorticoid_long_term,high_dose_glucocorticoid_long_term,high dose glucocorticoid long term,boolean,,CAD,,high-dose glucocorticoids should not be used long term
+high_risk,high_risk,high risk,boolean,,HF+HTN,,selected high-risk patients
+high_risk_acs,high_risk_acs,high risk acs,boolean,,CAD,,high-risk patients with ACS
+high_risk_af_development,high_risk_af_development,high risk af development,boolean,,AF,,at high risk for development of AF
+high_risk_feature,high_risk_feature,high risk feature,categorical,,HF,"['hf_hospitalization_past_year', 'elevat",history of a HF hospitalization in the past year or elevated natriuretic peptide levels
+high_risk_hf,high_risk_hf,high risk hf,boolean,,HF,,high-risk HF
+high_risk_postoperative_af,high_risk_postoperative_af,high risk postoperative af,boolean,,AF,,at high risk for postoperative AF
+hit_incorporated,hit_incorporated,hit incorporated,boolean,,HTN,,should beincorporated in the management ofhypertension
+hiv_present,hiv_present,hiv present,boolean,,CAD,,HIV
+home_based_cr_program,home_based_cr_program,home based cr program,boolean,,CAD,,a home-based CR program is a reasonable alternative
+hospitalization,hospitalization,hospitalization,boolean,,shared,,Hospital admission indicated
+hours_post_reperfusion,hours_post_reperfusion,hours post reperfusion,categorical,,HTN,24|72,within the first 24
+hybrid_ablation,hybrid_ablation,hybrid ablation,boolean,,AF,,a hybrid epicardial and endocardial ablation might be reasonable
+hydralazine_isosorbide_dinitrate_considered,hydralazine_isosorbide_dinitrate_considered,hydralazine isosorbide dinitrate considered,boolean,,HF,,a combination of hydralazine and isosorbide dinitrate might be considered
+hydralazine_isosorbide_dinitrate_recommended,hydralazine_isosorbide_dinitrate_recommended,hydralazine isosorbide dinitrate recommended,boolean,,HF,,the combination of hydralazine and isosorbide dinitrate is recommended
+hypertension,hypertension,hypertension,boolean,,HTN,uncontrolled|undiagnosed_or_uncontrolled,Hypertension diagnosed
+hypertension_treatment_effective,hypertension_treatment_effective,hypertension treatment effective,boolean,,HTN,,initiating or reinitiating treatment of hypertension within the first 48 to 72 hours after an acute ischemic stroke is n
+hypertension_type,hypertension_type,hypertension type,categorical,,HTN,"['white-coat', 'masked']",white-coat hypertension or masked hypertension
+hyperthyroidism,hyperthyroidism,hyperthyroidism,boolean,,AF,,hyperthyroidism
+hyponatremia,hyponatremia,hyponatremia,boolean,,HF,,hyponatremia
+hypotension_hypovolemia_corrected,hypotension_hypovolemia_corrected,hypotension hypovolemia corrected,boolean,,HTN,,hypotension and hypovolemia should be corrected
+ibutilide_reasonable,ibutilide_reasonable,ibutilide reasonable,boolean,,AF,,"ibutilide2,3 is reasonable for pharmacological cardioversion"
+ica_recommended,ica_recommended,ica recommended,boolean,,CAD,,invasive coronary angiography (ICA) is recommended
+icd_crt_d_indicated,icd_crt_d_indicated,icd crt d indicated,boolean,,HF,,ICD and cardiac resynchronization therapy with defibrillation (CRT-D) are not indicated
+icd_implantation,icd_implantation,icd implantation,boolean,,CAD,,implantable cardioverter-defibrillator (ICD) implantation is recommended
+icd_recommended,icd_recommended,icd recommended,boolean,,HF,,an ICD is recommended
+ich_present,ich_present,ich present,boolean,,AF+HTN,,after ICH
+icosapent_ethyl_considered,icosapent_ethyl_considered,icosapent ethyl considered,boolean,,CAD,,icosapent ethyl may be considered
+idarucizumab_treatment,idarucizumab_treatment,idarucizumab treatment,boolean,,AF,,treatment with idarucizumab is recommended
+idarucizumab_unavailable,idarucizumab_unavailable,idarucizumab unavailable,boolean,,AF,,if idarucizumab is unavailable
+improved_bp_control,improved_bp_control,improved bp control,boolean,,HTN,,improved BP control is recommended
+in_office_bp,in_office_bp,in office bp,boolean,,HTN,,in-office BP
+incident_af_vigilance,incident_af_vigilance,incident af vigilance,boolean,,AF,,increased vigilance for incident AF and treatment of contributing factors is reasonable
+incident_hf_risk_estimation,incident_hf_risk_estimation,incident hf risk estimation,boolean,,HF,,can be useful to estimate subsequent risk of incident HF
+ineligible_mcs_transplant,ineligible_mcs_transplant,ineligible mcs transplant,boolean,,HF,,ineligible for either MCS or cardiac transplantation
+influenza_vaccination,influenza_vaccination,influenza vaccination,boolean,,CAD,,an annual influenza vaccination is recommended
+initial_workup_recommended,initial_workup_recommended,initial workup recommended,boolean,,AF,,are recommended
+initiating_pitp_flecainide_propafenone,initiating_pitp_flecainide_propafenone,initiating pitp flecainide propafenone,boolean,,AF,,initiating PITP dosing of flecainide and propafenone
+integrated_treatment_model,integrated_treatment_model,integrated treatment model,boolean,,HTN,,"an integrated treatmentmodel that includes accurate BPmeasurement, prompt treatment,patient engagement, and ongoingrevie"
+interacting_drug_class,interacting_drug_class,interacting drug class,categorical,,AF,"['CYP3A4 inhibitors', 'CYP3A4 inducers',",especially CYP3A4 and/or p-glycoprotein inhibitors or inducers
+interacting_drug_concomitant,interacting_drug_concomitant,interacting drug concomitant,boolean,,AF,,receiving concomitant therapy with interacting drugs
+intermediate_stenoses,intermediate_stenoses,intermediate stenoses,boolean,,CAD,,angiographically intermediate stenoses
+intracardiac_rhythm_device,intracardiac_rhythm_device,intracardiac rhythm device,boolean,,AF,,an intracardiac rhythm device capable of a diagnosis of AF
+invasive_approach,invasive_approach,invasive approach,boolean,,CAD,,not intended to undergo an invasive approach
+invasive_strategy_planned,invasive_strategy_planned,invasive strategy planned,boolean,,CAD,,planned for an invasive strategy
+iron_deficiency,iron_deficiency,iron deficiency,boolean,,HF,,iron deficiency
+is_adult,is_adult,is adult,boolean,,HTN,,adults
+ischemic_heart_disease_evaluation,ischemic_heart_disease_evaluation,ischemic heart disease evaluation,boolean,,HF,,an evaluation for possible ischemic heart disease can be useful
+ischemic_risk,ischemic_risk,ischemic risk,categorical,,CAD,"['intermediate', 'high']|low",intermediate or high risk of ischemic events
+iv_amiodarone_reasonable,iv_amiodarone_reasonable,iv amiodarone reasonable,boolean,,AF,,intravenous amiodarone is reasonable for pharmacological cardioversion
+iv_inotrope_long_term,iv_inotrope_long_term,iv inotrope long term,boolean,,HF,,long-term use of either continuous or intermittent intravenous inotropic agents
+iv_inotropic_support,iv_inotropic_support,iv inotropic support,boolean,,HF,,intravenous inotropic support should be used
+iv_iron_replacement,iv_iron_replacement,iv iron replacement,boolean,,HF,,intravenous iron replacement is reasonable
+iv_magnesium_addition,iv_magnesium_addition,iv magnesium addition,boolean,,AF,,the addition of intravenous magnesium to standard rate-control measures is reasonable
+iv_nondhp_ccb_administered,iv_nondhp_ccb_administered,iv nondhp ccb administered,boolean,,AF,,intravenous nondihydropyridine calcium channel blockers should not be administered
+iv_procainamide_considered,iv_procainamide_considered,iv procainamide considered,boolean,,AF,,use of intravenous procainamide may be considered
+iv_thrombolysis_or_endovascular_absent,iv_thrombolysis_or_endovascular_absent,iv thrombolysis or endovascular absent,boolean,,HTN,,do not receive IV thrombolysis or endovascular treatment
+iv_thrombolytic_eligible,iv_thrombolytic_eligible,iv thrombolytic eligible,boolean,,HTN,,otherwise eligible for treatment with IV thrombolytics
+iv_thrombolytic_or_endovascular_absent,iv_thrombolytic_or_endovascular_absent,iv thrombolytic or endovascular absent,boolean,,HTN,,did not receive IV thrombolytic or endovascular treatment
+ivabradine_addition,ivabradine_addition,ivabradine addition,boolean,,CAD,,the addition of ivabradine to standard anti-anginal therapy is potentially harmful
+ivabradine_beneficial,ivabradine_beneficial,ivabradine beneficial,boolean,,HF,,ivabradine can be beneficial
+known_af_history,known_af_history,known af history,boolean,,AF,,without a known history of AF
+laa_thrombus_detected,laa_thrombus_detected,laa thrombus detected,boolean,,AF,,LAA thrombus detected on precardioversion imaging
+laao_exclusion,laao_exclusion,laao exclusion,boolean,,AF,,and LAA exclusion
+laao_history,laao_history,laao history,boolean,,AF,,previous LAAO
+laboratory_evaluation,laboratory_evaluation,laboratory evaluation,boolean,,HF,,laboratory evaluation should include
+labs_and_12lead_ecg_performed,labs_and_12lead_ecg_performed,labs and 12lead ecg performed,boolean,,HTN,,should be performed to optimize management
+lad_involvement,lad_involvement,lad involvement,boolean,,CAD,,involvement of the left anterior descending artery
+large_area_myocardium_at_risk,large_area_myocardium_at_risk,large area myocardium at risk,boolean,,CAD,,large area of myocardium at risk
+large_vessel_occlusion,large_vessel_occlusion,large vessel occlusion,boolean,,HTN,,large vessel occlusion
+lbbb,lbbb,lbbb,boolean,,HF,,non-LBBB pattern
+lbbb_qrs_gte_150,lbbb_qrs_gte_150,lbbb qrs gte 150,categorical,,HF,150,LBBB with a QRS duration ≥150 ms
+ldl,ldl,ldl,numeric,mg/dL,CAD,100|55|69|70,LDL cholesterol
+left_main_involvement,left_main_involvement,left main involvement,boolean,,CAD,,significant left main involvement
+left_main_stenosis,left_main_stenosis,left main stenosis,boolean,,CAD,,left main stenosis
+lesion_type,lesion_type,lesion type,categorical,,CAD,"['left_main_artery', 'complex_lesion']",left main artery or in complex lesions
+life_threatening_bleeding,life_threatening_bleeding,life threatening bleeding,boolean,,AF,,develop life-threatening bleeding
+lifestyle,lifestyle,lifestyle,boolean,,shared,,Lifestyle modification indicated
+lipid_therapy_time_weeks,lipid_therapy_time_weeks,lipid therapy time weeks,categorical,,CAD,4|8,4 to 8 weeks
+longer_term_oac_dictated_by_stroke_risk,longer_term_oac_dictated_by_stroke_risk,longer term oac dictated by stroke risk,boolean,,AF,,continuation of longer-term oral anticoagulation should be dictated according to the patients' stroke risk
+low_complexity_mv_disease,low_complexity_mv_disease,low complexity mv disease,boolean,,CAD,,low-complexity MVD
+low_dose_aspirin_recommended,low_dose_aspirin_recommended,low dose aspirin recommended,boolean,,CAD,,low-dose aspirin 81 mg (75-100 mg) is recommended
+low_dose_colchicine,low_dose_colchicine,low dose colchicine,boolean,,CAD,,low-dose colchicine may be reasonable
+low_habitual_leisure_time_physical_activity,low_habitual_leisure_time_physical_activity,low habitual leisure time physical activity,boolean,,CAD,,low levels of habitual leisure time physical activity
+lrfm_recommended,lrfm_recommended,lrfm recommended,boolean,,AF,,should receive comprehensive guideline-directed LRFM
+lv_function,lv_function,lv function,categorical,,CAD,normal,normal LV function
+lv_function_recovered,lv_function_recovered,lv function recovered,boolean,,AF,,recovered LV function
+lv_systolic_dysfunction,lv_systolic_dysfunction,lv systolic dysfunction,boolean,,CAD,,without LV systolic dysfunction
+lv_systolic_function_reduced_or_hf,lv_systolic_function_reduced_or_hf,lv systolic function reduced or hf,boolean,,CAD,,"newly reduced LV systolic function, clinical heart failure, or both"
+lvef,lvef,lvef,numeric,%,HF,30|35|40|41|49|50|normal|reduced,Left ventricular ejection fraction
+lvef_assessment,lvef_assessment,lvef assessment,boolean,,CAD,,an assessment of LVEF is recommended
+lvef_lte_50,lvef_lte_50,lvef lte 50,boolean,,CAD,,without a history of or current LVEF ≤50%
+lwh_bridging_recommended,lwh_bridging_recommended,lwh bridging recommended,boolean,,AF,,bridging anticoagulation with low-molecular-weight heparin should not be administered
+major_gi_bleeding,major_gi_bleeding,major gi bleeding,boolean,,AF,,major gastrointestinal bleeding
+manual_aspiration_thrombectomy_routine,manual_aspiration_thrombectomy_routine,manual aspiration thrombectomy routine,boolean,,CAD,,manual aspiration thrombectomy should not be performed routinely prior to PCI
+manual_pressure_augmentation_or_energy_escalation,manual_pressure_augmentation_or_energy_escalation,manual pressure augmentation or energy escalation,boolean,,AF,,use of manual pressure augmentation and/or further escalation of electrical energy
+max_duration_days,max_duration_days,max duration days,categorical,,CAD,8,maximum of 8 days
+maximum_sensitivity_sought,maximum_sensitivity_sought,maximum sensitivity sought,boolean,,AF,,maximum sensitivity to detect AF is sought
+mbfr_addition_useful,mbfr_addition_useful,mbfr addition useful,boolean,,CAD,,the addition of myocardial blood flow reserve (MBFR) can be useful
+meaningful_survival_gt_1yr,meaningful_survival_gt_1yr,meaningful survival gt 1yr,boolean,,HF,,reasonable expectation of meaningful survival for >1 year
+mechanical_complication,mechanical_complication,mechanical complication,boolean,,CAD,,mechanical complication of ACS
+mechanical_heart_valve,mechanical_heart_valve,mechanical heart valve,boolean,,AF,,or a mechanical heart valve
+mechanical_valve_or_recent_stroke_tia,mechanical_valve_or_recent_stroke_tia,mechanical valve or recent stroke tia,boolean,,AF,,except in patients with mechanical valve or recent stroke or TIA
+medical_management_failed,medical_management_failed,medical management failed,boolean,,HTN,,"medical management hasfailed (eg, resistant hypertension,worsening kidney function, and/oracute HF"
+medical_therapy,medical_therapy,medical therapy,boolean,,HTN,,medical therapy is recommended
+medication_adherence_education,medication_adherence_education,medication adherence education,boolean,,CAD,,ongoing individualized education on medication adherence
+medication_adherence_improved,medication_adherence_improved,medication adherence improved,boolean,,HTN,,is effective to improve medication adherence
+medication_initiation,medication_initiation,medication initiation,boolean,,HTN,,initiation of medications to lower BP is recommended
+mental_health_condition,mental_health_condition,mental health condition,boolean,,CAD,,mental health conditions
+mental_health_treatment,mental_health_treatment,mental health treatment,boolean,,CAD,,"treatment for mental health conditions with either pharmacologic or non-pharmacologic therapies, or both, is reasonable"
+mi_acs_history,mi_acs_history,mi acs history,boolean,,HF,,recent or remote history of MI or ACS
+mi_history,mi_history,mi history,boolean,,CAD,,previous MI
+mi_or_acs_history,mi_or_acs_history,mi or acs history,boolean,,HF,,recent or remote history of MI or acute coronary syndrome (ACS)
+mi_present,mi_present,mi present,boolean,,CAD,,post MI
+microaxial_intravascular_flow_pump_insertion,microaxial_intravascular_flow_pump_insertion,microaxial intravascular flow pump insertion,boolean,,CAD,,insertion of a microaxial intravascular flow pump is reasonable
+mild_renal_function_decrease_or_asymptomatic_bp_reduction,mild_renal_function_decrease_or_asymptomatic_bp_reduction,mild renal function decrease or asymptomatic bp reduction,boolean,,HF,,mild decrease of renal function or asymptomatic reduction of blood pressure
+moderate_or_severe_lv_systolic_dysfunction,moderate_or_severe_lv_systolic_dysfunction,moderate or severe lv systolic dysfunction,boolean,,AF,,known moderate or severe LV systolic dysfunction
+monitoring,monitoring,monitoring,categorical,,shared,30-60 days,an implantable cardiac monitor is reasonable
+monoclonal_light_chain_evidence,monoclonal_light_chain_evidence,monoclonal light chain evidence,boolean,,HF,,without evidence of serum or urine monoclonal light chains
+most_patients,most_patients,most patients,boolean,,AF,,In most patients with AF
+mra,mra,mra,boolean,,HF,,Mineralocorticoid receptor antagonist indicated
+mra_addition,mra_addition,mra addition,boolean,,HTN,,addition of a MRA is recommended
+mra_considered,mra_considered,mra considered,boolean,,HF,,MRAs may be considered
+mra_discontinued,mra_discontinued,mra discontinued,boolean,,HF,,MRA should be discontinued
+mra_indicated,mra_indicated,mra indicated,boolean,,CAD,,a mineralocorticoid receptor antagonist is indicated
+mra_therapy,mra_therapy,mra therapy,boolean,,HF,,taking MRA
+ms_moderate_or_greater,ms_moderate_or_greater,ms moderate or greater,boolean,,AF,,other than moderate or greater mitral stenosis
+ms_severity,ms_severity,ms severity,categorical,,AF,"['moderate', 'severe']",moderate or greater severity
+multidisciplinary_cardio_obstetric_care_team,multidisciplinary_cardio_obstetric_care_team,multidisciplinary cardio obstetric care team,boolean,,CAD,,should receive care from a multidisciplinary cardio-obstetric care team
+multidisciplinary_care,multidisciplinary_care,multidisciplinary care,boolean,,HF,,should receive care from multidisciplinary teams
+multidisciplinary_communication_sdm,multidisciplinary_communication_sdm,multidisciplinary communication sdm,boolean,,AF,,multidisciplinary communication
+multidisciplinary_discussion_recommended,multidisciplinary_discussion_recommended,multidisciplinary discussion recommended,boolean,,HF,,"a multidisciplinary discussion involving the patient about the risk-benefit ratio of cancer therapy interruption, discon"
+multidisciplinary_shock_team_management_reasonable,multidisciplinary_shock_team_management_reasonable,multidisciplinary shock team management reasonable,boolean,,HF,,management by a multidisciplinary team experienced in shock is reasonable
+multidisciplinary_team_based_approach,multidisciplinary_team_based_approach,multidisciplinary team based approach,boolean,,CAD,,a multidisciplinary team-based approach is recommended
+multidisciplinary_team_evaluation,multidisciplinary_team_evaluation,multidisciplinary team evaluation,boolean,,HTN,,should be evaluated by a multidisciplinary team
+multidisciplinary_team_recommended,multidisciplinary_team_recommended,multidisciplinary team recommended,boolean,,CAD,,a multidisciplinary team including cardiology and oncology expertise is recommended
+multivessel_cad,multivessel_cad,multivessel cad,boolean,,CAD,,multivessel CAD
+multivessel_pci_considered,multivessel_pci_considered,multivessel pci considered,boolean,,CAD,,multivessel PCI is being considered
+multivessel_pci_preferred_over_staged,multivessel_pci_preferred_over_staged,multivessel pci preferred over staged,boolean,,CAD,,multivessel PCI of significantly stenosed noninfarct-related arteries at the time of PPCI may be preferred over a staged
+mv_disease,mv_disease,mv disease,boolean,,CAD,,multivessel disease (MVD)
+nicotine_e_cigarette_short_term,nicotine_e_cigarette_short_term,nicotine e cigarette short term,boolean,,CAD,,the short-term use of nicotine-containing e-cigarettes may be considered to aid smoking cessation
+nitrate_medication,nitrate_medication,nitrate medication,boolean,,CAD,,nitrate medications
+no_change_status,no_change_status,no change status,boolean,,CAD,,without a change in clinical or functional status
+no_left_main_stenosis,no_left_main_stenosis,no left main stenosis,boolean,,CAD,,without left main stenosis
+no_ongoing_ischemia_hf_arrhythmia,no_ongoing_ischemia_hf_arrhythmia,no ongoing ischemia hf arrhythmia,boolean,,CAD,,"without evidence of ongoing ischemia, acute severe HF, or life-threatening arrhythmia"
+no_other_treatment_options,no_other_treatment_options,no other treatment options,boolean,,CAD,,no other treatment options
+no_previous_ischemia_evaluation,no_previous_ischemia_evaluation,no previous ischemia evaluation,boolean,,CAD,,no previous evaluation for ischemia
+nonatherosclerotic_ras,nonatherosclerotic_ras,nonatherosclerotic ras,boolean,,HTN,,"nonatherosclerotic renal artery stenosis, including fibromusculardysplasia"
+nonculprit_stenosis_present,nonculprit_stenosis_present,nonculprit stenosis present,boolean,,CAD,,a nonculprit stenosis
+nondihydropyridine_ccb,nondihydropyridine_ccb,nondihydropyridine ccb,boolean,,AF+HF,,nondihydropyridine calcium channel-blocking drugs should not be administered
+nondihydropyridine_ccb_administered,nondihydropyridine_ccb_administered,nondihydropyridine ccb administered,boolean,,AF,,nondihydropyridine calcium channel-blocking drugs should not be administered
+nondihydropyridine_ccb_recommended,nondihydropyridine_ccb_recommended,nondihydropyridine ccb recommended,boolean,,HF,,nondihydropyridine calcium channel-blocking drugs are not recommended
+noninfarct_related_artery_lad_or_left_main_stenosed,noninfarct_related_artery_lad_or_left_main_stenosed,noninfarct related artery lad or left main stenosed,boolean,,CAD,,significantly stenosed noninfarct-related arteries involving the left anterior descending artery or left main disease
+noninfarct_related_artery_pci,noninfarct_related_artery_pci,noninfarct related artery pci,boolean,,CAD,,routine PCI of a noninfarct-related artery at the time of PPCI should not be performed
+noninfarct_related_artery_stenosed,noninfarct_related_artery_stenosed,noninfarct related artery stenosed,boolean,,CAD,,significantly stenosed* noninfarct-related arteries
+noninvasive_testing_significant_left_main,noninvasive_testing_significant_left_main,noninvasive testing significant left main,boolean,,CAD,,noninvasive testing suggestive of significant (>50%) left main disease
+nonischemic_cardiomyopathy,nonischemic_cardiomyopathy,nonischemic cardiomyopathy,boolean,,HF,,nonischemic cardiomyopathy
+nonobstructive_cad,nonobstructive_cad,nonobstructive cad,boolean,,CAD,,nonobstructive CAD
+nonpharmacologic_first_line,nonpharmacologic_first_line,nonpharmacologic first line,boolean,,CAD,,nonpharmacologic strategies are recommended as first-line therapy
+normal_av_conduction,normal_av_conduction,normal av conduction,boolean,,AF,,normal atrioventricular conduction
+not_intended_for_cabg,not_intended_for_cabg,not intended for cabg,boolean,,CAD,,those not intended for CABG surgery
+not_rapidly_responding_to_initial_shock_measures,not_rapidly_responding_to_initial_shock_measures,not rapidly responding to initial shock measures,boolean,,HF,,patients who are not rapidly responding to initial shock measures
+nste_acs_present,nste_acs_present,nste acs present,boolean,,CAD,,NSTE-ACS
+nyha_assessment_documentation,nyha_assessment_documentation,nyha assessment documentation,boolean,,HF,,assessment and documentation of NYHA functional classification are recommended
+nyha_class,nyha_class,nyha class,ordinal,,HF,"I|II|III|IV|['I', 'II', 'III']|['I', 'II']|['II', 'III', 'IV']|['II', 'III']",NYHA functional class
+nyha_i_on_gdmt,nyha_i_on_gdmt,nyha i on gdmt,boolean,,HF,,NYHA class I symptoms on GDMT
+oac_candidate,oac_candidate,oac candidate,boolean,,AF,,who are candidates for anticoagulation
+oac_class,oac_class,oac class,categorical,,AF,DOAC|none|reduced_dose|warfarin,Anticoagulant class selected
+oac_continued_at_least_3_months,oac_continued_at_least_3_months,oac continued at least 3 months,boolean,,AF,,oral anticoagulation should be continued for at least 3 months after the procedure
+oac_indication,oac_indication,oac indication,boolean,,CAD,,no indication for oral anticoagulant therapy
+oac_initiation_may_be_reasonable,oac_initiation_may_be_reasonable,oac initiation may be reasonable,boolean,,AF,,it may be reasonable to initiate anticoagulation
+oac_initiation_reasonable,oac_initiation_reasonable,oac initiation reasonable,boolean,,AF,,it is reasonable to initiate oral anticoagulation
+oac_monotherapy_preferred,oac_monotherapy_preferred,oac monotherapy preferred,boolean,,AF,,oral anticoagulation monotherapy is recommended over the combination therapy of OAC and single APT
+oac_monotherapy_reasonable_over_dual_therapy,oac_monotherapy_reasonable_over_dual_therapy,oac monotherapy reasonable over dual therapy,boolean,,AF,,monotherapy oral anticoagulation is reasonable over dual therapy
+oac_recommended,oac_recommended,oac recommended,boolean,,shared,,Oral anticoagulation indicated
+oac_required,oac_required,oac required,boolean,,CAD,,who require oral anticoagulant therapy
+oac_therapy,oac_therapy,oac therapy,boolean,,AF,,who take oral anticoagulation
+obesity,obesity,obesity,boolean,,AF,,obesity
+obesity_class,obesity_class,obesity class,categorical,,AF,III,class III obesity
+obvious_risk_factors_absent,obvious_risk_factors_absent,obvious risk factors absent,boolean,,AF,,without obvious risk factors for AF
+office_bp_below_160_100,office_bp_below_160_100,office bp below 160 100,boolean,,HTN,,without office SBP ≥160 mm Hg or DBP ≥100 mm Hg
+office_dbp,office_dbp,office dbp,categorical,,HTN,80,≥130/80 mm Hg
+office_sbp,office_sbp,office sbp,categorical,,HTN,130,≥130/80 mm Hg
+omega3_pufa_supplementation_reasonable,omega3_pufa_supplementation_reasonable,omega3 pufa supplementation reasonable,boolean,,HF,,omega-3 polyunsaturated fatty acid (PUFA) supplementation may be reasonable
+on_acei_or_arb,on_acei_or_arb,on acei or arb,boolean,,HTN,,ACEi or ARB
+on_doac,on_doac,on doac,boolean,,AF,,patients on a DOAC
+ongoing_individualized_education,ongoing_individualized_education,ongoing individualized education,boolean,,CAD,,should receive ongoing individualized education
+ongoing_ischemia_or_life_threatening_arrhythmia,ongoing_ischemia_or_life_threatening_arrhythmia,ongoing ischemia or life threatening arrhythmia,boolean,,CAD,,ongoing ischemia or life-threatening arrhythmia
+optimal_drug_interaction_management,optimal_drug_interaction_management,optimal drug interaction management,boolean,,AF,,optimal management of drug interactions is recommended
+optimal_first_line_therapy,optimal_first_line_therapy,optimal first line therapy,boolean,,HTN,,optimal treatment with first-line antihypertensive therapy
+optimal_medical_therapy,optimal_medical_therapy,optimal medical therapy,boolean,,HF,,receiving optimal medical therapy
+optimized_gdmt,optimized_gdmt,optimized gdmt,boolean,,CAD,,on optimized GDMT
+oral_acei_arb,oral_acei_arb,oral acei arb,boolean,,CAD,,an oral angiotensin-converting enzyme inhibitor (ACEi) or an angiotensin receptor blocker (ARB) is indicated
+osa,osa,osa,boolean,,HTN,,OSA
+osa_present,osa_present,osa present,boolean,,HF,,obstructive sleep apnea
+osa_severity,osa_severity,osa severity,categorical,,HTN,"['moderate', 'severe']",moderate-to-severe OSA
+oscillometric_automated_device,oscillometric_automated_device,oscillometric automated device,boolean,,HTN,,use the oscillometric method with an automated device over the auscultatory method
+other_bb_indication,other_bb_indication,other bb indication,boolean,,CAD,,"angina, arrhythmias, or uncontrolled hypertension"
+other_endpoints_beyond_pvi_value,other_endpoints_beyond_pvi_value,other endpoints beyond pvi value,boolean,,AF,,is uncertain
+other_oac_indication,other_oac_indication,other oac indication,boolean,,AF,,without another indication for oral anti-coagulation
+other_primary_bb_indication,other_primary_bb_indication,other primary bb indication,boolean,,CAD,,in the absence of another primary indication for beta-blocker therapy
+other_stress_management,other_stress_management,other stress management,boolean,,HTN,,"other forms of stress management, such as breathing control techniques or yoga, may be reasonable"
+out_of_office_bp_measurement,out_of_office_bp_measurement,out of office bp measurement,boolean,,HTN,,out-of-office BP measurements by either ABPM or HBPM are recommended
+p_laao_alternative,p_laao_alternative,p laao alternative,boolean,,AF,,pLAAO may be a reasonable alternative to oral anticoagulation
+p_laao_reasonable,p_laao_reasonable,p laao reasonable,boolean,,AF,,percutaneous LAAO (pLAAO) is reasonable
+p_pci_recommended,p_pci_recommended,p pci recommended,boolean,,CAD,,should undergo PPCI
+pa_line_placement_considered,pa_line_placement_considered,pa line placement considered,boolean,,HF,,placement of a PA line may be considered
+pa_positive_or_suspected,pa_positive_or_suspected,pa positive or suspected,boolean,,HTN,,a positive screening test for primary aldosteronism or continued suspicion for primary aldosteronism based on suppressed
+pacemaker,pacemaker,pacemaker,boolean,,AF,,with a pacemaker
+pacemaker_implantation_before_avna,pacemaker_implantation_before_avna,pacemaker implantation before avna,boolean,,AF,,implantation of a pacemaker before the ablation
+pacemaker_lower_rate_programming,pacemaker_lower_rate_programming,pacemaker lower rate programming,categorical,,AF,80 to 90 bpm,initial pacemaker lower rate programming should be 80 to 90 bpm
+patient_centered_discharge_instructions_provided,patient_centered_discharge_instructions_provided,patient centered discharge instructions provided,boolean,,HF,,patient-centered discharge instructions with a clear plan for transitional care should be provided
+patient_preference,patient_preference,patient preference,boolean,,AF,,based on patient preference
+patient_reported_health_status_assessment,patient_reported_health_status_assessment,patient reported health status assessment,boolean,,HF,,standardized assessment of patient-reported health status using a validated questionnaire can be useful
+pcc_treatment,pcc_treatment,pcc treatment,boolean,,AF,,treatment with activated prothrombin complex concentrate (PCC) is reasonable
+pci_alternative_to_cabg,pci_alternative_to_cabg,pci alternative to cabg,boolean,,CAD,,PCI may be considered as an alternative to CABG
+pci_equivalent_to_cabg,pci_equivalent_to_cabg,pci equivalent to cabg,boolean,,CAD,,PCI can provide equivalent revascularization to that possible with CABG
+pci_infarct_related_artery_successful,pci_infarct_related_artery_successful,pci infarct related artery successful,boolean,,CAD,,after successful PCI of the infarct-related artery
+pci_noninfarct_related_artery,pci_noninfarct_related_artery,pci noninfarct related artery,boolean,,CAD,,PCI of significantly stenosed* noninfarct-related arteries is recommended
+pci_not_feasible_or_successful,pci_not_feasible_or_successful,pci not feasible or successful,boolean,,CAD,,PCI is not feasible or successful
+pci_over_cabg,pci_over_cabg,pci over cabg,boolean,,CAD,,choose PCI over CABG
+pci_performed,pci_performed,pci performed,boolean,,CAD,,PPCI should be performed
+pci_reasonable,pci_reasonable,pci reasonable,boolean,,CAD,,PPCI is reasonable
+pci_related_dapt_indication,pci_related_dapt_indication,pci related dapt indication,boolean,,CAD,,or a PCI-related indication for DAPT
+pci_significant_nonculprit_lesions,pci_significant_nonculprit_lesions,pci significant nonculprit lesions,boolean,,CAD,,PCI of significant nonculprit lesions
+pci_status,pci_status,pci status,categorical,,CAD,none|prior|recent,Percutaneous coronary intervention status
+pci_undergone,pci_undergone,pci undergone,boolean,,AF,,who undergo PCI
+pcsk9_mab_recommended,pcsk9_mab_recommended,pcsk9 mab recommended,boolean,,CAD,,a PCSK9 monoclonal antibody can be beneficial
+pd5_inhibitor_with_nitrate,pd5_inhibitor_with_nitrate,pd5 inhibitor with nitrate,boolean,,CAD,,phosphodiesterase type 5 inhibitors should not be used concomitantly with nitrate medications
+performance_measures_used,performance_measures_used,performance measures used,boolean,,HF,,Performance measures based on professionally developed clinical practice guidelines should be used
+periodic_reevaluation_of_stroke_risk_reduction_therapy,periodic_reevaluation_of_stroke_risk_reduction_therapy,periodic reevaluation of stroke risk reduction therapy,boolean,,AF,,reevaluation of the need for and choice of stroke risk reduction therapy at periodic intervals is recommended
+permanent_pacing,permanent_pacing,permanent pacing,boolean,,CAD,,permanent pacing is indicated
+pet_available,pet_available,pet available,boolean,,CAD,,if available
+pet_preferred_over_spect,pet_preferred_over_spect,pet preferred over spect,boolean,,CAD,,PET is reasonable in preference to SPECT
+ph_present,ph_present,ph present,boolean,,AF,,pulmonary hypertension (PH)
+pharmacologic_therapy_warranted,pharmacologic_therapy_warranted,pharmacologic therapy warranted,boolean,,CAD,,pharmacologic therapy is warranted
+physiological_assessment_nonculprit_stenosis,physiological_assessment_nonculprit_stenosis,physiological assessment nonculprit stenosis,boolean,,CAD,,physiological assessment of a nonculprit stenosis may be considered
+pitp_reasonable,pitp_reasonable,pitp reasonable,boolean,,AF,,is reasonable for pharmacological cardioversion
+planned_invasive_evaluation,planned_invasive_evaluation,planned invasive evaluation,boolean,,CAD,,managed without planned invasive evaluation
+pneumococcal_vaccination,pneumococcal_vaccination,pneumococcal vaccination,boolean,,CAD,,a pneumococcal vaccine is reasonable
+poor_surgical_candidate,poor_surgical_candidate,poor surgical candidate,boolean,,CAD,,poor candidates for surgery
+poorly_tolerated,poorly_tolerated,poorly tolerated,boolean,,AF,,poorly tolerated AF
+post_mi_days,post_mi_days,post mi days,categorical,,HF,40,at least 40 days post-MI
+post_pci_time_months,post_pci_time_months,post pci time months,categorical,,CAD,1,≥1 month post PCI
+post_treatment,post_treatment,post treatment,boolean,,HF,,after treatment
+postmenopausal,postmenopausal,postmenopausal,boolean,,CAD,,postmenopausal
+postoperative_cardiac_surgery,postoperative_cardiac_surgery,postoperative cardiac surgery,boolean,,AF,,postoperative cardiac surgery patients
+potassium,potassium,potassium,numeric,mmol/L,shared,5.0|5.5,Serum potassium
+potassium_binder_effectiveness,potassium_binder_effectiveness,potassium binder effectiveness,boolean,,HF,,"the effectiveness of potassium binders (patiromer, sodium zirconium cyclosilicate) to improve outcomes by facilitating c"
+ppci_delay_minutes,ppci_delay_minutes,ppci delay minutes,categorical,,CAD,120,anticipated delay to PPCI >120 minutes from FMC
+ppi_recommended,ppi_recommended,ppi recommended,boolean,,CAD,,a proton pump inhibitor (PPI) is recommended
+ppi_use,ppi_use,ppi use,boolean,,CAD,,the use of a PPI can be effective in reducing gastrointestinal bleeding risk
+preexcited_af,preexcited_af,preexcited af,boolean,,AF,,preexcited AF
+preferred_agents,preferred_agents,preferred agents,categorical,,HTN,labetalol_and_extended_release_nifedipin,labetalol and extended-release nifedipine are preferred agents
+pregnancy_planned_or_pregnant,pregnancy_planned_or_pregnant,pregnancy planned or pregnant,boolean,,HTN,,planning a pregnancy or who become pregnant
+pregnant,pregnant,pregnant,boolean,,shared,"['contemplating pregnancy', 'pregnant']|['planning_pregnancy', 'pregnant']|pregnant",Pregnancy status
+pretherapy_cardiac_function_evaluation,pretherapy_cardiac_function_evaluation,pretherapy cardiac function evaluation,boolean,,HF,,pretherapy evaluation of cardiac function is reasonable
+previous_af_history,previous_af_history,previous af history,boolean,,AF,,without any known previous history of AF
+previous_mi,previous_mi,previous mi,boolean,,CAD,,without previous MI
+prior_stroke_tia_ich,prior_stroke_tia_ich,prior stroke tia ich,boolean,,CAD,,"previous stroke, TIA, or ICH"
+procedure_scheduled,procedure_scheduled,procedure scheduled,boolean,,AF,,scheduled to undergo an invasive procedure or surgery
+procedure_successful,procedure_successful,procedure successful,boolean,,AF,,successful cardioversion or ablation
+prognostic_features,prognostic_features,prognostic features,categorical,,CAD,favorable|unfavorable,favorable prognostic features
+protease_inhibitor_use,protease_inhibitor_use,protease inhibitor use,boolean,,CAD,,protease inhibitors
+protocolized_ischemia_acs_pe_testing,protocolized_ischemia_acs_pe_testing,protocolized ischemia acs pe testing,boolean,,AF,,should not routinely be performed
+pulmonary_vascular_disease,pulmonary_vascular_disease,pulmonary vascular disease,boolean,,AF,,pulmonary vascular disease
+pvi_primary_lesion_set,pvi_primary_lesion_set,pvi primary lesion set,boolean,,AF,,PVI is recommended as the primary lesion set
+pvi_undergoing,pvi_undergoing,pvi undergoing,boolean,,AF,,undergoing PVI
+qrs_duration,qrs_duration,qrs duration,categorical,,HF,120|150,QRS duration <120 ms
+quality_improvement_program_participation,quality_improvement_program_participation,quality improvement program participation,boolean,,HF,,Participation in quality improvement programs
+ra_present,ra_present,ra present,boolean,,CAD,,rheumatoid arthritis
+race_african_american,race_african_american,race african american,boolean,,HF,,self-identified as African American
+radial_approach_preferred,radial_approach_preferred,radial approach preferred,boolean,,CAD,,a radial approach is preferred to a femoral approach
+ranolazine_recommended,ranolazine_recommended,ranolazine recommended,boolean,,CAD,,ranolazine is recommended
+rapid_ventricular_rates,rapid_ventricular_rates,rapid ventricular rates,boolean,,AF,,rapid ventricular rates
+rapid_ventricular_response,rapid_ventricular_response,rapid ventricular response,boolean,,AF,,rapid ventricular response
+rate_control,rate_control,rate control,boolean,,shared,,Rate control strategy
+rdn_considered,rdn_considered,rdn considered,boolean,,HTN,,being considered for RDN
+rdn_contemplated,rdn_contemplated,rdn contemplated,boolean,,HTN,,RDN is contemplated
+rdn_reasonable,rdn_reasonable,rdn reasonable,boolean,,HTN,,renal denervation (RDN) may be reasonable
+reason_other_than_palliative_or_bridge,reason_other_than_palliative_or_bridge,reason other than palliative or bridge,boolean,,HF,,for reasons other than palliative care or as a bridge to advanced therapies
+reasonable_expectation_of_benefit,reasonable_expectation_of_benefit,reasonable expectation of benefit,boolean,,AF,,reasonable expectation of benefit
+reasonable_expectation_of_procedural_benefit,reasonable_expectation_of_procedural_benefit,reasonable expectation of procedural benefit,boolean,,AF,,reasonable expectation of procedural benefit
+rebound_hypertension,rebound_hypertension,rebound hypertension,boolean,,HTN,,may result in rebound hypertension
+receiving_cardiotoxic_anticancer_therapy,receiving_cardiotoxic_anticancer_therapy,receiving cardiotoxic anticancer therapy,boolean,,HF,,receiving potentially cardiotoxic anticancer therapies
+recent_acs,recent_acs,recent acs,boolean,,CAD,,without recent ACS
+recent_mi,recent_mi,recent mi,boolean,,HF,,recent MI
+recent_worsening_hf,recent_worsening_hf,recent worsening hf,boolean,,HF,,recent worsening of HF
+recurrent,recurrent,recurrent,boolean,,AF,,recurrent
+recurrent_af,recurrent_af,recurrent af,boolean,,AF,,recurrent AF
+recurrent_ich_risk,recurrent_ich_risk,recurrent ich risk,categorical,,AF,high,high risk of recurrent ICH
+recurrent_ischemic_risk,recurrent_ischemic_risk,recurrent ischemic risk,categorical,,CAD,high,high risk of recurrent ischemic events
+referral,referral,referral,boolean,,shared,,Specialist referral indicated
+refined_carbohydrate_and_ssb_limitation,refined_carbohydrate_and_ssb_limitation,refined carbohydrate and ssb limitation,boolean,,CAD,,limiting refined carbohydrates
+refractory_angina,refractory_angina,refractory angina,boolean,,CAD,,refractory angina
+refractory_rapid_ventricular_response,refractory_rapid_ventricular_response,refractory rapid ventricular response,boolean,,AF,,refractory rapid ventricular response
+refractory_to_antiarrhythmic_drug_therapy,refractory_to_antiarrhythmic_drug_therapy,refractory to antiarrhythmic drug therapy,boolean,,AF,,refractory to antiarrhythmic drug therapy
+refractory_to_gdmt_device,refractory_to_gdmt_device,refractory to gdmt device,boolean,,HF,,refractory to GDMT and device therapy
+regional_stemi_care_system,regional_stemi_care_system,regional stemi care system,boolean,,CAD,,create and maintain regional systems of STEMI care
+renal_dose_review,renal_dose_review,renal dose review,boolean,,AF+HF,,renal dose review
+repeat_ablation_or_aad_useful,repeat_ablation_or_aad_useful,repeat ablation or aad useful,boolean,,AF,,repeat catheter ablation or antiarrhythmic drug therapy is useful
+repeat_ctn_measurement_interval,repeat_ctn_measurement_interval,repeat ctn measurement interval,categorical,,CAD,hs-cTn 1-2 h; conventional cTn 3-6 h,the recommended time intervals for repeat measurements after the initial sample collection (time zero) are 1 to 2 hours 
+repeat_ef_remodeling_valvular_measurement,repeat_ef_remodeling_valvular_measurement,repeat ef remodeling valvular measurement,boolean,,HF,,"repeat measurement of EF, degree of structural remodeling, and valvular function are useful"
+requires_cardiac_implanted_electronic_device,requires_cardiac_implanted_electronic_device,requires cardiac implanted electronic device,boolean,,AF,,requiring cardiac-implanted electronic devices
+residual_leak,residual_leak,residual leak,boolean,,AF,,with residual leak
+resistance_training,resistance_training,resistance training,boolean,,CAD,,resistance (strength) training exercises are recommended
+resistant_hypertension,resistant_hypertension,resistant hypertension,boolean,,HTN,,resistant hypertension
+respiratory_vaccination,respiratory_vaccination,respiratory vaccination,boolean,,HF,,vaccinating against respiratory illnesses is reasonable
+resumption_oac,resumption_oac,resumption oac,boolean,,AF,,resumption of oral anticoagulation therapy may be reasonable
+resuscitated,resuscitated,resuscitated,boolean,,CAD,,who have been resuscitated
+revascularization,revascularization,revascularization,boolean,,shared,24|3|90,Revascularisation indicated
+reverse_factor_xa_inhibitor,reverse_factor_xa_inhibitor,reverse factor xa inhibitor,boolean,,AF,,is recommended to rapidly reverse factor Xa inhibitor's anticoagulation effect
+reversible_causes_corrected,reversible_causes_corrected,reversible causes corrected,boolean,,AF,,correction of reversible causes of bleeding
+rheumatic_mitral_stenosis,rheumatic_mitral_stenosis,rheumatic mitral stenosis,boolean,,AF,,do not have a history of moderate to severe rheumatic mitral stenosis
+rhythm,rhythm,rhythm,categorical,,HF,sinus,sinus rhythm
+rhythm_assessment_recommended,rhythm_assessment_recommended,rhythm assessment recommended,boolean,,AF,,perform rhythm assessment
+rhythm_control,rhythm_control,rhythm control,boolean,,shared,,Rhythm control strategy
+right_atrial_ablation_strategy,right_atrial_ablation_strategy,right atrial ablation strategy,boolean,,AF,,it may be reasonable to include an ablative strategy in the right atrium
+risk_assessment,risk_assessment,risk assessment,boolean,,shared,,bleeding risk scores should not be used in isolation to determine eligibility for oral anticoagulation
+risk_benefit_assessment_done,risk_benefit_assessment_done,risk benefit assessment done,boolean,,AF,,careful risk benefit assessment
+risk_or_comorbidity,risk_or_comorbidity,risk or comorbidity,boolean,,HTN,,diabetes or CKD or at increased short-term CVD risk
+routine_evaluation,routine_evaluation,routine evaluation,boolean,,HF,,routine evaluation of HF
+routine_iabp_or_va_ecmo,routine_iabp_or_va_ecmo,routine iabp or va ecmo,boolean,,CAD,,the routine use of intra-aortic balloon pump (IABP) or venoarterial extracorporeal membrane oxygenation (VA-ECMO) is not
+routine_pci_nonculprit_artery,routine_pci_nonculprit_artery,routine pci nonculprit artery,boolean,,CAD,,routine PCI of a nonculprit artery at the time of index procedure should not be performed
+routine_pci_noninfarct_related_artery,routine_pci_noninfarct_related_artery,routine pci noninfarct related artery,boolean,,CAD,,routine PCI of a noninfarct-related artery at the time of PPCI should not be performed
+routine_periodic_testing,routine_periodic_testing,routine periodic testing,boolean,,CAD,,routine periodic testing with coronary CTA or stress testing with or without imaging is not recommended
+rv_uncontrolled,rv_uncontrolled,rv uncontrolled,boolean,,AF,,uncontrolled rapid ventricular response
+saturated_fat_calories_lt_6,saturated_fat_calories_lt_6,saturated fat calories lt 6,boolean,,CAD,,reducing the percentage of calories from saturated fat (<6% of total calories)
+sbp,sbp,sbp,numeric,mmHg,shared,130|140|150|180|220,Systolic blood pressure
+sbp_below_130,sbp_below_130,sbp below 130,boolean,,HTN,,SBP should not be lowered below 130 mm Hg
+sbp_below_140,sbp_below_140,sbp below 140,boolean,,HTN,,lowering SBP <140 mm Hg
+scad_experienced,scad_experienced,scad experienced,boolean,,CAD,,who have experienced SCAD
+scheduled_for_elective_major_surgery,scheduled_for_elective_major_surgery,scheduled for elective major surgery,boolean,,HTN,,scheduled for elective major surgery
+scheduled_for_major_surgery,scheduled_for_major_surgery,scheduled for major surgery,boolean,,HTN,,scheduled for major surgery
+scheduled_for_surgery,scheduled_for_surgery,scheduled for surgery,boolean,,HTN,,scheduled for surgery
+sdoh_assessment,sdoh_assessment,sdoh assessment,boolean,,CAD,,routine assessment by clinicians and the care team for SDOH
+second_antianginal_agent,second_antianginal_agent,second antianginal agent,boolean,,CAD,,"addition of a second antianginal agent from a different therapeutic class (beta blockers, CCB, long-acting nitrates) is "
+secondary_mr_present,secondary_mr_present,secondary mr present,boolean,,HF,,chronic severe secondary MR
+select_patient,select_patient,select patient,boolean,,HF,,select patients
+select_patients,select_patients,select patients,boolean,,HF,,select patients
+selected,selected,selected,boolean,,shared,,selected
+selected_for_nuclear_mpi,selected_for_nuclear_mpi,selected for nuclear mpi,boolean,,CAD,,when selected for rest/stress nuclear MPI
+selected_patients,selected_patients,selected patients,boolean,,AF+HF,,selected patients
+selected_patients_younger_few_comorbidities,selected_patients_younger_few_comorbidities,selected patients younger few comorbidities,boolean,,AF,,selected patients (generally younger with few comorbidities)
+serial_12_lead_ecgs_performed,serial_12_lead_ecgs_performed,serial 12 lead ecgs performed,boolean,,CAD,,serial 12-lead ECGs should be performed
+serial_cardiac_troponin_measurement,serial_cardiac_troponin_measurement,serial cardiac troponin measurement,boolean,,HF,,serial measurement of cardiac troponin might be reasonable
+serial_ecgs_performed,serial_ecgs_performed,serial ecgs performed,boolean,,CAD,,serial ECGs to detect potential ischemic changes should be performed
+serum_potassium_uncontrolled,serum_potassium_uncontrolled,serum potassium uncontrolled,boolean,,HF,,whose serum potassium cannot be maintained at <5.5 mEq/L
+severe_bp,severe_bp,severe bp,categorical,,HTN,sbp>=160_or_dbp>=110,SBP ≥160 mm Hg or DBP ≥110 mm Hg
+severe_obesity,severe_obesity,severe obesity,boolean,,CAD,,severe obesity
+sex,sex,sex,categorical,,shared,female|male,Sex category
+sexual_activity_resumption_individualized,sexual_activity_resumption_individualized,sexual activity resumption individualized,boolean,,CAD,,it is reasonable to individualize resumption of sexual activity
+sglt2i,sglt2i,sglt2i,boolean,,HF,,SGLT2 inhibitor indicated
+shock_or_instability,shock_or_instability,shock or instability,boolean,,CAD,,cardiogenic shock or hemodynamic instability
+short_term_aad_after_ablation,short_term_aad_after_ablation,short term aad after ablation,boolean,,AF,,short-term antiarrhythmic drug therapy after ablation can be useful
+short_term_mcs_devices,short_term_mcs_devices,short term mcs devices,boolean,,CAD,,short-term MCS devices are reasonable for hemodynamic stabilization as a bridge to surgery
+significant_clinical_change,significant_clinical_change,significant clinical change,boolean,,HF,,"significant clinical change, or who have received GDMT and are being considered for invasive procedures or device therap"
+significant_left_main_or_multivessel,significant_left_main_or_multivessel,significant left main or multivessel,boolean,,CAD,,significant left main disease or multivessel disease
+significant_left_main_stenosis,significant_left_main_stenosis,significant left main stenosis,boolean,,CAD,,significant left main stenosis
+significant_ventricular_pacing_required,significant_ventricular_pacing_required,significant ventricular pacing required,boolean,,AF,,require significant ventricular pacing
+sleep_disordered_breathing_suspicion,sleep_disordered_breathing_suspicion,sleep disordered breathing suspicion,boolean,,HF,,suspicion of sleep-disordered breathing
+sodium_minimization,sodium_minimization,sodium minimization,boolean,,CAD,,"minimization of sodium (<2,300 mg/d; optimally 1,500 mg/d)"
+sodium_restriction,sodium_restriction,sodium restriction,boolean,,HF,,avoiding excessive sodium intake
+some_patients,some_patients,some patients,boolean,,AF,,some patients
+specialized_atrial_pacing_algorithms_useful,specialized_atrial_pacing_algorithms_useful,specialized atrial pacing algorithms useful,boolean,,AF,,specialized atrial pacing algorithms designed to suppress AF are not useful for reducing the incidence or slowing the pr
+specific_cause_explored_via_labs,specific_cause_explored_via_labs,specific cause explored via labs,boolean,,HF,,the specific cause of HF should be explored using additional laboratory testing
+specific_indication,specific_indication,specific indication,boolean,,HF,,without a specific indication
+st_segment_depression_only,st_segment_depression_only,st segment depression only,boolean,,CAD,,only ST-segment depression
+stable,stable,stable,boolean,,CAD,,stable patients
+stable_chest_pain_refractory_to_gdmt,stable_chest_pain_refractory_to_gdmt,stable chest pain refractory to gdmt,boolean,,CAD,,stable chest pain refractory to GDMT
+stable_pad_present,stable_pad_present,stable pad present,boolean,,AF,,concomitant stable PAD
+standardized_measurement_methods,standardized_measurement_methods,standardized measurement methods,boolean,,HTN,,standardized methods are recommended
+statin,statin,statin,boolean,,shared,,Statin therapy indicated
+stemi_evidence,stemi_evidence,stemi evidence,boolean,,CAD,,evidence of STEMI
+stratified_medical_therapy_guided_by_invasive_coronary_physiologic_testing,stratified_medical_therapy_guided_by_invasive_coronary_physiologic_testing,stratified medical therapy guided by invasive coronary physiologic testing,boolean,,CAD,,a strategy of stratified medical therapy
+stress_pet_or_cmr,stress_pet_or_cmr,stress pet or cmr,boolean,,CAD,,undergoing stress PET MPI or stress CMR imaging
+stroke_history_or_tia,stroke_history_or_tia,stroke history or tia,boolean,,CAD,,history of stroke or transient ischemic attack
+stroke_or_tia_or_ich,stroke_or_tia_or_ich,stroke or tia or ich,boolean,,HTN,,"ischemic stroke,transient ischemic attack (TIA), orICH"
+stroke_risk,stroke_risk,stroke risk,categorical,,AF,1|2|5|elevated|high|intermediate|low|moderate to high,Annual thromboembolic risk category
+stroke_risk_elevated,stroke_risk_elevated,stroke risk elevated,boolean,,AF,,at elevated risk for stroke
+stroke_risk_factors,stroke_risk_factors,stroke risk factors,boolean,,AF,,without risk factors for stroke
+stroke_risk_increased,stroke_risk_increased,stroke risk increased,boolean,,AF,,increased risk for stroke
+stroke_risk_modifier_consideration,stroke_risk_modifier_consideration,stroke risk modifier consideration,boolean,,AF,,can benefit from consideration of factors that might modify their risk of stroke
+stroke_therapy_selection_based_on_thromboembolism_risk,stroke_therapy_selection_based_on_thromboembolism_risk,stroke therapy selection based on thromboembolism risk,boolean,,AF,,selection of therapy to reduce the risk of stroke should be based on the risk of thromboembolism
+stroke_tia_ich_history,stroke_tia_ich_history,stroke tia ich history,boolean,,CAD,,"without a history of stroke, transient ischemic attack (TIA), or ICH"
+structural_heart_disease,structural_heart_disease,structural heart disease,boolean,,AF,,structurally normal hearts
+sublingual_nitroglycerin,sublingual_nitroglycerin,sublingual nitroglycerin,boolean,,CAD,,sublingual nitroglycerin or nitroglycerin spray is recommended
+suitable_anatomy,suitable_anatomy,suitable anatomy,boolean,,CAD,,suitable anatomy
+supplement_beneficial,supplement_beneficial,supplement beneficial,boolean,,CAD,,is not beneficial to reduce the risk of acute CVD events
+surgery_deferral,surgery_deferral,surgery deferral,boolean,,HTN,,deferring surgery may be considered
+surgery_type,surgery_type,surgery type,categorical,,AF,"['CABG', 'aortic valve', 'ascending aort","undergoing CABG, aortic valve, or ascending aortic aneurysm operations"
+surgical_ablation_undergoing,surgical_ablation_undergoing,surgical ablation undergoing,boolean,,AF,,undergoing surgical ablation
+surgical_bleeding_safe,surgical_bleeding_safe,surgical bleeding safe,boolean,,AF,,when deemed safe in regard to surgical bleeding
+surgical_laao_exclusion,surgical_laao_exclusion,surgical laao exclusion,boolean,,AF,,"surgical LAA exclusion, in addition to continued anticoagulation, is indicated"
+surgical_technique_absence_flow_stump_lt1cm,surgical_technique_absence_flow_stump_lt1cm,surgical technique absence flow stump lt1cm,boolean,,AF,,a surgical technique resulting in absence of flow across the suture line and a stump of <1 cm
+survival_expectation_gt_1yr,survival_expectation_gt_1yr,survival expectation gt 1yr,boolean,,HF,,reasonable expectation of meaningful survival for >1 year
+survival_good_functional_capacity_years,survival_good_functional_capacity_years,survival good functional capacity years,categorical,,HF,1,limit survival with good functional capacity to <1 year
+suspected_acs,suspected_acs,suspected acs,boolean,,CAD,,patients with suspected ACS
+suspected_hypertension,suspected_hypertension,suspected hypertension,boolean,,HTN,,suspected hypertension
+suspected_stemi,suspected_stemi,suspected stemi,boolean,,CAD,,patients with suspected STEMI
+symptom_context,symptom_context,symptom context,categorical,,AF,"['suspected_af_induced_cardiomyopathy', ",suspected AF-induced cardiomyopathy or refractory HF symptoms
+symptom_onset_hours,symptom_onset_hours,symptom onset hours,categorical,,CAD,12|24,symptom onset of <12 hours
+symptomatic,symptomatic,symptomatic,boolean,,shared,,symptomatic
+symptomatic_after_initial_treatment,symptomatic_after_initial_treatment,symptomatic after initial treatment,boolean,,CAD,,who remain symptomatic after initial treatment
+symptomatic_atrial_tachyarrhythmias,symptomatic_atrial_tachyarrhythmias,symptomatic atrial tachyarrhythmias,boolean,,AF,,symptomatic atrial tachyarrhythmias
+symptomatic_despite_gdmt,symptomatic_despite_gdmt,symptomatic despite gdmt,boolean,,HF,,symptomatic HFrEF despite GDMT (or who are unable to tolerate GDMT)
+symptomatic_despite_initial_antianginal_therapy,symptomatic_despite_initial_antianginal_therapy,symptomatic despite initial antianginal therapy,boolean,,CAD,,"who remain symptomatic despite treatment with beta blockers, CCB, or long-acting nitrate therapies"
+symptomatic_or_clinically_significant_afl,symptomatic_or_clinically_significant_afl,symptomatic or clinically significant afl,boolean,,AF,,symptomatic or clinically significant AFL
+symptomatic_paroxysmal_af,symptomatic_paroxysmal_af,symptomatic paroxysmal af,boolean,,AF,,symptomatic paroxysmal AF
+symptomatic_status,symptomatic_status,symptomatic status,categorical,,AF,"['asymptomatic', 'minimally symptomatic'",asymptomatic or minimally symptomatic AF
+symptoms_present,symptoms_present,symptoms present,boolean,,AF+HF,,symptomatic AF
+symptoms_uncertain,symptoms_uncertain,symptoms uncertain,boolean,,AF,,symptoms associated with AF are uncertain
+syntax_score,syntax_score,syntax score,categorical,,CAD,33,SYNTAX score >33
+systemic_postmenopausal_hormone_therapy,systemic_postmenopausal_hormone_therapy,systemic postmenopausal hormone therapy,boolean,,CAD,,should not receive systemic postmenopausal hormone therapy
+systemic_thromboembolic_event,systemic_thromboembolic_event,systemic thromboembolic event,boolean,,AF,,a systemic thromboembolic event
+tafamidis_therapy,tafamidis_therapy,tafamidis therapy,boolean,,HF,,transthyretin tetramer stabilizer therapy (tafamidis) is indicated
+taking_raasi,taking_raasi,taking raasi,boolean,,HF,,while taking a renin-angiotensin-aldosterone system inhibitor (RAASi)
+target_inr_2_to_3,target_inr_2_to_3,target inr 2 to 3,boolean,,AF,,a target INR between 2 and 3 is recommended
+team_based_care,team_based_care,team based care,boolean,,HTN,,a team-based care approachis recommended
+telehealth_interventions,telehealth_interventions,telehealth interventions,boolean,,HTN,,telehealth interventions can be useful to reduce BP
+temporary_mcs_reasonable,temporary_mcs_reasonable,temporary mcs reasonable,boolean,,HF,,"temporary MCS, including percutaneous and extracorporeal ventricular assist devices, are reasonable"
+therapeutic_doac_or_dapt_indication,therapeutic_doac_or_dapt_indication,therapeutic doac or dapt indication,boolean,,CAD,,without an indication for therapeutic DOAC or DAPT
+therapy_status,therapy_status,therapy status,categorical,,HTN,new_or_intensified,new or intensifiedmedical therapy
+thiazide_addition,thiazide_addition,thiazide addition,boolean,,HF,,addition of a thiazide
+thiazolidinedione_hf_worsening_risk,thiazolidinedione_hf_worsening_risk,thiazolidinedione hf worsening risk,boolean,,HF,,thiazolidinediones increase the risk of worsening HF symptoms and hospitalizations
+thiazolidinediones,thiazolidinediones,thiazolidinediones,boolean,,HF,,thiazolidinediones should not be used
+thorough_history_physical_obtained,thorough_history_physical_obtained,thorough history physical obtained,boolean,,HF,,a thorough history and physical examination should be obtained and performed
+thrombotic_risk,thrombotic_risk,thrombotic risk,categorical,,CAD,high,high thrombotic risk
+thrombus_or_flow_abnormality,thrombus_or_flow_abnormality,thrombus or flow abnormality,categorical,,CAD,large_thrombus_no_reflow_or_slow_flow,"large thrombus burden, no-reflow, or slow flow"
+time_from_onset,time_from_onset,time from onset,categorical,,CAD,12|24,<12 hours after symptom onset
+time_post_mi_days,time_post_mi_days,time post mi days,categorical,,CAD,40,at least 40 days post MI
+timing,timing,timing,categorical,,HF,admission|predischarge,at admission
+tobacco_cessation_recommended,tobacco_cessation_recommended,tobacco cessation recommended,boolean,,AF,,should be strongly advised to quit smoking
+tobacco_use_assessed,tobacco_use_assessed,tobacco use assessed,boolean,,CAD,,tobacco use should be assessed at every health care visit
+tobacco_use_regular,tobacco_use_regular,tobacco use regular,boolean,,CAD,,regularly smoke tobacco
+totally_occluded_ir_artery,totally_occluded_ir_artery,totally occluded ir artery,boolean,,CAD,,totally occluded infarct-related artery
+traditional_risk_factors_optimized,traditional_risk_factors_optimized,traditional risk factors optimized,boolean,,CAD,,after optimization of traditional cardiovascular risk factors
+trans_fat_intake,trans_fat_intake,trans fat intake,boolean,,CAD,,the intake of trans fat should be avoided
+transcendental_meditation,transcendental_meditation,transcendental meditation,boolean,,HTN,,stress reduction through transcendental meditation may be reasonable
+transfer_indication,transfer_indication,transfer indication,boolean,,CAD,,estimated time from FMC to device activation of ≤120 minutes or those with a contraindication to fibrinolytic therapy
+treatment_intensification,treatment_intensification,treatment intensification,boolean,,HTN,,treatment intensification
+triage_to_mcs_center_considered,triage_to_mcs_center_considered,triage to mcs center considered,boolean,,HF,,triage to centers that can provide temporary MCS may be considered
+triglyceride,triglyceride,triglyceride,categorical,,CAD,150|499,150 to 499 mg/dL
+triple_therapy,triple_therapy,triple therapy,boolean,,shared,1|4,Triple antithrombotic therapy (OAC + DAPT)
+tte_performed,tte_performed,tte performed,boolean,,HF,,transthoracic echocardiography (TTE) should be performed
+ttr_cardiac_amyloidosis,ttr_cardiac_amyloidosis,ttr cardiac amyloidosis,boolean,,HF,,wild-type or variant transthyretin cardiac amyloidosis
+ttr_cardiac_amyloidosis_dx,ttr_cardiac_amyloidosis_dx,ttr cardiac amyloidosis dx,boolean,,HF,,a diagnosis of transthyretin cardiac amyloidosis is made
+ttr_genetic_testing,ttr_genetic_testing,ttr genetic testing,boolean,,HF,,genetic testing with TTR gene sequencing is recommended
+type2_diabetes_status,type2_diabetes_status,type2 diabetes status,categorical,,HF,any,irrespective of the presence of type 2 diabetes
+ufh_iv_useful,ufh_iv_useful,ufh iv useful,boolean,,CAD,,intravenous unfractionated heparin (UFH) is useful
+ufh_recommended,ufh_recommended,ufh recommended,boolean,,CAD,,intravenous UFH is useful
+undergoing_ablation,undergoing_ablation,undergoing ablation,boolean,,AF,,undergoing ablation
+undergoing_cardiac_surgery,undergoing_cardiac_surgery,undergoing cardiac surgery,boolean,,AF,,undergoing cardiac surgery
+undergoing_culprit_lesion_pci,undergoing_culprit_lesion_pci,undergoing culprit lesion pci,boolean,,CAD,,undergoing culprit-lesion PCI
+undergoing_pci,undergoing_pci,undergoing pci,boolean,,CAD,,undergoing PCI
+undergoing_ppci,undergoing_ppci,undergoing ppci,boolean,,CAD,,undergoing PPCI
+unexplained_af,unexplained_af,unexplained af,boolean,,AF,,unexplained AF
+unexplained_dyspnea,unexplained_dyspnea,unexplained dyspnea,boolean,,HF,,unexplained dyspnea
+uninterrupted_unsafe,uninterrupted_unsafe,uninterrupted unsafe,boolean,,AF,,cannot be performed safely on uninterrupted anticoagulation
+untreated,untreated,untreated,boolean,,HTN,,untreated
+validated_ccd_specific_prhsm_use,validated_ccd_specific_prhsm_use,validated ccd specific prhsm use,boolean,,CAD,,use of a validated CCD-specific patient-reported health status measure may be reasonable
+valve_disease,valve_disease,valve disease,boolean,,AF,,valve disease
+varenicline_considered,varenicline_considered,varenicline considered,boolean,,CAD,,varenicline may be considered versus bupropion or NRT
+ventricular_arrhythmia,ventricular_arrhythmia,ventricular arrhythmia,boolean,,CAD,,clinically relevant ventricular arrhythmias >48 hours
+ventricular_rate_rapid,ventricular_rate_rapid,ventricular rate rapid,boolean,,HF,,ventricular rates remain rapid despite medical therapy
+vericiguat_considered,vericiguat_considered,vericiguat considered,boolean,,HF,,an oral soluble guanylate cyclase stimulator (vericiguat) may be considered
+very_high_risk,very_high_risk,very high risk,boolean,,CAD,,very high risk
+very_high_risk_condition,very_high_risk_condition,very high risk condition,categorical,,AF,"['rheumatic heart disease', 'mechanical ",such as rheumatic heart disease or a mechanical heart valve
+vhd_management_multidisciplinary,vhd_management_multidisciplinary,vhd management multidisciplinary,boolean,,HF,,VHD should be managed in a multidisciplinary manner
+vhd_present,vhd_present,vhd present,boolean,,HF,,VHD
+visual_confirmation_required,visual_confirmation_required,visual confirmation required,boolean,,AF,,a diagnosis of AF should only be made after it is visually confirmed
+vital_signs_and_congestion_assessed,vital_signs_and_congestion_assessed,vital signs and congestion assessed,boolean,,HF,,vital signs and evidence of clinical congestion should be assessed
+vitamins_supplements_hormonal_therapy_recommended,vitamins_supplements_hormonal_therapy_recommended,vitamins supplements hormonal therapy recommended,boolean,,HF,,"vitamins, nutritional supplements, and hormonal therapy are not recommended other than to correct specific deficiencies"
+vorapaxar_added_to_aspirin,vorapaxar_added_to_aspirin,vorapaxar added to aspirin,boolean,,CAD,,vorapaxar may be added to aspirin therapy
+vorapaxar_added_to_dapt,vorapaxar_added_to_dapt,vorapaxar added to dapt,boolean,,CAD,,vorapaxar should not be added to DAPT
+vte_prophylaxis,vte_prophylaxis,vte prophylaxis,boolean,,HF,,prophylaxis for VTE is recommended
+vulnerable_population,vulnerable_population,vulnerable population,boolean,,HF,,vulnerable patient populations
+wearable_icd_usefulness,wearable_icd_usefulness,wearable icd usefulness,boolean,,CAD,,usefulness of a temporary wearable cardioverter-defibrillator is uncertain
+young_adult,young_adult,young adult,boolean,,CAD,,young adults
+younger_few_comorbidities,younger_few_comorbidities,younger few comorbidities,boolean,,AF,,younger with few comorbidities

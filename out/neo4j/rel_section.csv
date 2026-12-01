@@ -1,0 +1,741 @@
+:START_ID,:END_ID,:TYPE
+AF-R001-0,AF::3. SHARED DECISION-MAKING (SDM) IN AF MANAGEMENT,IN_SECTION
+AF-R002-0,AF::4.2.1. Basic Clinical Evaluation,IN_SECTION
+AF-R003-0,AF::4.2.1. Basic Clinical Evaluation,IN_SECTION
+AF-R004-0,AF::4.2.2. Rhythm Monitoring Tools and Methods,IN_SECTION
+AF-R005-0,AF::4.2.2. Rhythm Monitoring Tools and Methods,IN_SECTION
+AF-R006-0,AF::4.2.2. Rhythm Monitoring Tools and Methods,IN_SECTION
+AF-R007-0,AF::4.2.2. Rhythm Monitoring Tools and Methods,IN_SECTION
+AF-R008-0,AF::4.2.2. Rhythm Monitoring Tools and Methods,IN_SECTION
+AF-R009-0,"AF::3. The more frequent and longer monitoring for AF is deployed, the greater the sensitivity in detecting",IN_SECTION
+AF-R010-0,AF::5.2.2. Physical Fitness,IN_SECTION
+AF-R011-0,AF::5.2.3. Smoking Cessation,IN_SECTION
+AF-R012-0,AF::5.2.4. Alcohol Consumption,IN_SECTION
+AF-R013-0,AF::5.2.8. Treatment of Hypertension,IN_SECTION
+AF-R014-0,AF::5.2.9. Sleep,IN_SECTION
+AF-R015-0,AF::5.2.10. Comprehensive Care,IN_SECTION
+AF-R016-0,AF::5.2.10. Comprehensive Care,IN_SECTION
+AF-R017-0,AF::6.1. Risk Stratification Schemes,IN_SECTION
+AF-R018-0,AF::6.1. Risk Stratification Schemes,IN_SECTION
+AF-R019-0,AF::6.1. Risk Stratification Schemes,IN_SECTION
+AF-R020-0,AF::6.1. Risk Stratification Schemes,IN_SECTION
+AF-R021-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+AF-R022-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+AF-R023-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+AF-R024-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+AF-R025-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+AF-R026-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+AF-R027-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+AF-R028-0,AF::6.3.1.1. Considerations in Managing Anticoagulants,IN_SECTION
+AF-R029-0,AF::6.3.1.1. Considerations in Managing Anticoagulants,IN_SECTION
+AF-R030-0,AF::6.3.1.1. Considerations in Managing Anticoagulants,IN_SECTION
+AF-R031-0,AF::6.4.1. Oral Anticoagulation for Device-Detected Atrial High-Rate Episodes Among Patients Without a Previous Diagnosis of AF,IN_SECTION
+AF-R032-0,AF::6.4.1. Oral Anticoagulation for Device-Detected Atrial High-Rate Episodes Among Patients Without a Previous Diagnosis of AF,IN_SECTION
+AF-R033-0,AF::6.4.1. Oral Anticoagulation for Device-Detected Atrial High-Rate Episodes Among Patients Without a Previous Diagnosis of AF,IN_SECTION
+AF-R034-0,AF::6.5.1. Percutaneous Approaches to Occlude the LAA,IN_SECTION
+AF-R035-0,AF::6.5.1. Percutaneous Approaches to Occlude the LAA,IN_SECTION
+AF-R036-0,AF::6.5.2. Cardiac Surgery—LAA Exclusion/Excision,IN_SECTION
+AF-R037-0,AF::6.5.2. Cardiac Surgery—LAA Exclusion/Excision,IN_SECTION
+AF-R038-0,AF::6.5.2. Cardiac Surgery—LAA Exclusion/Excision,IN_SECTION
+AF-R039-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+AF-R040-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+AF-R041-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+AF-R042-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+AF-R043-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+AF-R044-0,AF::6.6.1. Management of Patients With AF and ICH,IN_SECTION
+AF-R045-0,AF::6.6.1. Management of Patients With AF and ICH,IN_SECTION
+AF-R046-0,AF::6.6.1. Management of Patients With AF and ICH,IN_SECTION
+AF-R047-0,AF::6.7. Periprocedural Management,IN_SECTION
+AF-R048-0,AF::6.7. Periprocedural Management,IN_SECTION
+AF-R049-0,AF::6.7. Periprocedural Management,IN_SECTION
+AF-R050-0,AF::6.7. Periprocedural Management,IN_SECTION
+AF-R051-0,AF::6.7. Periprocedural Management,IN_SECTION
+AF-R052-0,AF::6.8.1. AF Complicating ACS or Percutaneous Coronary Intervention (PCI),IN_SECTION
+AF-R053-0,AF::6.8.1. AF Complicating ACS or Percutaneous Coronary Intervention (PCI),IN_SECTION
+AF-R054-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+AF-R055-0,AF::6.8.3. Peripheral Artery Disease (PAD),IN_SECTION
+AF-R056-0,AF::6.8.4. Chronic Kidney Disease (CKD)/Kidney Failure,IN_SECTION
+AF-R057-0,AF::6.8.4. Chronic Kidney Disease (CKD)/Kidney Failure,IN_SECTION
+AF-R058-0,AF::6.8.4. Chronic Kidney Disease (CKD)/Kidney Failure,IN_SECTION
+AF-R059-0,AF::6.8.5. AF in VHD,IN_SECTION
+AF-R060-0,AF::6.8.5. AF in VHD,IN_SECTION
+AF-R061-0,AF::6.8.6. Anticoagulation of Typical AFL,IN_SECTION
+AF-R062-0,AF::6.8.6. Anticoagulation of Typical AFL,IN_SECTION
+AF-R063-0,AF::6.8.6. Anticoagulation of Typical AFL,IN_SECTION
+AF-R064-0,AF::6.8.6. Anticoagulation of Typical AFL,IN_SECTION
+AF-R065-0,AF::6.8.6. Anticoagulation of Typical AFL,IN_SECTION
+AF-R067-0,AF::7.1. Broad Considerations for Rate Control,IN_SECTION
+AF-R068-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+AF-R069-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+AF-R070-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+AF-R071-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+AF-R072-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+AF-R073-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+AF-R074-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+AF-R075-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+AF-R076-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+AF-R077-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+AF-R078-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+AF-R079-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+AF-R080-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+AF-R081-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+AF-R082-0,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+AF-R083-0,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+AF-R084-0,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+AF-R085-0,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+AF-R086-0,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+AF-R087-0,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+AF-R089-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R090-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R091-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R092-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R093-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R094-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R095-0,AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion,IN_SECTION
+AF-R096-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+AF-R097-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+AF-R098-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+AF-R099-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+AF-R100-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+AF-R101-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+AF-R102-0,AF::8.2.3. Pharmacological Cardioversion,IN_SECTION
+AF-R103-0,AF::8.2.3. Pharmacological Cardioversion,IN_SECTION
+AF-R104-0,AF::8.2.3. Pharmacological Cardioversion,IN_SECTION
+AF-R105-0,AF::8.2.3. Pharmacological Cardioversion,IN_SECTION
+AF-R106-0,AF::8.2.3. Pharmacological Cardioversion,IN_SECTION
+AF-R107-0,AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,IN_SECTION
+AF-R108-0,AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,IN_SECTION
+AF-R109-0,AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,IN_SECTION
+AF-R110-0,AF::8.4. AF Catheter Ablation,IN_SECTION
+AF-R111-0,AF::8.4. AF Catheter Ablation,IN_SECTION
+AF-R112-0,AF::8.4. AF Catheter Ablation,IN_SECTION
+AF-R113-0,AF::8.4. AF Catheter Ablation,IN_SECTION
+AF-R114-0,AF::8.4. AF Catheter Ablation,IN_SECTION
+AF-R115-0,AF::8.4. AF Catheter Ablation,IN_SECTION
+AF-R116-0,AF::8.4.2. Techniques and Technologies for AF Catheter Ablation,IN_SECTION
+AF-R117-0,AF::8.4.2. Techniques and Technologies for AF Catheter Ablation,IN_SECTION
+AF-R118-0,AF::8.4.3. Management of Recurrent AF After Catheter Ablation,IN_SECTION
+AF-R119-0,AF::8.4.3. Management of Recurrent AF After Catheter Ablation,IN_SECTION
+AF-R120-0,AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,IN_SECTION
+AF-R121-0,AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,IN_SECTION
+AF-R122-0,AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,IN_SECTION
+AF-R123-0,AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,IN_SECTION
+AF-R124-0,AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF,IN_SECTION
+AF-R125-0,AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF,IN_SECTION
+AF-R126-0,AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF,IN_SECTION
+AF-R127-0,AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF,IN_SECTION
+AF-R128-0,AF::8.6. Surgical Ablation,IN_SECTION
+AF-R129-0,AF::8.6. Surgical Ablation,IN_SECTION
+AF-R130-0,AF::8.6. Surgical Ablation,IN_SECTION
+AF-R131-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R132-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R133-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R134-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R135-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R136-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R137-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R138-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R139-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R140-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R141-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R142-0,AF::9.2. Management of AF in Patients With HF,IN_SECTION
+AF-R143-0,"AF::10.1. Management of Early Onset AF, Including Genetic Testing",IN_SECTION
+AF-R144-0,"AF::10.1. Management of Early Onset AF, Including Genetic Testing",IN_SECTION
+AF-R145-0,AF::10.2. Athletes,IN_SECTION
+AF-R146-0,AF::10.4. Anticoagulation Considerations in Patients With Class III Obesity,IN_SECTION
+AF-R147-0,AF::10.4. Anticoagulation Considerations in Patients With Class III Obesity,IN_SECTION
+AF-R148-0,AF::10.6. WPW and Preexcitation Syndromes,IN_SECTION
+AF-R149-0,AF::10.6. WPW and Preexcitation Syndromes,IN_SECTION
+AF-R150-0,AF::10.6. WPW and Preexcitation Syndromes,IN_SECTION
+AF-R151-0,AF::10.6. WPW and Preexcitation Syndromes,IN_SECTION
+AF-R152-0,AF::10.8. Adult Congenital Heart Disease (ACHD),IN_SECTION
+AF-R153-0,AF::10.8. Adult Congenital Heart Disease (ACHD),IN_SECTION
+AF-R154-0,AF::10.8. Adult Congenital Heart Disease (ACHD),IN_SECTION
+AF-R155-0,AF::10.8. Adult Congenital Heart Disease (ACHD),IN_SECTION
+AF-R156-0,AF::10.8. Adult Congenital Heart Disease (ACHD),IN_SECTION
+AF-R157-0,AF::10.8. Adult Congenital Heart Disease (ACHD),IN_SECTION
+AF-R158-0,AF::10.9.1. Prevention of AF After Cardiac Surgery,IN_SECTION
+AF-R159-0,AF::10.9.1. Prevention of AF After Cardiac Surgery,IN_SECTION
+AF-R160-0,AF::10.9.2. Treatment of AF After Cardiac Surgery,IN_SECTION
+AF-R161-0,AF::10.9.2. Treatment of AF After Cardiac Surgery,IN_SECTION
+AF-R162-0,AF::10.9.2. Treatment of AF After Cardiac Surgery,IN_SECTION
+AF-R163-0,AF::10.9.2. Treatment of AF After Cardiac Surgery,IN_SECTION
+AF-R164-0,AF::10.9.2. Treatment of AF After Cardiac Surgery,IN_SECTION
+AF-R165-0,AF::10.10. Acute Medical Illness or Surgery (Including AF in Critical Care),IN_SECTION
+AF-R166-0,AF::10.10. Acute Medical Illness or Surgery (Including AF in Critical Care),IN_SECTION
+AF-R167-0,AF::10.10. Acute Medical Illness or Surgery (Including AF in Critical Care),IN_SECTION
+AF-R168-0,AF::10.11. Hyperthyroidism,IN_SECTION
+AF-R169-0,AF::10.12. Pulmonary Disease,IN_SECTION
+AF-R170-0,AF::10.12. Pulmonary Disease,IN_SECTION
+AF-R171-0,AF::10.13. Pregnancy,IN_SECTION
+AF-R172-0,AF::10.13. Pregnancy,IN_SECTION
+AF-R173-0,AF::10.13. Pregnancy,IN_SECTION
+AF-R174-0,AF::10.13. Pregnancy,IN_SECTION
+AF-R175-0,AF::10.13. Pregnancy,IN_SECTION
+AF-R176-0,AF::10.14. Cardio-Oncology and Anticoagulation Considerations,IN_SECTION
+AF-R177-0,AF::10.14. Cardio-Oncology and Anticoagulation Considerations,IN_SECTION
+AF-R178-0,AF::10.14. Cardio-Oncology and Anticoagulation Considerations,IN_SECTION
+CAD-R001-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+CAD-R002-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+CAD-R003-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+CAD-R004-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+CAD-R005-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+CAD-R006-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+CAD-R007-0,CAD::3.2. Risk Stratification and Relationship to Treatment Selection,IN_SECTION
+CAD-R008-0,CAD::3.2. Risk Stratification and Relationship to Treatment Selection,IN_SECTION
+CAD-R009-0,CAD::3.2. Risk Stratification and Relationship to Treatment Selection,IN_SECTION
+CAD-R010-0,CAD::3.2. Risk Stratification and Relationship to Treatment Selection,IN_SECTION
+CAD-R011-0,CAD::4.1. General Approach to Treatment Decisions,IN_SECTION
+CAD-R012-0,CAD::4.1. General Approach to Treatment Decisions,IN_SECTION
+CAD-R013-0,CAD::4.1.1. Team-Based Approach,IN_SECTION
+CAD-R014-0,CAD::4.1.2. Patient Education,IN_SECTION
+CAD-R015-0,CAD::4.1.2. Patient Education,IN_SECTION
+CAD-R016-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+CAD-R017-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+CAD-R018-0,CAD::4.1.4. Social Determinants of Health,IN_SECTION
+CAD-R019-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R020-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R021-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R022-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R023-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R024-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R025-0,CAD::4.2.2. Mental Health Conditions,IN_SECTION
+CAD-R026-0,CAD::4.2.2. Mental Health Conditions,IN_SECTION
+CAD-R027-0,CAD::4.2.3. Tobacco Products,IN_SECTION
+CAD-R028-0,CAD::4.2.3. Tobacco Products,IN_SECTION
+CAD-R029-0,CAD::4.2.3. Tobacco Products,IN_SECTION
+CAD-R030-0,CAD::4.2.3. Tobacco Products,IN_SECTION
+CAD-R031-0,CAD::4.2.3. Tobacco Products,IN_SECTION
+CAD-R032-0,CAD::4.2.3. Tobacco Products,IN_SECTION
+CAD-R033-0,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
+CAD-R034-0,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
+CAD-R035-0,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
+CAD-R036-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
+CAD-R038-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
+CAD-R039-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R040-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R041-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R042-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R043-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R044-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R045-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R046-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R047-0,CAD::4.2.6. Lipid Management,IN_SECTION
+CAD-R048-0,CAD::4.2.7. Blood Pressure Management,IN_SECTION
+CAD-R049-0,CAD::4.2.7. Blood Pressure Management,IN_SECTION
+CAD-R050-0,CAD::4.2.7. Blood Pressure Management,IN_SECTION
+CAD-R051-0,CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,IN_SECTION
+CAD-R052-0,CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,IN_SECTION
+CAD-R053-0,CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,IN_SECTION
+CAD-R054-0,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R056-0,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R057-0,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R059-0,CAD::4.2.10. Cardiac Rehabilitation,IN_SECTION
+CAD-R060-0,CAD::4.2.11. Physical Activity,IN_SECTION
+CAD-R061-0,CAD::4.2.11. Physical Activity,IN_SECTION
+CAD-R062-0,CAD::4.2.11. Physical Activity,IN_SECTION
+CAD-R063-0,CAD::4.2.12. Environmental Exposures,IN_SECTION
+CAD-R064-0,CAD::4.2.12. Environmental Exposures,IN_SECTION
+CAD-R065-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R066-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R067-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R068-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R069-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R070-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R071-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R072-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R073-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R074-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R075-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R076-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R077-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R078-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R079-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R080-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+CAD-R081-0,CAD::4.3.2. Beta Blockers,IN_SECTION
+CAD-R082-0,CAD::4.3.2. Beta Blockers,IN_SECTION
+CAD-R083-0,CAD::4.3.2. Beta Blockers,IN_SECTION
+CAD-R084-0,CAD::4.3.2. Beta Blockers,IN_SECTION
+CAD-R085-0,CAD::4.3.3. Renin-Angiotensin-Aldosterone Inhibitors,IN_SECTION
+CAD-R086-0,CAD::4.3.3. Renin-Angiotensin-Aldosterone Inhibitors,IN_SECTION
+CAD-R087-0,CAD::4.3.4. Colchicine,IN_SECTION
+CAD-R088-0,CAD::4.3.5. Immunizations,IN_SECTION
+CAD-R089-0,CAD::4.3.5. Immunizations,IN_SECTION
+CAD-R090-0,CAD::4.3.5. Immunizations,IN_SECTION
+CAD-R091-0,CAD::4.3.6. Medical Therapy for Relief of Angina,IN_SECTION
+CAD-R092-0,CAD::4.3.6. Medical Therapy for Relief of Angina,IN_SECTION
+CAD-R093-0,CAD::4.3.6. Medical Therapy for Relief of Angina,IN_SECTION
+CAD-R094-0,CAD::4.3.6. Medical Therapy for Relief of Angina,IN_SECTION
+CAD-R095-0,CAD::4.3.6. Medical Therapy for Relief of Angina,IN_SECTION
+CAD-R096-0,CAD::4.3.7. Management of Refractory Angina,IN_SECTION
+CAD-R097-0,CAD::5.1. Revascularization,IN_SECTION
+CAD-R098-0,CAD::5.1. Revascularization,IN_SECTION
+CAD-R099-0,CAD::5.1. Revascularization,IN_SECTION
+CAD-R100-0,CAD::5.1. Revascularization,IN_SECTION
+CAD-R101-0,CAD::5.1. Revascularization,IN_SECTION
+CAD-R102-0,CAD::5.1. Revascularization,IN_SECTION
+CAD-R103-0,CAD::5.2. Revascularization: PCI Versus CABG,IN_SECTION
+CAD-R104-0,CAD::5.2. Revascularization: PCI Versus CABG,IN_SECTION
+CAD-R105-0,CAD::5.2. Revascularization: PCI Versus CABG,IN_SECTION
+CAD-R106-0,CAD::5.2. Revascularization: PCI Versus CABG,IN_SECTION
+CAD-R107-0,CAD::5.2. Revascularization: PCI Versus CABG,IN_SECTION
+CAD-R108-0,CAD::6.1.1. Chronic Management After SCAD,IN_SECTION
+CAD-R109-0,CAD::6.1.1. Chronic Management After SCAD,IN_SECTION
+CAD-R110-0,CAD::6.1.1. Chronic Management After SCAD,IN_SECTION
+CAD-R111-0,CAD::6.1.2. Ischemia With Nonobstructive Coronary Arteries,IN_SECTION
+CAD-R112-0,CAD::6.3. Young Adults,IN_SECTION
+CAD-R113-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+CAD-R114-0,"CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",IN_SECTION
+CAD-R115-0,"CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",IN_SECTION
+CAD-R116-0,"CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",IN_SECTION
+CAD-R117-0,"CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",IN_SECTION
+CAD-R118-0,"CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",IN_SECTION
+CAD-R119-0,CAD::6.7. Chronic Kidney Disease,IN_SECTION
+CAD-R120-0,CAD::6.8. HIV and Autoimmune Disorders,IN_SECTION
+CAD-R121-0,CAD::6.8. HIV and Autoimmune Disorders,IN_SECTION
+CAD-R122-0,CAD::6.8. HIV and Autoimmune Disorders,IN_SECTION
+CAD-R123-0,CAD::6.8. HIV and Autoimmune Disorders,IN_SECTION
+CAD-R124-0,CAD::6.8. HIV and Autoimmune Disorders,IN_SECTION
+CAD-R125-0,CAD::6.8. HIV and Autoimmune Disorders,IN_SECTION
+CAD-R126-0,CAD::6.9. Cardiac Allograft Vasculopathy in Heart Transplant Recipients,IN_SECTION
+CAD-R127-0,CAD::6.9. Cardiac Allograft Vasculopathy in Heart Transplant Recipients,IN_SECTION
+CAD-R128-0,CAD::6.9. Cardiac Allograft Vasculopathy in Heart Transplant Recipients,IN_SECTION
+CAD-R129-0,CAD::7.1. Follow-Up Plan and Testing in Stable Patients,IN_SECTION
+CAD-R130-0,CAD::7.1. Follow-Up Plan and Testing in Stable Patients,IN_SECTION
+CAD-R131-0,CAD::7.1. Follow-Up Plan and Testing in Stable Patients,IN_SECTION
+CAD-R132-0,CAD::7.1. Follow-Up Plan and Testing in Stable Patients,IN_SECTION
+CAD-R133-0,CAD::8.1. Cost and Value Considerations,IN_SECTION
+CAD-R134-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,IN_SECTION
+CAD-R135-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,IN_SECTION
+CAD-R136-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,IN_SECTION
+CAD-R137-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,IN_SECTION
+CAD-R138-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
+CAD-R139-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
+CAD-R140-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
+CAD-R141-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
+CAD-R142-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+CAD-R143-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+CAD-R144-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+CAD-R145-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+CAD-R146-0,CAD::4.3.1. Aspirin,IN_SECTION
+CAD-R147-0,CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,IN_SECTION
+CAD-R148-0,CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,IN_SECTION
+CAD-R149-0,CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,IN_SECTION
+CAD-R150-0,CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,IN_SECTION
+CAD-R151-0,CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,IN_SECTION
+CAD-R152-0,CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization,IN_SECTION
+CAD-R153-0,CAD::4.3.3. Intravenous P2Y12 Inhibition,IN_SECTION
+CAD-R154-0,CAD::4.3.4. Intravenous Glycoprotein IIb/IIIa Inhibitors,IN_SECTION
+CAD-R155-0,CAD::4.3.4. Intravenous Glycoprotein IIb/IIIa Inhibitors,IN_SECTION
+CAD-R156-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R157-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R158-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R159-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R160-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R161-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R162-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R163-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R164-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R165-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R166-0,CAD::4.4. Parenteral Anticoagulation,IN_SECTION
+CAD-R167-0,CAD::4.5. Lipid Management,IN_SECTION
+CAD-R168-0,CAD::4.5. Lipid Management,IN_SECTION
+CAD-R169-0,CAD::4.5. Lipid Management,IN_SECTION
+CAD-R170-0,CAD::4.5. Lipid Management,IN_SECTION
+CAD-R171-0,CAD::4.5. Lipid Management,IN_SECTION
+CAD-R172-0,CAD::4.7. Renin-Angiotensin-Aldosterone System Inhibitors,IN_SECTION
+CAD-R173-0,CAD::4.7. Renin-Angiotensin-Aldosterone System Inhibitors,IN_SECTION
+CAD-R174-0,CAD::4.7. Renin-Angiotensin-Aldosterone System Inhibitors,IN_SECTION
+CAD-R175-0,CAD::5.1. Regional Systems of STEMI Care,IN_SECTION
+CAD-R176-0,CAD::5.2.1. PPCI in STEMI,IN_SECTION
+CAD-R177-0,CAD::5.2.1. PPCI in STEMI,IN_SECTION
+CAD-R178-0,CAD::5.2.1. PPCI in STEMI,IN_SECTION
+CAD-R179-0,CAD::5.2.1. PPCI in STEMI,IN_SECTION
+CAD-R180-0,CAD::5.2.1. PPCI in STEMI,IN_SECTION
+CAD-R181-0,CAD::5.2.2. Urgent CABG Surgery,IN_SECTION
+CAD-R182-0,CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,IN_SECTION
+CAD-R183-0,CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,IN_SECTION
+CAD-R184-0,CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,IN_SECTION
+CAD-R185-0,CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,IN_SECTION
+CAD-R186-0,CAD::6.1. Rationale and Timing for a Routine Invasive or Selective Invasive Approach,IN_SECTION
+CAD-R187-0,CAD::6.1. Rationale and Timing for a Routine Invasive or Selective Invasive Approach,IN_SECTION
+CAD-R188-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+CAD-R189-0,CAD::7.2. Use of Aspiration Thrombectomy,IN_SECTION
+CAD-R190-0,CAD::7.3. Use of Intracoronary Imaging,IN_SECTION
+CAD-R191-0,CAD::7.4.1. Management of Multivessel CAD in STEMI,IN_SECTION
+CAD-R192-0,CAD::7.4.1. Management of Multivessel CAD in STEMI,IN_SECTION
+CAD-R193-0,CAD::7.4.1. Management of Multivessel CAD in STEMI,IN_SECTION
+CAD-R194-0,CAD::7.4.1. Management of Multivessel CAD in STEMI,IN_SECTION
+CAD-R195-0,CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS,IN_SECTION
+CAD-R196-0,CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS,IN_SECTION
+CAD-R197-0,CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS,IN_SECTION
+CAD-R198-0,CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS,IN_SECTION
+CAD-R199-0,CAD::8.1. Revascularization in ACS With Cardiogenic Shock,IN_SECTION
+CAD-R200-0,CAD::8.1. Revascularization in ACS With Cardiogenic Shock,IN_SECTION
+CAD-R201-0,CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,IN_SECTION
+CAD-R202-0,CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,IN_SECTION
+CAD-R203-0,CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,IN_SECTION
+CAD-R204-0,CAD::9.1. Mechanical Complications,IN_SECTION
+CAD-R206-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
+CAD-R207-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
+CAD-R208-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
+CAD-R209-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
+CAD-R210-0,CAD::10.1. Cardiac Intensive Care Unit,IN_SECTION
+CAD-R211-0,CAD::10.2. Management of Anemia in ACS,IN_SECTION
+CAD-R212-0,CAD::10.3. Telemetry and Length of Stay,IN_SECTION
+CAD-R213-0,CAD::10.4. Noninvasive Diagnostic Testing Prior to Hospital Discharge,IN_SECTION
+CAD-R214-0,CAD::10.5.3. Cardiac Rehabilitation,IN_SECTION
+CAD-R215-0,CAD::10.5.3. Cardiac Rehabilitation,IN_SECTION
+CAD-R216-0,CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,IN_SECTION
+CAD-R217-0,CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,IN_SECTION
+CAD-R218-0,CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,IN_SECTION
+CAD-R219-0,CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,IN_SECTION
+CAD-R220-0,CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,IN_SECTION
+CAD-R221-0,CAD::11.1.1. Antiplatelet Therapy in Patients on Anticoagulation Postdischarge,IN_SECTION
+CAD-R222-0,CAD::11.2. Reassessment of Lipid Levels Postdischarge,IN_SECTION
+CAD-R223-0,CAD::11.4. Use of Chronic Colchicine,IN_SECTION
+CAD-R224-0,CAD::11.5. Immunization,IN_SECTION
+HF-R001-0,HF::4.1. Clinical Assessment: History and Physical Examination,IN_SECTION
+HF-R002-0,HF::4.1. Clinical Assessment: History and Physical Examination,IN_SECTION
+HF-R003-0,HF::4.1. Clinical Assessment: History and Physical Examination,IN_SECTION
+HF-R004-0,HF::4.1. Clinical Assessment: History and Physical Examination,IN_SECTION
+HF-R005-0,HF::4.1. Clinical Assessment: History and Physical Examination,IN_SECTION
+HF-R006-0,HF::4.1.1. Initial Laboratory and Electrocardiographic Testing,IN_SECTION
+HF-R007-0,HF::4.1.1. Initial Laboratory and Electrocardiographic Testing,IN_SECTION
+HF-R008-0,HF::4.1.1. Initial Laboratory and Electrocardiographic Testing,IN_SECTION
+HF-R009-0,"HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",IN_SECTION
+HF-R010-0,"HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",IN_SECTION
+HF-R011-0,"HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",IN_SECTION
+HF-R012-0,"HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",IN_SECTION
+HF-R013-0,"HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",IN_SECTION
+HF-R014-0,HF::4.3. Genetic Evaluation and Testing,IN_SECTION
+HF-R015-0,HF::4.3. Genetic Evaluation and Testing,IN_SECTION
+HF-R016-0,HF::4.4. Evaluation With Cardiac Imaging,IN_SECTION
+HF-R017-0,HF::4.4. Evaluation With Cardiac Imaging,IN_SECTION
+HF-R018-0,HF::4.4. Evaluation With Cardiac Imaging,IN_SECTION
+HF-R019-0,HF::4.4. Evaluation With Cardiac Imaging,IN_SECTION
+HF-R020-0,HF::4.4. Evaluation With Cardiac Imaging,IN_SECTION
+HF-R021-0,HF::4.4. Evaluation With Cardiac Imaging,IN_SECTION
+HF-R022-0,HF::4.5. Invasive Evaluation,IN_SECTION
+HF-R023-0,HF::4.5. Invasive Evaluation,IN_SECTION
+HF-R024-0,HF::4.5. Invasive Evaluation,IN_SECTION
+HF-R025-0,HF::4.5. Invasive Evaluation,IN_SECTION
+HF-R026-0,HF::4.6. Wearables and Remote Monitoring (Including Telemonitoring and Device Monitoring),IN_SECTION
+HF-R027-0,HF::4.7. Exercise and Functional Capacity Testing,IN_SECTION
+HF-R028-0,HF::4.7. Exercise and Functional Capacity Testing,IN_SECTION
+HF-R029-0,HF::4.7. Exercise and Functional Capacity Testing,IN_SECTION
+HF-R030-0,HF::4.7. Exercise and Functional Capacity Testing,IN_SECTION
+HF-R031-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
+HF-R032-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
+HF-R033-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
+HF-R034-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
+HF-R035-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
+HF-R036-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R037-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R038-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R039-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R040-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R041-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R042-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R043-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HF-R044-0,HF::7.1.1. Self-Care Support in HF,IN_SECTION
+HF-R045-0,HF::7.1.1. Self-Care Support in HF,IN_SECTION
+HF-R046-0,HF::7.1.1. Self-Care Support in HF,IN_SECTION
+HF-R047-0,HF::7.1.1. Self-Care Support in HF,IN_SECTION
+HF-R048-0,HF::7.1.2. Dietary Sodium Restriction,IN_SECTION
+HF-R049-0,"HF::7.1.3. Management of Stage C HF: Activity, Exercise Prescription, and Cardiac Rehabilitation",IN_SECTION
+HF-R050-0,"HF::7.1.3. Management of Stage C HF: Activity, Exercise Prescription, and Cardiac Rehabilitation",IN_SECTION
+HF-R051-0,HF::7.2. Diuretics and Decongestion Strategies in Patients With HF,IN_SECTION
+HF-R052-0,HF::7.2. Diuretics and Decongestion Strategies in Patients With HF,IN_SECTION
+HF-R053-0,HF::7.3.1. Renin-Angiotensin System Inhibition With ACEi or ARB or ARNi,IN_SECTION
+HF-R054-0,HF::7.3.1. Renin-Angiotensin System Inhibition With ACEi or ARB or ARNi,IN_SECTION
+HF-R055-0,HF::7.3.1. Renin-Angiotensin System Inhibition With ACEi or ARB or ARNi,IN_SECTION
+HF-R056-0,HF::7.3.2. Beta Blockers,IN_SECTION
+HF-R057-0,HF::7.3.3. Mineralocorticoid Receptor Antagonists (MRAs),IN_SECTION
+HF-R058-0,HF::7.3.3. Mineralocorticoid Receptor Antagonists (MRAs),IN_SECTION
+HF-R059-0,HF::7.3.4. Sodium-Glucose Cotransporter 2 Inhibitors,IN_SECTION
+HF-R060-0,HF::7.3.5. Hydralazine and Isosorbide Dinitrate,IN_SECTION
+HF-R061-0,HF::7.3.5. Hydralazine and Isosorbide Dinitrate,IN_SECTION
+HF-R062-0,HF::7.3.6. Other Drug Treatment,IN_SECTION
+HF-R063-0,HF::7.3.6. Other Drug Treatment,IN_SECTION
+HF-R064-0,HF::7.3.6. Other Drug Treatment,IN_SECTION
+HF-R065-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R066-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R067-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R068-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R069-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R070-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R071-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+HF-R072-0,HF::7.3.8. GDMT Dosing: Sequencing and Uptitration,IN_SECTION
+HF-R073-0,HF::7.3.8. GDMT Dosing: Sequencing and Uptitration,IN_SECTION
+HF-R074-0,HF::7.3.9.1. Management of Stage C HF: Ivabradine,IN_SECTION
+HF-R075-0,HF::7.3.9.2. Pharmacological Treatment for Stage C HFrEF: Digoxin,IN_SECTION
+HF-R076-0,HF::7.3.9.3. Pharmacological Treatment for Stage C HFrEF: Soluble Guanylyl Cyclase Stimulators,IN_SECTION
+HF-R077-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R078-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R087-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R088-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R089-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R090-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R091-0,HF::7.4.2. Other Implantable Electrical Interventions,IN_SECTION
+HF-R092-0,HF::7.5. Valvular Heart Disease,IN_SECTION
+HF-R093-0,HF::7.5. Valvular Heart Disease,IN_SECTION
+HF-R094-0,HF::7.6.1. HF With Mildly Reduced Ejection Fraction,IN_SECTION
+HF-R095-0,HF::7.6.1. HF With Mildly Reduced Ejection Fraction,IN_SECTION
+HF-R096-0,HF::7.6.2. HF With Improved Ejection Fraction,IN_SECTION
+HF-R097-0,HF::7.7.1. HF With Preserved Ejection Fraction,IN_SECTION
+HF-R098-0,HF::7.7.1. HF With Preserved Ejection Fraction,IN_SECTION
+HF-R099-0,HF::7.7.1. HF With Preserved Ejection Fraction,IN_SECTION
+HF-R100-0,HF::7.7.1. HF With Preserved Ejection Fraction,IN_SECTION
+HF-R101-0,HF::7.7.1. HF With Preserved Ejection Fraction,IN_SECTION
+HF-R102-0,HF::7.7.1. HF With Preserved Ejection Fraction,IN_SECTION
+HF-R103-0,HF::7.8.1. Diagnosis of Cardiac Amyloidosis,IN_SECTION
+HF-R104-0,HF::7.8.1. Diagnosis of Cardiac Amyloidosis,IN_SECTION
+HF-R105-0,HF::7.8.1. Diagnosis of Cardiac Amyloidosis,IN_SECTION
+HF-R106-0,HF::7.8.2. Treatment of Cardiac Amyloidosis,IN_SECTION
+HF-R107-0,HF::7.8.2. Treatment of Cardiac Amyloidosis,IN_SECTION
+HF-R108-0,HF::8.1. Specialty Referral for Advanced HF,IN_SECTION
+HF-R109-0,HF::8.2. Nonpharmacological Management: Advanced HF,IN_SECTION
+HF-R110-0,HF::8.3. Inotropic Support,IN_SECTION
+HF-R111-0,HF::8.3. Inotropic Support,IN_SECTION
+HF-R112-0,HF::8.3. Inotropic Support,IN_SECTION
+HF-R113-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
+HF-R114-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
+HF-R115-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
+HF-R116-0,HF::8.5. Cardiac Transplantation,IN_SECTION
+HF-R117-0,HF::9.2. Maintenance or Optimization of GDMT During Hospitalization,IN_SECTION
+HF-R118-0,HF::9.2. Maintenance or Optimization of GDMT During Hospitalization,IN_SECTION
+HF-R119-0,HF::9.2. Maintenance or Optimization of GDMT During Hospitalization,IN_SECTION
+HF-R120-0,HF::9.2. Maintenance or Optimization of GDMT During Hospitalization,IN_SECTION
+HF-R121-0,HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy,IN_SECTION
+HF-R122-0,HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy,IN_SECTION
+HF-R123-0,HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy,IN_SECTION
+HF-R124-0,HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy,IN_SECTION
+HF-R125-0,HF::9.4b. VTE Prophylaxis in Hospitalized Patients,IN_SECTION
+HF-R126-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+HF-R127-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+HF-R128-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+HF-R129-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+HF-R130-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+HF-R131-0,HF::9.6. Integration of Care: Transitions and Team-Based Approaches,IN_SECTION
+HF-R132-0,HF::9.6. Integration of Care: Transitions and Team-Based Approaches,IN_SECTION
+HF-R133-0,HF::9.6. Integration of Care: Transitions and Team-Based Approaches,IN_SECTION
+HF-R134-0,HF::9.6. Integration of Care: Transitions and Team-Based Approaches,IN_SECTION
+HF-R135-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R136-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R137-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R138-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R139-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R140-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R141-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+HF-R142-0,HF::10.2. Management of AF in HF,IN_SECTION
+HF-R143-0,HF::10.2. Management of AF in HF,IN_SECTION
+HF-R144-0,HF::10.2. Management of AF in HF,IN_SECTION
+HF-R145-0,HF::10.2. Management of AF in HF,IN_SECTION
+HF-R146-0,HF::10.2. Management of AF in HF,IN_SECTION
+HF-R147-0,HF::11.1. Disparities and Vulnerable Populations*,IN_SECTION
+HF-R148-0,HF::11.1. Disparities and Vulnerable Populations*,IN_SECTION
+HF-R149-0,HF::11.2. Cardio-Oncology,IN_SECTION
+HF-R150-0,HF::11.2. Cardio-Oncology,IN_SECTION
+HF-R151-0,HF::11.2. Cardio-Oncology,IN_SECTION
+HF-R152-0,HF::11.2. Cardio-Oncology,IN_SECTION
+HF-R153-0,HF::11.2. Cardio-Oncology,IN_SECTION
+HF-R154-0,HF::11.2. Cardio-Oncology,IN_SECTION
+HF-R155-0,HF::12.1. Performance Measurement,IN_SECTION
+HF-R156-0,HF::12.1. Performance Measurement,IN_SECTION
+HF-R157-0,HF::14.1. Patient-Reported Outcomes,IN_SECTION
+HTN-R001-0,HTN::2.1. Definition of High BP,IN_SECTION
+HTN-R002-0,HTN::3.1.1. Accurate Measurement of In-Office BP,IN_SECTION
+HTN-R003-0,HTN::3.1.1. Accurate Measurement of In-Office BP,IN_SECTION
+HTN-R004-0,"HTN::3.1.2. Patient Evaluation, Including Laboratory Tests and Other Diagnostic Procedures",IN_SECTION
+HTN-R005-0,HTN::3.1.4. ABPM and HBPM,IN_SECTION
+HTN-R006-0,HTN::3.1.4. ABPM and HBPM,IN_SECTION
+HTN-R007-0,HTN::3.1.4.1. Cuffless BP Devices,IN_SECTION
+HTN-R008-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R009-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R018-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
+HTN-R019-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
+HTN-R020-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
+HTN-R021-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
+HTN-R022-0,HTN::3.2.3.2. Renal Artery Stenosis,IN_SECTION
+HTN-R023-0,HTN::3.2.3.2. Renal Artery Stenosis,IN_SECTION
+HTN-R024-0,HTN::3.2.3.2. Renal Artery Stenosis,IN_SECTION
+HTN-R025-0,HTN::3.2.3.3. Obstructive Sleep Apnea,IN_SECTION
+HTN-R026-0,HTN::3.2.3.3. Obstructive Sleep Apnea,IN_SECTION
+HTN-R027-0,HTN::Physical Activity,IN_SECTION
+HTN-R028-0,HTN::Physical Activity,IN_SECTION
+HTN-R029-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R030-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R031-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R032-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R033-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R042-0,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
+HTN-R044-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
+HTN-R045-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
+HTN-R046-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
+HTN-R047-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
+HTN-R048-0,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R058-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
+HTN-R059-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
+HTN-R060-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
+HTN-R061-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+HTN-R062-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+HTN-R063-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+HTN-R064-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+HTN-R065-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+HTN-R066-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+HTN-R067-0,HTN::5.3.9.3. Secondary Stroke Prevention,IN_SECTION
+HTN-R068-0,HTN::5.3.9.3. Secondary Stroke Prevention,IN_SECTION
+HTN-R069-0,HTN::5.3.9.3. Secondary Stroke Prevention,IN_SECTION
+HTN-R070-0,HTN::5.3.9.4. Mild Cognitive Impairment and Dementia,IN_SECTION
+HTN-R071-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R072-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R073-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R074-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R075-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R076-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R077-0,HTN::5.4. Plan of Care for Hypertension,IN_SECTION
+HTN-R078-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+HTN-R079-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+HTN-R080-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+HTN-R081-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+HTN-R082-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+HTN-R083-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+HTN-R084-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+HTN-R085-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+HTN-R086-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+HTN-R087-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+HTN-R088-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+HTN-R089-0,HTN::6.1. Management of OH,IN_SECTION
+HTN-R098-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+HTN-R099-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+HTN-R100-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+HTN-R101-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+LNK-HTNHF-01,HTN::interface layer,IN_SECTION
+LNK-HTNHF-02,HTN::interface layer,IN_SECTION
+LNK-HTHF-03,HF::interface layer,IN_SECTION
+LNK-HFAF-01,HF::interface layer,IN_SECTION
+LNK-HFAF-02,HF::interface layer,IN_SECTION
+LNK-HFAF-03,HF::interface layer,IN_SECTION
+LNK-AFHF-01,AF::interface layer,IN_SECTION
+LNK-AFHF-02,AF::interface layer,IN_SECTION
+LNK-AFHF-03,AF::interface layer,IN_SECTION
+LNK-AFHF-04,AF::interface layer,IN_SECTION
+LNK-AFCAD-01,AF::interface layer,IN_SECTION
+LNK-AFCAD-02,AF::interface layer,IN_SECTION
+LNK-AFCAD-03,AF::interface layer,IN_SECTION
+LNK-AFCAD-04,AF::interface layer,IN_SECTION
+LNK-CADHTN-01,CAD::interface layer,IN_SECTION
+LNK-CADHTN-02,CAD::interface layer,IN_SECTION
+LNK-CADHTN-03,CAD::interface layer,IN_SECTION
+LNK-CADHTN-04,CAD::interface layer,IN_SECTION
+LNK-AFCAD-05,CAD::interface layer,IN_SECTION
+LNK-HTHF-04,HTN::interface layer,IN_SECTION
+LNK-HTHF-05,HTN::interface layer,IN_SECTION
+LNK-RENAL-01,HF::interface layer,IN_SECTION
+LNK-RENAL-02,AF::interface layer,IN_SECTION
+LNK-SAFE-01,AF::interface layer,IN_SECTION
+LNK-SAFE-02,HF::interface layer,IN_SECTION
+LNK-SAFE-03,HTN::interface layer,IN_SECTION
+LNK-SAFE-04,AF::interface layer,IN_SECTION
+LNK-SAFE-05,AF::interface layer,IN_SECTION
+LNK-SAFE-06,CAD::interface layer,IN_SECTION
+LNK-SAFE-07,HF::interface layer,IN_SECTION
+LNK-SAFE-08,CAD::interface layer,IN_SECTION
+LNK-SAFE-09,AF::interface layer,IN_SECTION
+AF-R066-fallback,AF::7.1. Broad Considerations for Rate Control,IN_SECTION
+AF-R088-fallback,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
+CAD-R037-fallback,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
+CAD-R055-fallback,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R058-fallback,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R205-fallback,CAD::9.1. Mechanical Complications,IN_SECTION
+HF-R079-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R080-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R081-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R082-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R083-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R084-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R085-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R086-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HTN-R010-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R011-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R012-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R013-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R014-fallback,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
+HTN-R015-fallback,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
+HTN-R016-fallback,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
+HTN-R017-fallback,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
+HTN-R034-fallback,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R035-fallback,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R036-fallback,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R037-fallback,HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,IN_SECTION
+HTN-R038-fallback,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+HTN-R039-fallback,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+HTN-R040-fallback,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+HTN-R041-fallback,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
+HTN-R043-fallback,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
+HTN-R049-fallback,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R050-fallback,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R051-fallback,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R052-fallback,HTN::5.3.2. Obesity and Metabolic Syndrome,IN_SECTION
+HTN-R053-fallback,HTN::5.3.2. Obesity and Metabolic Syndrome,IN_SECTION
+HTN-R054-fallback,HTN::5.3.4. Prevention of HF in Adults With Hypertension,IN_SECTION
+HTN-R055-fallback,HTN::5.3.4. Prevention of HF in Adults With Hypertension,IN_SECTION
+HTN-R056-fallback,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
+HTN-R057-fallback,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
+HTN-R090-fallback,HTN::6.1. Management of OH,IN_SECTION
+HTN-R091-fallback,HTN::6.1. Management of OH,IN_SECTION
+HTN-R092-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R093-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R094-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R095-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R096-fallback,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+HTN-R097-fallback,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+SAFE-AF-R039-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+SAFE-AF-R041-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
+SAFE-AF-R051-0,AF::6.7. Periprocedural Management,IN_SECTION
+SAFE-AF-R060-0,AF::6.8.5. AF in VHD,IN_SECTION
+SAFE-AF-R071-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+SAFE-AF-R072-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+SAFE-AF-R076-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+SAFE-AF-R077-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
+SAFE-AF-R078-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+SAFE-AF-R098-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+SAFE-AF-R108-0,AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,IN_SECTION
+SAFE-CAD-R002-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+SAFE-CAD-R038-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
+SAFE-CAD-R069-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+SAFE-CAD-R072-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+SAFE-CAD-R074-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
+SAFE-CAD-R143-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+SAFE-CAD-R144-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+SAFE-CAD-R185-0,CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,IN_SECTION
+SAFE-CAD-R203-0,CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,IN_SECTION
+SAFE-CAD-R206-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
+SAFE-CAD-R209-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
+SAFE-HF-R025-0,HF::4.5. Invasive Evaluation,IN_SECTION
+SAFE-HF-R040-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+SAFE-HF-R042-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+SAFE-HF-R058-0,HF::7.3.3. Mineralocorticoid Receptor Antagonists (MRAs),IN_SECTION
+SAFE-HF-R065-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+SAFE-HF-R110-0,HF::8.3. Inotropic Support,IN_SECTION
+SAFE-HF-R111-0,HF::8.3. Inotropic Support,IN_SECTION
+SAFE-HF-R113-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
+SAFE-HF-R114-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
+SAFE-HF-R115-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
+SAFE-HF-R116-0,HF::8.5. Cardiac Transplantation,IN_SECTION
+SAFE-HF-R126-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+SAFE-HF-R127-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
+SAFE-HF-R136-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+SAFE-HF-R140-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
+SAFE-HTN-R058-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
+SAFE-HTN-R059-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
+SAFE-HTN-R061-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+SAFE-HTN-R062-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+SAFE-HTN-R063-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+SAFE-HTN-R066-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+SAFE-HTN-R078-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+SAFE-HTN-R082-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+SAFE-HTN-R086-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+SAFE-HTN-R100-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+SAFE-HTN-R101-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION

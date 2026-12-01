@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# environments
+.venv/
+__pycache__/
+*.py[cod]
+
+# LLM response cache (large, reproducible from prompts)
+data/cache/
+# extraction batch checkpoints（断点续传状态，可重跑生成）
+data/checkpoints/
+data/*.log
+
+# scratch experiments
+scratch/
+
+# PyCharm local state
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
