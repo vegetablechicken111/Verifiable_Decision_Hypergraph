@@ -15,20 +15,24 @@ Markdown 解析等。即使测试名字里有“超图提取”，它测的也�
 from __future__ import annotations
 
 import csv
+import io
+import json
 import re
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from hgx import (  # noqa: E402
-    engine, extract, fallback, graph, llm, neo4j_upload, parse_guidelines,
-    patient, quote_repair, registry, safety, verify,
+    config, corpus, contextualize, deep_extract, engine, extract, fallback, fusion,
+    graph, llm, neo4j_upload, parse_guidelines, patient, quote_repair, registry,
+    safety, validate, verify,
 )
-from hgx.schema import Atom, Guard, Hyperedge  # noqa: E402
+from hgx.schema import Atom, Guard, Hyperedge, RuleLink  # noqa: E402
 
 
 def edge(rid, tail, head, text="", risk="moderate", kind="treatment", priority=1):
@@ -224,7 +228,10 @@ class _FakeLLM:
 
     def chat_json(self, system, user, **kwargs):
         self.calls += 1
-        ids = re.findall(r"ITEM ([A-Za-z0-9_-]+):", user)
+        # 提示词里现在会在编号后面带一段上下文，例如
+        # ``ITEM AF-R001 [section: s | COR 1 | LOE A]: 正文``，
+        # 所以方括号那段要允许出现。
+        ids = re.findall(r"ITEM ([A-Za-z0-9_-]+)(?:\s*\[[^\]]*\])?:", user)
         rules = [
             {
                 "id": rid,
@@ -283,6 +290,409 @@ class TestPatientAdapter(unittest.TestCase):
         )
         missing = patient.missing_requirements([e], {"af_present": True})
         self.assertEqual([m["var"] for m in missing], ["egfr"])
+
+
+class TestStripRefs(unittest.TestCase):
+    """参考文献编号清洗：既要清掉编号，也不能误伤真实数值。"""
+
+    def test_trailing_reference(self):
+        got = parse_guidelines._strip_refs(
+            "In adults with AF, monitoring is recommended.9-12"
+        )
+        self.assertFalse(got.endswith("9-12"))
+        self.assertTrue(got.endswith("recommended."))
+
+    def test_leading_number(self):
+        got = parse_guidelines._strip_refs("3. In adults with AF, treat.")
+        self.assertTrue(got.startswith("In adults"))
+
+    def test_keeps_real_decimal(self):
+        # INR 2.0 to 3.0 是真实治疗目标，不能被当成文献编号删掉。
+        got = parse_guidelines._strip_refs("a goal INR of 2.0 to 3.0")
+        self.assertIn("2.0", got)
+        self.assertIn("3.0", got)
+
+    def test_glued_range_after_letter(self):
+        got = parse_guidelines._strip_refs("a transthoracic echocardiogram1-4 is useful")
+        self.assertIn("echocardiogram", got)
+        self.assertNotIn("1-4", got)
+
+
+class TestContextualize(unittest.TestCase):
+    """章节上下文补全：同章节规则要能互相看见。"""
+
+    def test_groups_by_section_and_links_neighbours(self):
+        e1 = edge("A1", [Atom("af_present")], Atom("x1"))
+        e2 = edge("A2", [Atom("af_present")], Atom("x2"))
+        e3 = edge("A3", [Atom("af_present")], Atom("x3"))
+        for i, e in enumerate((e1, e2, e3)):
+            e.section = "same"
+            e.meta["order"] = i
+        stats = contextualize.contextualize([e1, e2, e3])
+        self.assertEqual(stats["sections"], 1)
+        self.assertEqual(e1.meta["next_rule"], "A2")
+        self.assertEqual(e2.meta["prev_rule"], "A1")
+        self.assertEqual(e2.meta["next_rule"], "A3")
+        self.assertEqual(e3.meta["section_size"], 3)
+
+    def test_different_sections_separated(self):
+        a = edge("A1", [Atom("af_present")], Atom("x1"))
+        a.section = "s1"
+        b = edge("B1", [Atom("af_present")], Atom("x2"))
+        b.section = "s2"
+        stats = contextualize.contextualize([a, b])
+        self.assertEqual(stats["sections"], 2)
+        self.assertEqual(a.meta["next_rule"], "")
+
+
+class TestFusion(unittest.TestCase):
+    """跨块融合：确定性链接必须能找到“谁是谁的前提”。"""
+
+    def test_aligned_link_from_head_to_tail(self):
+        producer = edge("P1", [Atom("af_present", "eq", True)],
+                        Atom("oac_recommended", "eq", True))
+        consumer = edge("C1", [Atom("oac_recommended", "eq", True)],
+                        Atom("monitoring", "eq", True))
+        links = fusion.aligned_links([producer, consumer])
+        pairs = {(l.src, l.dst, l.rel) for l in links}
+        self.assertIn(("P1", "C1", "enables"), pairs)
+        # 反向不应该存在：C1 的结论没被 P1 当前件。
+        self.assertNotIn(("C1", "P1", "enables"), pairs)
+
+    def test_entity_alignment_reports_near_duplicates(self):
+        e1 = edge("A1", [Atom("oac_recommended", "eq", True)], Atom("x1"))
+        e2 = edge("A2", [Atom("oac_recommendation", "eq", True)], Atom("x2"))
+        report = fusion.align_entities([e1, e2])
+        pairs = {(p["a"], p["b"]) for p in report["suspicious_pairs"]}
+        self.assertTrue(
+            ("oac_recommendation", "oac_recommended") in pairs
+            or ("oac_recommended", "oac_recommendation") in pairs
+        )
+
+    def test_fuse_dedupes_links(self):
+        producer = edge("P1", [Atom("af_present", "eq", True)],
+                        Atom("oac_recommended", "eq", True))
+        consumer = edge("C1", [Atom("oac_recommended", "eq", True)],
+                        Atom("monitoring", "eq", True))
+        result = fusion.fuse([producer, consumer])
+        keys = [(l.src, l.dst, l.rel) for l in result["links"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertGreaterEqual(result["stats"]["total_links"], 1)
+
+
+class TestValidate(unittest.TestCase):
+    """全局一致性校验：非法链接必须被拦下。"""
+
+    def test_rejects_unknown_and_missing_quote(self):
+        e1 = edge("A1", [Atom("af_present")], Atom("oac_recommended"),
+                  text="In AF, anticoagulation is recommended.")
+        e2 = edge("A2", [Atom("oac_recommended")], Atom("monitoring"),
+                  text="Monitoring is recommended.")
+        links = [
+            RuleLink(src="A1", dst="A2", rel="enables", origin="aligned"),
+            RuleLink(src="A1", dst="NOPE", rel="enables", origin="aligned"),
+            RuleLink(src="A1", dst="A2", rel="enables", origin="llm", quote=""),
+        ]
+        report = validate.validate([e1, e2], links)
+        self.assertEqual(report["links_valid"], 1)
+        self.assertEqual(report["links_rejected"], 2)
+        self.assertFalse(report["pass"])
+
+    def test_detects_contradictory_pair(self):
+        e1 = edge("A1", [Atom("af_present")], Atom("oac_recommended"))
+        e2 = edge("A2", [Atom("af_present")], Atom("monitoring"))
+        links = [
+            RuleLink(src="A1", dst="A2", rel="enables", origin="aligned"),
+            RuleLink(src="A1", dst="A2", rel="conflicts", origin="aligned"),
+        ]
+        report = validate.validate([e1, e2], links)
+        self.assertEqual(report["contradictory_count"], 1)
+        self.assertFalse(report["pass"])
+
+
+class _FlakyLLM:
+    """前几次返回坏 JSON，之后才正常；用来验证降级拆分重试。"""
+
+    def __init__(self, fail_first: int = 1):
+        self.model = "flaky"
+        self.reasoning_effort = None
+        self.workers = 1
+        self.calls = 0
+        self.fail_first = fail_first
+        self.usage = llm.Usage()
+
+    def chat_json(self, system, user, **kwargs):
+        self.calls += 1
+        if self.calls <= self.fail_first:
+            raise RuntimeError("no valid JSON after retries: no parseable JSON in response")
+        ids = re.findall(r"ITEM ([A-Za-z0-9_-]+)(?:\s*\[[^\]]*\])?:", user)
+        return {"rules": [
+            {
+                "id": rid,
+                "kind": "treatment",
+                "tail": [{"var": "af_present", "op": "eq", "value": True, "quote": "AF"}],
+                "head": {"var": "oac_recommended", "op": "eq", "value": True,
+                         "quote": "treatment is recommended"},
+                "risk_level": "moderate",
+            }
+            for rid in ids
+        ]}
+
+
+class TestExtractRetry(unittest.TestCase):
+    """抽取重试：坏 JSON 应该被拆小重试，而不是整批丢掉。"""
+
+    def _recs(self, n):
+        return [
+            parse_guidelines.Recommendation(
+                id=f"AF-R{i:03d}", guideline="Atrial_Fibrillation", guideline_short="AF",
+                guideline_title="AF", document="doc", source_file="doc.md", line=i,
+                table_index=0, section="s", table_title="t", cor="1", loe="A",
+                text="In patients with AF, treatment is recommended.",
+                text_raw="", support_text="",
+            )
+            for i in range(1, n + 1)
+        ]
+
+    def test_bad_json_falls_back_to_smaller_batches(self):
+        recs = self._recs(4)
+        client = _FlakyLLM(fail_first=1)
+        edges, stats = extract.extract_batch(
+            extract.Batch(key="B0", recs=recs), client
+        )
+        # 第一次整批失败，拆成两条各两条后成功，最终仍然拿到 4 条规则。
+        self.assertEqual(len(edges), 4)
+        self.assertEqual(stats["pending"], [])
+        self.assertGreater(client.calls, 1)
+
+    def test_retry_errors_requeues_batches_with_pending(self):
+        recs = self._recs(2)
+        with tempfile.TemporaryDirectory() as tmp:
+            first = _FlakyLLM(fail_first=99)  # 全部失败
+            edges1, summary1 = extract.extract_all(
+                recs, first, batch_size=2, quiet=True,
+                checkpoint_dir=Path(tmp),
+            )
+            self.assertEqual(len(edges1), 0)
+
+            # 第二次不重试错误：断点里没有 ok 记录，所以还是会重跑；
+            # 这里验证 --retry-errors 不会因为“已 ok”而跳过仍有 pending 的批次。
+            second = _FlakyLLM(fail_first=0)
+            edges2, summary2 = extract.extract_all(
+                recs, second, batch_size=2, quiet=True,
+                checkpoint_dir=Path(tmp), retry_errors=True,
+            )
+            self.assertEqual(len(edges2), 2)
+            self.assertEqual(summary2["retried_batches"], 0)
+
+
+class TestCorpusSplit(unittest.TestCase):
+    """两路切分：三级标题留在父级，长文本滑窗要全覆盖。"""
+
+    def test_split_by_heading_keeps_level3_inside(self):
+        md = (
+            "# 1. Top\nintro\n"
+            "## 1.1 Sub\nbody one\n"
+            "### 1.1.1 deep\nstill inside sub\n"
+            "## 1.2 Sub2\nbody two\n"
+        )
+        secs = corpus._split_by_heading(md)
+        titles = [s[0] for s in secs]
+        self.assertIn("1. Top", titles)
+        self.assertIn("1.1 Sub", titles)
+        self.assertIn("1.2 Sub2", titles)
+        self.assertNotIn("1.1.1 deep", titles)
+
+    def test_table_to_text(self):
+        html = "<table><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table>"
+        self.assertEqual(corpus._table_to_text(html), "A | B\nC | D")
+
+    def test_window_covers_whole_text(self):
+        text = "abcdefghij" * 100  # 1000 字符
+        parts = corpus._window(text, 300, 50)
+        self.assertGreater(len(parts), 1)
+        self.assertEqual(parts[0][1], 0)
+        self.assertEqual(parts[-1][2], len(text))
+        # 相邻窗口必须有重叠，避免句子被切断后两边都不完整
+        self.assertLess(parts[1][1], parts[0][2])
+
+    def test_local_units_skip_reference_blocks(self):
+        data = {
+            "pdf_info": [
+                {
+                    "page_idx": 0,
+                    "para_blocks": [
+                        {"type": "title", "index": 1,
+                         "lines": [{"spans": [{"content": "1. Background"}]}]},
+                        {"type": "text", "index": 2,
+                         "lines": [{"spans": [{"content": "Patients with AF need care. " * 4}]}]},
+                        {"type": "ref_text", "index": 3,
+                         "lines": [{"spans": [{"content": "1. Smith J. Lancet. 2020."}]}]},
+                    ],
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "doc.json"
+            p.write_text(json.dumps(data), encoding="utf-8")
+            units = corpus.build_local_units(p, "AF", "AF")
+        self.assertTrue(units)
+        joined = " ".join(u.text for u in units)
+        self.assertNotIn("Smith J", joined)
+        self.assertIn("Background", joined)
+
+
+class _FakeAuditLLM:
+    """局部返回固定规则；审计阶段按参数返回删错、去重、补漏。"""
+
+    def __init__(self, wrong=None, duplicates=None, missing=0):
+        self.model = "fake-audit"
+        self.reasoning_effort = None
+        self.workers = 4
+        self.calls = 0
+        self.audits = 0
+        self.usage = llm.Usage()
+        self.wrong = wrong or []
+        self.duplicates = duplicates or []
+        self.missing = missing
+
+    def chat_json(self, system, user, **kwargs):
+        self.calls += 1
+        if "GLOBAL AUDIT WINDOW" in user:
+            self.audits += 1
+            missing = [
+                {
+                    "kind": "treatment",
+                    "tail": [{"var": "af_present", "op": "eq", "value": True, "quote": "AF"}],
+                    "head": {"var": "monitoring", "op": "eq", "value": True,
+                             "quote": "treatment is recommended"},
+                    "risk_level": "moderate",
+                }
+                for _ in range(self.missing)
+            ]
+            return {
+                "missing": missing,
+                "wrong": list(self.wrong),
+                "duplicates": list(self.duplicates),
+                "verdict": "pass",
+            }
+        m = re.search(r"(L-\d+)", user)
+        uid = m.group(1) if m else "X"
+        return {"rules": [
+            {
+                "id": uid,
+                "kind": "treatment",
+                "tail": [{"var": "af_present", "op": "eq", "value": True, "quote": "AF"}],
+                "head": {"var": "oac_recommended", "op": "eq", "value": True,
+                         "quote": "treatment is recommended"},
+                "risk_level": "moderate",
+            }
+        ]}
+
+
+class TestDeepAudit(unittest.TestCase):
+    """局部抽取 + 全局校验：抽完一组立刻审计，删错/去重/补漏。"""
+
+    def _units(self, n=8):
+        return [
+            corpus.Unit(
+                uid=f"L-{i:05d}", kind="local", guideline="AF", guideline_short="AF",
+                section=f"s{i}",
+                text="In patients with AF, treatment is recommended.",
+                page=i,
+            )
+            for i in range(1, n + 1)
+        ]
+
+    def _run(self, client, units, **kw):
+        old = config.CHECKPOINT_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            config.CHECKPOINT_DIR = Path(tmp)
+            try:
+                return deep_extract.extract_with_audit(units, client, resume=False, **kw)
+            finally:
+                config.CHECKPOINT_DIR = old
+
+    def test_one_group_extract_then_audit(self):
+        units = self._units(8)
+        client = _FakeAuditLLM()
+        edges, stats = self._run(client, units)
+        self.assertEqual(stats["groups"], 1)
+        self.assertEqual(len(edges), 8)
+        # 8 次局部抽取 + 1 次全局审计
+        self.assertEqual(client.calls, 9)
+        self.assertEqual(client.audits, 1)
+        self.assertEqual({e.origin for e in edges}, {"local"})
+
+    def test_audit_adds_missing_rules(self):
+        units = self._units(4)
+        client = _FakeAuditLLM(missing=2)
+        edges, stats = self._run(client, units)
+        self.assertEqual(len(edges), 6)
+        self.assertEqual(stats["audit"]["missing_added"], 2)
+        self.assertIn("global_audit", {e.origin for e in edges})
+
+    def test_audit_drops_wrong_and_duplicates(self):
+        units = self._units(4)
+        client = _FakeAuditLLM(
+            wrong=[{"id": "L-00002-0", "reason": "contradicts text"}],
+            duplicates=[["L-00001-0", "L-00003-0"]],
+        )
+        edges, stats = self._run(client, units)
+        ids = {e.id for e in edges}
+        self.assertNotIn("L-00002-0", ids)  # 被判定错误
+        self.assertNotIn("L-00003-0", ids)  # 重复组里的后一个被删
+        self.assertIn("L-00001-0", ids)
+        self.assertEqual(stats["audit"]["wrong_dropped"], 1)
+        self.assertEqual(stats["audit"]["duplicates_dropped"], 1)
+
+    def test_groups_do_not_cross_books(self):
+        units = self._units(8)
+        for u in units[:3]:
+            u.guideline_short = "AF"
+        for u in units[3:]:
+            u.guideline_short = "HF"
+        groups = corpus.build_groups(units, 8)
+        self.assertEqual(len(groups), 2)
+        self.assertEqual(groups[0].guideline_short, "AF")
+        self.assertEqual(groups[1].guideline_short, "HF")
+
+    def test_resume_skips_done_groups(self):
+        units = self._units(4)
+        old = config.CHECKPOINT_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            config.CHECKPOINT_DIR = Path(tmp)
+            try:
+                first = _FakeAuditLLM()
+                deep_extract.extract_with_audit(units, first, resume=False)
+                second = _FakeAuditLLM()
+                edges, stats = deep_extract.extract_with_audit(units, second, resume=True)
+            finally:
+                config.CHECKPOINT_DIR = old
+        self.assertEqual(second.calls, 0)
+        self.assertEqual(stats["resumed"], 1)
+        self.assertEqual(len(edges), 4)
+
+    def test_text_progress_without_tqdm(self):
+        """没装 tqdm 时也要在跑的过程中打印进度，而不是等全部结束。"""
+        units = self._units(8)
+        old_cfg = config.CHECKPOINT_DIR
+        old_tqdm = deep_extract.tqdm
+        buf = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            config.CHECKPOINT_DIR = Path(tmp)
+            deep_extract.tqdm = None  # 强制走文本进度分支
+            try:
+                with redirect_stdout(buf):
+                    deep_extract.extract_with_audit(
+                        units, _FakeAuditLLM(), resume=False
+                    )
+            finally:
+                config.CHECKPOINT_DIR = old_cfg
+                deep_extract.tqdm = old_tqdm
+        out = buf.getvalue()
+        self.assertIn("没检测到 tqdm", out)
+        self.assertIn("1/1 组", out)
 
 
 if __name__ == "__main__":

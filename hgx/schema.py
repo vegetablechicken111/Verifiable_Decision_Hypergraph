@@ -172,6 +172,57 @@ class Hyperedge:
         )
 
 
+# 规则之间的关系类型。注意它描述的是“两条规则”的关系，而不是变量关系：
+#
+#   enables       A 的结论是 B 的前件（链式推导）
+#   exception     B 是 A 的例外或排除条件
+#   requires      A 要求先满足 B 的结论
+#   conflicts     A 与 B 对同一决策给出相反取值
+#   same_decision A 与 B 其实在讲同一个决策，只是措辞不同
+LINK_TYPES = {"enables", "exception", "requires", "conflicts", "same_decision"}
+
+
+@dataclass
+class RuleLink:
+    """规则到规则的有向关系。
+
+    为什么单独建一个类型，而不是塞进 ``Hyperedge``：
+    超边表示“变量 -> 变量”，而这里表示“规则 -> 规则”。两者语义不同，
+    混在一起会让图的统计口径变糊。分开存以后，``Hyperedge`` 仍然只描述
+    临床规则，``RuleLink`` 专门描述规则之间的耦合，可以独立校验和导出。
+
+    每条链接都必须带 ``quote``（原文引文），这是把“自动发现的关系”和
+    “模型编造的关系”区分开的唯一硬约束。
+    """
+
+    src: str
+    dst: str
+    rel: str
+    quote: str = ""
+    rationale: str = ""
+    origin: str = "aligned"  # aligned（确定性推导）| llm（章节级全局抽取）
+    quote_start: int = -1
+    quote_end: int = -1
+    meta: dict = field(default_factory=dict)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "RuleLink":
+        return cls(
+            src=str(d.get("src") or ""),
+            dst=str(d.get("dst") or ""),
+            rel=str(d.get("rel") or "enables"),
+            quote=str(d.get("quote") or ""),
+            rationale=str(d.get("rationale") or ""),
+            origin=str(d.get("origin") or "aligned"),
+            quote_start=int(d.get("quote_start", -1) or -1),
+            quote_end=int(d.get("quote_end", -1) or -1),
+            meta=d.get("meta", {}) or {},
+        )
+
+
 @dataclass
 class Variable:
     name: str

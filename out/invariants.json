@@ -1,147 +1,1151 @@
 {
-  "graph_id": "58fed67eeae7f000",
+  "graph_id": "fe70a615c90d935a",
   "size": {
-    "hyperedges": 740,
-    "variables": 859,
-    "dependency_arcs": 2769,
-    "tail_atoms": 1841,
-    "mean_tail": 2.488
+    "hyperedges": 2454,
+    "variables": 2728,
+    "dependency_arcs": 34546,
+    "tail_atoms": 4921,
+    "mean_tail": 2.005
   },
   "scc": {
-    "nodes": 740,
-    "arcs": 2769,
-    "components": 697,
-    "non_trivial": 3,
-    "giant_size": 40,
-    "giant_share": 0.0541,
+    "nodes": 2454,
+    "arcs": 34546,
+    "components": 1989,
+    "non_trivial": 4,
+    "giant_size": 462,
+    "giant_share": 0.1883,
     "largest_components": [
-      40,
+      462,
       3,
-      3
+      2,
+      2
     ],
-    "in_cycle": 46,
-    "negation_free_in_giant": true
+    "in_cycle": 469,
+    "negation_free_in_giant": false
   },
   "variable_scc": {
-    "variables": 859,
-    "arcs": 1409,
-    "components": 848,
-    "non_trivial": 2,
-    "in_cycle": 13,
-    "giant_size": 10,
-    "giant_share": 0.0116,
+    "variables": 2728,
+    "arcs": 3854,
+    "components": 2675,
+    "non_trivial": 3,
+    "in_cycle": 56,
+    "giant_size": 52,
+    "giant_share": 0.0191,
     "largest": [
-      10,
-      3
+      52,
+      2,
+      2
     ]
   },
   "I1_evidence_closure": {
-    "rules": 708,
-    "rules_closed": 708,
-    "closure_rate": 1.0,
-    "slots": 2489,
-    "slots_quoted": 2489,
+    "rules": 2422,
+    "rules_closed": 2372,
+    "closure_rate": 0.9794,
+    "slots": 7283,
+    "slots_quoted": 7283,
     "slot_rate": 1.0,
-    "offsets_checked": 2489,
-    "offsets_verified": 2489,
-    "offset_rate": 1.0,
+    "offsets_checked": 7283,
+    "offsets_verified": 7216,
+    "offset_rate": 0.9908,
     "interface_rules": 32,
     "interface_cited": 32,
     "interface_citation_rate": 1.0,
-    "violations": []
+    "violations": [
+      {
+        "rule": "CAD-R050-0",
+        "guideline": "CAD",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "gdmt",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R062-0",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R063-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R064-0",
+        "guideline": "HTN",
+        "slots": 6,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R077-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "telehealth_recommended",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00020-1",
+        "guideline": "AF",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "daily_duration_hours",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "caution_recommended",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00032-4",
+        "guideline": "AF",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "time_in_therapeutic_range_percent",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00037-0",
+        "guideline": "AF",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "cha2ds2_vasc",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00067-3",
+        "guideline": "AF",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "drug",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00068-7",
+        "guideline": "AF",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "drug",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "G-0012-900",
+        "guideline": "AF",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "maintained_sinusrhythm",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00115-5",
+        "guideline": "CAD",
+        "slots": 5,
+        "bad": [
+          {
+            "var": "gdmt",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00127-6",
+        "guideline": "CAD",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "monitoring",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00141-0",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "condition",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00141-3",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "current_therapy",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "efficacy_assessment_metric",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00141-4",
+        "guideline": "CAD",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "current_ldlc",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "action",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00150-1",
+        "guideline": "CAD",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bmi",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00150-2",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "obesity",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00150-7",
+        "guideline": "CAD",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bmi",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00150-8",
+        "guideline": "CAD",
+        "slots": 6,
+        "bad": [
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "G-0019-909",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "bmi_gte_40_or_bmi_35_39_9_with_comorbidity",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00172-1",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "syntax_score",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00179-1",
+        "guideline": "CAD",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "action",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "G-0024-900",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "established_cav",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00210-1",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "acute_or_chronic_condition_requiring_oxygen",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "supplemental_oxygen_administration",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00210-2",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "routine_supplemental_oxygen",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00237-1",
+        "guideline": "CAD",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "multivessel_coronary_disease",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00306-1",
+        "guideline": "HF",
+        "slots": 7,
+        "bad": [
+          {
+            "var": "lvef",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "heart_rate",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00313-6",
+        "guideline": "HF",
+        "slots": 7,
+        "bad": [
+          {
+            "var": "lv_end_systolic_diameter_mm",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "pa_systolic_pressure_mmhg",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00324-2",
+        "guideline": "HF",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "nyha_class",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "durable_lvad_consideration",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00339-2",
+        "guideline": "HF",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "cha2ds2_vasc",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00355-9",
+        "guideline": "HTN",
+        "slots": 6,
+        "bad": [
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00362-3",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "number_of_bp_measurements",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "number_of_separate_occasions",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "office_bp_basis",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00375-2",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bmi_non_asian",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "bmi_asian_heritage",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00379-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00379-1",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00376-4",
+        "guideline": "HTN",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "sodium_intake_mg_per_day",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "target_sodium_intake_mg_per_day",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00381-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "average_dbp_mmhg",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00381-1",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00381-2",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00381-3",
+        "guideline": "HTN",
+        "slots": 7,
+        "bad": [
+          {
+            "var": "prevent_10yr_cvd_risk_pct",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00381-4",
+        "guideline": "HTN",
+        "slots": 7,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00381-5",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "average_dbp_mmhg",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00407-0",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "diagnostic_testing",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00408-3",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "egfr",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00415-7",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-HTN-R062-0",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-L-00037-0",
+        "guideline": "AF",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "cha2ds2_vasc",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-L-00210-1",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "acute_or_chronic_condition_requiring_oxygen",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-L-00324-2",
+        "guideline": "HF",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "nyha_class",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      }
+    ]
   },
   "I2_context_legality": {
-    "total_cross_domain_reads": 71,
-    "patient_fact_exempt": 70,
+    "total_cross_domain_reads": 130,
+    "patient_fact_exempt": 129,
     "audited_reads": 1,
     "interface_bridged": 1,
     "explicit_license": 0,
-    "cross_domain_reads": 71,
+    "cross_domain_reads": 130,
     "violations": 0,
     "legality_rate": 1.0,
     "sample_warning": true,
     "examples": []
   },
   "I3_conflict_resolvability": {
-    "candidate_pairs": 261,
-    "resolved": 260,
-    "resolvability_rate": 0.9962,
-    "groups": 16,
+    "candidate_pairs": 3949,
+    "resolved": 3521,
+    "resolvability_rate": 0.8916,
+    "groups": 62,
     "by_variable": {
       "oac_recommended": {
-        "conflicts": 105,
-        "resolved": 105
+        "conflicts": 860,
+        "resolved": 793
       },
-      "monitoring": {
-        "conflicts": 34,
-        "resolved": 34
-      },
-      "antiplatelet_therapy": {
-        "conflicts": 30,
-        "resolved": 30
-      },
-      "rhythm_control": {
-        "conflicts": 23,
-        "resolved": 23
-      },
-      "revascularization": {
-        "conflicts": 20,
-        "resolved": 20
+      "gdmt": {
+        "conflicts": 435,
+        "resolved": 371
       },
       "lifestyle": {
-        "conflicts": 12,
-        "resolved": 12
+        "conflicts": 396,
+        "resolved": 346
+      },
+      "diagnostic_testing": {
+        "conflicts": 372,
+        "resolved": 317
+      },
+      "referral": {
+        "conflicts": 261,
+        "resolved": 258
+      },
+      "revascularization": {
+        "conflicts": 258,
+        "resolved": 228
+      },
+      "antiplatelet_therapy": {
+        "conflicts": 255,
+        "resolved": 234
+      },
+      "bp_medication": {
+        "conflicts": 235,
+        "resolved": 227
+      },
+      "monitoring": {
+        "conflicts": 218,
+        "resolved": 198
+      },
+      "bp_target": {
+        "conflicts": 169,
+        "resolved": 154
+      },
+      "risk_assessment": {
+        "conflicts": 85,
+        "resolved": 68
+      },
+      "rhythm_control": {
+        "conflicts": 85,
+        "resolved": 71
       },
       "statin": {
+        "conflicts": 76,
+        "resolved": 65
+      },
+      "diuretic": {
+        "conflicts": 42,
+        "resolved": 38
+      },
+      "rate_control": {
+        "conflicts": 29,
+        "resolved": 25
+      },
+      "hospitalization": {
+        "conflicts": 21,
+        "resolved": 21
+      },
+      "oac_class": {
+        "conflicts": 20,
+        "resolved": 15
+      },
+      "crt_recommended": {
+        "conflicts": 16,
+        "resolved": 16
+      },
+      "bp_classification": {
+        "conflicts": 13,
+        "resolved": 8
+      },
+      "sglt2i": {
+        "conflicts": 11,
+        "resolved": 6
+      },
+      "action": {
+        "conflicts": 10,
+        "resolved": 10
+      },
+      "beta_blocker": {
         "conflicts": 9,
         "resolved": 9
       },
-      "risk_assessment": {
-        "conflicts": 8,
-        "resolved": 8
-      },
-      "gdmt": {
+      "oac_dose_reduced": {
         "conflicts": 7,
-        "resolved": 7
+        "resolved": 4
       },
-      "oac_class": {
-        "conflicts": 5,
-        "resolved": 5
+      "triple_therapy": {
+        "conflicts": 4,
+        "resolved": 3
       },
-      "stroke_risk": {
-        "conflicts": 2,
-        "resolved": 2
-      },
-      "crt_recommended": {
-        "conflicts": 2,
-        "resolved": 2
-      },
-      "pci_performed": {
-        "conflicts": 1,
-        "resolved": 1
-      },
-      "fibrinolytic_therapy": {
-        "conflicts": 1,
-        "resolved": 1
-      },
-      "bp_controlled": {
-        "conflicts": 1,
-        "resolved": 1
-      },
-      "hf_type": {
-        "conflicts": 1,
-        "resolved": 0
+      "ppci_recommended": {
+        "conflicts": 4,
+        "resolved": 4
       }
     },
     "unresolved_examples": [
       {
-        "var": "hf_type",
-        "a": "LNK-HFAF-01",
-        "b": "LNK-HFAF-02",
-        "a_value": "HFrEF",
-        "b_value": "HFpEF",
+        "var": "monitoring",
+        "a": "L-00028-3",
+        "b": "L-00410-12",
+        "a_value": "more_frequent_than_annual",
+        "b_value": "recommended",
         "a_priority": 5,
         "b_priority": 5,
+        "a_temporality": "after",
+        "b_temporality": "after",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00065-5",
+        "b": "L-00073-4",
+        "a_value": "monitor for rare chronotropic, hemodynamic, or thromboembolic complications, and the effects of anesthesia administered during electrical cardioversion",
+        "b_value": [
+          3,
+          6
+        ],
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00065-5",
+        "b": "L-00074-0",
+        "a_value": "monitor for rare chronotropic, hemodynamic, or thromboembolic complications, and the effects of anesthesia administered during electrical cardioversion",
+        "b_value": "recommended_during_infusion_and_4h_after",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00065-5",
+        "b": "L-00305-3",
+        "a_value": "monitor for rare chronotropic, hemodynamic, or thromboembolic complications, and the effects of anesthesia administered during electrical cardioversion",
+        "b_value": "heart rate, blood pressure, electrolytes, renal function, and symptoms",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00065-5",
+        "b": "L-00313-1",
+        "a_value": "monitor for rare chronotropic, hemodynamic, or thromboembolic complications, and the effects of anesthesia administered during electrical cardioversion",
+        "b_value": "recommended",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00073-4",
+        "b": "L-00074-0",
+        "a_value": [
+          3,
+          6
+        ],
+        "b_value": "recommended_during_infusion_and_4h_after",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00073-4",
+        "b": "L-00313-1",
+        "a_value": [
+          3,
+          6
+        ],
+        "b_value": "recommended",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00074-0",
+        "b": "L-00305-3",
+        "a_value": "recommended_during_infusion_and_4h_after",
+        "b_value": "heart rate, blood pressure, electrolytes, renal function, and symptoms",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00074-0",
+        "b": "L-00313-1",
+        "a_value": "recommended_during_infusion_and_4h_after",
+        "b_value": "recommended",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00089-0",
+        "b": "L-00343-1",
+        "a_value": "beneficial",
+        "b_value": "limited_to_higher_risk_patients",
+        "a_priority": 3,
+        "b_priority": 3,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00141-2",
+        "b": "L-00330-9",
+        "a_value": "essential",
+        "b_value": "fluid_intake_output_vital_signs_daily_standing_weight_congestion_hypoperfusion_signs_daily_labs_electrolytes_BUN_creatinine",
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00187-1",
+        "b": "L-00280-5",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00187-1",
+        "b": "L-00368-1",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00187-1",
+        "b": "L-00368-2",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00187-1",
+        "b": "L-00368-4",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00280-5",
+        "b": "L-00281-7",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
         "disjoint": false,
         "disjoint_reason": "",
         "specificity_resolved": false,
@@ -149,22 +1153,295 @@
         "resolved": false,
         "a_guideline": "HF",
         "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00281-7",
+        "b": "L-00368-1",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00281-7",
+        "b": "L-00368-2",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00281-7",
+        "b": "L-00368-4",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00305-3",
+        "b": "L-00313-1",
+        "a_value": "heart rate, blood pressure, electrolytes, renal function, and symptoms",
+        "b_value": "recommended",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "CAD-R055-0",
+        "b": "L-00137-2",
+        "a_value": "weight_loss_counseling",
+        "b_value": "recommended",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00019-4",
+        "b": "L-00377-3",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 3,
+        "b_priority": 3,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00019-5",
+        "b": "L-00377-3",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 3,
+        "b_priority": 3,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00019-6",
+        "b": "L-00377-3",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 3,
+        "b_priority": 3,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00021-0",
+        "b": "L-00021-1",
+        "a_value": "may_reduce_af_burden_and_improve_sinuses_rhythm_maintenance",
+        "b_value": "moderate_to_vigorous_intensity_aerobic_210_min_per_week",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00021-0",
+        "b": "L-00021-2",
+        "a_value": "may_reduce_af_burden_and_improve_sinuses_rhythm_maintenance",
+        "b_value": "may_be_modified_to_comorbidities",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00021-0",
+        "b": "L-00021-4",
+        "a_value": "may_reduce_af_burden_and_improve_sinuses_rhythm_maintenance",
+        "b_value": "strongly_advised_to_quit_cigarette_smoking",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00021-0",
+        "b": "L-00091-0",
+        "a_value": "may_reduce_af_burden_and_improve_sinuses_rhythm_maintenance",
+        "b_value": "may be considered",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00021-0",
+        "b": "L-00150-6",
+        "a_value": "may_reduce_af_burden_and_improve_sinuses_rhythm_maintenance",
+        "b_value": "5-7%",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00021-1",
+        "b": "L-00021-4",
+        "a_value": "moderate_to_vigorous_intensity_aerobic_210_min_per_week",
+        "b_value": "strongly_advised_to_quit_cigarette_smoking",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
       }
     ],
-    "naive_pairs": 273430,
-    "pruning_factor": 1047.6
+    "naive_pairs": 3009831,
+    "pruning_factor": 762.2
   },
   "I4_safe_exit": {
-    "high_risk_rules": 122,
-    "covered": 122,
+    "high_risk_rules": 607,
+    "covered": 607,
     "coverage_rate": 1.0,
-    "extracted_covered": 47,
-    "extracted_coverage_rate": 0.3852,
-    "generated_covered": 75,
-    "generated_exits": 48,
-    "exit_rules": 68,
+    "extracted_covered": 203,
+    "extracted_coverage_rate": 0.3344,
+    "generated_covered": 404,
+    "generated_exits": 218,
+    "exit_rules": 268,
     "uncovered": [],
     "covered_examples": [
+      {
+        "rule": "AF-R021-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
       {
         "rule": "AF-R023-0",
         "guideline": "AF",
@@ -175,74 +1452,67 @@
       {
         "rule": "AF-R024-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R024-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
         "rule": "AF-R026-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R026-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
         "rule": "AF-R030-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-04",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R030-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
         "rule": "AF-R039-0",
         "guideline": "AF",
-        "exit": "SAFE-AF-R039-0",
+        "exit": "SAFE-AF-R030-0",
         "mode": "tail_subset",
         "generated": true
       },
       {
         "rule": "AF-R040-0",
         "guideline": "AF",
-        "exit": "SAFE-AF-R039-0",
+        "exit": "SAFE-AF-R030-0",
         "mode": "tail_subset",
         "generated": true
       },
       {
         "rule": "AF-R041-0",
         "guideline": "AF",
-        "exit": "SAFE-AF-R041-0",
+        "exit": "SAFE-AF-R030-0",
         "mode": "tail_subset",
         "generated": true
       },
       {
         "rule": "AF-R042-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R030-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
-        "rule": "AF-R046-0",
+        "rule": "AF-R044-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
-      },
-      {
-        "rule": "AF-R047-0",
-        "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R044-0",
+        "mode": "tail_subset",
+        "generated": true
       }
     ]
   },
   "counterfactual_necessity": {
-    "rules_checked": 708,
-    "atoms_checked": 1781,
-    "necessary": 1496,
-    "redundant": 285,
-    "necessity_rate": 0.84,
+    "rules_checked": 2422,
+    "atoms_checked": 4861,
+    "necessary": 4414,
+    "redundant": 447,
+    "necessity_rate": 0.908,
     "redundant_examples": [
       {
         "rule": "AF-R002-0",
@@ -258,21 +1528,21 @@
       },
       {
         "rule": "AF-R006-0",
-        "atom": "systemic_thromboembolic_event eq True",
+        "atom": "thromboembolic_event eq True",
         "necessary": false,
-        "survives_via": "AF-R108-0"
+        "survives_via": "L-00017-1"
       },
       {
         "rule": "AF-R006-0",
         "atom": "known_af_history eq False",
         "necessary": false,
-        "survives_via": "AF-R108-0"
+        "survives_via": "L-00017-1"
       },
       {
         "rule": "AF-R006-0",
         "atom": "maximum_sensitivity_sought eq True",
         "necessary": false,
-        "survives_via": "AF-R108-0"
+        "survives_via": "L-00017-1"
       },
       {
         "rule": "AF-R008-0",
@@ -284,7 +1554,7 @@
         "rule": "AF-R011-0",
         "atom": "lifestyle eq True",
         "necessary": false,
-        "survives_via": "AF-R011-0"
+        "survives_via": "AF-R010-0"
       },
       {
         "rule": "AF-R012-0",
@@ -293,169 +1563,169 @@
         "survives_via": "AF-R010-0"
       },
       {
+        "rule": "AF-R018-0",
+        "atom": "bleeding_history eq True",
+        "necessary": false,
+        "survives_via": "AF-R017-0"
+      },
+      {
         "rule": "AF-R022-0",
-        "atom": "stroke_risk eq True",
+        "atom": "stroke_risk exists None",
         "necessary": false,
-        "survives_via": "AF-R022-0"
-      },
-      {
-        "rule": "AF-R023-0",
-        "atom": "stroke_risk gte 2",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "L-00017-1"
       },
       {
         "rule": "AF-R024-0",
-        "atom": "rheumatic_mitral_stenosis eq False",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R024-0",
-        "atom": "mechanical_heart_valve eq False",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R024-0",
-        "atom": "oac_candidate eq True",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R025-0",
-        "atom": "stroke_risk gte 1",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R025-0",
-        "atom": "stroke_risk lt 2",
-        "necessary": false,
-        "survives_via": "AF-R023-0"
-      },
-      {
-        "rule": "AF-R025-0",
-        "atom": "cha2ds2_vasc in [1, 2]",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R029-0",
         "atom": "oac_recommended eq True",
         "necessary": false,
-        "survives_via": "AF-R029-0"
+        "survives_via": "AF-R024-0"
+      },
+      {
+        "rule": "AF-R034-0",
+        "atom": "cha2ds2_vasc gte 2",
+        "necessary": false,
+        "survives_via": "AF-R035-0"
       },
       {
         "rule": "AF-R034-0",
         "atom": "contraindication eq True",
         "necessary": false,
-        "survives_via": "AF-R034-0"
+        "survives_via": "AF-R035-0"
       },
       {
-        "rule": "AF-R034-0",
+        "rule": "AF-R035-0",
+        "atom": "bleeding_risk eq high",
+        "necessary": false,
+        "survives_via": "AF-R035-0"
+      },
+      {
+        "rule": "AF-R051-0",
+        "atom": "oac_recommended eq True",
+        "necessary": false,
+        "survives_via": "AF-R051-0"
+      },
+      {
+        "rule": "AF-R052-0",
+        "atom": "stroke_risk eq increased",
+        "necessary": false,
+        "survives_via": "L-00253-1"
+      },
+      {
+        "rule": "AF-R052-0",
+        "atom": "pci_status eq True",
+        "necessary": false,
+        "survives_via": "L-00253-1"
+      },
+      {
+        "rule": "AF-R064-0",
+        "atom": "afl_present eq True",
+        "necessary": false,
+        "survives_via": "AF-R022-0"
+      },
+      {
+        "rule": "AF-R064-0",
+        "atom": "cti_ablation_successful eq True",
+        "necessary": false,
+        "survives_via": "AF-R022-0"
+      },
+      {
+        "rule": "AF-R064-0",
         "atom": "stroke_risk eq high",
         "necessary": false,
-        "survives_via": "AF-R034-0"
+        "survives_via": "AF-R022-0"
       },
       {
-        "rule": "AF-R039-0",
-        "atom": "oac_recommended eq True",
+        "rule": "AF-R064-0",
+        "atom": "af_history eq False",
         "necessary": false,
-        "survives_via": "AF-R039-0"
+        "survives_via": "AF-R022-0"
       },
       {
-        "rule": "AF-R040-0",
-        "atom": "oac_recommended eq True",
+        "rule": "AF-R068-0",
+        "atom": "lvef gt 40",
         "necessary": false,
-        "survives_via": "AF-R040-0"
+        "survives_via": "HF-R041-0"
       },
       {
-        "rule": "AF-R042-0",
-        "atom": "oac_recommended eq True",
+        "rule": "AF-R071-0",
+        "atom": "rvr_present eq True",
         "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R104-0"
       },
       {
-        "rule": "AF-R043-0",
+        "rule": "AF-R071-0",
+        "atom": "critically_ill_or_decompensated_hf eq True",
+        "necessary": false,
+        "survives_via": "AF-R104-0"
+      },
+      {
+        "rule": "AF-R071-0",
+        "atom": "contraindication eq True",
+        "necessary": false,
+        "survives_via": "AF-R104-0"
+      },
+      {
+        "rule": "AF-R074-0",
         "atom": "monitoring eq True",
         "necessary": false,
-        "survives_via": "AF-R043-0"
+        "survives_via": "AF-R074-0"
       },
       {
-        "rule": "AF-R044-0",
-        "atom": "stroke_risk gt 5",
+        "rule": "AF-R077-0",
+        "atom": "ascvd eq True",
         "necessary": false,
-        "survives_via": "AF-R023-0"
+        "survives_via": "AF-R077-0"
       },
       {
-        "rule": "AF-R044-0",
-        "atom": "very_high_risk_condition in ['rheumatic heart disease', 'mechanical heart valve']",
+        "rule": "AF-R079-0",
+        "atom": "rate_control eq True",
         "necessary": false,
-        "survives_via": "AF-R023-0"
+        "survives_via": "AF-R079-0"
       },
       {
-        "rule": "AF-R044-0",
-        "atom": "ich_present eq True",
+        "rule": "AF-R079-0",
+        "atom": "rhythm_control eq True",
         "necessary": false,
-        "survives_via": "AF-R023-0"
+        "survives_via": "AF-R079-0"
       },
       {
-        "rule": "AF-R045-0",
-        "atom": "ich_present eq True",
+        "rule": "AF-R082-0",
+        "atom": "lvef lte 40",
         "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R045-0",
-        "atom": "risk_benefit_assessment_done eq True",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R046-0",
-        "atom": "recurrent_ich_risk eq high",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R047-0",
-        "atom": "oac_recommended eq True",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "L-00097-10"
       }
     ],
     "not_reproduced": [
+      "AF-R020-0",
+      "AF-R021-0",
+      "AF-R023-0",
+      "AF-R025-0",
+      "AF-R031-0",
+      "AF-R032-0",
       "AF-R038-0",
-      "AF-R042-0",
+      "AF-R040-0",
       "AF-R047-0",
-      "AF-R095-0",
-      "AF-R100-0",
-      "AF-R102-0",
-      "AF-R110-0",
-      "AF-R111-0",
-      "AF-R117-0",
-      "AF-R120-0",
-      "AF-R121-0",
-      "AF-R139-0",
-      "CAD-R010-0",
-      "CAD-R035-0",
-      "CAD-R071-0",
-      "CAD-R083-0",
-      "CAD-R084-0",
-      "CAD-R097-0",
-      "CAD-R131-0",
-      "CAD-R153-0"
+      "AF-R054-0",
+      "AF-R055-0",
+      "AF-R056-0",
+      "AF-R057-0",
+      "AF-R058-0",
+      "AF-R060-0",
+      "AF-R061-0",
+      "AF-R063-0",
+      "AF-R065-0",
+      "AF-R089-0",
+      "AF-R090-0"
     ]
   },
   "coverage": {
     "recommendations": 660,
     "covered": 660,
     "coverage_rate": 1.0,
-    "extracted_covered": 612,
-    "extraction_coverage_rate": 0.9273,
-    "fallback_covered": 48,
-    "fallback_rate": 0.0727,
+    "extracted_covered": 649,
+    "extraction_coverage_rate": 0.9833,
+    "fallback_covered": 11,
+    "fallback_rate": 0.0167,
     "uncovered": 0,
     "by_guideline": {
       "AF": {
@@ -466,25 +1736,25 @@
         "fallback": 2
       },
       "CAD": {
-        "covered": 220,
+        "covered": 217,
         "total": 224,
         "rate": 1.0,
-        "extracted": 220,
-        "fallback": 4
+        "extracted": 217,
+        "fallback": 7
       },
       "HF": {
-        "covered": 149,
+        "covered": 156,
         "total": 157,
         "rate": 1.0,
-        "extracted": 149,
-        "fallback": 8
+        "extracted": 156,
+        "fallback": 1
       },
       "HTN": {
-        "covered": 67,
+        "covered": 100,
         "total": 101,
         "rate": 1.0,
-        "extracted": 67,
-        "fallback": 34
+        "extracted": 100,
+        "fallback": 1
       }
     }
   }

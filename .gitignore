@@ -12,6 +12,9 @@ data/cache/
 data/checkpoints/
 data/*.log
 
+# 产物备份：本地实验快照，体积大且含多次迭代结果，不进版本库
+产物备份/
+
 # scratch experiments
 scratch/
 

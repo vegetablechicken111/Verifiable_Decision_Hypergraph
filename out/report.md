@@ -1,6 +1,6 @@
 # 可验证决策超图（VDH）构建报告
 
-图 id `58fed67eeae7f000`  ·  740 条超边  ·  859 个变量  ·  2769 条规则依赖  ·  巨 SCC 40 条（5.4%）
+图 id `fe70a615c90d935a`  ·  2454 条超边  ·  2728 个变量  ·  34546 条规则依赖  ·  巨 SCC 462 条（18.8%）
 
 ## 1. 规模与覆盖
 
@@ -8,23 +8,23 @@
 |---|---|
 | 指南推荐条目 | 660 |
 | 被至少一条超边覆盖 | 660（100.0%） |
-| 真正抽取覆盖 | 612（92.7%） |
-| fallback 兜底 | 48（7.3%） |
-| 抽取超边 | 620 |
-| fallback 超边 | 48 |
+| 真正抽取覆盖 | 649（98.3%） |
+| fallback 兜底 | 11（1.7%） |
+| 抽取超边 | 658 |
+| fallback 超边 | 11 |
 | 接口层超边（人工，带出处） | 32 |
-| 自动补全安全出口 | 48 |
-| 去重后总数 | 740 |
-| 变量 | 859 |
-| 前件原子总数 | 1841 |
-| 平均前件长度 | 2.488 |
+| 自动补全安全出口 | 218 |
+| 去重后总数 | 2454 |
+| 变量 | 2728 |
+| 前件原子总数 | 4921 |
+| 平均前件长度 | 2.005 |
 
 | 指南 | 抽取覆盖 | fallback | 条目 | 总覆盖率 |
 |---|---|---|---|---|
 | AF | 176 | 2 | 178 | 100.0% |
-| CAD | 220 | 4 | 224 | 100.0% |
-| HF | 149 | 8 | 157 | 100.0% |
-| HTN | 67 | 34 | 101 | 100.0% |
+| CAD | 217 | 7 | 224 | 100.0% |
+| HF | 156 | 1 | 157 | 100.0% |
+| HTN | 100 | 1 | 101 | 100.0% |
 
 ## 2. 结构
 
@@ -32,106 +32,144 @@
 
 | 前件数 k | 超边数 |
 |---|---|
-| 1 | 172 |
-| 2 | 238 |
-| 3 | 185 |
-| 4 | 102 |
-| 5 | 29 |
-| 6 | 13 |
-| 7 | 1 |
+| 1 | 881 |
+| 2 | 988 |
+| 3 | 383 |
+| 4 | 116 |
+| 5 | 65 |
+| 6 | 21 |
 
 ### 2.2 被读取最多的变量（超图的“共享状态”）
 
 | 变量 | 被读取次数 |
 |---|---|
-| af_present | 192 |
-| ccd_present | 132 |
-| hf_present | 106 |
-| acs_present | 83 |
-| hypertension | 74 |
-| clinical_recommendation_pending | 48 |
-| hf_type | 45 |
-| lvef | 42 |
-| age | 41 |
-| revascularization | 28 |
-| oac_recommended | 24 |
-| rhythm_control | 22 |
-| nyha_class | 20 |
-| diabetes | 17 |
-| adult | 17 |
+| af_present | 253 |
+| ccd_present | 168 |
+| hf_present | 154 |
+| hypertension | 128 |
+| lvef | 128 |
+| diagnostic_testing | 120 |
+| acs_present | 113 |
+| oac_recommended | 65 |
+| has_ccd | 65 |
+| lifestyle | 63 |
+| hf_type | 62 |
+| condition | 61 |
+| revascularization | 51 |
+| pregnant | 51 |
+| sbp | 47 |
 
 ### 2.3 强连通分量
 
 | 指标 | 数值 |
 |---|---|
-| 节点（规则） | 740 |
-| 依赖弧 | 2769 |
-| SCC 总数 | 697 |
-| 非平凡 SCC（>1） | 3 |
-| 落在环里的规则 | 46 |
-| 最大 SCC | 40 |
-| 最大 SCC 占比 | 5.4% |
-| 最大 SCC 内无否定 | True |
-| 最大的几个 SCC | [40, 3, 3] |
+| 节点（规则） | 2454 |
+| 依赖弧 | 34546 |
+| SCC 总数 | 1989 |
+| 非平凡 SCC（>1） | 4 |
+| 落在环里的规则 | 469 |
+| 最大 SCC | 462 |
+| 最大 SCC 占比 | 18.8% |
+| 最大 SCC 内无否定 | False |
+| 最大的几个 SCC | [462, 3, 2, 2] |
+
+> **注意**：最大 SCC 内含有否定前件，因此不能无条件声称最小不动点良定义。递归部分的语义需要按分块 / 分层处理，或在论文中如实说明这一边界。
 
 ### 2.3b 变量层语义递归
 
 | 指标 | 数值 |
 |---|---|
-| 变量节点 | 859 |
-| 语义弧（读 u → 写 v） | 1409 |
-| 非平凡 SCC | 2 |
-| 落在环里的变量 | 13 |
-| 最大 SCC | 10 |
-| 最大 SCC 占比 | 1.2% |
+| 变量节点 | 2728 |
+| 语义弧（读 u → 写 v） | 3854 |
+| 非平凡 SCC | 3 |
+| 落在环里的变量 | 56 |
+| 最大 SCC | 52 |
+| 最大 SCC 占比 | 1.9% |
 
 ### 2.4 指南间的变量流（跨指南耦合）
 
 | 方向 | 共享变量（前 8 个） |
 |---|---|
-| AF->CAD | bleeding_risk, contraindication, diagnostic_testing, gdmt, lifestyle, oac_recommended, triple_therapy |
-| AF->HF | bleeding_risk, diagnostic_testing, gdmt, rhythm_control |
-| AF->HTN | contraindication, diagnostic_testing, lifestyle |
-| CAD->AF | antiplatelet_therapy, contraindication, dapt, diagnostic_testing, gdmt, hospitalization, lifestyle, monitoring |
-| CAD->HF | bp_target, diagnostic_testing, gdmt, hospitalization, revascularization |
-| CAD->HTN | ascvd, contraindication, diagnostic_testing, lifestyle |
-| HF->AF | contraindication, diagnostic_testing, gdmt, hf_type, lifestyle, monitoring, oac_recommended, renal_dose_review |
-| HF->CAD | contraindication, diagnostic_testing, gdmt, lifestyle, oac_recommended, revascularization, statin |
-| HF->HTN | bp_controlled, contraindication, diagnostic_testing, lifestyle |
-| HTN->AF | diagnostic_testing, hospitalization, lifestyle, monitoring, revascularization |
-| HTN->CAD | bp_category, diagnostic_testing, lifestyle, revascularization |
-| HTN->HF | bp_target, diagnostic_testing, hospitalization, revascularization |
+| AF->CAD | af_present, antiplatelet_therapy, bleeding_risk, condition, contraindication, diagnostic_testing, gdmt, hospitalization |
+| AF->HF | af_present, beta_blocker, bleeding_risk, bp_medication, cha2ds2_vasc, condition, contraindication, diagnostic_testing |
+| AF->HTN | af_present, bp_medication, condition, contraindication, diagnostic_testing, gdmt, hospitalization, lifestyle |
+| CAD->AF | action, antiplatelet_therapy, ascvd, bleeding_risk, ccd_present, contraindication, dapt, diabetes_control |
+| CAD->HF | ascvd, beta_blocker, bleeding_risk, bp_target, ccd_present, contraindication, diagnostic_testing, gdmt |
+| CAD->HTN | ascvd, bp_target, contraindication, diabetes_control, diagnostic_testing, gdmt, has_ccd, hospitalization |
+| HF->AF | ablation_recommended, contraindication, device_therapy, diagnostic_testing, dose, gdmt, hf_type, hospitalization |
+| HF->CAD | bp_controlled, contraindication, diagnostic_testing, gdmt, hf_type, hospitalization, lifestyle, lvef |
+| HF->HTN | bp_controlled, bp_medication, bp_target, contraindication, diagnostic_testing, diuretic, gdmt, hfpef |
+| HTN->AF | antiplatelet_therapy, bariatric_surgery, contraindication, device_type, diagnostic_testing, gdmt, hospitalization, lifestyle |
+| HTN->CAD | antiplatelet_therapy, contraindication, diagnostic_testing, gdmt, has_hypertension, hospitalization, intervention, lifestyle |
+| HTN->HF | beta_blocker, bp_medication, bp_target, contraindication, diagnostic_testing, diuretic, gdmt, hfpef |
+
+### 2.5 知识融合与全局一致性校验
+
+这一节对应“局部抽取 → 全局上下文补全 → 跨块融合 → 全局校验”的后三步。链接描述的是“规则到规则”的关系，和超边的“变量到变量”分开统计。
+
+| 指标 | 数值 |
+|---|---|
+| 章节（全局上下文分组） | 267 |
+| 进入章节的规则 | 2454 |
+| 最大章节规则数 | 388 |
+| 规则间链接（去重后） | 34546 |
+|   确定性链接（图结构推导，不调模型） | 35186 |
+|   模型链接（章节级抽取，带引文） | 0 |
+| 实体对齐：可疑变量对 | 372 |
+| 校验：合法链接 / 总数 | 34546 / 34546 |
+| 校验：丢弃链接 | 0 |
+| 校验：链接图环数 | 4 |
+| 校验：含否定的环（最小不动点风险） | 2 |
+| 校验：互相矛盾的关系对 | 0 |
+| 总体是否通过 | 未通过 |
+
+| 关系类型 | 条数 |
+|---|---|
+| enables | 34546 |
+
+> 说明：确定性链接来自“A 的结论变量出现在 B 的前件里”这一图结构，零模型成本；模型链接必须同时通过三道闸门（两端规则存在、关系类型合法、引文能在原文定位），过不了就丢弃并计入“丢弃链接”。
 
 ## 3. 四条不变量（确定性检查，无 LLM 参与）
 
 | 不变量 | 通过 | 比例 | 口径 |
 |---|---|---|---|
-| I1 证据闭包 | 708/708 | 100.0% | 槽位锚定 100.0%；偏移校验 2489/2489 |
-| I2 上下文合法性 | 1/1 | 100.0% | 总跨域读取 71，患者事实豁免 70，接口桥接 1 |
-| I3 冲突可消解 | 260/261 | 99.6% | head 索引把 273,430 对剪到 261 对（1047.6×） |
-| I4 安全退出 | 122/122 | 100.0% | 原始抽取覆盖 47/122（38.5%）；自动补 48 条出口 |
-| 反事实必要性 | 1496/1781 | 84.0% | 遮掉一个前件变量后重算，结论是否仍成立 |
+| I1 证据闭包 | 2372/2422 | 97.9% | 槽位锚定 100.0%；偏移校验 7216/7283 |
+| I2 上下文合法性 | 1/1 | 100.0% | 总跨域读取 130，患者事实豁免 129，接口桥接 1 |
+| I3 冲突可消解 | 3521/3949 | 89.2% | head 索引把 3,009,831 对剪到 3949 对（762.2×） |
+| I4 安全退出 | 607/607 | 100.0% | 原始抽取覆盖 203/607（33.4%）；自动补 218 条出口 |
+| 反事实必要性 | 4414/4861 | 90.8% | 遮掉一个前件变量后重算，结论是否仍成立 |
 
 接口层超边 32 条，带出处 32 条（100.0%）。
 
 > **I2 样本警告**：真正进入合法性审计的跨域派生读取不足 10 条，100% 不能当作强证据，只能说明当前图中未发现违规。
 
+**I1 未闭合样例**
+
+- `CAD-R050-0`: gdmt(quote_not_in_source)
+- `HTN-R062-0`: acute_ischemic_stroke_present(quote_not_in_source)
+- `HTN-R063-0`: acute_ischemic_stroke_present(quote_not_in_source)
+- `HTN-R064-0`: acute_ischemic_stroke_present(quote_not_in_source)
+- `HTN-R077-0`: telehealth_recommended(quote_not_in_source)
+- `L-00020-1`: daily_duration_hours(quote_not_in_source); caution_recommended(quote_not_in_source)
+- `L-00032-4`: time_in_therapeutic_range_percent(quote_not_in_source)
+- `L-00037-0`: cha2ds2_vasc(quote_not_in_source)
+
 ## 4. 冲突
 
-候选冲突对 261，可消解 260，冲突变量 16 个。
+候选冲突对 3949，可消解 3521，冲突变量 62 个。
 
 | 结论变量 | 冲突对 | 可消解 |
 |---|---|---|
-| oac_recommended | 105 | 105 |
-| monitoring | 34 | 34 |
-| antiplatelet_therapy | 30 | 30 |
-| rhythm_control | 23 | 23 |
-| revascularization | 20 | 20 |
-| lifestyle | 12 | 12 |
-| statin | 9 | 9 |
-| risk_assessment | 8 | 8 |
-| gdmt | 7 | 7 |
-| oac_class | 5 | 5 |
+| oac_recommended | 860 | 793 |
+| gdmt | 435 | 371 |
+| lifestyle | 396 | 346 |
+| diagnostic_testing | 372 | 317 |
+| referral | 261 | 258 |
+| revascularization | 258 | 228 |
+| antiplatelet_therapy | 255 | 234 |
+| bp_medication | 235 | 227 |
+| monitoring | 218 | 198 |
+| bp_target | 169 | 154 |
 
 ## 5. 执行示例
 
@@ -162,67 +200,72 @@
 }
 ```
 
-触发 106 条超边，推出 105 个结论，冲突 3 个，因缺值被阻塞 434 条。
+触发 199 条超边，推出 195 个结论，冲突 26 个，因缺值被阻塞 1889 条。
 
 | 结论 | 取值 | 规则 | 指南 | 深度 | 支撑规则数 |
 |---|---|---|---|---|---|
-| ppi_use | True | CAD-R080-0 | CAD | 3 | 4 |
-| stroke_risk_modifier_consideration | True | AF-R019-0 | AF | 3 | 5 |
-| target_inr_2_to_3 | True | AF-R029-0 | AF | 3 | 4 |
-| triple_therapy | True | LNK-AFCAD-02 | AF | 3 | 7 |
-| biphasic_energy_initial_j | 200 | AF-R099-0 | AF | 2 | 3 |
-| dapt | True | LNK-AFCAD-05 | CAD | 2 | 3 |
-| energy_synchronized_to_qrs | True | AF-R098-0 | AF | 2 | 3 |
-| longer_term_oac_dictated_by_stroke_risk | True | AF-R123-0 | AF | 2 | 3 |
-| oac_continued_at_least_3_months | True | AF-R122-0 | AF | 2 | 3 |
-| oac_recommended | True | AF-R090-0 | AF | 2 | 3 |
-| add_niacin_fenofibrate_omega3 | False | CAD-R047-0 | CAD | 1 | 2 |
-| class_ic_antiarrhythmic_dronedarone_mortality_risk | True | HF-R068-0 | HF | 1 | 2 |
-| colchicine_addition | True | CAD-R087-0 | CAD | 1 | 2 |
-| consumer_accessible_ecg_device_reasonable | True | AF-R008-0 | AF | 1 | 2 |
-| dapt_duration | short | LNK-CADHTN-04 | CAD | 1 | 2 |
-| dihydropyridine_ccb_recommended | False | HF-R065-0 | HF | 1 | 2 |
-| endomyocardial_biopsy_useful | True | HF-R022-0 | HF | 1 | 2 |
-| gdmt_titrated_to_target | True | HF-R072-0 | HF | 1 | 2 |
-| gdmt_titration_every_1_to_2_weeks | True | HF-R073-0 | HF | 1 | 2 |
-| gdmt_uptitration | True | HF-R137-0 | HF | 1 | 2 |
-| initial_workup_recommended | True | AF-R002-0 | AF | 1 | 2 |
-| iv_procainamide_considered | True | AF-R106-0 | AF | 1 | 2 |
-| multidisciplinary_team_based_approach | True | CAD-R013-0 | CAD | 1 | 2 |
-| nicotine_e_cigarette_short_term | True | CAD-R031-0 | CAD | 1 | 2 |
-| nondihydropyridine_ccb_recommended | False | HF-R067-0 | HF | 1 | 2 |
+| cardiac_amyloidosis | True | G-0041-903 | HF | 3 | 4 |
+| doac_preferred_over_vka | True | L-00253-1 | CAD | 3 | 4 |
+| procedure | catheter_ablation | G-0011-900 | AF | 3 | 4 |
+| triple_therapy | True | LNK-AFCAD-02 | AF | 3 | 6 |
+| apt_first_line_therapy | True | L-00046-0 | AF | 2 | 3 |
+| baseline_anemia_evaluation | True | L-00336-0 | HF | 2 | 3 |
+| cr_and_beta_blockade | suggested_beneficial | L-00173-3 | CAD | 2 | 3 |
+| determine_cause_of_hf | True | L-00273-0 | HF | 2 | 3 |
+| endomyocardial_biopsy | True | L-00280-7 | HF | 2 | 3 |
+| evaluate_for_non_adherence_to_medications | True | L-00322-0 | HF | 2 | 3 |
+| initial_lipid_therapy | high_intensity_statin_target_ldlc_reduction_gte_50_percent | L-00141-0 | CAD | 2 | 3 |
+| oac_recommended | 60 | L-00097-5 | AF | 2 | 3 |
+| palliative_care_integrated | True | L-00346-0 | HF | 2 | 3 |
+| ppi_recommended | True | CAD-R080-0 | CAD | 2 | 3 |
+| raas_inhibition_significant_benefit | False | L-00317-3 | HF | 2 | 3 |
+| referral | False | L-00346-5 | HF | 2 | 3 |
+| review_medical_management_for_all_therapies | True | L-00322-1 | HF | 2 | 3 |
+| rhythm_control | True | L-00097-10 | AF | 2 | 3 |
+| routine_bmi_measurement | True | L-00150-0 | CAD | 2 | 3 |
+| routine_nitrate_use | False | L-00318-0 | HF | 2 | 3 |
+| routinely_assess_risk_for_adverse_outcome | True | L-00284-2 | HF | 2 | 3 |
+| use_raasi_for_hfpef | True | L-00393-1 | HTN | 2 | 3 |
+| vaccinated_against_covid19 | True | L-00290-0 | HF | 2 | 3 |
+| acs_undergoing_pci | True | G-0032-901 | CAD | 1 | 2 |
+| advance_care_planning_includes_values_documentation_surrogate_and_revisiting | True | L-00347-3 | HF | 1 | 2 |
 
 **冲突**
 
-- `risk_assessment`: False → True，priority 5>2
-- `bp_target`: <130 (SBP) → <130/80，unresolved_equal_priority
-- `bp_target`: __conflict__ → <130/80，unresolved_equal_priority
+- `bp_target`: <130 (SBP) → <80 (DBP)，unresolved_equal_priority
+- `bp_target`: __conflict__ → 130，unresolved_equal_priority
+- `bp_target`: __conflict__ → 80，unresolved_equal_priority
+- `bp_target`: __conflict__ → <130 (SBP)，unresolved_equal_priority
+- `oac_recommended`: True → False，unresolved_equal_priority
+- `rhythm_control`: True → False，priority 5>4
+- `cha2ds2_vasc`: 4 → False，priority 7>0
+- `oac_recommended`: __conflict__ → 60，priority 7>5
 
 **因缺值被阻塞（why-not 的一部分）**
 
-- `AF-R002-0` → `initial_workup_recommended` 需要未知变量：diagnostic_testing
-- `AF-R004-0` → `clinician_visual_interpretation_recommended` 需要未知变量：known_af_history
-- `AF-R005-0` → `visual_confirmation_required` 需要未知变量：intracardiac_rhythm_device
-- `AF-R006-0` → `monitoring` 需要未知变量：systemic_thromboembolic_event, known_af_history, maximum_sensitivity_sought
-- `AF-R008-0` → `consumer_accessible_ecg_device_reasonable` 需要未知变量：monitoring
+- `AF-R002-0` → `basic_clinical_evaluation_recommended` 需要未知变量：diagnostic_testing
+- `AF-R004-0` → `clinician_visual_ecg_interpretation_required` 需要未知变量：known_af_history
+- `AF-R005-0` → `visual_confirmation_of_intracardiac_tracings_required` 需要未知变量：intracardiac_device_present
+- `AF-R006-0` → `monitoring` 需要未知变量：thromboembolic_event, known_af_history, maximum_sensitivity_sought
+- `AF-R008-0` → `consumer_ecg_device_recommended` 需要未知变量：monitoring
 - `AF-R009-0` → `lrfm_recommended` 需要未知变量：af_risk
 - `AF-R012-0` → `lifestyle` 需要未知变量：rhythm_control
-- `AF-R018-0` → `bleeding_risk_factor_evaluation` 需要未知变量：bleeding_history
+- `AF-R018-0` → `risk_assessment` 需要未知变量：bleeding_history
 
 **撤回实验（去掉 `af_present`）**
 
-- 撤回前推出 105 个结论，撤回后 77 个
-- 受影响规则 28 条，局部性=True
-- 直接使用该事实的规则 36 条
+- 撤回前推出 195 个结论，撤回后 172 个
+- 受影响规则 24 条，局部性=True
+- 直接使用该事实的规则 84 条
 
-  - `decision_aids_useful` withdrawn（原 True）
-  - `automated_algorithms_reasonable` withdrawn（原 True）
-  - `tobacco_cessation_recommended` withdrawn（原 True）
-  - `bp_control_optimal` withdrawn（原 True）
+  - `decision_aids_recommended` withdrawn（原 True）
+  - `automated_algorithm_af_burden_assessment_reasonable` withdrawn（原 True）
+  - `optimal_bp_control_recommended` withdrawn（原 True）
   - `comprehensive_care_recommended` withdrawn（原 True）
-  - `clinical_care_pathways_reasonable` withdrawn（原 True）
-  - `stroke_risk` withdrawn（原 True）
-  - `periodic_reevaluation_of_stroke_risk_reduction_therapy` withdrawn（原 True）
+  - `clinical_care_pathways_recommended` withdrawn（原 True）
+  - `digoxin_recommended` withdrawn（原 True）
+  - `non_dhp_ccb_recommended` withdrawn（原 False）
+  - `iv_amiodarone_recommended` withdrawn（原 True）
 
 ## 6. Neo4j 导入
 

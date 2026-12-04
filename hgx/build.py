@@ -24,9 +24,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import (
-    config, enrich, extract, fallback, graph, linkage, ontology,
-    parse_guidelines, quote_repair, registry, safety,
+    config, contextualize, deep_extract, enrich, extract, fallback, fusion, graph,
+    linkage, ontology, parse_guidelines, quote_repair, registry, safety,
 )
+from . import validate as validate_mod
 from .schema import Hyperedge, dump_json
 
 
@@ -41,7 +42,14 @@ def signature(e: Hyperedge) -> str:
 
 
 def dedupe(edges: list[Hyperedge]) -> tuple[list[Hyperedge], list[dict]]:
+    """按“规则签名”去重，同时保证 ID 唯一。
+
+    ID 唯一这件事必须显式保证：两种来源的超边可能撞 ID（例如不同文档的单元
+    编号重复），而 Neo4j 的 MERGE 是按 id 合并节点的，撞 ID 会让 CSV 有
+    1841 条、库里却只有 1763 条。签名不同但 ID 相同的边，这里自动换个后缀。
+    """
     seen: dict[str, Hyperedge] = {}
+    used_ids: set[str] = set()
     kept: list[Hyperedge] = []
     dupes: list[dict] = []
     for e in edges:
@@ -49,6 +57,10 @@ def dedupe(edges: list[Hyperedge]) -> tuple[list[Hyperedge], list[dict]]:
         if sig in seen:
             dupes.append({"kept": seen[sig].id, "dropped": e.id, "signature": sig})
             continue
+        if e.id in used_ids:
+            # 内容不同但 ID 撞了：换一个确定性的新 ID，不丢弃规则。
+            e.id = f"{e.id}#{len(kept):04d}"
+        used_ids.add(e.id)
         seen[sig] = e
         kept.append(e)
     return kept, dupes
@@ -80,8 +92,15 @@ def head_conflicts(edges: list[Hyperedge]) -> list[dict]:
                 # 前件集合严格包含即视为更具体；这是集合包含，不需要 LLM。
                 a_tail, b_tail = set(a.tail_vars), set(b.tail_vars)
                 specificity = a_tail > b_tail or b_tail > a_tail
+
+                # 时间性不同也要能消解。典型例子：高血压指南里“静脉溶栓前把 SBP 降到
+                # <185”和“长期目标 <130/80”，两者结论变量都是 bp_target，取值不同，
+                # 但根本不是同一个时间点的决策。以前只看人群互斥/优先级/前件包含，
+                # 把这类规则误判成未消解冲突。
+                temporality_differs = a.guard.temporality != b.guard.temporality
                 resolved_by = (
                     "disjoint_population" if disjoint else
+                    "different_temporality" if temporality_differs else
                     "priority" if a.guard.priority != b.guard.priority else
                     "specificity" if specificity else
                     "unresolved_equal_priority"
@@ -95,6 +114,9 @@ def head_conflicts(edges: list[Hyperedge]) -> list[dict]:
                         "b_value": b.head.value,
                         "a_priority": a.guard.priority,
                         "b_priority": b.guard.priority,
+                        "a_temporality": a.guard.temporality,
+                        "b_temporality": b.guard.temporality,
+                        "temporality_differs": temporality_differs,
                         "disjoint": disjoint,
                         "disjoint_reason": why,
                         "specificity_resolved": specificity,
@@ -129,18 +151,30 @@ def tails_disjoint(a: Hyperedge, b: Hyperedge) -> tuple[bool, str]:
     return False, ""
 
 
-def build(recs_path: Path | None = None, edges_path: Path | None = None) -> dict:
+def build(
+    recs_path: Path | None = None,
+    edges_path: Path | None = None,
+    fuse_llm: bool = False,
+) -> dict:
     edges, _variables = extract.load(edges_path)
     recs = parse_guidelines.load(recs_path)
 
+    # 局部抽取 + 全局校验的结果，存在就合并进来。
+    deep_edges: list[Hyperedge] = []
+    deep_stats: dict = {}
+    if config.DEEP_HYPEREDGES_JSON.exists():
+        deep_edges, deep_stats = deep_extract.load()
+
     # 1) 先用确定性规则补前件、折叠决策名。
-    enrichment = enrich.enrich(edges)
-    ontology_stats = ontology.apply(edges, tails=True)
+    #    注意：正则补全只对表格推荐规则做。局部/全局边的 text 是整段正文，
+    #    用推荐表那套正则会补出大量噪音前件。
+    enrichment = enrich.enrich([e for e in edges if e.origin == "guideline"])
+    ontology_stats = ontology.apply(edges + deep_edges, tails=True)
 
     # 2) 先加入人工接口层并去重。注意：去重可能让某条推荐失去唯一规则，
     #    所以 fallback 必须在去重之后再算，否则覆盖率会漏掉这 4 条。
     iface = linkage.interface_edges()
-    combined = edges + iface
+    combined = edges + deep_edges + iface
     for e in combined:
         for atom in e.tail + [e.head]:
             atom.var, _ = registry.normalize_var(atom.var)
@@ -162,6 +196,43 @@ def build(recs_path: Path | None = None, edges_path: Path | None = None) -> dict
     _exits, generated_exits = safety.complete_safe_exits(combined)
     combined.extend(generated_exits)
 
+    # 6) 全局上下文补全：把每条规则放回它所属的章节，记录章节内位置。
+    #    这一步纯确定性，不调用模型，只为后面的“跨块融合”提供分组依据。
+    context_stats = contextualize.contextualize(combined)
+    contextualize.save_index(combined)
+
+    # 7) 跨块融合：实体对齐 + 规则间关系发现。
+    #    fallback 是“转人工复核”的占位节点，没有真实语义，不参与融合。
+    fusable = [e for e in combined if e.origin != "fallback"]
+    fusion_client = None
+    if fuse_llm:
+        # 模型不可用时不要让整个 build 挂掉：退回确定性融合即可，
+        # 因为确定性部分才是图结构的基础，模型关系只是补充。
+        try:
+            fusion_client = extract.LLMClient(workers=2)
+            if not fusion_client.health().get("ok"):
+                print("  [fusion] 模型不可用，退回确定性融合", flush=True)
+                fusion_client = None
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [fusion] 初始化模型客户端失败，退回确定性融合: {exc}", flush=True)
+            fusion_client = None
+    fused = fusion.fuse(
+        fusable, client=fusion_client, use_llm=bool(fuse_llm and fusion_client),
+    )
+    fusion.save_links(fused["links"])
+
+    # 8) 全局一致性校验：端点存在、引文可定位、不出现含否定的环。
+    validation = validate_mod.validate(combined, fused["links"])
+    validate_mod.save(validation)
+    if not validation["pass"]:
+        print(
+            f"  [validation] 融合校验未完全通过："
+            f"丢弃 {validation['links_rejected']} 条，"
+            f"矛盾对 {validation['contradictory_count']}，"
+            f"含否定的环 {validation['negation_cycle_count']}",
+            flush=True,
+        )
+
     adj, via = graph.build_dependency(combined)
     scc = graph.scc_stats(combined, adj, via)
     flow = graph.guideline_flow(combined)
@@ -182,6 +253,10 @@ def build(recs_path: Path | None = None, edges_path: Path | None = None) -> dict
                 "|".join(sorted(e.id for e in combined)).encode()
             ).hexdigest()[:16],
             "extracted": len(edges),
+            # 局部抽取 + 全局校验的规模
+            "local_edges": sum(1 for e in deep_edges if e.origin == "local"),
+            "global_edges": sum(1 for e in deep_edges if e.origin == "global_audit"),
+            "deep_extraction": deep_stats,
             "fallback": len(fallback_edges),
             "fallback_unresolved": len(fallback_unresolved),
             "interface": len(iface),
@@ -206,11 +281,17 @@ def build(recs_path: Path | None = None, edges_path: Path | None = None) -> dict
             "by_cor": _count(combined, lambda e: e.cor or "interface"),
             "tail_length_histogram": _hist([len(e.tail) for e in combined]),
             "head_index": dict(sorted(head_index.items(), key=lambda kv: -kv[1])[:40]),
+            # 第六到第八阶段的结果：章节上下文、规则间关系、一致性校验。
+            "contextualize": context_stats,
+            "fusion": fused["stats"],
+            "validation": validation,
         },
         "variables": var_table,
         "hyperedges": [e.to_dict() for e in combined],
         "duplicates": dupes[:200],
         "conflicts": conflicts,
+        # 规则到规则的关系单独放一个字段，和“变量到变量”的超边区分开。
+        "links": [l.to_dict() for l in fused["links"]],
     }
     dump_json(config.GRAPH_JSON, payload)
     return payload

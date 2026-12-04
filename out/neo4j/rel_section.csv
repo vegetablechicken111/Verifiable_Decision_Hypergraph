@@ -190,10 +190,8 @@ CAD-R012-0,CAD::4.1. General Approach to Treatment Decisions,IN_SECTION
 CAD-R013-0,CAD::4.1.1. Team-Based Approach,IN_SECTION
 CAD-R014-0,CAD::4.1.2. Patient Education,IN_SECTION
 CAD-R015-0,CAD::4.1.2. Patient Education,IN_SECTION
-CAD-R016-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
 CAD-R017-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
 CAD-R018-0,CAD::4.1.4. Social Determinants of Health,IN_SECTION
-CAD-R019-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
 CAD-R020-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
 CAD-R021-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
 CAD-R022-0,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
@@ -209,11 +207,10 @@ CAD-R031-0,CAD::4.2.3. Tobacco Products,IN_SECTION
 CAD-R032-0,CAD::4.2.3. Tobacco Products,IN_SECTION
 CAD-R033-0,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
 CAD-R034-0,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
-CAD-R035-0,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
 CAD-R036-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
+CAD-R037-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
 CAD-R038-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
 CAD-R039-0,CAD::4.2.6. Lipid Management,IN_SECTION
-CAD-R040-0,CAD::4.2.6. Lipid Management,IN_SECTION
 CAD-R041-0,CAD::4.2.6. Lipid Management,IN_SECTION
 CAD-R042-0,CAD::4.2.6. Lipid Management,IN_SECTION
 CAD-R043-0,CAD::4.2.6. Lipid Management,IN_SECTION
@@ -228,6 +225,7 @@ CAD-R051-0,CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,IN_SECTION
 CAD-R052-0,CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,IN_SECTION
 CAD-R053-0,CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists,IN_SECTION
 CAD-R054-0,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R055-0,CAD::4.2.9. Weight Management,IN_SECTION
 CAD-R056-0,CAD::4.2.9. Weight Management,IN_SECTION
 CAD-R057-0,CAD::4.2.9. Weight Management,IN_SECTION
 CAD-R059-0,CAD::4.2.10. Cardiac Rehabilitation,IN_SECTION
@@ -310,7 +308,6 @@ CAD-R135-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for 
 CAD-R136-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,IN_SECTION
 CAD-R137-0,CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,IN_SECTION
 CAD-R138-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
-CAD-R139-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
 CAD-R140-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
 CAD-R141-0,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
 CAD-R142-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
@@ -431,7 +428,6 @@ HF-R033-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECT
 HF-R034-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
 HF-R035-0,HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),IN_SECTION
 HF-R036-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
-HF-R037-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
 HF-R038-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
 HF-R039-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
 HF-R040-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
@@ -473,6 +469,14 @@ HF-R075-0,HF::7.3.9.2. Pharmacological Treatment for Stage C HFrEF: Digoxin,IN_S
 HF-R076-0,HF::7.3.9.3. Pharmacological Treatment for Stage C HFrEF: Soluble Guanylyl Cyclase Stimulators,IN_SECTION
 HF-R077-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
 HF-R078-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R079-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R080-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R081-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R082-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R083-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R084-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R085-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+HF-R086-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
 HF-R087-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
 HF-R088-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
 HF-R089-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
@@ -553,10 +557,17 @@ HTN-R006-0,HTN::3.1.4. ABPM and HBPM,IN_SECTION
 HTN-R007-0,HTN::3.1.4.1. Cuffless BP Devices,IN_SECTION
 HTN-R008-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
 HTN-R009-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R010-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R011-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R012-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R013-0,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
+HTN-R014-0,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
+HTN-R015-0,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
+HTN-R016-0,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
+HTN-R017-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
 HTN-R018-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
 HTN-R019-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
 HTN-R020-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
-HTN-R021-0,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
 HTN-R022-0,HTN::3.2.3.2. Renal Artery Stenosis,IN_SECTION
 HTN-R023-0,HTN::3.2.3.2. Renal Artery Stenosis,IN_SECTION
 HTN-R024-0,HTN::3.2.3.2. Renal Artery Stenosis,IN_SECTION
@@ -569,12 +580,30 @@ HTN-R030-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation
 HTN-R031-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
 HTN-R032-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
 HTN-R033-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R034-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R035-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R036-0,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
+HTN-R037-0,HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,IN_SECTION
+HTN-R038-0,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+HTN-R039-0,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+HTN-R040-0,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+HTN-R041-0,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
 HTN-R042-0,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
+HTN-R043-0,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
 HTN-R044-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
 HTN-R045-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
 HTN-R046-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
 HTN-R047-0,HTN::5.2.7. BP Goal for Patients With Hypertension,IN_SECTION
 HTN-R048-0,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R049-0,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R050-0,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R051-0,HTN::5.3.1. Diabetes,IN_SECTION
+HTN-R052-0,HTN::5.3.2. Obesity and Metabolic Syndrome,IN_SECTION
+HTN-R053-0,HTN::5.3.2. Obesity and Metabolic Syndrome,IN_SECTION
+HTN-R054-0,HTN::5.3.4. Prevention of HF in Adults With Hypertension,IN_SECTION
+HTN-R055-0,HTN::5.3.4. Prevention of HF in Adults With Hypertension,IN_SECTION
+HTN-R056-0,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
+HTN-R057-0,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
 HTN-R058-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
 HTN-R059-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
 HTN-R060-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
@@ -607,10 +636,1562 @@ HTN-R086-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
 HTN-R087-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
 HTN-R088-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
 HTN-R089-0,HTN::6.1. Management of OH,IN_SECTION
+HTN-R090-0,HTN::6.1. Management of OH,IN_SECTION
+HTN-R091-0,HTN::6.1. Management of OH,IN_SECTION
+HTN-R092-0,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R093-0,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R094-0,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R095-0,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
+HTN-R096-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+HTN-R097-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
 HTN-R098-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
 HTN-R099-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
 HTN-R100-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
 HTN-R101-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+L-00004-0,AF::TABLE OF CONTENTS,IN_SECTION
+L-00004-1,AF::TABLE OF CONTENTS,IN_SECTION
+L-00004-2,AF::TABLE OF CONTENTS,IN_SECTION
+L-00004-3,AF::TABLE OF CONTENTS,IN_SECTION
+L-00004-4,AF::TABLE OF CONTENTS,IN_SECTION
+G-0001-900,AF::Writing Committee Members*,IN_SECTION
+G-0001-901,AF::Writing Committee Members*,IN_SECTION
+L-00015-0,AF::ANS maintains AF,IN_SECTION
+L-00020-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00020-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00018-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00018-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00018-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00018-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00017-0,AF::4. CLINICAL EVALUATION,IN_SECTION
+L-00017-1,AF::4. CLINICAL EVALUATION,IN_SECTION
+L-00017-2,AF::4. CLINICAL EVALUATION,IN_SECTION
+L-00019-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00019-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00019-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00019-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00019-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00019-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00019-8,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00023-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00022-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00021-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00021-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00021-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00021-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00021-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00021-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0003-900,AF::4. CLINICAL EVALUATION,IN_SECTION
+G-0003-901,AF::4. CLINICAL EVALUATION,IN_SECTION
+L-00026-0,AF::6. PREVENTION OF THROMBOEMBOLISM,IN_SECTION
+L-00026-1,AF::6. PREVENTION OF THROMBOEMBOLISM,IN_SECTION
+L-00026-2,AF::6. PREVENTION OF THROMBOEMBOLISM,IN_SECTION
+L-00026-3,AF::6. PREVENTION OF THROMBOEMBOLISM,IN_SECTION
+L-00026-4,AF::6. PREVENTION OF THROMBOEMBOLISM,IN_SECTION
+L-00029-0,AF::Direct oral anticoagulants,IN_SECTION
+L-00029-1,AF::Direct oral anticoagulants,IN_SECTION
+L-00029-2,AF::Direct oral anticoagulants,IN_SECTION
+L-00029-3,AF::Direct oral anticoagulants,IN_SECTION
+L-00027-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00027-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00027-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00027-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00028-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00028-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00028-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00028-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00028-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00028-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00030-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00030-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00030-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00032-0,AF::Synopsis,IN_SECTION
+L-00032-1,AF::Synopsis,IN_SECTION
+L-00032-2,AF::Synopsis,IN_SECTION
+L-00032-3,AF::Synopsis,IN_SECTION
+L-00032-4,AF::Synopsis,IN_SECTION
+L-00031-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00031-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0004-900,AF::Synopsis,IN_SECTION
+L-00035-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00035-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00034-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00034-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00033-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00033-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00033-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00033-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00033-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00033-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00039-0,AF::Recommendation-Supportive Text,IN_SECTION
+L-00039-1,AF::Recommendation-Supportive Text,IN_SECTION
+L-00037-0,AF::Synopsis,IN_SECTION
+L-00037-1,AF::Synopsis,IN_SECTION
+L-00037-2,AF::Synopsis,IN_SECTION
+L-00037-5,AF::Synopsis,IN_SECTION
+L-00037-6,AF::Synopsis,IN_SECTION
+L-00038-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00038-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00038-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00040-0,AF::Recommendation-Supportive Text,IN_SECTION
+L-00040-1,AF::Recommendation-Supportive Text,IN_SECTION
+L-00040-2,AF::Recommendation-Supportive Text,IN_SECTION
+G-0005-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0005-901,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00042-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00042-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00041-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00041-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00041-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00043-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00043-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00043-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00043-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00043-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00045-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00045-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00045-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00047-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00048-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00048-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00046-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00046-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00046-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00046-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00046-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00044-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00044-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00044-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00044-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00044-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00044-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-901,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-902,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-903,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-904,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-905,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0006-906,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00051-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00050-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00050-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00052-0,AF::Synopsis,IN_SECTION
+L-00052-1,AF::Synopsis,IN_SECTION
+L-00052-2,AF::Synopsis,IN_SECTION
+L-00052-3,AF::Synopsis,IN_SECTION
+L-00052-4,AF::Synopsis,IN_SECTION
+L-00053-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00053-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00053-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00055-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00055-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00056-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00056-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00056-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0007-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0007-901,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0007-902,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00059-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00058-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00058-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00058-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00057-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00057-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00057-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00063-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00063-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00063-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00062-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00062-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00062-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00062-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00062-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0008-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00067-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00067-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00067-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00067-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00067-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00065-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00065-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00065-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00065-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00068-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00068-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00068-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00068-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00068-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00068-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00066-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00070-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00070-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00070-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00072-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00072-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00072-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00072-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00069-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00069-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00069-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00071-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00071-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00071-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00071-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00071-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0009-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00076-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00076-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00076-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00073-0,AF::Amiodarone,IN_SECTION
+L-00073-1,AF::Amiodarone,IN_SECTION
+L-00073-2,AF::Amiodarone,IN_SECTION
+L-00073-3,AF::Amiodarone,IN_SECTION
+L-00073-4,AF::Amiodarone,IN_SECTION
+L-00074-0,AF::Dronedarone,IN_SECTION
+L-00074-1,AF::Dronedarone,IN_SECTION
+L-00074-2,AF::Dronedarone,IN_SECTION
+L-00074-3,AF::Dronedarone,IN_SECTION
+L-00075-0,AF::Sotalol,IN_SECTION
+L-00075-1,AF::Sotalol,IN_SECTION
+L-00075-2,AF::Sotalol,IN_SECTION
+L-00075-3,AF::Sotalol,IN_SECTION
+L-00079-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00079-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00079-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00078-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00078-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00078-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00078-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00080-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00080-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00080-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00080-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00081-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00084-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00085-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00082-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00082-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00087-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00087-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00086-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00086-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00086-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00088-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0011-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00092-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00092-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00091-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00091-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00089-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00089-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00089-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00090-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00090-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00090-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00093-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00093-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00093-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00096-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00096-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00096-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00096-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00096-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00096-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-8,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00094-9,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-8,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-9,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-10,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-11,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-12,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-13,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-14,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-15,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00095-16,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0012-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0012-901,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00098-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00099-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00099-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00100-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00100-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00100-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00100-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-8,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-9,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-10,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00097-11,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00102-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00104-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00104-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00101-1,AF::Synopsis,IN_SECTION
+L-00101-2,AF::Synopsis,IN_SECTION
+L-00101-3,AF::Synopsis,IN_SECTION
+L-00101-4,AF::Synopsis,IN_SECTION
+L-00101-5,AF::Synopsis,IN_SECTION
+L-00101-6,AF::Synopsis,IN_SECTION
+L-00101-7,AF::Synopsis,IN_SECTION
+L-00101-8,AF::Synopsis,IN_SECTION
+L-00101-9,AF::Synopsis,IN_SECTION
+L-00101-10,AF::Synopsis,IN_SECTION
+L-00103-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00103-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00103-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00103-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00103-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00103-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00103-6,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0013-900,AF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0013-901,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00107-0,AF::11. FUTURE RESEARCH NEEDS,IN_SECTION
+L-00105-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00105-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00115-0,CAD::APPENDIX 1,IN_SECTION
+L-00115-1,CAD::APPENDIX 1,IN_SECTION
+L-00115-2,CAD::APPENDIX 1,IN_SECTION
+L-00115-3,CAD::APPENDIX 1,IN_SECTION
+L-00115-4,CAD::APPENDIX 1,IN_SECTION
+L-00115-5,CAD::APPENDIX 1,IN_SECTION
+L-00115-6,CAD::APPENDIX 1,IN_SECTION
+L-00115-7,CAD::APPENDIX 1,IN_SECTION
+L-00115-8,CAD::APPENDIX 1,IN_SECTION
+L-00115-9,CAD::APPENDIX 1,IN_SECTION
+L-00115-10,CAD::APPENDIX 1,IN_SECTION
+L-00115-11,CAD::APPENDIX 1,IN_SECTION
+L-00115-12,CAD::APPENDIX 1,IN_SECTION
+L-00123-0,CAD::2. EPIDEMIOLOGY AND GENERAL PRINCIPLES,IN_SECTION
+L-00123-1,CAD::2. EPIDEMIOLOGY AND GENERAL PRINCIPLES,IN_SECTION
+L-00123-2,CAD::2. EPIDEMIOLOGY AND GENERAL PRINCIPLES,IN_SECTION
+L-00123-3,CAD::2. EPIDEMIOLOGY AND GENERAL PRINCIPLES,IN_SECTION
+L-00124-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00120-0,CAD::1. INTRODUCTION,IN_SECTION
+L-00120-1,CAD::1. INTRODUCTION,IN_SECTION
+L-00120-2,CAD::1. INTRODUCTION,IN_SECTION
+L-00126-0,CAD::Recommendation-Specific Supportive Test,IN_SECTION
+L-00125-0,CAD::Synopsis,IN_SECTION
+L-00125-1,CAD::Synopsis,IN_SECTION
+L-00125-2,CAD::Synopsis,IN_SECTION
+L-00125-3,CAD::Synopsis,IN_SECTION
+L-00125-4,CAD::Synopsis,IN_SECTION
+L-00127-0,CAD::Synopsis,IN_SECTION
+L-00127-1,CAD::Synopsis,IN_SECTION
+L-00127-2,CAD::Synopsis,IN_SECTION
+L-00127-4,CAD::Synopsis,IN_SECTION
+L-00127-5,CAD::Synopsis,IN_SECTION
+L-00127-6,CAD::Synopsis,IN_SECTION
+L-00128-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00128-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00128-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00130-0,CAD::Synopsis,IN_SECTION
+L-00130-1,CAD::Synopsis,IN_SECTION
+L-00130-2,CAD::Synopsis,IN_SECTION
+L-00130-3,CAD::Synopsis,IN_SECTION
+L-00131-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00131-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00131-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00132-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00133-1,CAD::Social Support,IN_SECTION
+L-00133-2,CAD::Social Support,IN_SECTION
+L-00133-5,CAD::Social Support,IN_SECTION
+L-00134-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00134-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00134-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00134-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00134-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00134-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00134-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0017-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00138-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00138-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00138-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00139-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00136-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00136-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00136-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00136-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00136-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00137-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00140-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00142-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00142-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00142-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00141-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00141-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00141-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00141-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00141-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00141-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00143-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00143-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00143-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0018-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00147-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00147-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00147-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00147-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00144-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00144-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00144-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00144-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00144-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00146-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00146-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00146-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00146-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00146-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00146-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00145-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00145-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00145-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00148-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00148-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00149-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00151-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00151-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00151-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00150-9,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-901,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-902,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-903,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-904,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-905,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-906,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-907,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-908,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0019-909,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00152-0,CAD::Synopsis,IN_SECTION
+L-00152-1,CAD::Synopsis,IN_SECTION
+L-00154-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00154-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00154-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00155-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00155-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00155-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00155-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00153-1,CAD::Synopsis,IN_SECTION
+L-00153-2,CAD::Synopsis,IN_SECTION
+L-00153-3,CAD::Synopsis,IN_SECTION
+L-00153-4,CAD::Synopsis,IN_SECTION
+L-00153-5,CAD::Synopsis,IN_SECTION
+L-00153-6,CAD::Synopsis,IN_SECTION
+L-00153-7,CAD::Synopsis,IN_SECTION
+L-00156-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00158-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00158-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00159-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00159-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00159-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00159-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00159-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00159-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0020-900,CAD::Synopsis,IN_SECTION
+G-0020-901,CAD::Synopsis,IN_SECTION
+L-00160-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00160-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00161-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00161-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00161-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00161-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00161-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00163-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00163-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00163-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00163-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00164-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00164-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00164-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00164-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00165-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00165-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00165-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00166-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00166-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00166-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00166-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00166-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00167-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00167-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00167-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0021-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0021-901,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0021-902,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00168-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00168-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00168-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00169-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00172-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00172-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00171-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00171-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00171-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00171-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00171-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00174-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00174-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00173-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00173-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00173-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00173-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00175-0,CAD::Synopsis,IN_SECTION
+L-00175-1,CAD::Synopsis,IN_SECTION
+L-00175-2,CAD::Synopsis,IN_SECTION
+G-0022-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00179-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00179-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00179-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00179-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00177-2,CAD::Synopsis,IN_SECTION
+L-00178-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00178-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00178-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00178-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00176-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00181-0,CAD::Long-Term,IN_SECTION
+L-00182-0,CAD::Synopsis,IN_SECTION
+L-00182-2,CAD::Synopsis,IN_SECTION
+L-00182-3,CAD::Synopsis,IN_SECTION
+L-00182-4,CAD::Synopsis,IN_SECTION
+L-00180-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00180-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00180-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00180-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00180-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00180-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00183-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0023-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0023-901,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00187-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00187-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00186-0,CAD::7. PATIENT FOLLOW-UP: MONITORING AND MANAGING SYMPTOMS,IN_SECTION
+L-00186-2,CAD::7. PATIENT FOLLOW-UP: MONITORING AND MANAGING SYMPTOMS,IN_SECTION
+L-00186-3,CAD::7. PATIENT FOLLOW-UP: MONITORING AND MANAGING SYMPTOMS,IN_SECTION
+L-00186-4,CAD::7. PATIENT FOLLOW-UP: MONITORING AND MANAGING SYMPTOMS,IN_SECTION
+L-00185-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00185-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00188-1,CAD::8. OTHER IMPORTANT CONSIDERATIONS,IN_SECTION
+L-00188-2,CAD::8. OTHER IMPORTANT CONSIDERATIONS,IN_SECTION
+L-00188-3,CAD::8. OTHER IMPORTANT CONSIDERATIONS,IN_SECTION
+L-00188-5,CAD::8. OTHER IMPORTANT CONSIDERATIONS,IN_SECTION
+L-00184-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00184-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0024-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00198-0,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-1,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-2,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-3,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-4,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-6,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-7,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-8,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-9,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00198-10,CAD::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00197-0,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-1,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-2,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-3,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-4,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-5,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-6,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-7,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-8,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-9,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-10,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00197-11,CAD::TABLE OF CONTENTS,IN_SECTION
+L-00201-0,CAD::1. INTRODUCTION,IN_SECTION
+L-00203-0,CAD::LEVEL (QUALITY) OF EVIDENCE‡,IN_SECTION
+L-00204-0,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00204-1,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00204-2,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00204-3,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00204-4,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00204-5,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00204-6,CAD::2. OVERVIEW OF ACS,IN_SECTION
+L-00206-0,CAD::Synopsis,IN_SECTION
+L-00206-1,CAD::Synopsis,IN_SECTION
+L-00206-2,CAD::Synopsis,IN_SECTION
+L-00206-3,CAD::Synopsis,IN_SECTION
+L-00206-4,CAD::Synopsis,IN_SECTION
+L-00206-5,CAD::Synopsis,IN_SECTION
+L-00206-6,CAD::Synopsis,IN_SECTION
+L-00206-7,CAD::Synopsis,IN_SECTION
+L-00205-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00205-9,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00207-0,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-1,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-2,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-3,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-4,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-5,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-6,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-7,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-8,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-9,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-10,CAD::Recommendation-specific Supportive Text,IN_SECTION
+L-00207-11,CAD::Recommendation-specific Supportive Text,IN_SECTION
+G-0026-900,CAD::Evidence Review and Evidence Review Committees,IN_SECTION
+L-00208-0,CAD::Synopsis,IN_SECTION
+L-00208-1,CAD::Synopsis,IN_SECTION
+L-00208-2,CAD::Synopsis,IN_SECTION
+L-00208-4,CAD::Synopsis,IN_SECTION
+L-00209-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00210-0,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+L-00210-1,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+L-00210-2,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+L-00210-3,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+L-00210-4,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+L-00210-5,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+L-00211-0,CAD::Synopsis,IN_SECTION
+L-00211-1,CAD::Synopsis,IN_SECTION
+L-00211-2,CAD::Synopsis,IN_SECTION
+L-00211-3,CAD::Synopsis,IN_SECTION
+L-00211-4,CAD::Synopsis,IN_SECTION
+L-00211-5,CAD::Synopsis,IN_SECTION
+L-00211-6,CAD::Synopsis,IN_SECTION
+L-00211-7,CAD::Synopsis,IN_SECTION
+L-00211-8,CAD::Synopsis,IN_SECTION
+L-00212-0,CAD::Synopsis,IN_SECTION
+L-00212-1,CAD::Synopsis,IN_SECTION
+L-00212-2,CAD::Synopsis,IN_SECTION
+L-00213-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00213-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00213-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00215-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00215-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00214-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00214-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00214-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00214-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00214-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00219-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00218-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00218-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00216-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00216-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00216-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00217-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00217-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00217-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00220-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00220-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00223-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00223-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00223-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00222-0,CAD::TABLE 12 Statin Classification,IN_SECTION
+L-00222-1,CAD::TABLE 12 Statin Classification,IN_SECTION
+L-00222-2,CAD::TABLE 12 Statin Classification,IN_SECTION
+L-00222-3,CAD::TABLE 12 Statin Classification,IN_SECTION
+L-00222-4,CAD::TABLE 12 Statin Classification,IN_SECTION
+L-00222-5,CAD::TABLE 12 Statin Classification,IN_SECTION
+G-0028-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00224-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00227-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00227-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00227-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00227-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00226-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00226-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00226-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00226-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00226-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00225-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00225-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00225-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00225-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00225-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00225-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00229-1,CAD::Synopsis,IN_SECTION
+L-00229-2,CAD::Synopsis,IN_SECTION
+L-00228-0,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-1,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-2,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-3,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-4,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-5,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-6,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-7,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-8,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00228-9,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+L-00230-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00230-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00230-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00230-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00230-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00231-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00231-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00231-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00231-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00231-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00231-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00233-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00233-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00234-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00234-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00232-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00232-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00232-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00232-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00232-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00232-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00235-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00235-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00235-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00235-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00235-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00236-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00236-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00236-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00237-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00237-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00237-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00237-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00239-0,CAD::8. CARDIOGENIC SHOCK MANAGEMENT,IN_SECTION
+L-00239-1,CAD::8. CARDIOGENIC SHOCK MANAGEMENT,IN_SECTION
+L-00239-2,CAD::8. CARDIOGENIC SHOCK MANAGEMENT,IN_SECTION
+L-00239-4,CAD::8. CARDIOGENIC SHOCK MANAGEMENT,IN_SECTION
+G-0030-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00240-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00241-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00241-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00241-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00241-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00242-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00242-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00242-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00242-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00242-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00243-0,CAD::2. Ventricular septal rupture,IN_SECTION
+L-00243-1,CAD::2. Ventricular septal rupture,IN_SECTION
+L-00243-2,CAD::2. Ventricular septal rupture,IN_SECTION
+L-00246-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00246-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00244-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00247-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00245-0,CAD::Synopsis,IN_SECTION
+L-00245-1,CAD::Synopsis,IN_SECTION
+L-00245-2,CAD::Synopsis,IN_SECTION
+L-00245-3,CAD::Synopsis,IN_SECTION
+L-00245-4,CAD::Synopsis,IN_SECTION
+L-00245-5,CAD::Synopsis,IN_SECTION
+L-00245-6,CAD::Synopsis,IN_SECTION
+L-00245-7,CAD::Synopsis,IN_SECTION
+L-00245-8,CAD::Synopsis,IN_SECTION
+L-00245-9,CAD::Synopsis,IN_SECTION
+G-0031-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0031-901,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00251-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00250-1,CAD::11. DISCHARGE: LONG-TERM MANAGEMENT AND SECONDARY PREVENTION,IN_SECTION
+L-00248-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00248-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00248-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00249-0,CAD::Synopsis,IN_SECTION
+L-00249-1,CAD::Synopsis,IN_SECTION
+L-00249-2,CAD::Synopsis,IN_SECTION
+L-00249-3,CAD::Synopsis,IN_SECTION
+L-00252-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00252-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00254-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00254-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00254-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00254-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00254-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00254-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-6,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00253-8,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0032-900,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0032-901,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+G-0032-902,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00256-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00256-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+L-00257-0,CAD::In-Hospital Management of ACS,IN_SECTION
+L-00264-0,HF::TOP 10 TAKE-HOME MESSAGES,IN_SECTION
+L-00264-1,HF::TOP 10 TAKE-HOME MESSAGES,IN_SECTION
+L-00263-0,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-1,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-2,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-3,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-4,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-5,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-6,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-7,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-8,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-9,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-10,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-11,HF::TABLE OF CONTENTS,IN_SECTION
+L-00263-12,HF::TABLE OF CONTENTS,IN_SECTION
+L-00272-0,HF::FIGURE 2 Trajectory of Stage C HF,IN_SECTION
+L-00269-0,HF::LEVEL (QUALITY) OF EVIDENCE‡,IN_SECTION
+L-00269-1,HF::LEVEL (QUALITY) OF EVIDENCE‡,IN_SECTION
+L-00270-0,HF::Structural heart disease,IN_SECTION
+L-00270-1,HF::Structural heart disease,IN_SECTION
+L-00270-2,HF::Structural heart disease,IN_SECTION
+L-00270-3,HF::Structural heart disease,IN_SECTION
+L-00270-4,HF::Structural heart disease,IN_SECTION
+L-00270-5,HF::Structural heart disease,IN_SECTION
+L-00271-1,HF::FIGURE 2 Trajectory of Stage C HF,IN_SECTION
+L-00271-2,HF::FIGURE 2 Trajectory of Stage C HF,IN_SECTION
+L-00271-3,HF::FIGURE 2 Trajectory of Stage C HF,IN_SECTION
+L-00271-4,HF::FIGURE 2 Trajectory of Stage C HF,IN_SECTION
+L-00271-5,HF::FIGURE 2 Trajectory of Stage C HF,IN_SECTION
+L-00273-0,HF::Trends in Mortality and Hospitalization for HF,IN_SECTION
+L-00273-1,HF::Trends in Mortality and Hospitalization for HF,IN_SECTION
+L-00273-2,HF::Trends in Mortality and Hospitalization for HF,IN_SECTION
+L-00273-3,HF::Trends in Mortality and Hospitalization for HF,IN_SECTION
+L-00275-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00275-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00275-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00275-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00274-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00274-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00274-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00276-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00276-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00276-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0035-900,HF::LEVEL (QUALITY) OF EVIDENCE‡,IN_SECTION
+G-0035-901,HF::LEVEL (QUALITY) OF EVIDENCE‡,IN_SECTION
+L-00278-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00278-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00278-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00279-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00279-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00279-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00279-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00279-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00279-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00280-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00277-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00281-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00283-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00283-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00283-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00284-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00284-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00284-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0036-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00286-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00286-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00287-0,HF::Synopsis,IN_SECTION
+L-00287-1,HF::Synopsis,IN_SECTION
+L-00287-2,HF::Synopsis,IN_SECTION
+L-00285-0,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+L-00285-1,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+L-00285-2,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+L-00285-3,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+L-00285-4,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+L-00288-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00288-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00288-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00288-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00290-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00289-0,HF::7. STAGE C HF,IN_SECTION
+L-00289-1,HF::7. STAGE C HF,IN_SECTION
+L-00289-2,HF::7. STAGE C HF,IN_SECTION
+L-00289-3,HF::7. STAGE C HF,IN_SECTION
+L-00289-4,HF::7. STAGE C HF,IN_SECTION
+L-00291-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00292-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0037-900,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+G-0037-901,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+G-0037-902,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+L-00294-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00296-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00296-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00293-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00293-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00293-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00293-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00293-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-8,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00295-9,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00297-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00299-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00298-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00298-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00298-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00298-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00298-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00298-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00300-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0038-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00303-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00301-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00301-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00301-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00302-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00302-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00305-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00305-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00305-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00305-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00304-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00304-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00304-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00304-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00304-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00306-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00306-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00306-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00307-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00307-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00307-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0039-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0039-901,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0039-902,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00311-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00311-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00311-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00311-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00311-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00310-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00310-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00313-0,HF::Aortic Stenosis,IN_SECTION
+L-00313-1,HF::Aortic Stenosis,IN_SECTION
+L-00313-2,HF::Aortic Stenosis,IN_SECTION
+L-00313-3,HF::Aortic Stenosis,IN_SECTION
+L-00313-4,HF::Aortic Stenosis,IN_SECTION
+L-00313-5,HF::Aortic Stenosis,IN_SECTION
+L-00313-6,HF::Aortic Stenosis,IN_SECTION
+L-00313-7,HF::Aortic Stenosis,IN_SECTION
+L-00312-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-8,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00312-9,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00314-0,HF::Synopsis,IN_SECTION
+L-00314-1,HF::Synopsis,IN_SECTION
+L-00315-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00315-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00315-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00315-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00315-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00316-0,HF::Synopsis,IN_SECTION
+L-00316-1,HF::Synopsis,IN_SECTION
+L-00316-2,HF::Synopsis,IN_SECTION
+L-00316-3,HF::Synopsis,IN_SECTION
+L-00316-4,HF::Synopsis,IN_SECTION
+G-0040-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0040-901,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0040-902,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0040-903,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0040-904,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00318-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00318-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00317-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00317-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00317-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00317-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-8,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-9,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-10,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-11,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00319-12,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00320-0,HF::Synopsis,IN_SECTION
+L-00320-1,HF::Synopsis,IN_SECTION
+L-00320-2,HF::Synopsis,IN_SECTION
+L-00320-3,HF::Synopsis,IN_SECTION
+L-00320-4,HF::Synopsis,IN_SECTION
+L-00320-5,HF::Synopsis,IN_SECTION
+L-00320-6,HF::Synopsis,IN_SECTION
+L-00323-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00323-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00323-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00323-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00322-0,HF::Synopsis,IN_SECTION
+L-00322-1,HF::Synopsis,IN_SECTION
+L-00322-2,HF::Synopsis,IN_SECTION
+L-00322-3,HF::Synopsis,IN_SECTION
+L-00322-4,HF::Synopsis,IN_SECTION
+L-00322-5,HF::Synopsis,IN_SECTION
+L-00322-6,HF::Synopsis,IN_SECTION
+L-00324-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00324-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00324-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00324-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00324-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0041-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0041-901,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0041-902,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0041-903,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00326-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00326-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00326-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00326-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00326-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00327-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00328-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00325-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00325-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00325-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00325-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00325-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00329-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00331-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-8,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00330-9,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00332-2,HF::Synopsis,IN_SECTION
+L-00332-4,HF::Synopsis,IN_SECTION
+L-00332-5,HF::Synopsis,IN_SECTION
+L-00332-6,HF::Synopsis,IN_SECTION
+L-00332-7,HF::Synopsis,IN_SECTION
+L-00332-8,HF::Synopsis,IN_SECTION
+L-00332-9,HF::Synopsis,IN_SECTION
+G-0042-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0042-901,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00334-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00334-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00334-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00336-0,HF::10. COMORBIDITIES IN PATIENTS WITH HF,IN_SECTION
+L-00336-2,HF::10. COMORBIDITIES IN PATIENTS WITH HF,IN_SECTION
+L-00336-3,HF::10. COMORBIDITIES IN PATIENTS WITH HF,IN_SECTION
+L-00335-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00335-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00335-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00335-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00335-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00335-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00333-1,HF::Recommendation-Specific Supporting Text,IN_SECTION
+L-00333-2,HF::Recommendation-Specific Supporting Text,IN_SECTION
+L-00333-3,HF::Recommendation-Specific Supporting Text,IN_SECTION
+L-00333-4,HF::Recommendation-Specific Supporting Text,IN_SECTION
+L-00337-0,HF::Recommendation-Specific Supportive Text Anemia,IN_SECTION
+L-00337-1,HF::Recommendation-Specific Supportive Text Anemia,IN_SECTION
+L-00337-2,HF::Recommendation-Specific Supportive Text Anemia,IN_SECTION
+L-00337-3,HF::Recommendation-Specific Supportive Text Anemia,IN_SECTION
+L-00337-4,HF::Recommendation-Specific Supportive Text Anemia,IN_SECTION
+L-00337-5,HF::Recommendation-Specific Supportive Text Anemia,IN_SECTION
+L-00339-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00340-0,HF::11. SPECIAL POPULATIONS,IN_SECTION
+L-00340-1,HF::11. SPECIAL POPULATIONS,IN_SECTION
+L-00340-2,HF::11. SPECIAL POPULATIONS,IN_SECTION
+L-00338-0,HF::Diabetes,IN_SECTION
+L-00338-1,HF::Diabetes,IN_SECTION
+L-00338-5,HF::Diabetes,IN_SECTION
+L-00338-6,HF::Diabetes,IN_SECTION
+L-00338-7,HF::Diabetes,IN_SECTION
+L-00338-8,HF::Diabetes,IN_SECTION
+L-00338-9,HF::Diabetes,IN_SECTION
+G-0043-900,HF::Recommendation-Specific Supporting Text,IN_SECTION
+L-00344-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00341-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00343-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00343-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00343-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00346-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00346-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00346-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00346-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00346-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00346-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00342-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00345-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00345-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00345-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00345-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00345-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00348-0,HF::14. RECOMMENDATION FOR PATIENT-REPORTED OUTCOMES AND EVIDENCE GAPS AND FUTURE RESEARCH DIRECTIONS,IN_SECTION
+L-00347-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00347-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00347-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00347-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00347-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+G-0044-900,HF::Recommendation-Specific Supportive Text,IN_SECTION
+L-00359-0,HTN::1. INTRODUCTION,IN_SECTION
+L-00355-0,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-1,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-2,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-3,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-4,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-5,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-6,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-9,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-10,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-11,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-12,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00355-13,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+L-00362-0,HTN::Synopsis,IN_SECTION
+L-00362-1,HTN::Synopsis,IN_SECTION
+L-00362-2,HTN::Synopsis,IN_SECTION
+L-00362-3,HTN::Synopsis,IN_SECTION
+L-00362-4,HTN::Synopsis,IN_SECTION
+L-00363-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00363-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00363-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00363-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00366-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00365-0,HTN::Blood pressure measurement,IN_SECTION
+L-00365-1,HTN::Blood pressure measurement,IN_SECTION
+L-00365-2,HTN::Blood pressure measurement,IN_SECTION
+L-00365-3,HTN::Blood pressure measurement,IN_SECTION
+L-00365-4,HTN::Blood pressure measurement,IN_SECTION
+L-00365-5,HTN::Blood pressure measurement,IN_SECTION
+L-00364-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00364-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00364-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00364-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00364-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00364-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00364-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00367-0,HTN::Synopsis,IN_SECTION
+L-00367-1,HTN::Synopsis,IN_SECTION
+L-00367-2,HTN::Synopsis,IN_SECTION
+L-00367-3,HTN::Synopsis,IN_SECTION
+G-0047-900,HTN::(Nonrandomized),IN_SECTION
+L-00368-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00368-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00368-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00368-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00368-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00370-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00370-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00370-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00370-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00370-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00369-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00369-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00369-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00369-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00369-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00369-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00371-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00371-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00371-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00371-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00371-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00372-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00374-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00374-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00374-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00375-0,HTN::Alcohol,IN_SECTION
+L-00375-1,HTN::Alcohol,IN_SECTION
+L-00375-2,HTN::Alcohol,IN_SECTION
+L-00375-3,HTN::Alcohol,IN_SECTION
+L-00373-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-8,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-9,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00373-10,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0048-900,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0048-901,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00379-0,HTN::Synopsis,IN_SECTION
+L-00379-1,HTN::Synopsis,IN_SECTION
+L-00378-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00378-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00378-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00378-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00378-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00376-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00376-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00376-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00376-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00376-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00376-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00377-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00377-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00377-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00377-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00380-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00383-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00381-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00381-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00381-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00381-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00381-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00381-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00382-8,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0049-900,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0049-901,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00385-0,HTN::Synopsis,IN_SECTION
+L-00385-1,HTN::Synopsis,IN_SECTION
+L-00385-2,HTN::Synopsis,IN_SECTION
+L-00385-3,HTN::Synopsis,IN_SECTION
+L-00387-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00386-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-8,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00384-10,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00391-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00391-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00391-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00391-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00390-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00390-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00390-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00390-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00390-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-8,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-9,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00388-10,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0050-900,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00395-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00395-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00395-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00395-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00392-0,HTN::Synopsis,IN_SECTION
+L-00392-1,HTN::Synopsis,IN_SECTION
+L-00392-2,HTN::Synopsis,IN_SECTION
+L-00392-3,HTN::Synopsis,IN_SECTION
+L-00392-4,HTN::Synopsis,IN_SECTION
+L-00392-5,HTN::Synopsis,IN_SECTION
+L-00392-6,HTN::Synopsis,IN_SECTION
+L-00394-0,HTN::Synopsis,IN_SECTION
+L-00394-1,HTN::Synopsis,IN_SECTION
+L-00394-2,HTN::Synopsis,IN_SECTION
+L-00394-3,HTN::Synopsis,IN_SECTION
+L-00394-4,HTN::Synopsis,IN_SECTION
+L-00394-5,HTN::Synopsis,IN_SECTION
+L-00393-0,HTN::Synopsis,IN_SECTION
+L-00393-1,HTN::Synopsis,IN_SECTION
+L-00393-2,HTN::Synopsis,IN_SECTION
+L-00393-3,HTN::Synopsis,IN_SECTION
+L-00393-4,HTN::Synopsis,IN_SECTION
+L-00393-5,HTN::Synopsis,IN_SECTION
+L-00393-6,HTN::Synopsis,IN_SECTION
+L-00393-7,HTN::Synopsis,IN_SECTION
+L-00393-8,HTN::Synopsis,IN_SECTION
+L-00393-9,HTN::Synopsis,IN_SECTION
+L-00396-0,HTN::Synopsis,IN_SECTION
+L-00396-1,HTN::Synopsis,IN_SECTION
+L-00396-2,HTN::Synopsis,IN_SECTION
+L-00396-3,HTN::Synopsis,IN_SECTION
+L-00396-4,HTN::Synopsis,IN_SECTION
+L-00396-5,HTN::Synopsis,IN_SECTION
+L-00396-6,HTN::Synopsis,IN_SECTION
+L-00396-7,HTN::Synopsis,IN_SECTION
+L-00397-0,HTN::Synopsis,IN_SECTION
+L-00397-1,HTN::Synopsis,IN_SECTION
+L-00397-2,HTN::Synopsis,IN_SECTION
+L-00397-3,HTN::Synopsis,IN_SECTION
+L-00397-4,HTN::Synopsis,IN_SECTION
+L-00398-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00398-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00398-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00398-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00399-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00399-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00399-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00399-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0051-900,HTN::Synopsis,IN_SECTION
+G-0051-901,HTN::Synopsis,IN_SECTION
+L-00400-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00400-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00400-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00403-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00403-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00403-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00402-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00401-0,HTN::Synopsis,IN_SECTION
+L-00401-1,HTN::Synopsis,IN_SECTION
+L-00401-2,HTN::Synopsis,IN_SECTION
+L-00401-3,HTN::Synopsis,IN_SECTION
+L-00404-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00404-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00404-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00405-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00405-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00405-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00405-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00407-0,HTN::Synopsis,IN_SECTION
+L-00407-1,HTN::Synopsis,IN_SECTION
+L-00407-2,HTN::Synopsis,IN_SECTION
+L-00407-4,HTN::Synopsis,IN_SECTION
+L-00406-0,HTN::Synopsis,IN_SECTION
+L-00406-2,HTN::Synopsis,IN_SECTION
+L-00406-3,HTN::Synopsis,IN_SECTION
+L-00406-4,HTN::Synopsis,IN_SECTION
+L-00406-5,HTN::Synopsis,IN_SECTION
+L-00406-6,HTN::Synopsis,IN_SECTION
+L-00411-0,HTN::6. COMPLICATIONS OF MANAGEMENT,IN_SECTION
+L-00411-1,HTN::6. COMPLICATIONS OF MANAGEMENT,IN_SECTION
+L-00411-2,HTN::6. COMPLICATIONS OF MANAGEMENT,IN_SECTION
+L-00408-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00408-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00408-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00408-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00408-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00408-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00409-14,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00410-0,HTN::Pharmacological treatment,IN_SECTION
+L-00410-1,HTN::Pharmacological treatment,IN_SECTION
+L-00410-2,HTN::Pharmacological treatment,IN_SECTION
+L-00410-3,HTN::Pharmacological treatment,IN_SECTION
+L-00410-4,HTN::Pharmacological treatment,IN_SECTION
+L-00410-5,HTN::Pharmacological treatment,IN_SECTION
+L-00410-6,HTN::Pharmacological treatment,IN_SECTION
+L-00410-7,HTN::Pharmacological treatment,IN_SECTION
+L-00410-8,HTN::Pharmacological treatment,IN_SECTION
+L-00410-9,HTN::Pharmacological treatment,IN_SECTION
+L-00410-10,HTN::Pharmacological treatment,IN_SECTION
+L-00410-12,HTN::Pharmacological treatment,IN_SECTION
+L-00410-13,HTN::Pharmacological treatment,IN_SECTION
+L-00412-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00412-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00412-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00412-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00412-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00412-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00412-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00414-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00414-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00414-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00414-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00414-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00414-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00413-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-4,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00415-7,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+G-0053-900,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00416-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+L-00418-0,HTN::7. EVIDENCE GAPS AND FUTURE DIRECTIONS,IN_SECTION
+L-00418-1,HTN::7. EVIDENCE GAPS AND FUTURE DIRECTIONS,IN_SECTION
+L-00418-2,HTN::7. EVIDENCE GAPS AND FUTURE DIRECTIONS,IN_SECTION
 LNK-HTNHF-01,HTN::interface layer,IN_SECTION
 LNK-HTNHF-02,HTN::interface layer,IN_SECTION
 LNK-HTHF-03,HF::interface layer,IN_SECTION
@@ -645,97 +2226,230 @@ LNK-SAFE-08,CAD::interface layer,IN_SECTION
 LNK-SAFE-09,AF::interface layer,IN_SECTION
 AF-R066-fallback,AF::7.1. Broad Considerations for Rate Control,IN_SECTION
 AF-R088-fallback,AF::8.1. Goals of Therapy With Rhythm Control,IN_SECTION
-CAD-R037-fallback,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
-CAD-R055-fallback,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R016-fallback,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+CAD-R019-fallback,"CAD::4.2.1. Nutrition, Including Supplements",IN_SECTION
+CAD-R035-fallback,CAD::4.2.4. Alcohol and Substance Use,IN_SECTION
+CAD-R040-fallback,CAD::4.2.6. Lipid Management,IN_SECTION
 CAD-R058-fallback,CAD::4.2.9. Weight Management,IN_SECTION
+CAD-R139-fallback,CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,IN_SECTION
 CAD-R205-fallback,CAD::9.1. Mechanical Complications,IN_SECTION
-HF-R079-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R080-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R081-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R082-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R083-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R084-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R085-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HF-R086-fallback,HF::7.4.1. ICDs and CRTs,IN_SECTION
-HTN-R010-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
-HTN-R011-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
-HTN-R012-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
-HTN-R013-fallback,"HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",IN_SECTION
-HTN-R014-fallback,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
-HTN-R015-fallback,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
-HTN-R016-fallback,HTN::3.2.3. Secondary Forms of Hypertension,IN_SECTION
-HTN-R017-fallback,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
-HTN-R034-fallback,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
-HTN-R035-fallback,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
-HTN-R036-fallback,HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,IN_SECTION
-HTN-R037-fallback,HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,IN_SECTION
-HTN-R038-fallback,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
-HTN-R039-fallback,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
-HTN-R040-fallback,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
-HTN-R041-fallback,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
-HTN-R043-fallback,HTN::5.2.5. Antihypertensive Medication Adherence Strategies,IN_SECTION
-HTN-R049-fallback,HTN::5.3.1. Diabetes,IN_SECTION
-HTN-R050-fallback,HTN::5.3.1. Diabetes,IN_SECTION
-HTN-R051-fallback,HTN::5.3.1. Diabetes,IN_SECTION
-HTN-R052-fallback,HTN::5.3.2. Obesity and Metabolic Syndrome,IN_SECTION
-HTN-R053-fallback,HTN::5.3.2. Obesity and Metabolic Syndrome,IN_SECTION
-HTN-R054-fallback,HTN::5.3.4. Prevention of HF in Adults With Hypertension,IN_SECTION
-HTN-R055-fallback,HTN::5.3.4. Prevention of HF in Adults With Hypertension,IN_SECTION
-HTN-R056-fallback,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
-HTN-R057-fallback,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
-HTN-R090-fallback,HTN::6.1. Management of OH,IN_SECTION
-HTN-R091-fallback,HTN::6.1. Management of OH,IN_SECTION
-HTN-R092-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
-HTN-R093-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
-HTN-R094-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
-HTN-R095-fallback,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
-HTN-R096-fallback,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
-HTN-R097-fallback,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
-SAFE-AF-R039-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
-SAFE-AF-R041-0,AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs,IN_SECTION
-SAFE-AF-R051-0,AF::6.7. Periprocedural Management,IN_SECTION
-SAFE-AF-R060-0,AF::6.8.5. AF in VHD,IN_SECTION
-SAFE-AF-R071-0,AF::7.2.1. Acute Rate Control,IN_SECTION
+HF-R037-fallback,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+HTN-R021-fallback,HTN::3.2.3.1. Primary Aldosteronism,IN_SECTION
+SAFE-AF-R024-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+SAFE-AF-R026-0,AF::6.3.1. Antithrombotic Therapy,IN_SECTION
+SAFE-AF-R030-0,AF::6.3.1.1. Considerations in Managing Anticoagulants,IN_SECTION
+SAFE-AF-R044-0,AF::6.6.1. Management of Patients With AF and ICH,IN_SECTION
 SAFE-AF-R072-0,AF::7.2.1. Acute Rate Control,IN_SECTION
 SAFE-AF-R076-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
 SAFE-AF-R077-0,AF::7.2.2. Long-Term Rate Control,IN_SECTION
-SAFE-AF-R078-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+SAFE-AF-R080-0,AF::7.3. Atrioventricular Nodal Ablation (AVNA),IN_SECTION
+SAFE-AF-R096-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
 SAFE-AF-R098-0,AF::8.2.2. Electrical Cardioversion,IN_SECTION
+SAFE-AF-R107-0,AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,IN_SECTION
 SAFE-AF-R108-0,AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents,IN_SECTION
-SAFE-CAD-R002-0,CAD::3.1. Diagnostic Evaluation,IN_SECTION
+SAFE-AF-R116-0,AF::8.4.2. Techniques and Technologies for AF Catheter Ablation,IN_SECTION
+SAFE-AF-R122-0,AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,IN_SECTION
+SAFE-AF-R151-0,AF::10.6. WPW and Preexcitation Syndromes,IN_SECTION
 SAFE-CAD-R038-0,CAD::4.2.5. Sexual Health and Activity,IN_SECTION
-SAFE-CAD-R069-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
 SAFE-CAD-R072-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
 SAFE-CAD-R074-0,CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants,IN_SECTION
-SAFE-CAD-R143-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
-SAFE-CAD-R144-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
+SAFE-CAD-R142-0,CAD::3.2. Management of Patients Presenting With Cardiac Arrest,IN_SECTION
 SAFE-CAD-R185-0,CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals,IN_SECTION
-SAFE-CAD-R203-0,CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,IN_SECTION
-SAFE-CAD-R206-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
-SAFE-CAD-R209-0,CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,IN_SECTION
 SAFE-HF-R025-0,HF::4.5. Invasive Evaluation,IN_SECTION
-SAFE-HF-R040-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
-SAFE-HF-R042-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+SAFE-HF-R036-0,HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,IN_SECTION
+SAFE-HF-R052-0,HF::7.2. Diuretics and Decongestion Strategies in Patients With HF,IN_SECTION
 SAFE-HF-R058-0,HF::7.3.3. Mineralocorticoid Receptor Antagonists (MRAs),IN_SECTION
-SAFE-HF-R065-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
-SAFE-HF-R110-0,HF::8.3. Inotropic Support,IN_SECTION
-SAFE-HF-R111-0,HF::8.3. Inotropic Support,IN_SECTION
-SAFE-HF-R113-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
-SAFE-HF-R114-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
-SAFE-HF-R115-0,HF::8.4. Mechanical Circulatory Support,IN_SECTION
-SAFE-HF-R116-0,HF::8.5. Cardiac Transplantation,IN_SECTION
+SAFE-HF-R070-0,HF::7.3.7. Drugs of Unproven Value or That May Worsen HF,IN_SECTION
+SAFE-HF-R090-0,HF::7.4.1. ICDs and CRTs,IN_SECTION
+SAFE-HF-R112-0,HF::8.3. Inotropic Support,IN_SECTION
 SAFE-HF-R126-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
-SAFE-HF-R127-0,HF::9.5. Evaluation and Management of Cardiogenic Shock,IN_SECTION
 SAFE-HF-R136-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
-SAFE-HF-R140-0,HF::10.1. Management of Comorbidities in Patients With HF,IN_SECTION
-SAFE-HTN-R058-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
-SAFE-HTN-R059-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
-SAFE-HTN-R061-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
+SAFE-HTN-R040-0,HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,IN_SECTION
+SAFE-HTN-R056-0,HTN::5.3.8. Hypertension Treatment in Patients With CKD,IN_SECTION
+SAFE-HTN-R060-0,HTN::5.3.9.1. Acute Intracerebral Hemorrhage,IN_SECTION
 SAFE-HTN-R062-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
-SAFE-HTN-R063-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
 SAFE-HTN-R066-0,HTN::5.3.9.2. Acute Ischemic Stroke,IN_SECTION
 SAFE-HTN-R078-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+SAFE-HTN-R080-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
+SAFE-HTN-R081-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
 SAFE-HTN-R082-0,HTN::5.5. Hypertension and Pregnancy,IN_SECTION
-SAFE-HTN-R086-0,HTN::5.6. Resistant Hypertension and Renal Denervation,IN_SECTION
+SAFE-HTN-R092-0,HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,IN_SECTION
 SAFE-HTN-R100-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
 SAFE-HTN-R101-0,HTN::6.4. Patients Scheduled for Surgical Procedures,IN_SECTION
+SAFE-L-00004-3,AF::TABLE OF CONTENTS,IN_SECTION
+SAFE-L-00021-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00029-1,AF::Direct oral anticoagulants,IN_SECTION
+SAFE-L-00028-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00028-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00032-2,AF::Synopsis,IN_SECTION
+SAFE-L-00031-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00031-4,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00035-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00033-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00037-0,AF::Synopsis,IN_SECTION
+SAFE-L-00037-5,AF::Synopsis,IN_SECTION
+SAFE-L-00042-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00046-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00044-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00053-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00053-3,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00058-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00057-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00065-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00066-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00066-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00070-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00072-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00071-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00073-3,AF::Amiodarone,IN_SECTION
+SAFE-L-00074-1,AF::Dronedarone,IN_SECTION
+SAFE-L-00079-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00079-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00086-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00088-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00090-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00096-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00094-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00094-1,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00094-9,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00095-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00095-7,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00095-9,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00095-11,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00095-14,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00100-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00102-5,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00103-0,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00103-2,AF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00107-0,AF::11. FUTURE RESEARCH NEEDS,IN_SECTION
+SAFE-L-00123-0,CAD::2. EPIDEMIOLOGY AND GENERAL PRINCIPLES,IN_SECTION
+SAFE-L-00120-0,CAD::1. INTRODUCTION,IN_SECTION
+SAFE-L-00125-2,CAD::Synopsis,IN_SECTION
+SAFE-L-00140-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00140-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00142-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00141-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00143-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00143-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00146-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00158-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00161-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00164-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00164-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00165-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00168-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00171-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00174-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00181-0,CAD::Long-Term,IN_SECTION
+SAFE-L-00180-5,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00183-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00184-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00184-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00197-0,CAD::TABLE OF CONTENTS,IN_SECTION
+SAFE-L-00204-2,CAD::2. OVERVIEW OF ACS,IN_SECTION
+SAFE-L-00206-1,CAD::Synopsis,IN_SECTION
+SAFE-L-00205-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00205-4,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00207-1,CAD::Recommendation-specific Supportive Text,IN_SECTION
+SAFE-L-00208-1,CAD::Synopsis,IN_SECTION
+SAFE-L-00208-2,CAD::Synopsis,IN_SECTION
+SAFE-L-00209-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00210-0,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+SAFE-L-00210-1,CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,IN_SECTION
+SAFE-L-00211-2,CAD::Synopsis,IN_SECTION
+SAFE-L-00223-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00227-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00227-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00227-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00226-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00225-0,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00225-2,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00228-0,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+SAFE-L-00228-2,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+SAFE-L-00228-4,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+SAFE-L-00228-5,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+SAFE-L-00228-6,CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,IN_SECTION
+SAFE-L-00230-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00241-1,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00243-0,CAD::2. Ventricular septal rupture,IN_SECTION
+SAFE-L-00244-7,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00249-1,CAD::Synopsis,IN_SECTION
+SAFE-L-00254-3,CAD::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00263-6,HF::TABLE OF CONTENTS,IN_SECTION
+SAFE-L-00277-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00285-0,HF::5. STAGE A (PATIENTS AT RISK FOR HF),IN_SECTION
+SAFE-L-00296-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00296-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00301-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00305-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00305-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00313-0,HF::Aortic Stenosis,IN_SECTION
+SAFE-L-00313-5,HF::Aortic Stenosis,IN_SECTION
+SAFE-L-00313-7,HF::Aortic Stenosis,IN_SECTION
+SAFE-L-00312-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00312-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00312-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00315-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00315-4,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00315-5,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00319-11,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00323-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00324-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00327-6,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00327-7,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00325-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00330-1,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00330-2,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00332-7,HF::Synopsis,IN_SECTION
+SAFE-L-00334-0,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00333-1,HF::Recommendation-Specific Supporting Text,IN_SECTION
+SAFE-L-00333-3,HF::Recommendation-Specific Supporting Text,IN_SECTION
+SAFE-L-00333-4,HF::Recommendation-Specific Supporting Text,IN_SECTION
+SAFE-L-00343-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00342-3,HF::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00355-10,HTN::TOP TAKE-HOME MESSAGES,IN_SECTION
+SAFE-L-00362-0,HTN::Synopsis,IN_SECTION
+SAFE-L-00362-1,HTN::Synopsis,IN_SECTION
+SAFE-L-00372-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00377-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00383-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00383-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00383-6,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00386-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00386-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00384-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00390-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00388-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00388-8,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00395-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00395-5,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00392-2,HTN::Synopsis,IN_SECTION
+SAFE-L-00394-0,HTN::Synopsis,IN_SECTION
+SAFE-L-00394-2,HTN::Synopsis,IN_SECTION
+SAFE-L-00393-1,HTN::Synopsis,IN_SECTION
+SAFE-L-00393-5,HTN::Synopsis,IN_SECTION
+SAFE-L-00393-7,HTN::Synopsis,IN_SECTION
+SAFE-L-00393-8,HTN::Synopsis,IN_SECTION
+SAFE-L-00396-0,HTN::Synopsis,IN_SECTION
+SAFE-L-00396-2,HTN::Synopsis,IN_SECTION
+SAFE-L-00396-5,HTN::Synopsis,IN_SECTION
+SAFE-L-00397-0,HTN::Synopsis,IN_SECTION
+SAFE-L-00397-2,HTN::Synopsis,IN_SECTION
+SAFE-L-00397-3,HTN::Synopsis,IN_SECTION
+SAFE-L-00397-4,HTN::Synopsis,IN_SECTION
+SAFE-L-00398-2,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00400-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00405-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00407-4,HTN::Synopsis,IN_SECTION
+SAFE-L-00406-0,HTN::Synopsis,IN_SECTION
+SAFE-L-00408-1,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00410-3,HTN::Pharmacological treatment,IN_SECTION
+SAFE-L-00410-5,HTN::Pharmacological treatment,IN_SECTION
+SAFE-L-00410-6,HTN::Pharmacological treatment,IN_SECTION
+SAFE-L-00410-7,HTN::Pharmacological treatment,IN_SECTION
+SAFE-L-00410-8,HTN::Pharmacological treatment,IN_SECTION
+SAFE-L-00410-9,HTN::Pharmacological treatment,IN_SECTION
+SAFE-L-00414-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00415-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00415-3,HTN::Recommendation-Specific Supportive Text,IN_SECTION
+SAFE-L-00416-0,HTN::Recommendation-Specific Supportive Text,IN_SECTION

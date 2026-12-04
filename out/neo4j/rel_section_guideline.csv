@@ -11,8 +11,10 @@ AF::10.6. WPW and Preexcitation Syndromes,AF,PART_OF
 AF::10.8. Adult Congenital Heart Disease (ACHD),AF,PART_OF
 AF::10.9.1. Prevention of AF After Cardiac Surgery,AF,PART_OF
 AF::10.9.2. Treatment of AF After Cardiac Surgery,AF,PART_OF
+AF::11. FUTURE RESEARCH NEEDS,AF,PART_OF
 AF::3. SHARED DECISION-MAKING (SDM) IN AF MANAGEMENT,AF,PART_OF
 "AF::3. The more frequent and longer monitoring for AF is deployed, the greater the sensitivity in detecting",AF,PART_OF
+AF::4. CLINICAL EVALUATION,AF,PART_OF
 AF::4.2.1. Basic Clinical Evaluation,AF,PART_OF
 AF::4.2.2. Rhythm Monitoring Tools and Methods,AF,PART_OF
 AF::5.2.10. Comprehensive Care,AF,PART_OF
@@ -21,6 +23,7 @@ AF::5.2.3. Smoking Cessation,AF,PART_OF
 AF::5.2.4. Alcohol Consumption,AF,PART_OF
 AF::5.2.8. Treatment of Hypertension,AF,PART_OF
 AF::5.2.9. Sleep,AF,PART_OF
+AF::6. PREVENTION OF THROMBOEMBOLISM,AF,PART_OF
 AF::6.1. Risk Stratification Schemes,AF,PART_OF
 AF::6.3.1. Antithrombotic Therapy,AF,PART_OF
 AF::6.3.1.1. Considerations in Managing Anticoagulants,AF,PART_OF
@@ -51,23 +54,38 @@ AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation,AF,PART_OF
 AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF,AF,PART_OF
 AF::8.6. Surgical Ablation,AF,PART_OF
 AF::9.2. Management of AF in Patients With HF,AF,PART_OF
+AF::ANS maintains AF,AF,PART_OF
+AF::Amiodarone,AF,PART_OF
+AF::Direct oral anticoagulants,AF,PART_OF
+AF::Dronedarone,AF,PART_OF
 AF::Recommendation-Specific Supportive Text,AF,PART_OF
+AF::Recommendation-Supportive Text,AF,PART_OF
+AF::Sotalol,AF,PART_OF
+AF::Synopsis,AF,PART_OF
+AF::TABLE OF CONTENTS,AF,PART_OF
+AF::Writing Committee Members*,AF,PART_OF
 AF::interface layer,AF,PART_OF
+CAD::1. INTRODUCTION,CAD,PART_OF
 CAD::10.1. Cardiac Intensive Care Unit,CAD,PART_OF
 CAD::10.2. Management of Anemia in ACS,CAD,PART_OF
 CAD::10.3. Telemetry and Length of Stay,CAD,PART_OF
 CAD::10.4. Noninvasive Diagnostic Testing Prior to Hospital Discharge,CAD,PART_OF
 CAD::10.5.3. Cardiac Rehabilitation,CAD,PART_OF
+CAD::11. DISCHARGE: LONG-TERM MANAGEMENT AND SECONDARY PREVENTION,CAD,PART_OF
 CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge,CAD,PART_OF
 CAD::11.1.1. Antiplatelet Therapy in Patients on Anticoagulation Postdischarge,CAD,PART_OF
 CAD::11.2. Reassessment of Lipid Levels Postdischarge,CAD,PART_OF
 CAD::11.4. Use of Chronic Colchicine,CAD,PART_OF
 CAD::11.5. Immunization,CAD,PART_OF
+CAD::2. EPIDEMIOLOGY AND GENERAL PRINCIPLES,CAD,PART_OF
+CAD::2. OVERVIEW OF ACS,CAD,PART_OF
+CAD::2. Ventricular septal rupture,CAD,PART_OF
 CAD::3.1. Diagnostic Evaluation,CAD,PART_OF
 CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS,CAD,PART_OF
 CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS,CAD,PART_OF
 CAD::3.2. Management of Patients Presenting With Cardiac Arrest,CAD,PART_OF
 CAD::3.2. Risk Stratification and Relationship to Treatment Selection,CAD,PART_OF
+CAD::4. STANDARD MEDICAL THERAPIES FOR STEMI AND NSTE-ACS,CAD,PART_OF
 CAD::4.1. General Approach to Treatment Decisions,CAD,PART_OF
 CAD::4.1.1. Team-Based Approach,CAD,PART_OF
 CAD::4.1.2. Patient Education,CAD,PART_OF
@@ -112,23 +130,42 @@ CAD::6.3. Young Adults,CAD,PART_OF
 CAD::6.7. Chronic Kidney Disease,CAD,PART_OF
 CAD::6.8. HIV and Autoimmune Disorders,CAD,PART_OF
 CAD::6.9. Cardiac Allograft Vasculopathy in Heart Transplant Recipients,CAD,PART_OF
+CAD::7. PATIENT FOLLOW-UP: MONITORING AND MANAGING SYMPTOMS,CAD,PART_OF
 CAD::7.1. Follow-Up Plan and Testing in Stable Patients,CAD,PART_OF
 CAD::7.2. Use of Aspiration Thrombectomy,CAD,PART_OF
 CAD::7.3. Use of Intracoronary Imaging,CAD,PART_OF
 CAD::7.4.1. Management of Multivessel CAD in STEMI,CAD,PART_OF
 CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS,CAD,PART_OF
+CAD::8. CARDIOGENIC SHOCK MANAGEMENT,CAD,PART_OF
+CAD::8. OTHER IMPORTANT CONSIDERATIONS,CAD,PART_OF
 CAD::8.1. Cost and Value Considerations,CAD,PART_OF
 CAD::8.1. Revascularization in ACS With Cardiogenic Shock,CAD,PART_OF
 CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock,CAD,PART_OF
 CAD::9.1. Mechanical Complications,CAD,PART_OF
 CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS,CAD,PART_OF
+CAD::APPENDIX 1,CAD,PART_OF
+CAD::Evidence Review and Evidence Review Committees,CAD,PART_OF
+CAD::In-Hospital Management of ACS,CAD,PART_OF
+CAD::LEVEL (QUALITY) OF EVIDENCE‡,CAD,PART_OF
+CAD::Long-Term,CAD,PART_OF
+CAD::Recommendation-Specific Supportive Test,CAD,PART_OF
 CAD::Recommendation-Specific Supportive Text,CAD,PART_OF
+CAD::Recommendation-specific Supportive Text,CAD,PART_OF
+CAD::Social Support,CAD,PART_OF
+CAD::Synopsis,CAD,PART_OF
+CAD::TABLE 12 Statin Classification,CAD,PART_OF
+CAD::TABLE 13 Fibrin-Specific Fibrinolytic Agents for STEMI,CAD,PART_OF
+CAD::TABLE OF CONTENTS,CAD,PART_OF
+CAD::TOP TAKE-HOME MESSAGES,CAD,PART_OF
 CAD::interface layer,CAD,PART_OF
+HF::10. COMORBIDITIES IN PATIENTS WITH HF,HF,PART_OF
 HF::10.1. Management of Comorbidities in Patients With HF,HF,PART_OF
 HF::10.2. Management of AF in HF,HF,PART_OF
+HF::11. SPECIAL POPULATIONS,HF,PART_OF
 HF::11.1. Disparities and Vulnerable Populations*,HF,PART_OF
 HF::11.2. Cardio-Oncology,HF,PART_OF
 HF::12.1. Performance Measurement,HF,PART_OF
+HF::14. RECOMMENDATION FOR PATIENT-REPORTED OUTCOMES AND EVIDENCE GAPS AND FUTURE RESEARCH DIRECTIONS,HF,PART_OF
 HF::14.1. Patient-Reported Outcomes,HF,PART_OF
 HF::4.1. Clinical Assessment: History and Physical Examination,HF,PART_OF
 HF::4.1.1. Initial Laboratory and Electrocardiographic Testing,HF,PART_OF
@@ -138,8 +175,10 @@ HF::4.4. Evaluation With Cardiac Imaging,HF,PART_OF
 HF::4.5. Invasive Evaluation,HF,PART_OF
 HF::4.6. Wearables and Remote Monitoring (Including Telemonitoring and Device Monitoring),HF,PART_OF
 HF::4.7. Exercise and Functional Capacity Testing,HF,PART_OF
+HF::5. STAGE A (PATIENTS AT RISK FOR HF),HF,PART_OF
 HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention),HF,PART_OF
 HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF,HF,PART_OF
+HF::7. STAGE C HF,HF,PART_OF
 HF::7.1.1. Self-Care Support in HF,HF,PART_OF
 HF::7.1.2. Dietary Sodium Restriction,HF,PART_OF
 "HF::7.1.3. Management of Stage C HF: Activity, Exercise Prescription, and Cardiac Rehabilitation",HF,PART_OF
@@ -173,7 +212,21 @@ HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy,HF,PART_OF
 HF::9.4b. VTE Prophylaxis in Hospitalized Patients,HF,PART_OF
 HF::9.5. Evaluation and Management of Cardiogenic Shock,HF,PART_OF
 HF::9.6. Integration of Care: Transitions and Team-Based Approaches,HF,PART_OF
+HF::Aortic Stenosis,HF,PART_OF
+HF::Diabetes,HF,PART_OF
+HF::FIGURE 2 Trajectory of Stage C HF,HF,PART_OF
+HF::LEVEL (QUALITY) OF EVIDENCE‡,HF,PART_OF
+HF::Recommendation-Specific Supporting Text,HF,PART_OF
+HF::Recommendation-Specific Supportive Text,HF,PART_OF
+HF::Recommendation-Specific Supportive Text Anemia,HF,PART_OF
+HF::Structural heart disease,HF,PART_OF
+HF::Synopsis,HF,PART_OF
+HF::TABLE OF CONTENTS,HF,PART_OF
+HF::TOP 10 TAKE-HOME MESSAGES,HF,PART_OF
+HF::Trends in Mortality and Hospitalization for HF,HF,PART_OF
 HF::interface layer,HF,PART_OF
+HTN::(Nonrandomized),HTN,PART_OF
+HTN::1. INTRODUCTION,HTN,PART_OF
 HTN::2.1. Definition of High BP,HTN,PART_OF
 HTN::3.1.1. Accurate Measurement of In-Office BP,HTN,PART_OF
 "HTN::3.1.2. Patient Evaluation, Including Laboratory Tests and Other Diagnostic Procedures",HTN,PART_OF
@@ -200,8 +253,16 @@ HTN::5.3.9.4. Mild Cognitive Impairment and Dementia,HTN,PART_OF
 HTN::5.4. Plan of Care for Hypertension,HTN,PART_OF
 HTN::5.5. Hypertension and Pregnancy,HTN,PART_OF
 HTN::5.6. Resistant Hypertension and Renal Denervation,HTN,PART_OF
+HTN::6. COMPLICATIONS OF MANAGEMENT,HTN,PART_OF
 HTN::6.1. Management of OH,HTN,PART_OF
 HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,HTN,PART_OF
 HTN::6.4. Patients Scheduled for Surgical Procedures,HTN,PART_OF
+HTN::7. EVIDENCE GAPS AND FUTURE DIRECTIONS,HTN,PART_OF
+HTN::Alcohol,HTN,PART_OF
+HTN::Blood pressure measurement,HTN,PART_OF
+HTN::Pharmacological treatment,HTN,PART_OF
 HTN::Physical Activity,HTN,PART_OF
+HTN::Recommendation-Specific Supportive Text,HTN,PART_OF
+HTN::Synopsis,HTN,PART_OF
+HTN::TOP TAKE-HOME MESSAGES,HTN,PART_OF
 HTN::interface layer,HTN,PART_OF
