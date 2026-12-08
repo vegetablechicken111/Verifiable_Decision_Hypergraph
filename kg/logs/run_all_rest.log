@@ -1,0 +1,22 @@
+﻿2026-12-07 09:57:00  === job start ===
+2026-12-07 09:57:00  guide dir exists: True
+2026-12-07 09:57:00  LightRAG start kg2_htn <- MinerU_markdown_2025_High_Blood_Pressure_2072268699550449664.md
+2026-12-07 10:11:19  LightRAG done  kg2_htn (exit=0)
+2026-12-07 10:11:19  LightRAG start kg2_af <- MinerU_markdown_2023Atrial_Fibrillation_2072297612720832512.md
+2026-12-07 10:38:17  LightRAG done  kg2_af (exit=0)
+2026-12-07 10:38:17  LightRAG start kg2_hf <- MinerU_markdown_2022-heart-failure_2072287768722890752.md
+2026-12-07 11:00:56  LightRAG done  kg2_hf (exit=0)
+2026-12-07 11:00:56  LightRAG start kg2_cad1 <- MinerU_markdown_2023Chronic_Coronary_2072298586298474496.md
+2026-12-07 11:18:18  LightRAG done  kg2_cad1 (exit=0)
+2026-12-07 11:18:18  LightRAG start kg2_cad2 <- MinerU_markdown_2025Acute_Coronary_Syndromes_2072303944274378752.md
+2026-12-07 11:31:00  LightRAG done  kg2_cad2 (exit=0)
+2026-12-07 11:31:00  proxy pid 16712 on 8901
+2026-12-07 11:31:05  GraphRAG start graphrag_af <- MinerU_markdown_2023Atrial_Fibrillation_2072297612720832512.md
+2026-12-07 15:37:28  GraphRAG OK    graphrag_af
+2026-12-07 15:37:28  GraphRAG start graphrag_hf <- MinerU_markdown_2022-heart-failure_2072287768722890752.md
+2026-12-07 19:35:13  GraphRAG OK    graphrag_hf
+2026-12-07 19:35:13  GraphRAG start graphrag_cad1 <- MinerU_markdown_2023Chronic_Coronary_2072298586298474496.md
+2026-12-07 22:30:42  GraphRAG OK    graphrag_cad1
+2026-12-07 22:30:42  GraphRAG start graphrag_cad2 <- MinerU_markdown_2025Acute_Coronary_Syndromes_2072303944274378752.md
+2026-12-08 00:46:53  GraphRAG OK    graphrag_cad2
+2026-12-08 00:46:53  === job finished ===
