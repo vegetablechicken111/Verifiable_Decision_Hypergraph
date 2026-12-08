@@ -4,6 +4,7 @@
 
 - 数据来源：仓库内 `parsed_guidelines/` 下 5 份 MinerU markdown（四本指南，冠心病含 2023 慢性 + 2025 ACS 两份）
 - 构建时间：2026-12-07（LightRAG 94 分钟；GraphRAG 约 24 小时）
+- VDH 对照数字取自上游 commit `91ab50ac`（图 id `fe70a615c90d935a`，2026-12-04）
 - 用途：作为「图谱类方法」的基线，与 VDH 的规则超图做成本 / 结构 / 可执行性对比
 
 ---
@@ -21,9 +22,9 @@ kg/
 │   ├── settings.yaml               该份的完整构建配置
 │   └── stats.json                  各阶段耗时与内存
 ├── tables/
-│   ├── final_four_guideline_table.csv   主表（每本指南的实体/关系/规则数）
-│   ├── evalA_per_recommendation.csv     660 条推荐逐条对照
-│   ├── evalA_summary.json               汇总
+│   ├── final_table_v2.csv          主表（四本指南 × 三系统，VDH 用上游 91ab50ac 数字）
+│   ├── evalA_per_recommendation.csv 660 条推荐逐条对照
+│   ├── evalA_summary.json          汇总
 │   └── csv_exports.zip             25 个 CSV（图谱导出，Excel 可直接看）
 ├── scripts/                        复现脚本与配置
 │   ├── lightrag_build.py           LightRAG 建图（含节流 embedding、实体类型指引）
@@ -31,7 +32,7 @@ kg/
 │   ├── graphrag_settings.yaml      GraphRAG 配置模板
 │   ├── clinical_entity_guidance.txt 临床实体类型清单
 │   ├── export_csv.py               图谱导出为 CSV
-│   └── final_table.py              生成主表
+│   └── final_table_v2.py           生成主表
 └── logs/run_all_rest.log           构建时间线（每份文档的开始/结束时间）
 ```
 
@@ -51,11 +52,11 @@ kg/
 | 温度 | 0 | 0 |
 | 思考 | 关闭（`reasoning_effort=none`） | 关闭（`enable_thinking=false`） |
 | 实体类型 | 临床清单（guidance 文本） | 同一份清单（强制枚举） |
-| 抽取轮数 | **0（gleaning=0）** | **1（max_gleanings=1，框架默认）** |
+| 抽取轮数 | 0（gleaning=0） | 1（max_gleanings=1，框架默认） |
 | 单次最大生成 | 4096 tokens | 4000 tokens |
 | 社区层 | 无 | 有（589–893 个社区摘要） |
 
-> 生成模型不同是因为 NVIDIA 免费端点配额耗尽后改用 SiliconFlow（免费）通道；这一差异只影响具体实体数量，不影响成本量级（11 倍）与关系密度（2 倍）的结论。
+> 生成模型不同是因为 NVIDIA 免费端点配额耗尽后改用 SiliconFlow（免费）通道；这一差异只影响具体实体数量，不影响成本量级与关系密度的结论。
 
 ---
 
@@ -63,27 +64,28 @@ kg/
 
 ### 主表
 
-| 指南 | VDH 规则 | LightRAG 实体 | LightRAG 关系 | 关系/实体 | 书目噪声 | GraphRAG 实体 | GraphRAG 关系 | 社区 |
-|---|---|---|---|---|---|---|---|---|
-| 高血压 2025 | 96 / 101 | 2,636 | 1,960 | 0.74 | 1.1% | 2,827 | 5,400 | 589 |
-| 房颤 2023 | 176 / 178 | 3,263 | 2,859 | 0.88 | 0.0% | 4,102 | 9,169 | 869 |
-| 心衰 2022 | 149 / 157 | 3,887 | 3,418 | 0.88 | 1.1% | 4,429 | 8,305 | 893 |
-| 冠心病 2023 | 130 / 133 | 3,222 | 2,332 | 0.72 | 0.0% | 3,748 | 7,516 | 791 |
-| ACS 2025 | 90 / 91 | 2,226 | 1,743 | 0.78 | 1.2% | 2,730 | 5,476 | 540 |
-| **合计** | **641 / 660** | **15,234** | **12,312** | — | **≈0.7%** | **17,836** | **35,866** | **3,682** |
+| 指南 | VDH 覆盖 | LightRAG 实体 | LightRAG 关系 | 关系/实体 | 书目噪声 | GraphRAG 实体 | GraphRAG 关系 | 关系/实体 | 社区 |
+|---|---|---|---|---|---|---|---|---|---|
+| 高血压 2025 | 100 / 101 | 2,636 | 1,960 | 0.74 | 1.1% | 2,827 | 5,400 | 1.91 | 589 |
+| 房颤 2023 | 176 / 178 | 3,263 | 2,859 | 0.88 | 0.0% | 4,102 | 9,169 | 2.24 | 869 |
+| 心衰 2022 | 156 / 157 | 3,887 | 3,418 | 0.88 | 1.1% | 4,429 | 8,305 | 1.88 | 893 |
+| 冠心病 2023 + ACS 2025 | 217 / 224 | 5,448 | 4,075 | 0.75 | 0.5% | 6,478 | 12,992 | 2.01 | 1,331 |
+| **合计** | **649 / 660（98.3%）** | **15,234** | **12,312** | — | **≈0.7%** | **17,836** | **35,866** | — | **3,682** |
+
+VDH 侧总量（上游 `91ab50ac`）：**2,454 条超边 / 2,728 个变量 / 34,546 条依赖弧 / 平均前件 2.005**。
 
 ### 成本
 
-| 系统 | 模型调用 | 墙钟时间 | 说明 |
-|---|---|---|---|
-| VDH | 约 100 次 | 约 10 分钟 | 660 条推荐 → 743 条超边 |
-| LightRAG | 约 1,000 次 | 94 分钟（5 份） | 5 张图 |
-| GraphRAG | 11,348 次对话 + 1,591 次 embedding | 约 24 小时 | 另有 3,682 份社区报告 |
+| 系统 | 模型调用 | 墙钟时间 |
+|---|---|---|
+| VDH | 约 475 次（421 局部单元 + 54 次全局审计） | **约 75 分钟** |
+| LightRAG | 约 1,000 次 | **94 分钟** |
+| GraphRAG | 11,348 次对话 + 1,591 次 embedding | **约 24 小时** |
 
 ### 三条观察
 
-1. **关系密度**：GraphRAG 每个实体 1.88–2.24 条关系，LightRAG 0.72–0.88。GraphRAG 的图更稠密，并额外产出社区摘要层，代价是约 11 倍调用量。
-2. **书目噪声是配置问题，不是方法问题**：给临床实体类型约束后，LightRAG 的「作者/学会」类实体从 25.7% 降到 0.7%；GraphRAG 为 0.35%。不约束时开放图谱会把编写委员会名单当成实体。
+1. **关系密度**：GraphRAG 每个实体 1.88–2.24 条关系，LightRAG 0.74–0.88。GraphRAG 的图更稠密，并额外产出社区摘要层，代价是约 15–20 倍调用量。
+2. **书目噪声是配置问题，不是方法问题**：给临床实体类型约束后，LightRAG 的「作者/学会」类实体从 25.7% 降到约 0.7%；GraphRAG 为 0.35%。
 3. **可执行性无法对比**：两个图谱系统都不具备执行机制，只有 VDH 能输出可执行决策 + 字符级证据 + 缺值时阻塞。对比表里这一栏应写「不适用」，不能写 0 分。
 
 ---
@@ -93,7 +95,7 @@ kg/
 ### LightRAG 图（GraphML）
 
 ```python
-import zipfile, networkx as nx, io
+import zipfile, networkx as nx
 with zipfile.ZipFile("kg/lightrag/lightrag_graphs.zip") as z:
     with z.open("kg2_htn.graphml") as f:
         g = nx.read_graphml(f)
@@ -114,6 +116,8 @@ com = pd.read_parquet("kg/graphrag/htn/communities.parquet")
 print(len(ent), len(rel), len(com))
 print(ent[["title", "type", "description"]].head())
 ```
+
+社区摘要为 gzip：`pd.read_parquet` 前先解压，或 `pd.read_json`/`gzip.open` 读字节后用 `pd.read_parquet(io.BytesIO(...))`。
 
 ### 纯文本查看
 
@@ -138,16 +142,17 @@ python -m graphrag index --root <项目目录>
 1. **SiliconFlow 免费端点约 19 次/分钟**，需用 `scripts/sf_proxy.py` 节流，否则大量 429。
 2. **推理模型必须关思考**，否则 token 全烧在 reasoning 上、`content` 返回空。
 3. **本机有系统代理**，访问本地端口会被劫持导致卡死，必须设 `NO_PROXY=127.0.0.1,localhost`。
-4. LightRAG 的实体类型必须通过 `addon_params={"entity_types_guidance": ...}` 传，传 `entity_types` 列表在 1.5.8 会被静默忽略。
+4. LightRAG 1.5.8 的实体类型必须通过 `addon_params={"entity_types_guidance": ...}` 传，传 `entity_types` 列表会被静默忽略。
 
 ---
 
 ## 6. 已知限制
 
-- 两套系统使用了不同的生成模型（见第 2 节说明），因此不是严格的「控制变量」对比。
+- 两套系统使用了不同的生成模型（见第 2 节），因此不是严格的「控制变量」对比。
 - 未做人工评估：没有条件级保真度、没有临床正确性标注、没有 κ。
 - 没有临床有效性验证；本目录只证明「文本 → 图谱」管线可用与成本量级。
-- GraphRAG 的 `community_reports.parquet`（约 27 MB 全文）未纳入版本库，需要时可在本地重新生成。
+- VDH 侧数字随上游构建变化，本表对应 commit `91ab50ac`；上游后续若再改抽取，需同步更新。
+- 社区摘要以 gzip 形式收录（`community_reports.parquet.gz`），解压后为原始 parquet。
 
 ---
 
@@ -155,7 +160,8 @@ python -m graphrag index --root <项目目录>
 
 仓库外的分析文档（本目录只放数据与脚本）：
 
+- 仓库更新解读：`仓库更新解读_2026-12-08.md`
+- 三方对比（含 12-08 更新）：`三方对比_2026-12-05.md`
 - 四本指南最终结果：`四本指南_最终结果_2026-12-08.md`
-- 三方对比（含结论修正）：`三方对比_2026-12-05.md`
 - arity 口径实验：`arity口径实验_2026-12-03.md`
 - VDH 仓库核对：`VDH仓库核对与NVIDIA实测.md`
