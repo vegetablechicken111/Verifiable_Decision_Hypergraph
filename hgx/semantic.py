@@ -1,0 +1,449 @@
+# -*- coding: utf-8 -*-
+"""语义校验层（Semantic verification layer）。
+
+设计原则
+--------
+1. **只用判别式模型**：NLI、实体链接、共指都是冻结权重的小模型，不调用生成式大模型，
+   因此推理阶段依旧零模型调用，论文的「验证不调 LLM」主张不变。
+2. **符号检查不删**：字符偏移、集合关系等确定性检查保留，语义分是叠加证据。
+3. **分数必须校准**：原始 logits 不能直接定阈值，见 ``calibrate.py``。
+4. **可离线批量**：所有分数一次算完落盘到 ``out/semantic_scores.json``，引擎只读文件。
+
+命令行
+------
+    python -m hgx.semantic --graph data/hypergraph.json --out out/semantic_scores.json --limit 20
+    python -m hgx.semantic --graph data/hypergraph.json --backend fake   # 装模型前先跑通链路
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+# --------------------------------------------------------------------------------------
+# 配置
+# --------------------------------------------------------------------------------------
+
+
+@dataclass
+class SemanticConfig:
+    nli_model: str = "cross-encoder/nli-deberta-v3-base"
+    device: str = "cpu"
+    batch_size: int = 16
+    max_length: int = 512
+    # 默认阈值，未校准前只是占位；校准后由 calibrate.py 覆盖
+    tau_entail: float = 0.75
+    tau_contradiction: float = 0.70
+    tau_link: float = 0.80
+    delta_necessity: float = 0.25
+    premise_chars: int = 1600
+
+
+# --------------------------------------------------------------------------------------
+# NLI
+# --------------------------------------------------------------------------------------
+
+OP_WORDS = {
+    "eq": "is",
+    "neq": "is not",
+    "gt": "is greater than",
+    "gte": "is at least",
+    "lt": "is less than",
+    "lte": "is at most",
+    "in": "is one of",
+    "exists": "is present",
+    "not_exists": "is absent",
+}
+
+
+def humanize(name: str) -> str:
+    return (name or "").replace("_", " ").strip()
+
+
+def verbalize_atom(atom: dict) -> str:
+    var = humanize(atom.get("var", ""))
+    op = OP_WORDS.get(str(atom.get("op") or "eq"), "is")
+    val = atom.get("value")
+    if isinstance(val, bool):
+        text = var if val else f"no {var}"
+    elif val is None:
+        text = var
+    else:
+        text = f"{var} {op} {val}"
+    if atom.get("negated"):
+        text = f"not ({text})"
+    return text
+
+
+def verbalize_rule(rule: dict) -> str:
+    tail = rule.get("tail") or []
+    head = rule.get("head") or {}
+    conds = "; ".join(verbalize_atom(a) for a in tail) or "no explicit condition"
+    act = humanize(head.get("var", ""))
+    val = head.get("value")
+    if isinstance(val, bool):
+        act = act if val else f"no {act}"
+    elif val is not None:
+        act = f"{act} = {val}"
+    return f"If {conds}, then {act}."
+
+
+class NliScorer:
+    """句对蕴含打分。懒加载，模型下载后本地离线推理。"""
+
+    def __init__(self, cfg: SemanticConfig):
+        self.cfg = cfg
+        self._tok = None
+        self._model = None
+        self._id2label: dict[int, str] = {}
+        self.calls = 0
+
+    def _load(self):
+        if self._model is not None:
+            return
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self._tok = AutoTokenizer.from_pretrained(self.cfg.nli_model)
+        self._model = AutoModelForSequenceClassification.from_pretrained(self.cfg.nli_model)
+        self._model.eval().to(self.cfg.device)
+        self._id2label = {int(k): str(v).lower() for k, v in self._model.config.id2label.items()}
+        self._torch = torch
+
+    def score(self, pairs: list[tuple[str, str]]) -> list[dict]:
+        """返回每对的 {entail, neutral, contradiction} 概率。"""
+        if not pairs:
+            return []
+        self._load()
+        torch = self._torch
+        out: list[dict] = []
+        for i in range(0, len(pairs), self.cfg.batch_size):
+            batch = pairs[i : i + self.cfg.batch_size]
+            prem = [p[: self.cfg.premise_chars] for p, _ in batch]
+            hypo = [h for _, h in batch]
+            enc = self._tok(
+                prem, hypo, padding=True, truncation=True,
+                max_length=self.cfg.max_length, return_tensors="pt",
+            ).to(self.cfg.device)
+            with torch.no_grad():
+                logits = self._model(**enc).logits
+            probs = torch.softmax(logits, dim=-1).cpu().tolist()
+            for row in probs:
+                d = {"entail": 0.0, "neutral": 0.0, "contradiction": 0.0}
+                for idx, p in enumerate(row):
+                    label = self._id2label.get(idx, "")
+                    if "entail" in label:
+                        d["entail"] = round(float(p), 4)
+                    elif "contra" in label:
+                        d["contradiction"] = round(float(p), 4)
+                    elif "neutral" in label:
+                        d["neutral"] = round(float(p), 4)
+                out.append(d)
+            self.calls += len(batch)
+        return out
+
+
+class FakeNli:
+    """不加载模型时的占位实现：用词面重叠 + 否定词做粗糙估计，只为跑通链路。"""
+
+    NEG = ("not ", "no ", "never", "avoid", "contraindicated", "should not")
+
+    def __init__(self, cfg: SemanticConfig | None = None):
+        self.calls = 0
+
+    @staticmethod
+    def _toks(s: str) -> set[str]:
+        return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if len(w) > 2}
+
+    def score(self, pairs):
+        out = []
+        for premise, hypo in pairs:
+            a, b = self._toks(premise), self._toks(hypo)
+            overlap = len(a & b) / max(1, len(b))
+            neg_p = any(n in premise.lower() for n in self.NEG)
+            neg_h = any(n in hypo.lower() for n in self.NEG)
+            contra = 0.9 if (neg_p != neg_h and overlap > 0.3) else 0.05
+            entail = max(0.0, min(1.0, overlap)) * (1 - contra)
+            out.append({
+                "entail": round(entail, 4),
+                "neutral": round(max(0.0, 1 - entail - contra), 4),
+                "contradiction": round(contra, 4),
+            })
+            self.calls += 1
+        return out
+
+
+# --------------------------------------------------------------------------------------
+# 实体链接（轻量版：别名 + 缩写展开；UMLS 作为可插拔后端）
+# --------------------------------------------------------------------------------------
+
+SYNONYMS = {
+    "acei": "ace_inhibitor",
+    "ace inhibitor": "ace_inhibitor",
+    "angiotensin-converting enzyme inhibitor": "ace_inhibitor",
+    "angiotensin converting enzyme inhibitor": "ace_inhibitor",
+    "arb": "arb",
+    "angiotensin receptor blocker": "arb",
+    "raasi": "raasi",
+    "renin-angiotensin-aldosterone system inhibitor": "raasi",
+    "egfr": "egfr",
+    "estimated glomerular filtration rate": "egfr",
+    "ckd": "ckd",
+    "chronic kidney disease": "ckd",
+    "hfpef": "hfpef",
+    "hfref": "hfref",
+    "bp": "blood_pressure",
+    "blood pressure": "blood_pressure",
+}
+
+# 上位概念：RAASi 包含 ACEI / ARB
+HYPERNYM = {"raasi": {"ace_inhibitor", "arb"}}
+
+
+class SimpleLinker:
+    """把 mention 归一到受控概念名。UMLS 后端接入时只需实现同样的 ``link()``。"""
+
+    def __init__(self):
+        self.alias = dict(SYNONYMS)
+
+    def link(self, mention: str) -> str | None:
+        key = re.sub(r"[^a-z0-9\- ]+", " ", (mention or "").lower()).strip()
+        key = re.sub(r"\s+", " ", key)
+        if key in self.alias:
+            return self.alias[key]
+        key_nospace = key.replace(" ", "_")
+        if key_nospace in self.alias:
+            return self.alias[key_nospace]
+        return self.alias.get(key.split(" ")[0]) if key else None
+
+    def related(self, a: str | None, b: str | None) -> bool:
+        if not a or not b:
+            return False
+        if a == b:
+            return True
+        return b in HYPERNYM.get(a, set()) or a in HYPERNYM.get(b, set())
+
+
+# --------------------------------------------------------------------------------------
+# 数值关系
+# --------------------------------------------------------------------------------------
+
+NUM_RE = re.compile(r"(-?\d+(?:\.\d+)?)")
+
+
+def _interval(atom: dict) -> tuple[float, float, bool, bool] | None:
+    """把 gte/lte/gt/lt/eq 的数值原子转成区间 (lo, hi, lo_closed, hi_closed)。"""
+    try:
+        v = float(atom.get("value"))
+    except (TypeError, ValueError):
+        return None
+    op = str(atom.get("op") or "eq")
+    if op == "gte":
+        return (v, math.inf, True, False)
+    if op == "gt":
+        return (v, math.inf, False, False)
+    if op == "lte":
+        return (-math.inf, v, False, True)
+    if op == "lt":
+        return (-math.inf, v, False, False)
+    if op == "eq":
+        return (v, v, True, True)
+    return None
+
+
+def numeric_relation(a: dict, b: dict) -> str:
+    """同变量两原子的数值关系：same / overlap / disjoint / unknown。"""
+    if a.get("var") != b.get("var"):
+        return "unknown"
+    ia, ib = _interval(a), _interval(b)
+    if not ia or not ib:
+        return "unknown"
+    lo = max(ia[0], ib[0])
+    hi = min(ia[1], ib[1])
+    if lo > hi or (lo == hi and not (ia[2] and ib[2])):
+        return "disjoint"
+    if ia == ib:
+        return "same"
+    return "overlap"
+
+
+# --------------------------------------------------------------------------------------
+# 共指（启发式；专用模型作为可插拔后端）
+# --------------------------------------------------------------------------------------
+
+PRONOUN_RE = re.compile(r"\b(these|such|those|this)\s+(patients|individuals|persons|adults)\b", re.I)
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def resolve_coref_heuristic(section_text: str) -> list[dict]:
+    """把 ``these patients`` 指回同段上一句的主语短语。
+
+    指南文本里这类代词几乎总在同一小节、上一句，启发式覆盖率高且零成本；
+    找不到上一句时返回空，由上游标记 ``population_unknown``。
+    """
+    sents = [s.strip() for s in SENT_SPLIT.split(section_text or "") if s.strip()]
+    out = []
+    for i, sent in enumerate(sents):
+        m = PRONOUN_RE.search(sent)
+        if not m:
+            continue
+        if i == 0:
+            out.append({"pronoun": m.group(0), "antecedent": None, "sentence": i})
+            continue
+        prev = sents[i - 1]
+        # 取上一句里 "in/for adults with ..." 之类的介词短语，否则取整句
+        mm = re.search(r"\b(?:in|for|among)\s+([^,.;]{8,120})", prev, re.I)
+        antecedent = mm.group(1).strip() if mm else prev.strip()[:120]
+        out.append({
+            "pronoun": m.group(0),
+            "antecedent": antecedent,
+            "sentence": i,
+            "prev_sentence": prev[:200],
+        })
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 四个打分入口
+# --------------------------------------------------------------------------------------
+
+
+def _premise_for(rule: dict, cfg: SemanticConfig) -> str:
+    """取规则对应的原文。
+
+    \quote_start/quote_end\ 是相对推荐原句（\	ext\）的偏移，所以优先用 \	ext\；
+    \support_text\ 往往是上下文背景（旧版数据里常是上一段），拿错会直接毁掉打分。
+    """
+    text = (rule.get("text") or "").strip()
+    if len(text) >= 40:
+        return text[: cfg.premise_chars]
+    return ((rule.get("support_text") or "")[: cfg.premise_chars]) or text
+
+
+def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig) -> list[dict]:
+    """逐 atom 打分：偏移 + 概念 + 蕴含。"""
+    premise = _premise_for(rule, cfg)
+    atoms = list(rule.get("tail") or []) + [rule.get("head") or {}]
+    atoms = [a for a in atoms if a]
+    pairs = [(premise, verbalize_atom(a)) for a in atoms]
+    scores = nli.score(pairs)
+    out = []
+    for a, s in zip(atoms, scores):
+        start = a.get("quote_start", -1)
+        out.append({
+            "var": a.get("var"),
+            "offset_hit": bool(start is not None and start >= 0),
+            "concept": linker.link(a.get("var", "")) or linker.link(a.get("quote", "")),
+            "entail": s["entail"],
+            "neutral": s["neutral"],
+            "contradiction": s["contradiction"],
+        })
+    return out
+
+
+def score_necessity(rule: dict, nli, cfg: SemanticConfig) -> dict:
+    """遮掉 atom 对应的原文片段，看蕴含是否下降。"""
+    text = _premise_for(rule, cfg)
+    hypo = verbalize_rule(rule)
+    full = nli.score([(text, hypo)])[0]["entail"]
+    out = {}
+    for a in rule.get("tail") or []:
+        s, e = a.get("quote_start", -1), a.get("quote_end", -1)
+        if s is None or e is None or s < 0 or e <= s or e > len(text):
+            continue
+        masked = text[:s] + " " + text[e:]
+        m = nli.score([(masked, hypo)])[0]["entail"]
+        out[a.get("var")] = {"full": full, "masked": m, "delta": round(full - m, 4)}
+    return out
+
+
+def score_conflict(rule_a: dict, rule_b: dict, nli, cfg: SemanticConfig) -> dict:
+    """两条规则是否语义矛盾；数值原子再补一条区间关系。"""
+    sa = nli.score([(_premise_for(rule_a, cfg), verbalize_rule(rule_b))])[0]
+    sb = nli.score([(_premise_for(rule_b, cfg), verbalize_rule(rule_a))])[0]
+    contra = max(sa["contradiction"], sb["contradiction"])
+    num = "unknown"
+    for a in rule_a.get("tail") or []:
+        for b in rule_b.get("tail") or []:
+            if a.get("var") == b.get("var"):
+                num = numeric_relation(a, b)
+                break
+    return {
+        "contradiction": round(contra, 4),
+        "numeric": num,
+        "conflict": contra >= cfg.tau_contradiction,
+        "same_var_numeric_disjoint": num == "disjoint",
+    }
+
+
+# --------------------------------------------------------------------------------------
+# 批量入口
+# --------------------------------------------------------------------------------------
+
+
+def build_scores(
+    graph_path: str | Path,
+    out_path: str | Path,
+    cfg: SemanticConfig | None = None,
+    backend: str = "real",
+    limit: int | None = None,
+) -> dict:
+    cfg = cfg or SemanticConfig()
+    graph = json.loads(Path(graph_path).read_text(encoding="utf-8"))
+    edges = graph.get("hyperedges") or []
+    if limit:
+        edges = edges[:limit]
+    nli = NliScorer(cfg) if backend == "real" else FakeNli()
+    linker = SimpleLinker()
+
+    results = {}
+    for e in edges:
+        rid = e.get("id")
+        results[rid] = {
+            "anchor": score_anchor(e, nli, linker, cfg),
+            "necessity": score_necessity(e, nli, cfg),
+            "coref": resolve_coref_heuristic(e.get("support_text") or e.get("text") or ""),
+            "meta": {"guideline": e.get("guideline"), "origin": e.get("origin")},
+        }
+
+    payload = {
+        "graph_id": (graph.get("meta") or {}).get("graph_id"),
+        "config": {
+            "nli_model": cfg.nli_model if backend == "real" else "fake-nli",
+            "backend": backend,
+            "tau_entail": cfg.tau_entail,
+            "tau_contradiction": cfg.tau_contradiction,
+            "delta_necessity": cfg.delta_necessity,
+        },
+        "calls": getattr(nli, "calls", 0),
+        "rules": results,
+    }
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_path).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    return payload
+
+
+def main(argv: list[str] | None = None):
+    ap = argparse.ArgumentParser(description="语义校验层：批量给规则打语义分")
+    ap.add_argument("--graph", default="data/hypergraph.json")
+    ap.add_argument("--out", default="out/semantic_scores.json")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--backend", choices=["real", "fake"], default="real")
+    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--nli-model", default=SemanticConfig.nli_model)
+    args = ap.parse_args(argv)
+
+    cfg = SemanticConfig(device=args.device, nli_model=args.nli_model)
+    payload = build_scores(args.graph, args.out, cfg, args.backend, args.limit)
+    rules = payload["rules"]
+    n_atoms = sum(len(r["anchor"]) for r in rules.values())
+    print(f"rules={len(rules)} atoms={n_atoms} calls={payload['calls']} -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

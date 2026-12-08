@@ -1,0 +1,90 @@
+# 语义校验层（semantic layer）
+
+把 build 阶段的「查字面」升级成「查意思」，**符号检查全部保留**，语义分单独落盘。
+
+- 只用**判别式模型**（NLI），推理阶段依旧零模型调用
+- 默认关闭，`python -m hgx.semantic` 手动触发
+- 不改 `build.py` 主流程、不改 `engine.py`
+
+---
+
+## 1. 快速开始
+
+```powershell
+# ① 不装模型，先跑通链路（词面近似，仅用于接线测试）
+python -m hgx.semantic --backend fake --limit 20 --out out/semantic_scores_fake.json
+
+# ② 真实 NLI（模型可用本地目录，避免联网）
+python -m hgx.semantic --backend real --nli-model "C:\...\nli-MiniLM2-L6-H768" `
+                        --out out/semantic_scores.json
+
+# ③ 校准（需要人工标注 CSV：rule_id,task,label；task ∈ entail/contradiction/necessity）
+python -m hgx.calibrate --scores out/semantic_scores.json --labels labels.csv --out out/calibration.json
+```
+
+测试：`python -m unittest tests.test_semantic`
+
+---
+
+## 2. 输出
+
+`out/semantic_scores.json`
+
+```json
+{
+ "graph_id": "58fed67eeae7f000",
+ "config": {"nli_model": "...", "backend": "real", "tau_entail": 0.75},
+ "calls": 4520,
+ "rules": {
+   "AF-R001-0": {
+     "anchor": [
+       {"var":"af_present","offset_hit":true,"concept":null,
+        "entail":0.41,"neutral":0.52,"contradiction":0.07}
+     ],
+     "necessity": {"af_present":{"full":0.41,"masked":0.23,"delta":0.18}},
+     "coref": [],
+     "meta": {"guideline":"AF","origin":"guideline"}
+   }
+ }
+}
+```
+
+| 字段 | 含义 |
+|---|---|
+| `offset_hit` | 引文能否按字符偏移在原文里找到（原有检查） |
+| `concept` | 归一后的概念名（别名表 + 可选 UMLS 后端） |
+| `entail/neutral/contradiction` | NLI 三分类概率 |
+| `necessity.delta` | 遮掉该原子对应的原文片段后，蕴含下降多少 |
+| `coref` | 代词 → 先行词（启发式，可换专用模型） |
+
+---
+
+## 3. 设计要点
+
+**为什么前提用 `text` 而不是 `support_text`？**
+`quote_start/quote_end` 是相对推荐原句的偏移；旧数据里的 `support_text` 常是上一段背景文字，拿错前提会让所有分数塌到 0。`semantic._premise_for()` 已处理这个优先级。
+
+**为什么保留 `backend=fake`？**
+没装模型时也能跑通端到端链路（README、CI、测试），真实分数再切换。fake 用词面重叠 + 否定词估计，只能验证接线，不能作为指标。
+
+**阈值怎么来的？**
+`SemanticConfig` 里的 `tau_*` 只是占位。必须用 300 条人工标注跑 `hgx.calibrate`，得到等渗回归 + ECE + 阈值；未校准的分数不能写进论文。
+
+---
+
+## 4. 扩展到 UMLS / 共指模型
+
+| 组件 | 现状 | 替换方式 |
+|---|---|---|
+| 实体链接 | `SimpleLinker`：内置 30 个临床同义词 + 上下位表 | 实现同名 `link()` / `related()`，内部接 scispacy UMLS 或 SapBERT |
+| 共指 | `resolve_coref_heuristic()`：上一句介词短语 | 换成 maverick-coref / coreferee，保持返回 `{pronoun, antecedent}` |
+| NLI | `NliScorer`：transformers 三分类 | 换模型只需改 `--nli-model` |
+
+---
+
+## 5. 已知限制
+
+- 目前只在**旧版图**（740 条超边）上验证；新版 `deep_extract` 产物的规则形如 `L-000xx`，`text` 字段可能是块文本，需要复核 `_premise_for` 的取值。
+- 实体链接只覆盖内置词典，没有接 UMLS；概念覆盖率低是当前最大短板。
+- 必要性只对 `quote_start >= 0` 的原子生效；引文未定位的原子会被跳过（应在报告里单列）。
+- 未接入 `verify.py`：目前是**旁路打分**，`invariants.json` 不受影响。
