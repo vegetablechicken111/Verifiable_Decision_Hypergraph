@@ -32,6 +32,7 @@ from hgx import (  # noqa: E402
     graph, llm, neo4j_upload, parse_guidelines, patient, quote_repair, registry,
     safety, validate, verify,
 )
+from hgx import hypergraphdb_upload as hgdb_mod  # noqa: E402
 from hgx.schema import Atom, Guard, Hyperedge, RuleLink  # noqa: E402
 
 
@@ -484,6 +485,134 @@ class TestExtractRetry(unittest.TestCase):
             )
             self.assertEqual(len(edges2), 2)
             self.assertEqual(summary2["retried_batches"], 0)
+
+
+def _has_hyperdb() -> bool:
+    try:
+        import hyperdb  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+@unittest.skipUnless(_has_hyperdb(), "需要安装 hypergraph-db")
+class TestHypergraphDB(unittest.TestCase):
+    """Hypergraph-DB 导入：变量模式 / 规则模式 / 同签名合并。"""
+
+    def _graph(self) -> dict:
+        return {
+            "variables": [
+                {"name": "af_present", "label": "AF", "vtype": "boolean", "domain": "AF"},
+                {"name": "oac_recommended", "label": "OAC", "vtype": "boolean", "domain": "shared"},
+                {"name": "monitoring", "label": "monitoring", "vtype": "boolean", "domain": "shared"},
+            ],
+            "hyperedges": [
+                {"id": "R1", "origin": "guideline", "guideline": "AF", "section": "s",
+                 "tail": [{"var": "af_present"}],
+                 "head": {"var": "oac_recommended", "quote": "q1"},
+                 "kind": "treatment", "risk_level": "high", "cor": "1", "loe": "A",
+                 "guard": {"priority": 5, "temporality": "none"}, "recommendation_id": "AF-R001"},
+                # R2 与 R1 前件和结论都相同，应合并成同一条超边
+                {"id": "R2", "origin": "local", "guideline": "AF", "section": "s",
+                 "tail": [{"var": "af_present"}],
+                 "head": {"var": "oac_recommended", "quote": "q2"},
+                 "kind": "treatment", "risk_level": "high", "cor": "", "loe": "",
+                 "guard": {"priority": 3, "temporality": "none"}, "recommendation_id": ""},
+                {"id": "R3", "origin": "local", "guideline": "AF", "section": "s",
+                 "tail": [{"var": "oac_recommended"}],
+                 "head": {"var": "monitoring", "quote": "q3"},
+                 "kind": "monitoring", "risk_level": "moderate", "cor": "", "loe": "",
+                 "guard": {"priority": 3, "temporality": "none"}, "recommendation_id": ""},
+            ],
+        }
+
+    def test_variable_mode_merges_same_signature(self):
+        db, stats = hgdb_mod.build_variable_mode(self._graph())
+        self.assertEqual(db.num_v, 3)          # 三个变量
+        self.assertEqual(db.num_e, 2)          # R1/R2 合并，R3 独立
+        self.assertEqual(stats["rules_merged"], 1)
+        # 合并后的超边应保留两个规则 ID
+        merged = db.e(("af_present", "oac_recommended"))
+        self.assertIn("R1", merged["rule_ids"])
+        self.assertIn("R2", merged["rule_ids"])
+
+    def test_variable_mode_excludes_fallback_by_default(self):
+        graph = self._graph()
+        graph["hyperedges"].append({
+            "id": "F1", "origin": "fallback", "tail": [], "head": {"var": "unresolved", "quote": ""},
+            "kind": "other", "risk_level": "low", "cor": "", "loe": "", "guard": {},
+        })
+        db, stats = hgdb_mod.build_variable_mode(graph)
+        self.assertNotIn("fallback", stats["by_origin"])
+
+    def test_rule_mode_min_degree_drops_long_tail(self):
+        db, stats = hgdb_mod.build_rule_mode(self._graph(), min_degree=2)
+        # af_present(2)、oac_recommended(3) 保留，monitoring(1) 被砍
+        self.assertEqual(stats["variables_added"], 2)
+        self.assertEqual(db.num_e, 2)
+        self.assertEqual(db.num_v, 3)  # 三条规则都仍与保留变量相连
+
+    def test_rule_mode_edges_are_variable_clusters(self):
+        db, _ = hgdb_mod.build_rule_mode(self._graph(), min_degree=1)
+        # af_present 连接 R1、R2
+        data = db.e(("R1", "R2"))
+        self.assertEqual(data["variable"], "af_present")
+        self.assertEqual(data["rule_count"], 2)
+
+    def test_max_edges_samples_across_books(self):
+        """限量导出必须跨书采样，否则单本书会把可视化画布撑空。"""
+        edges = [
+            {"id": f"AF-R{i:03d}-0", "recommendation_id": f"AF-R{i:03d}",
+             "origin": "guideline", "tail": [{"var": "af_present"}],
+             "head": {"var": "oac_recommended"}}
+            for i in range(1, 201)
+        ]
+        for book, var in (("HF", "hf_present"), ("HTN", "hypertension"),
+                          ("CAD", "ccd_present")):
+            edges += [
+                {"id": f"{book}-R{i:03d}-0", "recommendation_id": f"{book}-R{i:03d}",
+                 "origin": "guideline", "tail": [{"var": var}],
+                 "head": {"var": "monitoring"}}
+                for i in range(1, 101)
+            ]
+        sampled = hgdb_mod._sample_evenly(edges, 40)
+        books = {hgdb_mod._book_of(e) for e in sampled}
+        self.assertEqual(len(sampled), 40)
+        self.assertEqual(books, {"AF", "HF", "HTN", "CAD"})
+
+    def test_vertices_must_not_use_type_key(self):
+        """顶点 data 里不能有 ``type`` 字段。
+
+        G6 5.x 用 ``node.type`` 决定渲染哪种元素，一旦拿到 ``boolean``
+        这种未注册的元素名，浏览器会刷
+        “The element boolean of node is not registered.”，画布直接空白。
+        正确的类型字段名是前端库约定的 ``entity_type``。
+        """
+        db, _ = hgdb_mod.build_variable_mode(self._graph())
+        self.assertGreater(db.num_v, 0)
+        for v in db.all_v:
+            data = db.v(v) or {}
+            self.assertNotIn("type", data)
+            self.assertIn("entity_type", data)
+
+    def test_cached_template_has_no_cdn(self):
+        """本地化模板不能再引用 CDN，否则离线/内网环境画布会空白。"""
+        tpl = config.HGDB_ASSET_DIR / "viewer.html"
+        if not tpl.exists():
+            self.skipTest("尚未缓存前端资源，先运行 python main.py hgdb --draw")
+        text = tpl.read_text(encoding="utf-8")
+        self.assertNotIn("unpkg.com", text)
+        self.assertGreaterEqual(text.count("/assets/"), 5)
+
+    def test_hub_risk_detects_majority_variable(self):
+        edges = [
+            {"tail": [{"var": "af_present"}], "head": {"var": "oac_recommended"}}
+            for _ in range(8)
+        ]
+        hubs = hgdb_mod._hub_risk(edges)
+        names = {h[0] for h in hubs}
+        self.assertIn("af_present", names)
+        self.assertIn("oac_recommended", names)
 
 
 class TestCorpusSplit(unittest.TestCase):

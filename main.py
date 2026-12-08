@@ -17,6 +17,7 @@
     python main.py upload --dry-run            # 检查 Neo4j 连接和待导入数量
     python main.py upload                      # 自动导入 Neo4j
     python main.py export --upload             # 生成后立即自动导入
+    python main.py hgdb --draw                 # 导入 Hypergraph-DB（原生超边）并可视化
     python main.py patient-template            # 生成患者事实 JSON 模板
     python main.py run --explain oac_recommended  # 对示例患者做正向链推理并解释结论
     python main.py status                      # 查看各阶段产物和缓存数量

@@ -34,10 +34,71 @@ DEEP_HYPEREDGES_JSON = DATA_DIR / "hyperedges_deep.json"
 LOCAL_UNITS_JSON = DATA_DIR / "local_units.json"
 GLOBAL_UNITS_JSON = DATA_DIR / "global_units.json"
 GRAPH_JSON = DATA_DIR / "hypergraph.json"
+
+# --------------------------------------------------------------------------- #
+# 切分方式（按文档树对齐）
+# --------------------------------------------------------------------------- #
+# CHUNK_MODE:
+#   legacy = 按字数合并（今天是这个，行为逐字节不变）
+#   tree   = 先建章节树，只在节/小节边界切（见 hgx/tree.py / hgx/chunk.py）
+CHUNK_MODE = os.getenv("HGX_CHUNK_MODE", "legacy")
+
+# CHUNK_SOURCE（只在 tree 模式下有意义）：
+#   auto     = 同名文档优先用 MinerU JSON（有页码、有块类型），缺失时用 Markdown
+#   json     = 只用 JSON
+#   markdown = 只用 Markdown（验证「只有 md 也能切」这条路径）
+CHUNK_SOURCE = os.getenv("HGX_CHUNK_SOURCE", "auto")
+
+# SECTION_SOURCE:
+#   legacy = section 字段复刻旧行为（落块前最后一个标题），保证 A/B 只差切分
+#   tree   = section 用真实章标题（下游 contextualize/fusion/Neo4j 的分组会变）
+SECTION_SOURCE = os.getenv("HGX_SECTION_SOURCE", "legacy")
+
+# 章尾不足 3 个单元的小组是否并进同一章的上一组（默认关闭，避免影响基线）。
+MERGE_TINY_GROUPS = os.getenv("HGX_MERGE_TINY", "0") == "1"
+
+# 树模式的产物全部用 _tree 后缀，绝不覆盖旧文件。
+LOCAL_UNITS_TREE_JSON = DATA_DIR / "local_units_tree.json"
+GLOBAL_UNITS_TREE_JSON = DATA_DIR / "global_units_tree.json"
+DEEP_HYPEREDGES_TREE_JSON = DATA_DIR / "hyperedges_deep_tree.json"
+GLOBAL_WINDOWS_TREE_JSON = DATA_DIR / "global_windows_tree.json"
+
+
+def apply_chunk_mode(mode: str | None = None) -> str:
+    """把「切分模式」这一个开关同步到所有下游路径。
+
+    这是必须集中处理的一件事：抽取端把 tree 模式的结果写到
+    ``hyperedges_deep_tree.json``，如果 build 端仍读 ``hyperedges_deep.json``，
+    就会出现「抽完了但 build 完全看不到新规则」的断路。
+
+    调用点：
+    * 本模块导入时调一次 → ``HGX_CHUNK_MODE=tree python main.py build`` 也生效；
+    * ``extract --chunk-mode tree`` → 同进程内立刻切换；
+    * ``build --chunk-mode tree`` → 独立进程单独跑 build 时切换；
+    * ``all --chunk-mode tree`` → args 同时传给 extract 和 build。
+    """
+    global CHUNK_MODE, DEEP_HYPEREDGES_JSON
+    chosen = (mode or CHUNK_MODE or "legacy").lower()
+    if chosen not in {"legacy", "tree"}:
+        chosen = "legacy"
+    CHUNK_MODE = chosen
+    DEEP_HYPEREDGES_JSON = (
+        DEEP_HYPEREDGES_TREE_JSON if chosen == "tree"
+        else DATA_DIR / "hyperedges_deep.json"
+    )
+    return chosen
+
+
+apply_chunk_mode()
+
 INVARIANTS_JSON = OUT_DIR / "invariants.json"
 REPORT_MD = OUT_DIR / "report.md"
 NEO4J_DIR = OUT_DIR / "neo4j"
 HTML_PATH = OUT_DIR / "hypergraph.html"
+# Hypergraph-DB 的原生超图文件；变量是顶点、规则是超边
+HGDB_PATH = OUT_DIR / "hypergraph.hgdb"
+# 可视化前端资源（g6 / hypergraph-viz / css）的本地缓存，避免依赖 CDN
+HGDB_ASSET_DIR = OUT_DIR / "hgdb_assets"
 
 DEFAULT_ENV = {
     "local_api_base": "http://127.0.0.1:8888/v1",

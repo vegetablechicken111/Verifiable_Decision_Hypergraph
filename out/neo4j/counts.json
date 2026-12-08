@@ -1,12 +1,12 @@
 {
   "guidelines": 4,
-  "sections": 267,
-  "variables": 2728,
-  "hyperedges": 2454,
-  "recommendations": 777,
-  "spans": 5313,
-  "head_rel": 2454,
-  "tail_rel": 4921,
-  "depends_on": 34546,
-  "conflicts": 3837
+  "sections": 241,
+  "variables": 2151,
+  "hyperedges": 1981,
+  "recommendations": 730,
+  "spans": 4288,
+  "head_rel": 1981,
+  "tail_rel": 4060,
+  "depends_on": 26018,
+  "conflicts": 2661
 }

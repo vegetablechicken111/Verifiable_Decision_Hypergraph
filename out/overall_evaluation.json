@@ -1,0 +1,100 @@
+{
+  "projects": [
+    {
+      "name": "VDH（本项目）",
+      "format": "有向超边（tail/head/guard/引文偏移）",
+      "units": 1981,
+      "covered_recommendations": 660,
+      "total_recommendations": 660,
+      "distinct_heads": 1004,
+      "mean_tail": 2.049,
+      "trace_level": "字符偏移",
+      "trace_rate": 0.9846,
+      "conflict_pairs": 2778,
+      "resolvable_rate": 0.8467,
+      "high_risk_units": 461,
+      "safe_exit_coverage": 1.0,
+      "notes": [
+        "I1 用官方 invariants.json，校验到字符偏移级。"
+      ]
+    },
+    {
+      "name": "CPGPrompt",
+      "format": "决策树节点（条件 → 动作文本）",
+      "units": 1036,
+      "covered_recommendations": null,
+      "total_recommendations": null,
+      "distinct_heads": 1018,
+      "mean_tail": 1.0,
+      "trace_level": "动作文本（词元重叠近似）",
+      "trace_rate": 0.999034749034749,
+      "conflict_pairs": null,
+      "resolvable_rate": null,
+      "high_risk_units": 188,
+      "safe_exit_coverage": 0.09574468085106383,
+      "notes": [
+        "I1 为词元重叠近似：动作文本去掉 COR 标注后，与对应指南全文的词元重叠 ≥60% 记为可追溯。没有字符偏移，比本项目的严格校验宽松得多。",
+        "I2 不适用：决策树没有变量域和跨域读取的概念。",
+        "I3 不适用：决策树只有“条件名 + 动作文本”，没有结构化的决策变量，无法可靠判断“同一决策的相反取值”，因此不报冲突数，避免编造一个 0 或 100%。",
+        "I4 为近似：按关键词判断高风险动作与转诊/复评出口，不是结构化守卫；可能低估，因为出口可能是单独的节点。"
+      ]
+    },
+    {
+      "name": "NICE2ASP",
+      "format": "ASP 规则（answer set programming）",
+      "units": 2327,
+      "covered_recommendations": 660,
+      "total_recommendations": 660,
+      "distinct_heads": 1032,
+      "mean_tail": 2.32,
+      "trace_level": "推荐编号（% [AF-Rxxx] 注释）",
+      "trace_rate": 0.48560378169316715,
+      "conflict_pairs": 4884,
+      "resolvable_rate": 0.01760851760851761,
+      "high_risk_units": 235,
+      "safe_exit_coverage": 0.4,
+      "notes": [
+        "I1 为推荐级回溯：规则带 ``% [AF-Rxxx]`` 注释且编号能在 recommendations.json 里找到，记为可追溯；没有字符偏移。",
+        "I2 不适用：ASP 规则没有变量域和跨域读取的概念。",
+        "I3 为近似：同一头部谓词的不同规则构成候选冲突；只有规则体互斥（一个 `have(\"x\")`、一个 `not have(\"x\")`）才算可消解。比本项目的判定窄，可能低估可消解率。",
+        "I4 为近似：按谓词名含高风险动词判断，同一 unit 内存在转诊/监测规则即算有出口。"
+      ]
+    }
+  ],
+  "vdh_raw": {
+    "graph_id": "99851675d21c25c0",
+    "by_origin": {
+      "local": 967,
+      "guideline": 649,
+      "safety_exit": 182,
+      "global_audit": 140,
+      "interface": 32,
+      "fallback": 11
+    },
+    "I1": {
+      "rules": 1949,
+      "rules_closed": 1919,
+      "closure_rate": 0.9846,
+      "offsets_verified": 5908,
+      "offsets_checked": 5949
+    },
+    "I2": {
+      "total_cross_domain_reads": 128,
+      "audited_reads": 2,
+      "legality_rate": 1.0
+    },
+    "I3": {
+      "candidate_pairs": 2778,
+      "resolved": 2352,
+      "resolvability_rate": 0.8467
+    },
+    "I4": {
+      "high_risk_rules": 461,
+      "covered": 461,
+      "coverage_rate": 1.0,
+      "extracted_coverage_rate": 0.321
+    },
+    "necessity_rate": 0.8842
+  },
+  "problems": []
+}

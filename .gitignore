@@ -15,6 +15,12 @@ data/*.log
 # 产物备份：本地实验快照，体积大且含多次迭代结果，不进版本库
 产物备份/
 
+# Hypergraph-DB 原生超图文件，可由 `python main.py hgdb` 重新生成
+out/*.hgdb
+out/*.hif.json
+# 可视化前端资源缓存（约 1.4 MB），首次运行时自动下载
+out/hgdb_assets/
+
 # scratch experiments
 scratch/
 

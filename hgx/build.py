@@ -164,6 +164,13 @@ def build(
     deep_stats: dict = {}
     if config.DEEP_HYPEREDGES_JSON.exists():
         deep_edges, deep_stats = deep_extract.load()
+    elif getattr(config, "CHUNK_MODE", "legacy") == "tree":
+        # 绝不能静默按 0 条局部规则继续：那会生成一个「看起来正常、其实没吃到
+        # tree 抽取结果」的图，而且 graph_id 还会变，极难排查。
+        raise FileNotFoundError(
+            f"tree 模式需要 {config.DEEP_HYPEREDGES_JSON}，但文件不存在。"
+            "请先运行 python main.py extract --source deep --chunk-mode tree"
+        )
 
     # 1) 先用确定性规则补前件、折叠决策名。
     #    注意：正则补全只对表格推荐规则做。局部/全局边的 text 是整段正文，
@@ -252,6 +259,9 @@ def build(
             "graph_id": hashlib.sha256(
                 "|".join(sorted(e.id for e in combined)).encode()
             ).hexdigest()[:16],
+            # 记下本次 build 实际读了哪一路局部抽取结果，论文/复现时一眼可查。
+            "deep_source": config.DEEP_HYPEREDGES_JSON.name,
+            "chunk_mode": getattr(config, "CHUNK_MODE", "legacy"),
             "extracted": len(edges),
             # 局部抽取 + 全局校验的规模
             "local_edges": sum(1 for e in deep_edges if e.origin == "local"),

@@ -7,6 +7,7 @@ dependencies = [
     "requests>=2.31",
     "neo4j>=5.0",
     "tqdm>=4.66",
+    "hypergraph-db>=0.4",
 ]
 
 [project.optional-dependencies]

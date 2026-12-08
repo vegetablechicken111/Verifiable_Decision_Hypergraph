@@ -1,0 +1,3433 @@
+{
+  "section_count": 241,
+  "rule_count": 1981,
+  "sections": [
+    {
+      "section": "AF::10.1. Management of Early Onset AF, Including Genetic Testing",
+      "rules": [
+        "AF-R143-0",
+        "AF-R144-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::10.10. Acute Medical Illness or Surgery (Including AF in Critical Care)",
+      "rules": [
+        "AF-R165-0",
+        "AF-R166-0",
+        "AF-R167-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::10.11. Hyperthyroidism",
+      "rules": [
+        "AF-R168-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::10.12. Pulmonary Disease",
+      "rules": [
+        "AF-R169-0",
+        "AF-R170-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::10.13. Pregnancy",
+      "rules": [
+        "AF-R171-0",
+        "AF-R172-0",
+        "AF-R173-0",
+        "AF-R174-0",
+        "AF-R175-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::10.14. Cardio-Oncology and Anticoagulation Considerations",
+      "rules": [
+        "AF-R176-0",
+        "AF-R177-0",
+        "AF-R178-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::10.2. Athletes",
+      "rules": [
+        "AF-R145-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::10.3. Management Considerations in Patients With AF and Obesity",
+      "rules": [
+        "L-00052-0",
+        "L-00052-2",
+        "G-0010-900",
+        "G-0010-901",
+        "G-0010-902",
+        "G-0010-903",
+        "G-0010-904"
+      ],
+      "size": 7
+    },
+    {
+      "section": "AF::10.4. Anticoagulation Considerations in Patients With Class III Obesity",
+      "rules": [
+        "AF-R146-0",
+        "AF-R147-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::10.6. WPW and Preexcitation Syndromes",
+      "rules": [
+        "AF-R148-0",
+        "AF-R149-0",
+        "AF-R150-0",
+        "AF-R151-0",
+        "SAFE-AF-R151-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::10.8. Adult Congenital Heart Disease (ACHD)",
+      "rules": [
+        "AF-R152-0",
+        "AF-R153-0",
+        "AF-R154-0",
+        "AF-R155-0",
+        "AF-R156-0",
+        "AF-R157-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "AF::10.9.1. Prevention of AF After Cardiac Surgery",
+      "rules": [
+        "AF-R158-0",
+        "AF-R159-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::10.9.2. Treatment of AF After Cardiac Surgery",
+      "rules": [
+        "AF-R160-0",
+        "AF-R161-0",
+        "AF-R162-0",
+        "AF-R163-0",
+        "AF-R164-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::3. SHARED DECISION-MAKING (SDM) IN AF MANAGEMENT",
+      "rules": [
+        "AF-R001-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::3. The more frequent and longer monitoring for AF is deployed, the greater the sensitivity in detecting",
+      "rules": [
+        "AF-R009-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::4.2.1. Basic Clinical Evaluation",
+      "rules": [
+        "AF-R002-0",
+        "AF-R003-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::4.2.2. Rhythm Monitoring Tools and Methods",
+      "rules": [
+        "AF-R004-0",
+        "AF-R005-0",
+        "AF-R006-0",
+        "AF-R007-0",
+        "AF-R008-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::5.2.10. Comprehensive Care",
+      "rules": [
+        "AF-R015-0",
+        "AF-R016-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::5.2.2. Physical Fitness",
+      "rules": [
+        "AF-R010-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::5.2.3. Smoking Cessation",
+      "rules": [
+        "AF-R011-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::5.2.4. Alcohol Consumption",
+      "rules": [
+        "AF-R012-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::5.2.6. Diet and Dietary Supplementation",
+      "rules": [
+        "L-00016-0",
+        "L-00016-1",
+        "L-00016-2",
+        "L-00016-3",
+        "G-0003-900",
+        "SAFE-L-00016-1"
+      ],
+      "size": 6
+    },
+    {
+      "section": "AF::5.2.8. Treatment of Hypertension",
+      "rules": [
+        "AF-R013-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::5.2.9. Sleep",
+      "rules": [
+        "AF-R014-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::6.1. Risk Stratification Schemes",
+      "rules": [
+        "AF-R017-0",
+        "AF-R018-0",
+        "AF-R019-0",
+        "AF-R020-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "AF::6.3.1. Antithrombotic Therapy",
+      "rules": [
+        "AF-R023-0",
+        "AF-R024-0",
+        "AF-R025-0",
+        "AF-R026-0",
+        "AF-R027-0",
+        "SAFE-AF-R024-0",
+        "SAFE-AF-R026-0"
+      ],
+      "size": 7
+    },
+    {
+      "section": "AF::6.3.1.1. Considerations in Managing Anticoagulants",
+      "rules": [
+        "AF-R028-0",
+        "AF-R029-0",
+        "AF-R030-0",
+        "SAFE-AF-R030-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "AF::6.4.1. Oral Anticoagulation for Device-Detected Atrial High-Rate Episodes Among Patients Without a Previous Diagnosis of AF",
+      "rules": [
+        "AF-R031-0",
+        "AF-R032-0",
+        "AF-R033-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::6.5.1. Percutaneous Approaches to Occlude the LAA",
+      "rules": [
+        "AF-R034-0",
+        "AF-R035-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::6.5.2. Cardiac Surgery—LAA Exclusion/Excision",
+      "rules": [
+        "AF-R036-0",
+        "AF-R037-0",
+        "AF-R038-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::6.6. Active Bleeding on Anticoagulant Therapy and Reversal Drugs",
+      "rules": [
+        "AF-R039-0",
+        "AF-R040-0",
+        "AF-R041-0",
+        "AF-R042-0",
+        "AF-R043-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::6.6.1. Management of Patients With AF and ICH",
+      "rules": [
+        "AF-R044-0",
+        "AF-R045-0",
+        "AF-R046-0",
+        "SAFE-AF-R044-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "AF::6.7. Periprocedural Management",
+      "rules": [
+        "AF-R047-0",
+        "AF-R048-0",
+        "AF-R049-0",
+        "AF-R050-0",
+        "AF-R051-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::6.8.1. AF Complicating ACS or Percutaneous Coronary Intervention (PCI)",
+      "rules": [
+        "AF-R052-0",
+        "AF-R053-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::6.8.3. Peripheral Artery Disease (PAD)",
+      "rules": [
+        "AF-R055-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::6.8.4. Chronic Kidney Disease (CKD)/Kidney Failure",
+      "rules": [
+        "AF-R056-0",
+        "AF-R057-0",
+        "AF-R058-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::6.8.5. AF in VHD",
+      "rules": [
+        "AF-R059-0",
+        "AF-R060-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::6.8.6. Anticoagulation of Typical AFL",
+      "rules": [
+        "AF-R061-0",
+        "AF-R062-0",
+        "AF-R063-0",
+        "AF-R064-0",
+        "AF-R065-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::7.1. Broad Considerations for Rate Control",
+      "rules": [
+        "AF-R067-0",
+        "AF-R066-fallback"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::7.2. Specific Pharmacological Agents for Rate Control",
+      "rules": [
+        "L-00033-1",
+        "L-00033-2"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::7.2.1. Acute Rate Control",
+      "rules": [
+        "AF-R068-0",
+        "AF-R069-0",
+        "AF-R070-0",
+        "AF-R071-0",
+        "AF-R072-0",
+        "SAFE-AF-R072-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "AF::7.2.2. Long-Term Rate Control",
+      "rules": [
+        "AF-R073-0",
+        "AF-R074-0",
+        "AF-R075-0",
+        "AF-R076-0",
+        "AF-R077-0",
+        "SAFE-AF-R076-0",
+        "SAFE-AF-R077-0"
+      ],
+      "size": 7
+    },
+    {
+      "section": "AF::7.3. Atrioventricular Nodal Ablation (AVNA)",
+      "rules": [
+        "AF-R078-0",
+        "AF-R079-0",
+        "AF-R080-0",
+        "AF-R081-0",
+        "SAFE-AF-R080-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::8.1. Goals of Therapy With Rhythm Control",
+      "rules": [
+        "AF-R082-0",
+        "AF-R083-0",
+        "AF-R084-0",
+        "AF-R085-0",
+        "AF-R086-0",
+        "AF-R087-0",
+        "AF-R088-fallback"
+      ],
+      "size": 7
+    },
+    {
+      "section": "AF::8.2.1. Prevention of Thromboembolism in the Setting of Cardioversion",
+      "rules": [
+        "AF-R089-0",
+        "AF-R090-0",
+        "AF-R091-0",
+        "AF-R092-0",
+        "AF-R093-0",
+        "AF-R094-0",
+        "AF-R095-0"
+      ],
+      "size": 7
+    },
+    {
+      "section": "AF::8.2.2. Electrical Cardioversion",
+      "rules": [
+        "AF-R096-0",
+        "AF-R097-0",
+        "AF-R098-0",
+        "AF-R099-0",
+        "AF-R100-0",
+        "AF-R101-0",
+        "SAFE-AF-R096-0",
+        "SAFE-AF-R098-0"
+      ],
+      "size": 8
+    },
+    {
+      "section": "AF::8.2.3. Pharmacological Cardioversion",
+      "rules": [
+        "AF-R102-0",
+        "AF-R103-0",
+        "AF-R104-0",
+        "AF-R105-0",
+        "AF-R106-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::8.3.2. Inpatient Initiation of Antiarrhythmic Agents",
+      "rules": [
+        "AF-R107-0",
+        "AF-R108-0",
+        "AF-R109-0",
+        "SAFE-AF-R107-0",
+        "SAFE-AF-R108-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::8.3.4. Upstream Therapy",
+      "rules": [
+        "L-00049-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::8.4. AF Catheter Ablation",
+      "rules": [
+        "AF-R110-0",
+        "AF-R111-0",
+        "AF-R112-0",
+        "AF-R113-0",
+        "AF-R114-0",
+        "AF-R115-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "AF::8.4.2. Techniques and Technologies for AF Catheter Ablation",
+      "rules": [
+        "AF-R116-0",
+        "AF-R117-0",
+        "SAFE-AF-R116-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::8.4.3. Management of Recurrent AF After Catheter Ablation",
+      "rules": [
+        "AF-R118-0",
+        "AF-R119-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "AF::8.4.4. Anticoagulation Therapy Before and After Catheter Ablation",
+      "rules": [
+        "AF-R120-0",
+        "AF-R121-0",
+        "AF-R122-0",
+        "AF-R123-0",
+        "SAFE-AF-R122-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::8.4.5. Complications After AF Catheter Ablation",
+      "rules": [
+        "L-00044-0",
+        "L-00044-1",
+        "SAFE-L-00044-1"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::8.5. Role of Pacemakers and ICDs for the Prevention and Treatment of AF",
+      "rules": [
+        "AF-R124-0",
+        "AF-R125-0",
+        "AF-R126-0",
+        "AF-R127-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "AF::8.6. Surgical Ablation",
+      "rules": [
+        "AF-R128-0",
+        "AF-R129-0",
+        "AF-R130-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "AF::9.2. Management of AF in Patients With HF",
+      "rules": [
+        "AF-R131-0",
+        "AF-R132-0",
+        "AF-R133-0",
+        "AF-R134-0",
+        "AF-R135-0",
+        "AF-R136-0",
+        "AF-R137-0",
+        "AF-R138-0",
+        "AF-R139-0",
+        "AF-R140-0",
+        "AF-R141-0",
+        "AF-R142-0",
+        "SAFE-AF-R142-0"
+      ],
+      "size": 13
+    },
+    {
+      "section": "AF::ABSTRACT",
+      "rules": [
+        "G-0001-900"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::American Heart Association",
+      "rules": [
+        "L-00060-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "AF::Direct oral anticoagulants",
+      "rules": [
+        "L-00019-0",
+        "L-00019-2",
+        "L-00019-3",
+        "L-00019-4",
+        "G-0004-900"
+      ],
+      "size": 5
+    },
+    {
+      "section": "AF::Recommendation-Specific Supportive Text",
+      "rules": [
+        "AF-R021-0",
+        "AF-R022-0",
+        "AF-R054-0",
+        "L-00014-0",
+        "L-00014-1",
+        "L-00014-2",
+        "L-00014-3",
+        "L-00014-4",
+        "L-00014-5",
+        "L-00014-6",
+        "L-00014-7",
+        "L-00014-8",
+        "L-00014-9",
+        "L-00014-10",
+        "L-00014-11",
+        "L-00014-12",
+        "L-00014-13",
+        "L-00015-1",
+        "L-00015-2",
+        "G-0002-900",
+        "L-00017-0",
+        "L-00017-1",
+        "L-00017-2",
+        "L-00018-0",
+        "L-00018-1",
+        "L-00018-2",
+        "L-00018-3",
+        "L-00018-4",
+        "L-00018-5",
+        "L-00018-6",
+        "L-00021-0",
+        "L-00021-1",
+        "L-00021-2",
+        "L-00021-3",
+        "L-00021-4",
+        "L-00022-0",
+        "L-00022-1",
+        "L-00020-0",
+        "L-00020-1",
+        "L-00020-2",
+        "L-00020-3",
+        "L-00020-4",
+        "L-00020-5",
+        "L-00020-6",
+        "L-00020-7",
+        "L-00020-8",
+        "L-00020-10",
+        "L-00025-0",
+        "L-00025-1",
+        "L-00025-2",
+        "L-00027-0",
+        "L-00027-1",
+        "L-00027-2",
+        "L-00027-3",
+        "L-00026-0",
+        "L-00026-1",
+        "L-00026-3",
+        "L-00026-4",
+        "L-00026-5",
+        "L-00024-0",
+        "L-00024-1",
+        "L-00024-2",
+        "L-00024-4",
+        "L-00024-5",
+        "L-00024-6",
+        "L-00024-7",
+        "L-00024-8",
+        "L-00024-9",
+        "L-00024-10",
+        "L-00028-0",
+        "L-00028-1",
+        "L-00028-2",
+        "L-00028-3",
+        "L-00028-4",
+        "L-00030-0",
+        "L-00030-1",
+        "L-00030-2",
+        "L-00030-3",
+        "L-00030-4",
+        "L-00030-5",
+        "G-0005-900",
+        "G-0005-901",
+        "L-00032-0",
+        "L-00032-1",
+        "L-00032-2",
+        "L-00032-3",
+        "L-00035-0",
+        "L-00035-1",
+        "L-00035-2",
+        "L-00035-3",
+        "L-00035-4",
+        "L-00034-0",
+        "L-00034-1",
+        "L-00034-2",
+        "L-00034-3",
+        "G-0006-900",
+        "L-00037-0",
+        "L-00039-0",
+        "L-00039-1",
+        "L-00039-3",
+        "L-00039-4",
+        "L-00039-5",
+        "L-00039-6",
+        "L-00039-7",
+        "L-00038-1",
+        "L-00038-3",
+        "L-00038-4",
+        "L-00038-5",
+        "L-00038-6",
+        "L-00038-7",
+        "L-00038-8",
+        "L-00038-9",
+        "L-00038-10",
+        "G-0007-900",
+        "G-0007-901",
+        "G-0007-902",
+        "G-0007-903",
+        "G-0007-904",
+        "G-0007-905",
+        "G-0007-906",
+        "G-0007-907",
+        "G-0007-908",
+        "G-0007-909",
+        "G-0007-910",
+        "L-00042-0",
+        "L-00042-1",
+        "L-00042-2",
+        "L-00042-3",
+        "L-00042-4",
+        "L-00042-5",
+        "L-00042-6",
+        "L-00042-7",
+        "L-00041-0",
+        "L-00041-1",
+        "L-00041-2",
+        "L-00041-3",
+        "L-00043-0",
+        "L-00043-1",
+        "L-00043-2",
+        "L-00043-3",
+        "G-0008-900",
+        "L-00047-0",
+        "L-00047-1",
+        "L-00047-2",
+        "L-00047-3",
+        "L-00047-4",
+        "L-00051-0",
+        "L-00051-1",
+        "L-00051-2",
+        "L-00051-3",
+        "L-00051-4",
+        "L-00051-5",
+        "L-00051-7",
+        "L-00051-8",
+        "G-0009-900",
+        "G-0009-901",
+        "G-0009-902",
+        "L-00053-0",
+        "L-00053-1",
+        "L-00053-2",
+        "L-00053-3",
+        "L-00053-4",
+        "L-00053-5",
+        "L-00055-0",
+        "L-00056-0",
+        "L-00056-1",
+        "L-00056-2",
+        "L-00056-3",
+        "L-00056-4",
+        "L-00058-0",
+        "L-00058-1",
+        "L-00058-2",
+        "L-00058-4",
+        "SAFE-L-00017-1",
+        "SAFE-L-00022-0",
+        "SAFE-L-00020-8",
+        "SAFE-L-00020-10",
+        "SAFE-L-00025-0",
+        "SAFE-L-00025-1",
+        "SAFE-L-00026-0",
+        "SAFE-L-00024-1",
+        "SAFE-L-00030-3",
+        "SAFE-L-00039-0",
+        "SAFE-L-00039-4",
+        "SAFE-L-00039-5",
+        "SAFE-L-00051-1",
+        "SAFE-L-00051-5",
+        "SAFE-L-00051-7",
+        "SAFE-L-00051-8",
+        "SAFE-L-00053-2",
+        "SAFE-L-00053-3",
+        "SAFE-L-00056-3",
+        "SAFE-L-00056-4"
+      ],
+      "size": 193
+    },
+    {
+      "section": "AF::Recommendation-Supportive Text",
+      "rules": [
+        "L-00023-0",
+        "L-00023-1",
+        "L-00023-2",
+        "L-00023-3",
+        "L-00023-4",
+        "L-00023-5",
+        "L-00023-7",
+        "L-00023-8",
+        "L-00023-9",
+        "L-00023-10",
+        "SAFE-L-00023-0",
+        "SAFE-L-00023-1",
+        "SAFE-L-00023-2"
+      ],
+      "size": 13
+    },
+    {
+      "section": "AF::Sotalol",
+      "rules": [
+        "L-00048-0",
+        "L-00048-1",
+        "L-00048-2",
+        "L-00048-3",
+        "L-00048-4",
+        "L-00048-5",
+        "L-00048-6",
+        "L-00048-7"
+      ],
+      "size": 8
+    },
+    {
+      "section": "AF::TOP 10 TAKE-HOME MESSAGES",
+      "rules": [
+        "L-00002-0",
+        "L-00002-1",
+        "L-00002-2",
+        "L-00002-3",
+        "L-00002-4",
+        "L-00002-5",
+        "L-00002-6",
+        "L-00002-7"
+      ],
+      "size": 8
+    },
+    {
+      "section": "AF::interface layer",
+      "rules": [
+        "LNK-AFHF-01",
+        "LNK-AFHF-02",
+        "LNK-AFHF-03",
+        "LNK-AFHF-04",
+        "LNK-AFCAD-01",
+        "LNK-AFCAD-02",
+        "LNK-AFCAD-03",
+        "LNK-AFCAD-04",
+        "LNK-RENAL-02",
+        "LNK-SAFE-01",
+        "LNK-SAFE-04",
+        "LNK-SAFE-05",
+        "LNK-SAFE-09"
+      ],
+      "size": 13
+    },
+    {
+      "section": "CAD::1.4. Scope of the Guideline",
+      "rules": [
+        "L-00123-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::10.1. Cardiac Intensive Care Unit",
+      "rules": [
+        "CAD-R210-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::10.2. Management of Anemia in ACS",
+      "rules": [
+        "CAD-R211-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::10.3. Telemetry and Length of Stay",
+      "rules": [
+        "CAD-R212-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::10.4. Noninvasive Diagnostic Testing Prior to Hospital Discharge",
+      "rules": [
+        "CAD-R213-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::10.5.3. Cardiac Rehabilitation",
+      "rules": [
+        "CAD-R214-0",
+        "CAD-R215-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::11.1. DAPT Strategies in the First 12 Months Postdischarge",
+      "rules": [
+        "CAD-R216-0",
+        "CAD-R217-0",
+        "CAD-R218-0",
+        "CAD-R219-0",
+        "CAD-R220-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::11.1.1. Antiplatelet Therapy in Patients on Anticoagulation Postdischarge",
+      "rules": [
+        "CAD-R221-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::11.2. Reassessment of Lipid Levels Postdischarge",
+      "rules": [
+        "CAD-R222-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::11.4. Use of Chronic Colchicine",
+      "rules": [
+        "CAD-R223-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::11.5. Immunization",
+      "rules": [
+        "CAD-R224-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::2. Ventricular septal rupture",
+      "rules": [
+        "G-0027-900"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::2.1. Definition and Classification of ACS",
+      "rules": [
+        "L-00126-0",
+        "L-00126-1",
+        "L-00126-2",
+        "G-0022-900",
+        "G-0022-901",
+        "G-0022-902",
+        "G-0022-903",
+        "G-0022-904",
+        "G-0022-905",
+        "G-0022-906",
+        "G-0022-907",
+        "G-0022-908",
+        "G-0022-909"
+      ],
+      "size": 13
+    },
+    {
+      "section": "CAD::3.1. Diagnostic Evaluation",
+      "rules": [
+        "CAD-R001-0",
+        "CAD-R002-0",
+        "CAD-R003-0",
+        "CAD-R004-0",
+        "CAD-R005-0",
+        "CAD-R006-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::3.1.1. Prehospital Assessment and Management Considerations for Suspected ACS",
+      "rules": [
+        "CAD-R134-0",
+        "CAD-R135-0",
+        "CAD-R136-0",
+        "CAD-R137-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::3.1.2. Initial In-Hospital Assessment of Patients With Confirmed or Suspected ACS",
+      "rules": [
+        "CAD-R138-0",
+        "CAD-R140-0",
+        "CAD-R141-0",
+        "CAD-R139-fallback"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::3.2. Management of Patients Presenting With Cardiac Arrest",
+      "rules": [
+        "CAD-R142-0",
+        "CAD-R143-0",
+        "CAD-R144-0",
+        "CAD-R145-0",
+        "SAFE-CAD-R142-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::3.2. Risk Stratification and Relationship to Treatment Selection",
+      "rules": [
+        "CAD-R007-0",
+        "CAD-R008-0",
+        "CAD-R009-0",
+        "CAD-R010-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::4.1. General Approach to Treatment Decisions",
+      "rules": [
+        "CAD-R011-0",
+        "CAD-R012-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::4.1.1. Team-Based Approach",
+      "rules": [
+        "CAD-R013-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.1.2. Patient Education",
+      "rules": [
+        "CAD-R014-0",
+        "CAD-R015-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::4.1.4. Social Determinants of Health",
+      "rules": [
+        "CAD-R018-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.2.1. Nutrition, Including Supplements",
+      "rules": [
+        "CAD-R020-0",
+        "CAD-R021-0",
+        "CAD-R022-0",
+        "CAD-R023-0",
+        "CAD-R024-0",
+        "CAD-R019-fallback"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::4.2.10. Cardiac Rehabilitation",
+      "rules": [
+        "CAD-R059-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.2.11. Physical Activity",
+      "rules": [
+        "CAD-R060-0",
+        "CAD-R061-0",
+        "CAD-R062-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::4.2.12. Environmental Exposures",
+      "rules": [
+        "CAD-R063-0",
+        "CAD-R064-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::4.2.2. Mental Health Conditions",
+      "rules": [
+        "CAD-R025-0",
+        "CAD-R026-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::4.2.3. Tobacco Products",
+      "rules": [
+        "CAD-R027-0",
+        "CAD-R028-0",
+        "CAD-R029-0",
+        "CAD-R030-0",
+        "CAD-R031-0",
+        "CAD-R032-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::4.2.4. Alcohol and Substance Use",
+      "rules": [
+        "CAD-R033-0",
+        "CAD-R034-0",
+        "CAD-R035-fallback"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::4.2.5. Sexual Health and Activity",
+      "rules": [
+        "CAD-R036-0",
+        "CAD-R037-0",
+        "CAD-R038-0",
+        "SAFE-CAD-R038-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::4.2.6. Lipid Management",
+      "rules": [
+        "CAD-R039-0",
+        "CAD-R041-0",
+        "CAD-R042-0",
+        "CAD-R043-0",
+        "CAD-R044-0",
+        "CAD-R045-0",
+        "CAD-R046-0",
+        "CAD-R047-0",
+        "CAD-R040-fallback"
+      ],
+      "size": 9
+    },
+    {
+      "section": "CAD::4.2.7. Blood Pressure Management",
+      "rules": [
+        "CAD-R048-0",
+        "CAD-R049-0",
+        "CAD-R050-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::4.2.8. SGLT2 Inhibitors and GLP-1 Receptor Agonists",
+      "rules": [
+        "CAD-R051-0",
+        "CAD-R052-0",
+        "CAD-R053-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::4.2.9. Weight Management",
+      "rules": [
+        "CAD-R054-0",
+        "CAD-R055-0",
+        "CAD-R056-0",
+        "CAD-R057-0",
+        "CAD-R058-fallback"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants",
+      "rules": [
+        "CAD-R065-0",
+        "CAD-R066-0",
+        "CAD-R067-0",
+        "CAD-R068-0",
+        "CAD-R069-0",
+        "CAD-R070-0",
+        "CAD-R071-0",
+        "CAD-R072-0",
+        "CAD-R073-0",
+        "CAD-R074-0",
+        "CAD-R075-0",
+        "CAD-R076-0",
+        "CAD-R077-0",
+        "CAD-R078-0",
+        "CAD-R079-0",
+        "CAD-R080-0",
+        "SAFE-CAD-R072-0",
+        "SAFE-CAD-R074-0"
+      ],
+      "size": 18
+    },
+    {
+      "section": "CAD::4.3.1. Aspirin",
+      "rules": [
+        "CAD-R146-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.3.2. Beta Blockers",
+      "rules": [
+        "CAD-R081-0",
+        "CAD-R082-0",
+        "CAD-R083-0",
+        "CAD-R084-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::4.3.2. Oral P2Y12 Inhibitors During Hospitalization",
+      "rules": [
+        "CAD-R147-0",
+        "CAD-R148-0",
+        "CAD-R149-0",
+        "CAD-R150-0",
+        "CAD-R151-0",
+        "CAD-R152-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::4.3.3. Intravenous P2Y12 Inhibition",
+      "rules": [
+        "CAD-R153-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.3.3. Renin-Angiotensin-Aldosterone Inhibitors",
+      "rules": [
+        "CAD-R085-0",
+        "CAD-R086-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::4.3.4. Colchicine",
+      "rules": [
+        "CAD-R087-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.3.4. Intravenous Glycoprotein IIb/IIIa Inhibitors",
+      "rules": [
+        "CAD-R154-0",
+        "CAD-R155-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::4.3.5. Immunizations",
+      "rules": [
+        "CAD-R088-0",
+        "CAD-R089-0",
+        "CAD-R090-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::4.3.6. Medical Therapy for Relief of Angina",
+      "rules": [
+        "CAD-R091-0",
+        "CAD-R092-0",
+        "CAD-R093-0",
+        "CAD-R094-0",
+        "CAD-R095-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::4.3.7. Management of Refractory Angina",
+      "rules": [
+        "CAD-R096-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::4.4. Parenteral Anticoagulation",
+      "rules": [
+        "CAD-R156-0",
+        "CAD-R157-0",
+        "CAD-R158-0",
+        "CAD-R159-0",
+        "CAD-R160-0",
+        "CAD-R161-0",
+        "CAD-R162-0",
+        "CAD-R163-0",
+        "CAD-R164-0",
+        "CAD-R165-0",
+        "CAD-R166-0"
+      ],
+      "size": 11
+    },
+    {
+      "section": "CAD::4.5. Lipid Management",
+      "rules": [
+        "CAD-R167-0",
+        "CAD-R168-0",
+        "CAD-R169-0",
+        "CAD-R170-0",
+        "CAD-R171-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::4.7. Renin-Angiotensin-Aldosterone System Inhibitors",
+      "rules": [
+        "CAD-R172-0",
+        "CAD-R173-0",
+        "CAD-R174-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::5.1. Regional Systems of STEMI Care",
+      "rules": [
+        "CAD-R175-0",
+        "G-0025-900"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::5.1. Revascularization",
+      "rules": [
+        "CAD-R097-0",
+        "CAD-R098-0",
+        "CAD-R099-0",
+        "CAD-R100-0",
+        "CAD-R101-0",
+        "CAD-R102-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::5.2. Revascularization: PCI Versus CABG",
+      "rules": [
+        "CAD-R103-0",
+        "CAD-R104-0",
+        "CAD-R105-0",
+        "CAD-R106-0",
+        "CAD-R107-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::5.2.1. PPCI in STEMI",
+      "rules": [
+        "CAD-R176-0",
+        "CAD-R177-0",
+        "CAD-R178-0",
+        "CAD-R179-0",
+        "CAD-R180-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::5.2.2. Urgent CABG Surgery",
+      "rules": [
+        "CAD-R181-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::5.3. Reperfusion at Non-PCI-Capable Hospitals",
+      "rules": [
+        "CAD-R182-0",
+        "CAD-R183-0",
+        "CAD-R184-0",
+        "CAD-R185-0",
+        "SAFE-CAD-R185-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::6.1. Rationale and Timing for a Routine Invasive or Selective Invasive Approach",
+      "rules": [
+        "CAD-R186-0",
+        "CAD-R187-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::6.1.1. Chronic Management After SCAD",
+      "rules": [
+        "CAD-R108-0",
+        "CAD-R109-0",
+        "CAD-R110-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::6.1.2. Ischemia With Nonobstructive Coronary Arteries",
+      "rules": [
+        "CAD-R111-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::6.1.3. HF With Preserved or Reduced Ejection Fraction",
+      "rules": [
+        "G-0019-900",
+        "G-0019-901"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::6.1.3. HF With Preserved or Reduced Ejection Fraction Synopsis",
+      "rules": [
+        "L-00102-0",
+        "L-00102-1",
+        "L-00102-2",
+        "L-00102-3",
+        "L-00102-4",
+        "L-00102-5"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::6.2. CCD With Valvular Heart Disease Synopsis",
+      "rules": [
+        "L-00104-0",
+        "L-00104-1",
+        "SAFE-L-00104-0",
+        "SAFE-L-00104-1"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::6.3. Young Adults",
+      "rules": [
+        "CAD-R112-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::6.5. Women, Including Pregnancy and Postmenopausal Hormone Therapy",
+      "rules": [
+        "CAD-R114-0",
+        "CAD-R115-0",
+        "CAD-R116-0",
+        "CAD-R117-0",
+        "CAD-R118-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "CAD::6.7. Chronic Kidney Disease",
+      "rules": [
+        "CAD-R119-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::6.8. HIV and Autoimmune Disorders",
+      "rules": [
+        "CAD-R120-0",
+        "CAD-R121-0",
+        "CAD-R122-0",
+        "CAD-R123-0",
+        "CAD-R124-0",
+        "CAD-R125-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "CAD::6.9. Cardiac Allograft Vasculopathy in Heart Transplant Recipients",
+      "rules": [
+        "CAD-R126-0",
+        "CAD-R127-0",
+        "CAD-R128-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::7.1. Follow-Up Plan and Testing in Stable Patients",
+      "rules": [
+        "CAD-R129-0",
+        "CAD-R130-0",
+        "CAD-R131-0",
+        "CAD-R132-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::7.2. Use of Aspiration Thrombectomy",
+      "rules": [
+        "CAD-R189-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::7.3. Use of Intracoronary Imaging",
+      "rules": [
+        "CAD-R190-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::7.4.1. Management of Multivessel CAD in STEMI",
+      "rules": [
+        "CAD-R191-0",
+        "CAD-R192-0",
+        "CAD-R193-0",
+        "CAD-R194-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::7.4.2. Management of Multivessel CAD in NSTE-ACS",
+      "rules": [
+        "CAD-R195-0",
+        "CAD-R196-0",
+        "CAD-R197-0",
+        "CAD-R198-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::8.1. Cost and Value Considerations",
+      "rules": [
+        "CAD-R133-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "CAD::8.1. Revascularization in ACS With Cardiogenic Shock",
+      "rules": [
+        "CAD-R199-0",
+        "CAD-R200-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::8.2. MCS in Patients With ACS and Cardiogenic Shock",
+      "rules": [
+        "CAD-R201-0",
+        "CAD-R202-0",
+        "CAD-R203-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::9.1. Mechanical Complications",
+      "rules": [
+        "CAD-R204-0",
+        "CAD-R205-fallback"
+      ],
+      "size": 2
+    },
+    {
+      "section": "CAD::9.2. Electrical Complications and Prevention of Sudden Cardiac Death After ACS",
+      "rules": [
+        "CAD-R206-0",
+        "CAD-R207-0",
+        "CAD-R208-0",
+        "CAD-R209-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::ABSTRACT",
+      "rules": [
+        "G-0021-900",
+        "G-0021-901",
+        "G-0021-902",
+        "G-0021-903",
+        "G-0021-904",
+        "G-0021-905",
+        "G-0021-906",
+        "G-0021-907",
+        "G-0021-908",
+        "G-0021-909"
+      ],
+      "size": 10
+    },
+    {
+      "section": "CAD::Recommendation-Specific Supportive Test",
+      "rules": [
+        "L-00073-0",
+        "L-00073-1",
+        "L-00073-3",
+        "L-00073-4"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::Recommendation-Specific Supportive Text",
+      "rules": [
+        "CAD-R017-0",
+        "CAD-R113-0",
+        "CAD-R188-0",
+        "L-00075-0",
+        "L-00075-1",
+        "L-00075-2",
+        "L-00075-3",
+        "L-00075-4",
+        "L-00075-5",
+        "L-00075-6",
+        "L-00075-7",
+        "L-00075-8",
+        "L-00075-9",
+        "L-00075-10",
+        "L-00075-11",
+        "L-00076-0",
+        "L-00076-1",
+        "L-00076-4",
+        "L-00076-5",
+        "L-00078-0",
+        "L-00078-1",
+        "L-00078-2",
+        "L-00078-3",
+        "L-00078-4",
+        "L-00078-5",
+        "L-00078-6",
+        "L-00078-7",
+        "L-00078-8",
+        "L-00078-9",
+        "L-00079-0",
+        "L-00079-1",
+        "L-00080-0",
+        "L-00080-1",
+        "L-00080-2",
+        "L-00080-3",
+        "L-00080-4",
+        "L-00080-5",
+        "L-00080-6",
+        "L-00080-7",
+        "L-00080-8",
+        "L-00081-0",
+        "L-00081-1",
+        "L-00081-2",
+        "L-00082-0",
+        "L-00082-1",
+        "L-00082-2",
+        "L-00082-3",
+        "L-00082-4",
+        "L-00082-5",
+        "G-0014-900",
+        "G-0014-901",
+        "G-0014-902",
+        "G-0014-903",
+        "G-0014-904",
+        "L-00084-0",
+        "L-00084-1",
+        "L-00084-2",
+        "L-00084-3",
+        "L-00084-4",
+        "L-00084-5",
+        "L-00085-0",
+        "L-00085-1",
+        "L-00085-2",
+        "L-00085-4",
+        "L-00085-5",
+        "L-00086-0",
+        "L-00086-1",
+        "L-00086-2",
+        "L-00086-3",
+        "L-00086-4",
+        "L-00086-5",
+        "L-00086-6",
+        "L-00086-7",
+        "L-00087-0",
+        "L-00087-1",
+        "L-00087-2",
+        "L-00087-3",
+        "L-00087-4",
+        "L-00087-5",
+        "G-0015-900",
+        "G-0015-901",
+        "G-0015-902",
+        "G-0015-903",
+        "G-0015-904",
+        "G-0015-905",
+        "G-0016-900",
+        "G-0016-901",
+        "G-0016-902",
+        "G-0016-903",
+        "G-0016-904",
+        "G-0016-905",
+        "G-0016-906",
+        "G-0016-907",
+        "G-0016-908",
+        "G-0016-909",
+        "G-0016-910",
+        "G-0016-911",
+        "G-0016-912",
+        "L-00092-0",
+        "L-00092-1",
+        "L-00092-2",
+        "L-00092-3",
+        "L-00092-4",
+        "L-00092-5",
+        "L-00093-2",
+        "L-00093-3",
+        "L-00093-4",
+        "L-00094-0",
+        "L-00094-1",
+        "L-00094-2",
+        "L-00094-3",
+        "L-00096-0",
+        "L-00096-1",
+        "L-00096-2",
+        "L-00096-3",
+        "L-00096-4",
+        "L-00096-5",
+        "L-00096-7",
+        "L-00097-0",
+        "L-00097-1",
+        "G-0017-900",
+        "L-00100-0",
+        "L-00100-2",
+        "L-00100-4",
+        "L-00101-0",
+        "L-00101-1",
+        "L-00101-2",
+        "L-00101-3",
+        "L-00106-0",
+        "L-00106-2",
+        "L-00106-3",
+        "L-00106-4",
+        "L-00106-5",
+        "L-00106-6",
+        "L-00106-7",
+        "L-00107-0",
+        "L-00107-1",
+        "L-00107-2",
+        "L-00107-3",
+        "L-00107-4",
+        "L-00107-5",
+        "L-00107-6",
+        "L-00108-0",
+        "L-00108-1",
+        "L-00108-2",
+        "L-00108-3",
+        "L-00108-4",
+        "L-00108-5",
+        "L-00108-6",
+        "L-00108-7",
+        "L-00111-0",
+        "L-00111-2",
+        "L-00111-3",
+        "L-00111-4",
+        "L-00111-5",
+        "L-00111-6",
+        "L-00113-0",
+        "L-00113-1",
+        "L-00113-2",
+        "L-00113-4",
+        "L-00113-5",
+        "G-0020-900",
+        "L-00130-0",
+        "L-00130-1",
+        "L-00130-2",
+        "L-00133-0",
+        "L-00133-1",
+        "L-00133-3",
+        "L-00133-4",
+        "L-00134-0",
+        "L-00134-1",
+        "L-00134-2",
+        "L-00134-3",
+        "L-00134-4",
+        "L-00134-5",
+        "L-00134-6",
+        "L-00134-7",
+        "L-00134-8",
+        "L-00134-9",
+        "L-00134-10",
+        "G-0023-900",
+        "G-0023-901",
+        "G-0023-902",
+        "G-0023-903",
+        "G-0023-904",
+        "G-0023-905",
+        "G-0023-906",
+        "G-0023-907",
+        "L-00136-0",
+        "L-00136-1",
+        "L-00136-2",
+        "L-00136-4",
+        "L-00136-5",
+        "L-00136-6",
+        "L-00136-7",
+        "L-00136-8",
+        "L-00136-9",
+        "L-00137-0",
+        "L-00137-1",
+        "L-00137-2",
+        "L-00137-5",
+        "L-00137-6",
+        "L-00137-7",
+        "L-00138-0",
+        "L-00138-1",
+        "L-00138-2",
+        "L-00138-3",
+        "L-00138-4",
+        "L-00138-5",
+        "L-00138-6",
+        "L-00138-7",
+        "L-00138-8",
+        "L-00138-9",
+        "G-0024-900",
+        "L-00140-0",
+        "L-00140-1",
+        "L-00140-2",
+        "L-00140-5",
+        "L-00140-6",
+        "L-00141-0",
+        "L-00141-1",
+        "L-00141-2",
+        "L-00141-3",
+        "L-00141-4",
+        "L-00141-5",
+        "L-00142-0",
+        "L-00143-0",
+        "L-00143-1",
+        "L-00143-2",
+        "L-00143-3",
+        "L-00143-4",
+        "L-00143-5",
+        "L-00143-6",
+        "L-00144-0",
+        "L-00144-1",
+        "L-00144-3",
+        "L-00144-4",
+        "L-00144-5",
+        "L-00144-6",
+        "L-00145-0",
+        "L-00145-1",
+        "L-00145-2",
+        "L-00145-3",
+        "L-00145-4",
+        "L-00145-5",
+        "L-00145-6",
+        "L-00146-0",
+        "L-00146-1",
+        "L-00146-2",
+        "L-00146-3",
+        "L-00146-4",
+        "L-00146-5",
+        "L-00146-6",
+        "L-00146-7",
+        "L-00146-8",
+        "L-00146-9",
+        "G-0026-900",
+        "L-00149-0",
+        "L-00149-1",
+        "L-00149-2",
+        "L-00149-3",
+        "L-00150-0",
+        "L-00150-1",
+        "L-00150-2",
+        "L-00150-4",
+        "L-00150-5",
+        "L-00151-0",
+        "L-00151-1",
+        "L-00151-2",
+        "L-00151-3",
+        "L-00153-0",
+        "L-00153-1",
+        "L-00153-2",
+        "L-00155-0",
+        "L-00155-1",
+        "L-00155-2",
+        "L-00155-3",
+        "L-00155-4",
+        "L-00155-5",
+        "L-00155-6",
+        "L-00155-7",
+        "L-00155-8",
+        "L-00158-0",
+        "L-00158-1",
+        "L-00160-0",
+        "L-00160-1",
+        "L-00160-2",
+        "L-00160-3",
+        "L-00160-4",
+        "L-00160-5",
+        "L-00160-6",
+        "L-00160-7",
+        "L-00160-8",
+        "CAD-R016-fallback",
+        "SAFE-L-00078-1",
+        "SAFE-L-00078-2",
+        "SAFE-L-00082-4",
+        "SAFE-L-00093-3",
+        "SAFE-L-00094-1",
+        "SAFE-L-00096-3",
+        "SAFE-L-00101-0",
+        "SAFE-L-00101-1",
+        "SAFE-L-00101-2",
+        "SAFE-L-00107-1",
+        "SAFE-L-00107-3",
+        "SAFE-L-00108-2",
+        "SAFE-L-00108-6",
+        "SAFE-L-00130-0",
+        "SAFE-L-00130-1",
+        "SAFE-L-00136-6",
+        "SAFE-L-00137-0",
+        "SAFE-L-00137-2",
+        "SAFE-L-00138-0",
+        "SAFE-L-00138-1",
+        "SAFE-L-00138-3",
+        "SAFE-L-00138-4",
+        "SAFE-L-00141-0",
+        "SAFE-L-00141-1",
+        "SAFE-L-00141-4",
+        "SAFE-L-00143-4",
+        "SAFE-L-00145-0",
+        "SAFE-L-00145-1",
+        "SAFE-L-00146-3",
+        "SAFE-L-00146-9",
+        "SAFE-L-00151-1",
+        "SAFE-L-00160-5"
+      ],
+      "size": 326
+    },
+    {
+      "section": "CAD::Social Support",
+      "rules": [
+        "L-00077-0",
+        "L-00077-1",
+        "L-00077-2"
+      ],
+      "size": 3
+    },
+    {
+      "section": "CAD::Synopsis",
+      "rules": [
+        "G-0018-900",
+        "G-0018-901",
+        "L-00128-0",
+        "L-00128-1",
+        "L-00128-2",
+        "L-00128-3",
+        "L-00131-0",
+        "L-00131-1",
+        "L-00131-2",
+        "L-00131-3",
+        "L-00131-4",
+        "L-00131-5",
+        "L-00147-0",
+        "L-00147-1",
+        "L-00147-2",
+        "L-00147-3",
+        "L-00147-4",
+        "L-00147-5",
+        "L-00147-6",
+        "L-00147-7",
+        "L-00147-8",
+        "L-00156-0",
+        "L-00156-1",
+        "L-00156-2",
+        "SAFE-L-00131-4",
+        "SAFE-L-00131-5",
+        "SAFE-L-00147-4"
+      ],
+      "size": 27
+    },
+    {
+      "section": "CAD::TABLE 12 Statin Classification",
+      "rules": [
+        "L-00135-0",
+        "L-00135-1",
+        "L-00135-2",
+        "SAFE-L-00135-1"
+      ],
+      "size": 4
+    },
+    {
+      "section": "CAD::TOP 10 TAKE-HOME MESSAGES FOR CHRONIC CORONARY DISEASE",
+      "rules": [
+        "L-00064-0",
+        "L-00064-1",
+        "L-00064-2",
+        "L-00064-3",
+        "L-00064-4",
+        "L-00064-5",
+        "L-00064-6",
+        "L-00064-7",
+        "L-00064-8",
+        "L-00064-9",
+        "L-00064-10",
+        "SAFE-L-00064-2",
+        "SAFE-L-00064-6"
+      ],
+      "size": 13
+    },
+    {
+      "section": "CAD::interface layer",
+      "rules": [
+        "LNK-CADHTN-01",
+        "LNK-CADHTN-02",
+        "LNK-CADHTN-03",
+        "LNK-CADHTN-04",
+        "LNK-AFCAD-05",
+        "LNK-SAFE-06",
+        "LNK-SAFE-08"
+      ],
+      "size": 7
+    },
+    {
+      "section": "HF::10.1. Management of Comorbidities in Patients With HF",
+      "rules": [
+        "HF-R135-0",
+        "HF-R136-0",
+        "HF-R137-0",
+        "HF-R138-0",
+        "HF-R139-0",
+        "HF-R140-0",
+        "HF-R141-0",
+        "SAFE-HF-R136-0"
+      ],
+      "size": 8
+    },
+    {
+      "section": "HF::10.2. Management of AF in HF",
+      "rules": [
+        "HF-R142-0",
+        "HF-R143-0",
+        "HF-R144-0",
+        "HF-R145-0",
+        "HF-R146-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HF::11.1. Disparities and Vulnerable Populations*",
+      "rules": [
+        "HF-R147-0",
+        "HF-R148-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::11.2. Cardio-Oncology",
+      "rules": [
+        "HF-R149-0",
+        "HF-R150-0",
+        "HF-R151-0",
+        "HF-R152-0",
+        "HF-R153-0",
+        "HF-R154-0",
+        "G-0040-900"
+      ],
+      "size": 7
+    },
+    {
+      "section": "HF::12.1. Performance Measurement",
+      "rules": [
+        "HF-R155-0",
+        "HF-R156-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::14.1. Patient-Reported Outcomes",
+      "rules": [
+        "HF-R157-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::2.2. Classification of HF by Left Ventricular Ejection Fraction (LVEF)",
+      "rules": [
+        "L-00173-0",
+        "L-00173-1",
+        "L-00173-2",
+        "L-00173-3",
+        "L-00173-4",
+        "L-00173-5",
+        "L-00173-6",
+        "L-00173-7",
+        "L-00173-8",
+        "L-00173-9",
+        "L-00173-10",
+        "G-0031-900",
+        "G-0031-901"
+      ],
+      "size": 13
+    },
+    {
+      "section": "HF::2.3. Diagnostic Algorithm for Classification of HF According to LVEF",
+      "rules": [
+        "L-00174-1",
+        "L-00174-3",
+        "L-00174-4",
+        "L-00174-5",
+        "L-00174-6"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HF::3.2. Cause of HF",
+      "rules": [
+        "L-00175-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::4.1. Clinical Assessment: History and Physical Examination",
+      "rules": [
+        "HF-R001-0",
+        "HF-R002-0",
+        "HF-R003-0",
+        "HF-R004-0",
+        "HF-R005-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HF::4.1.1. Initial Laboratory and Electrocardiographic Testing",
+      "rules": [
+        "HF-R006-0",
+        "HF-R007-0",
+        "HF-R008-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::4.2. Use of Biomarkers for Prevention, Initial Diagnosis, and Risk Stratification",
+      "rules": [
+        "HF-R009-0",
+        "HF-R010-0",
+        "HF-R011-0",
+        "HF-R012-0",
+        "HF-R013-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HF::4.3. Genetic Evaluation and Testing",
+      "rules": [
+        "HF-R014-0",
+        "HF-R015-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::4.4. Evaluation With Cardiac Imaging",
+      "rules": [
+        "HF-R016-0",
+        "HF-R017-0",
+        "HF-R018-0",
+        "HF-R019-0",
+        "HF-R020-0",
+        "HF-R021-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HF::4.5. Invasive Evaluation",
+      "rules": [
+        "HF-R022-0",
+        "HF-R023-0",
+        "HF-R024-0",
+        "HF-R025-0",
+        "SAFE-HF-R025-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HF::4.6. Wearables and Remote Monitoring (Including Telemonitoring and Device Monitoring)",
+      "rules": [
+        "HF-R026-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::4.7. Exercise and Functional Capacity Testing",
+      "rules": [
+        "HF-R027-0",
+        "HF-R028-0",
+        "HF-R029-0",
+        "HF-R030-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::5.1. Patients at Risk for HF (Stage A: Primary Prevention)",
+      "rules": [
+        "HF-R031-0",
+        "HF-R032-0",
+        "HF-R033-0",
+        "HF-R034-0",
+        "HF-R035-0"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HF::6.1. Management of Stage B: Preventing the Syndrome of Clinical HF in Patients With Pre-HF",
+      "rules": [
+        "HF-R036-0",
+        "HF-R038-0",
+        "HF-R039-0",
+        "HF-R040-0",
+        "HF-R041-0",
+        "HF-R042-0",
+        "HF-R043-0",
+        "HF-R037-fallback",
+        "SAFE-HF-R036-0"
+      ],
+      "size": 9
+    },
+    {
+      "section": "HF::7.1.1. Self-Care Support in HF",
+      "rules": [
+        "HF-R044-0",
+        "HF-R045-0",
+        "HF-R046-0",
+        "HF-R047-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::7.1.2. Dietary Sodium Restriction",
+      "rules": [
+        "HF-R048-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.1.3. Management of Stage C HF: Activity, Exercise Prescription, and Cardiac Rehabilitation",
+      "rules": [
+        "HF-R049-0",
+        "HF-R050-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::7.2. Diuretics and Decongestion Strategies in Patients With HF",
+      "rules": [
+        "HF-R051-0",
+        "HF-R052-0",
+        "SAFE-HF-R052-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::7.3.1. Renin-Angiotensin System Inhibition With ACEi or ARB or ARNi",
+      "rules": [
+        "HF-R053-0",
+        "HF-R054-0",
+        "HF-R055-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::7.3.2. Beta Blockers",
+      "rules": [
+        "HF-R056-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.3.3. Mineralocorticoid Receptor Antagonists (MRAs)",
+      "rules": [
+        "HF-R057-0",
+        "HF-R058-0",
+        "SAFE-HF-R058-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::7.3.4. Sodium-Glucose Cotransporter 2 Inhibitors",
+      "rules": [
+        "HF-R059-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.3.5. Hydralazine and Isosorbide Dinitrate",
+      "rules": [
+        "HF-R060-0",
+        "HF-R061-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::7.3.6. Other Drug Treatment",
+      "rules": [
+        "HF-R062-0",
+        "HF-R063-0",
+        "HF-R064-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::7.3.7. Drugs of Unproven Value or That May Worsen HF",
+      "rules": [
+        "HF-R065-0",
+        "HF-R066-0",
+        "HF-R067-0",
+        "HF-R068-0",
+        "HF-R069-0",
+        "HF-R070-0",
+        "HF-R071-0",
+        "SAFE-HF-R070-0"
+      ],
+      "size": 8
+    },
+    {
+      "section": "HF::7.3.8. GDMT Dosing: Sequencing and Uptitration",
+      "rules": [
+        "HF-R072-0",
+        "HF-R073-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::7.3.9.1. Management of Stage C HF: Ivabradine",
+      "rules": [
+        "HF-R074-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.3.9.2. Pharmacological Treatment for Stage C HFrEF: Digoxin",
+      "rules": [
+        "HF-R075-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.3.9.3. Pharmacological Treatment for Stage C HFrEF: Soluble Guanylyl Cyclase Stimulators",
+      "rules": [
+        "HF-R076-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.4.1. ICDs and CRTs",
+      "rules": [
+        "HF-R077-0",
+        "HF-R078-0",
+        "HF-R079-0",
+        "HF-R080-0",
+        "HF-R081-0",
+        "HF-R082-0",
+        "HF-R083-0",
+        "HF-R084-0",
+        "HF-R085-0",
+        "HF-R086-0",
+        "HF-R087-0",
+        "HF-R088-0",
+        "HF-R089-0",
+        "HF-R090-0",
+        "SAFE-HF-R090-0"
+      ],
+      "size": 15
+    },
+    {
+      "section": "HF::7.4.2. Other Implantable Electrical Interventions",
+      "rules": [
+        "HF-R091-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.5. Valvular Heart Disease",
+      "rules": [
+        "HF-R092-0",
+        "HF-R093-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::7.6.1. HF With Mildly Reduced Ejection Fraction",
+      "rules": [
+        "HF-R094-0",
+        "HF-R095-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::7.6.2. HF With Improved Ejection Fraction",
+      "rules": [
+        "HF-R096-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::7.7.1. HF With Preserved Ejection Fraction",
+      "rules": [
+        "HF-R097-0",
+        "HF-R098-0",
+        "HF-R099-0",
+        "HF-R100-0",
+        "HF-R101-0",
+        "HF-R102-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HF::7.8.1. Diagnosis of Cardiac Amyloidosis",
+      "rules": [
+        "HF-R103-0",
+        "HF-R104-0",
+        "HF-R105-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::7.8.2. Treatment of Cardiac Amyloidosis",
+      "rules": [
+        "HF-R106-0",
+        "HF-R107-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HF::8.1. Specialty Referral for Advanced HF",
+      "rules": [
+        "HF-R108-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::8.2. Nonpharmacological Management: Advanced HF",
+      "rules": [
+        "HF-R109-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::8.3. Inotropic Support",
+      "rules": [
+        "HF-R110-0",
+        "HF-R111-0",
+        "HF-R112-0",
+        "SAFE-HF-R112-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::8.4. Mechanical Circulatory Support",
+      "rules": [
+        "HF-R113-0",
+        "HF-R114-0",
+        "HF-R115-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HF::8.5. Cardiac Transplantation",
+      "rules": [
+        "HF-R116-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::9.2. Maintenance or Optimization of GDMT During Hospitalization",
+      "rules": [
+        "HF-R117-0",
+        "HF-R118-0",
+        "HF-R119-0",
+        "HF-R120-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::9.3. Diuretics in Hospitalized Patients: Decongestion Strategy",
+      "rules": [
+        "HF-R121-0",
+        "HF-R122-0",
+        "HF-R123-0",
+        "HF-R124-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::9.4b. VTE Prophylaxis in Hospitalized Patients",
+      "rules": [
+        "HF-R125-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::9.5. Evaluation and Management of Cardiogenic Shock",
+      "rules": [
+        "HF-R126-0",
+        "HF-R127-0",
+        "HF-R128-0",
+        "HF-R129-0",
+        "HF-R130-0",
+        "SAFE-HF-R126-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HF::9.6. Integration of Care: Transitions and Team-Based Approaches",
+      "rules": [
+        "HF-R131-0",
+        "HF-R132-0",
+        "HF-R133-0",
+        "HF-R134-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::ABSTRACT",
+      "rules": [
+        "G-0030-900",
+        "G-0030-901",
+        "G-0030-902",
+        "G-0030-903",
+        "G-0030-904",
+        "G-0030-905"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HF::Diabetes",
+      "rules": [
+        "L-00211-0",
+        "L-00211-1",
+        "L-00211-2",
+        "L-00211-3",
+        "L-00211-4",
+        "L-00211-5",
+        "L-00211-6",
+        "G-0039-900",
+        "SAFE-L-00211-4"
+      ],
+      "size": 9
+    },
+    {
+      "section": "HF::PRESIDENTS AND STAFF",
+      "rules": [
+        "L-00219-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HF::Recommendation-Specific Supporting Text",
+      "rules": [
+        "L-00206-0",
+        "L-00206-1",
+        "L-00206-2",
+        "SAFE-L-00206-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HF::Recommendation-Specific Supportive Text",
+      "rules": [
+        "L-00176-0",
+        "L-00176-1",
+        "L-00176-2",
+        "L-00176-3",
+        "L-00176-4",
+        "L-00176-5",
+        "L-00176-6",
+        "L-00176-7",
+        "L-00177-0",
+        "L-00177-1",
+        "L-00177-2",
+        "L-00177-3",
+        "L-00177-4",
+        "L-00177-5",
+        "L-00177-6",
+        "L-00177-7",
+        "L-00177-8",
+        "L-00177-9",
+        "L-00177-10",
+        "L-00177-11",
+        "L-00177-12",
+        "L-00177-13",
+        "L-00178-0",
+        "L-00178-1",
+        "L-00178-2",
+        "L-00178-3",
+        "L-00178-4",
+        "L-00178-5",
+        "L-00178-7",
+        "L-00180-0",
+        "L-00180-1",
+        "L-00180-2",
+        "L-00180-4",
+        "L-00179-0",
+        "L-00179-1",
+        "L-00179-2",
+        "L-00179-3",
+        "L-00179-4",
+        "L-00179-5",
+        "L-00179-6",
+        "L-00179-7",
+        "L-00179-8",
+        "L-00179-9",
+        "L-00179-10",
+        "L-00179-11",
+        "G-0032-900",
+        "L-00182-0",
+        "L-00182-1",
+        "L-00182-4",
+        "L-00183-0",
+        "L-00183-1",
+        "L-00183-2",
+        "L-00183-3",
+        "L-00183-4",
+        "L-00183-5",
+        "L-00183-6",
+        "L-00183-7",
+        "L-00184-0",
+        "L-00184-1",
+        "L-00184-3",
+        "L-00184-4",
+        "L-00184-5",
+        "L-00184-6",
+        "L-00184-7",
+        "L-00184-8",
+        "L-00185-0",
+        "L-00185-1",
+        "L-00185-2",
+        "L-00185-3",
+        "L-00185-4",
+        "L-00185-5",
+        "L-00185-6",
+        "L-00185-7",
+        "L-00185-8",
+        "L-00185-9",
+        "G-0033-900",
+        "G-0033-901",
+        "L-00187-0",
+        "L-00187-1",
+        "L-00187-2",
+        "L-00187-3",
+        "L-00187-4",
+        "L-00187-5",
+        "L-00187-6",
+        "L-00187-9",
+        "L-00187-11",
+        "L-00187-12",
+        "L-00188-0",
+        "L-00188-1",
+        "L-00188-2",
+        "L-00188-3",
+        "L-00186-0",
+        "L-00186-1",
+        "L-00186-2",
+        "L-00186-3",
+        "L-00186-5",
+        "L-00186-6",
+        "L-00186-7",
+        "L-00186-8",
+        "L-00186-9",
+        "L-00186-10",
+        "L-00186-11",
+        "L-00186-12",
+        "L-00186-13",
+        "L-00186-14",
+        "L-00189-0",
+        "L-00189-1",
+        "L-00189-2",
+        "L-00189-3",
+        "L-00189-4",
+        "L-00189-5",
+        "L-00189-6",
+        "L-00189-7",
+        "L-00189-8",
+        "L-00189-9",
+        "G-0034-900",
+        "L-00190-0",
+        "L-00190-1",
+        "L-00190-2",
+        "L-00190-3",
+        "L-00190-4",
+        "L-00190-5",
+        "L-00190-6",
+        "L-00190-7",
+        "L-00190-8",
+        "L-00190-9",
+        "L-00192-0",
+        "L-00192-1",
+        "L-00192-2",
+        "L-00191-0",
+        "L-00191-1",
+        "L-00193-0",
+        "L-00193-1",
+        "L-00193-2",
+        "L-00193-3",
+        "L-00193-4",
+        "L-00193-5",
+        "L-00193-6",
+        "L-00193-7",
+        "L-00193-8",
+        "L-00193-9",
+        "L-00194-0",
+        "L-00194-1",
+        "L-00194-2",
+        "L-00194-3",
+        "L-00194-4",
+        "L-00194-5",
+        "L-00195-0",
+        "L-00195-1",
+        "L-00195-2",
+        "L-00195-3",
+        "L-00195-4",
+        "L-00195-5",
+        "L-00195-6",
+        "L-00196-0",
+        "L-00196-2",
+        "L-00196-3",
+        "L-00196-4",
+        "L-00196-5",
+        "L-00196-6",
+        "L-00196-7",
+        "L-00196-8",
+        "L-00196-10",
+        "L-00196-11",
+        "L-00196-12",
+        "L-00200-0",
+        "G-0036-900",
+        "G-0036-901",
+        "G-0036-902",
+        "G-0036-903",
+        "G-0036-904",
+        "L-00201-1",
+        "L-00201-2",
+        "L-00201-3",
+        "L-00201-4",
+        "L-00203-0",
+        "L-00203-1",
+        "L-00205-0",
+        "L-00205-1",
+        "L-00205-2",
+        "L-00205-3",
+        "L-00205-4",
+        "L-00205-5",
+        "L-00205-8",
+        "L-00205-9",
+        "L-00205-10",
+        "G-0037-900",
+        "G-0037-901",
+        "G-0037-902",
+        "G-0037-904",
+        "G-0037-905",
+        "G-0037-906",
+        "G-0037-907",
+        "G-0037-908",
+        "L-00207-0",
+        "L-00207-1",
+        "L-00207-3",
+        "L-00207-4",
+        "L-00207-5",
+        "L-00207-6",
+        "L-00207-7",
+        "L-00207-8",
+        "L-00209-0",
+        "L-00209-1",
+        "L-00209-2",
+        "L-00209-3",
+        "L-00209-4",
+        "L-00209-5",
+        "L-00209-6",
+        "L-00210-0",
+        "L-00210-1",
+        "L-00210-2",
+        "L-00210-3",
+        "L-00210-4",
+        "L-00210-5",
+        "L-00210-6",
+        "L-00208-0",
+        "L-00208-1",
+        "L-00208-2",
+        "L-00208-3",
+        "L-00208-4",
+        "L-00208-5",
+        "L-00208-6",
+        "L-00208-8",
+        "L-00208-9",
+        "L-00208-10",
+        "L-00208-11",
+        "L-00208-12",
+        "G-0038-900",
+        "G-0038-901",
+        "L-00212-0",
+        "L-00212-1",
+        "L-00212-2",
+        "L-00212-3",
+        "L-00212-4",
+        "L-00212-5",
+        "L-00212-6",
+        "L-00212-7",
+        "L-00213-0",
+        "L-00213-1",
+        "L-00213-2",
+        "L-00214-0",
+        "L-00214-1",
+        "L-00214-2",
+        "L-00214-3",
+        "L-00214-4",
+        "L-00214-5",
+        "L-00214-6",
+        "L-00214-7",
+        "L-00214-8",
+        "L-00214-9",
+        "L-00216-0",
+        "L-00216-1",
+        "L-00216-2",
+        "L-00216-3",
+        "L-00216-4",
+        "L-00218-0",
+        "L-00218-2",
+        "L-00218-3",
+        "L-00218-4",
+        "L-00218-5",
+        "L-00218-6",
+        "L-00218-7",
+        "SAFE-L-00177-13",
+        "SAFE-L-00180-0",
+        "SAFE-L-00179-1",
+        "SAFE-L-00179-4",
+        "SAFE-L-00179-5",
+        "SAFE-L-00179-6",
+        "SAFE-L-00182-0",
+        "SAFE-L-00183-6",
+        "SAFE-L-00184-8",
+        "SAFE-L-00185-5",
+        "SAFE-L-00187-1",
+        "SAFE-L-00187-9",
+        "SAFE-L-00186-5",
+        "SAFE-L-00186-12",
+        "SAFE-L-00186-13",
+        "SAFE-L-00189-2",
+        "SAFE-L-00189-3",
+        "SAFE-L-00189-7",
+        "SAFE-L-00189-8",
+        "SAFE-L-00190-0",
+        "SAFE-L-00190-4",
+        "SAFE-L-00190-7",
+        "SAFE-L-00193-0",
+        "SAFE-L-00193-1",
+        "SAFE-L-00193-2",
+        "SAFE-L-00193-5",
+        "SAFE-L-00194-4",
+        "SAFE-L-00194-5",
+        "SAFE-L-00205-4",
+        "SAFE-L-00205-8",
+        "SAFE-L-00205-9",
+        "SAFE-L-00209-0",
+        "SAFE-L-00209-2",
+        "SAFE-L-00209-3",
+        "SAFE-L-00208-2",
+        "SAFE-L-00208-4",
+        "SAFE-L-00208-5",
+        "SAFE-L-00208-11",
+        "SAFE-L-00214-0",
+        "SAFE-L-00214-3"
+      ],
+      "size": 303
+    },
+    {
+      "section": "HF::interface layer",
+      "rules": [
+        "LNK-HTHF-03",
+        "LNK-HFAF-01",
+        "LNK-HFAF-02",
+        "LNK-HFAF-03",
+        "LNK-RENAL-01",
+        "LNK-SAFE-02",
+        "LNK-SAFE-07"
+      ],
+      "size": 7
+    },
+    {
+      "section": "HTN::(Expert Opinion)",
+      "rules": [
+        "L-00228-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HTN::2.1. Definition of High BP",
+      "rules": [
+        "HTN-R001-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HTN::3.1.1. Accurate Measurement of In-Office BP",
+      "rules": [
+        "HTN-R002-0",
+        "HTN-R003-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HTN::3.1.2. Patient Evaluation, Including Laboratory Tests and Other Diagnostic Procedures",
+      "rules": [
+        "HTN-R004-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HTN::3.1.4. ABPM and HBPM",
+      "rules": [
+        "HTN-R005-0",
+        "HTN-R006-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HTN::3.1.4.1. Cuffless BP Devices",
+      "rules": [
+        "HTN-R007-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",
+      "rules": [
+        "HTN-R008-0",
+        "HTN-R009-0",
+        "HTN-R010-0",
+        "HTN-R011-0",
+        "HTN-R012-0",
+        "HTN-R013-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HTN::3.2.3. Secondary Forms of Hypertension",
+      "rules": [
+        "HTN-R014-0",
+        "HTN-R015-0",
+        "HTN-R016-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HTN::3.2.3.1. Primary Aldosteronism",
+      "rules": [
+        "HTN-R017-0",
+        "HTN-R018-0",
+        "HTN-R019-0",
+        "HTN-R020-0",
+        "HTN-R021-fallback"
+      ],
+      "size": 5
+    },
+    {
+      "section": "HTN::3.2.3.2. Renal Artery Stenosis",
+      "rules": [
+        "HTN-R022-0",
+        "HTN-R023-0",
+        "HTN-R024-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HTN::3.2.3.3. Obstructive Sleep Apnea",
+      "rules": [
+        "HTN-R025-0",
+        "HTN-R026-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension",
+      "rules": [
+        "HTN-R029-0",
+        "HTN-R030-0",
+        "HTN-R031-0",
+        "HTN-R032-0",
+        "HTN-R033-0",
+        "HTN-R034-0",
+        "HTN-R035-0",
+        "HTN-R036-0"
+      ],
+      "size": 8
+    },
+    {
+      "section": "HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension",
+      "rules": [
+        "HTN-R037-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy",
+      "rules": [
+        "HTN-R038-0",
+        "HTN-R039-0",
+        "HTN-R040-0",
+        "SAFE-HTN-R040-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HTN::5.2.5. Antihypertensive Medication Adherence Strategies",
+      "rules": [
+        "HTN-R041-0",
+        "HTN-R042-0",
+        "HTN-R043-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HTN::5.2.7. BP Goal for Patients With Hypertension",
+      "rules": [
+        "HTN-R044-0",
+        "HTN-R045-0",
+        "HTN-R046-0",
+        "HTN-R047-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HTN::5.3.1. Diabetes",
+      "rules": [
+        "HTN-R048-0",
+        "HTN-R049-0",
+        "HTN-R050-0",
+        "HTN-R051-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HTN::5.3.2. Obesity and Metabolic Syndrome",
+      "rules": [
+        "HTN-R052-0",
+        "HTN-R053-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HTN::5.3.4. Prevention of HF in Adults With Hypertension",
+      "rules": [
+        "HTN-R054-0",
+        "HTN-R055-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HTN::5.3.8. Hypertension Treatment in Patients With CKD",
+      "rules": [
+        "HTN-R056-0",
+        "HTN-R057-0",
+        "SAFE-HTN-R056-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HTN::5.3.9.1. Acute Intracerebral Hemorrhage",
+      "rules": [
+        "HTN-R058-0",
+        "HTN-R059-0",
+        "HTN-R060-0",
+        "SAFE-HTN-R060-0"
+      ],
+      "size": 4
+    },
+    {
+      "section": "HTN::5.3.9.2. Acute Ischemic Stroke",
+      "rules": [
+        "HTN-R061-0",
+        "HTN-R062-0",
+        "HTN-R063-0",
+        "HTN-R064-0",
+        "HTN-R065-0",
+        "HTN-R066-0",
+        "SAFE-HTN-R062-0",
+        "SAFE-HTN-R066-0"
+      ],
+      "size": 8
+    },
+    {
+      "section": "HTN::5.3.9.3. Secondary Stroke Prevention",
+      "rules": [
+        "HTN-R067-0",
+        "HTN-R068-0",
+        "HTN-R069-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HTN::5.3.9.4. Mild Cognitive Impairment and Dementia",
+      "rules": [
+        "HTN-R070-0"
+      ],
+      "size": 1
+    },
+    {
+      "section": "HTN::5.4. Plan of Care for Hypertension",
+      "rules": [
+        "HTN-R071-0",
+        "HTN-R072-0",
+        "HTN-R073-0",
+        "HTN-R074-0",
+        "HTN-R075-0",
+        "HTN-R076-0",
+        "HTN-R077-0"
+      ],
+      "size": 7
+    },
+    {
+      "section": "HTN::5.5. Hypertension and Pregnancy",
+      "rules": [
+        "HTN-R078-0",
+        "HTN-R079-0",
+        "HTN-R080-0",
+        "HTN-R081-0",
+        "HTN-R082-0",
+        "SAFE-HTN-R078-0",
+        "SAFE-HTN-R080-0",
+        "SAFE-HTN-R081-0",
+        "SAFE-HTN-R082-0"
+      ],
+      "size": 9
+    },
+    {
+      "section": "HTN::5.6. Resistant Hypertension and Renal Denervation",
+      "rules": [
+        "HTN-R083-0",
+        "HTN-R084-0",
+        "HTN-R085-0",
+        "HTN-R086-0",
+        "HTN-R087-0",
+        "HTN-R088-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HTN::6.1. Management of OH",
+      "rules": [
+        "HTN-R089-0",
+        "HTN-R090-0",
+        "HTN-R091-0"
+      ],
+      "size": 3
+    },
+    {
+      "section": "HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients",
+      "rules": [
+        "HTN-R092-0",
+        "HTN-R093-0",
+        "HTN-R094-0",
+        "HTN-R095-0",
+        "SAFE-HTN-R092-0",
+        "SAFE-HTN-R093-0"
+      ],
+      "size": 6
+    },
+    {
+      "section": "HTN::6.4. Patients Scheduled for Surgical Procedures",
+      "rules": [
+        "HTN-R096-0",
+        "HTN-R097-0",
+        "HTN-R098-0",
+        "HTN-R099-0",
+        "HTN-R100-0",
+        "HTN-R101-0",
+        "SAFE-HTN-R100-0",
+        "SAFE-HTN-R101-0"
+      ],
+      "size": 8
+    },
+    {
+      "section": "HTN::Physical Activity",
+      "rules": [
+        "HTN-R027-0",
+        "HTN-R028-0"
+      ],
+      "size": 2
+    },
+    {
+      "section": "HTN::Recommendation-Specific Supportive Text",
+      "rules": [
+        "L-00232-0",
+        "L-00232-1",
+        "L-00232-2",
+        "L-00232-3",
+        "L-00232-4",
+        "L-00232-5",
+        "L-00233-0",
+        "L-00233-1",
+        "L-00233-2",
+        "L-00233-3",
+        "L-00233-4",
+        "L-00233-5",
+        "L-00233-6",
+        "L-00233-7",
+        "L-00233-8",
+        "L-00233-9",
+        "L-00233-10",
+        "L-00233-11",
+        "L-00233-12",
+        "L-00233-13",
+        "L-00234-0",
+        "L-00234-1",
+        "L-00234-2",
+        "L-00234-3",
+        "L-00234-4",
+        "L-00234-5",
+        "L-00234-6",
+        "L-00234-7",
+        "G-0042-900",
+        "L-00235-0",
+        "L-00235-1",
+        "L-00235-2",
+        "L-00235-3",
+        "L-00235-4",
+        "L-00236-1",
+        "L-00236-2",
+        "L-00236-3",
+        "L-00236-4",
+        "L-00236-5",
+        "L-00236-6",
+        "L-00236-7",
+        "L-00236-8",
+        "L-00236-9",
+        "L-00237-0",
+        "L-00237-1",
+        "L-00237-3",
+        "L-00237-4",
+        "L-00237-5",
+        "L-00237-6",
+        "L-00237-7",
+        "L-00237-8",
+        "L-00239-1",
+        "L-00239-2",
+        "L-00239-3",
+        "L-00239-4",
+        "L-00239-5",
+        "L-00239-7",
+        "L-00239-8",
+        "G-0043-900",
+        "L-00242-0",
+        "L-00242-1",
+        "L-00242-3",
+        "L-00242-4",
+        "L-00242-5",
+        "L-00242-6",
+        "L-00242-7",
+        "L-00242-8",
+        "L-00242-9",
+        "L-00242-10",
+        "L-00242-11",
+        "L-00242-12",
+        "L-00243-0",
+        "L-00243-1",
+        "L-00243-2",
+        "L-00243-3",
+        "L-00243-4",
+        "L-00243-5",
+        "L-00241-0",
+        "L-00241-1",
+        "L-00241-2",
+        "L-00241-3",
+        "L-00241-6",
+        "L-00241-7",
+        "L-00241-8",
+        "L-00241-9",
+        "L-00241-10",
+        "L-00241-11",
+        "L-00247-0",
+        "L-00247-1",
+        "L-00247-2",
+        "L-00247-3",
+        "L-00247-4",
+        "L-00247-5",
+        "L-00251-0",
+        "L-00251-1",
+        "L-00251-2",
+        "L-00251-3",
+        "L-00251-4",
+        "L-00251-5",
+        "L-00251-6",
+        "L-00250-0",
+        "L-00250-1",
+        "L-00250-2",
+        "L-00250-3",
+        "L-00250-4",
+        "L-00250-5",
+        "L-00250-6",
+        "L-00250-7",
+        "L-00250-8",
+        "L-00250-9",
+        "L-00250-10",
+        "L-00252-0",
+        "L-00252-1",
+        "L-00252-2",
+        "L-00252-3",
+        "L-00252-4",
+        "L-00253-0",
+        "L-00253-1",
+        "L-00253-5",
+        "L-00253-6",
+        "L-00253-7",
+        "L-00253-8",
+        "G-0046-900",
+        "G-0046-901",
+        "G-0046-902",
+        "G-0046-903",
+        "G-0046-904",
+        "G-0046-905",
+        "L-00259-0",
+        "L-00259-1",
+        "L-00259-2",
+        "L-00259-3",
+        "L-00259-4",
+        "L-00259-5",
+        "L-00259-6",
+        "L-00259-7",
+        "L-00259-8",
+        "L-00258-0",
+        "L-00258-1",
+        "L-00258-2",
+        "L-00258-3",
+        "L-00258-5",
+        "L-00258-6",
+        "L-00258-7",
+        "L-00258-8",
+        "L-00258-9",
+        "L-00258-10",
+        "L-00258-11",
+        "G-0047-900",
+        "SAFE-L-00232-0",
+        "SAFE-L-00232-1",
+        "SAFE-L-00233-0",
+        "SAFE-L-00233-11",
+        "SAFE-L-00236-6",
+        "SAFE-L-00236-7",
+        "SAFE-L-00237-1",
+        "SAFE-L-00242-0",
+        "SAFE-L-00242-5",
+        "SAFE-L-00247-2",
+        "SAFE-L-00251-0",
+        "SAFE-L-00251-2",
+        "SAFE-L-00250-5",
+        "SAFE-L-00250-7",
+        "SAFE-L-00250-8",
+        "SAFE-L-00253-0",
+        "SAFE-L-00253-5",
+        "SAFE-L-00253-6",
+        "SAFE-L-00259-2",
+        "SAFE-L-00259-7",
+        "SAFE-L-00259-8",
+        "SAFE-L-00258-2",
+        "SAFE-L-00258-8",
+        "SAFE-L-00258-11"
+      ],
+      "size": 173
+    },
+    {
+      "section": "HTN::Synopsis",
+      "rules": [
+        "L-00238-0",
+        "L-00238-1",
+        "L-00238-5",
+        "L-00240-0",
+        "L-00240-1",
+        "L-00244-0",
+        "L-00244-1",
+        "L-00244-2",
+        "L-00244-3",
+        "L-00244-4",
+        "L-00244-5",
+        "L-00244-6",
+        "L-00244-7",
+        "L-00244-8",
+        "L-00244-9",
+        "L-00244-10",
+        "L-00248-0",
+        "L-00248-1",
+        "L-00248-2",
+        "L-00248-3",
+        "L-00248-4",
+        "L-00248-5",
+        "L-00248-6",
+        "L-00248-7",
+        "L-00248-8",
+        "L-00248-9",
+        "L-00248-10",
+        "L-00248-11",
+        "L-00248-12",
+        "L-00248-13",
+        "L-00248-14",
+        "L-00248-15",
+        "G-0045-900",
+        "G-0045-901",
+        "G-0045-902",
+        "G-0045-903",
+        "G-0045-904",
+        "G-0045-905",
+        "G-0045-906",
+        "G-0045-907",
+        "G-0045-908",
+        "G-0045-909",
+        "G-0045-910",
+        "G-0045-911",
+        "G-0045-912",
+        "L-00254-1",
+        "L-00254-2",
+        "L-00254-3",
+        "L-00254-5",
+        "L-00254-6",
+        "L-00254-7",
+        "SAFE-L-00244-2",
+        "SAFE-L-00244-5",
+        "SAFE-L-00244-8",
+        "SAFE-L-00248-12"
+      ],
+      "size": 55
+    },
+    {
+      "section": "HTN::TOP TAKE-HOME MESSAGES",
+      "rules": [
+        "L-00224-0",
+        "L-00224-1",
+        "L-00224-2",
+        "L-00224-3",
+        "L-00224-4",
+        "L-00224-6",
+        "L-00224-7",
+        "L-00224-8",
+        "L-00224-9",
+        "L-00224-10",
+        "L-00224-11",
+        "L-00224-12",
+        "L-00224-13",
+        "L-00224-14",
+        "SAFE-L-00224-0",
+        "SAFE-L-00224-8",
+        "SAFE-L-00224-11",
+        "SAFE-L-00224-14"
+      ],
+      "size": 18
+    },
+    {
+      "section": "HTN::interface layer",
+      "rules": [
+        "LNK-HTNHF-01",
+        "LNK-HTNHF-02",
+        "LNK-HTHF-04",
+        "LNK-HTHF-05",
+        "LNK-SAFE-03"
+      ],
+      "size": 5
+    }
+  ]
+}
