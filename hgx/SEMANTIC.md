@@ -72,6 +72,41 @@ python -m hgx.calibrate --scores out/semantic_scores.json --labels labels.csv --
 
 ---
 
+## 3.1 阈值与状态（2026-12-09 校准）
+
+在 150 条标注上做 5 折校准后的结论：
+
+| 量 | 值 |
+|---|---|
+| AUC（支持 vs 其余） | 0.774 |
+| AUC（支持 vs 不支持） | 0.874 |
+| ECE（原始分） | 0.139 |
+| ECE（等渗，out-of-fold） | 0.124 |
+| 工作点 | 原始分 **0.50**（P≈0.83 / R≈0.81）；等渗概率 ≈0.61 |
+
+SemanticConfig.tau_entail 已从 0.75 改为 **0.50**。原来的 0.75 在标注集上只有 0.44 召回。
+
+每个原子落一个状态：
+
+| 状态 | 条件 |
+|---|---|
+| pass | 偏移命中 且 entail ≥ τ |
+| pass_paraphrase | 偏移未命中，但 entail ≥ τ 且有概念链接 |
+| 
+eview | entail ≥ 0.6·τ，进人工队列 |
+| 
+eject | entail 太低，或 contradiction ≥ 0.9 |
+
+在旧版 740 条规则上的分布：**pass 1686 / pass_paraphrase 6 / review 327 / reject 562**（共 2,581 个原子）。
+
+不改阈值重跑状态（不重新推理）：
+
+`powershell
+python -m hgx.semantic --rethreshold out/semantic_scores.json --out out/semantic_scores.json
+`
+
+---
+
 ## 4. 扩展到 UMLS / 共指模型
 
 | 组件 | 现状 | 替换方式 |

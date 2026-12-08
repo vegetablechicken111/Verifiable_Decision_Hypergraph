@@ -36,10 +36,10 @@ class SemanticConfig:
     batch_size: int = 16
     max_length: int = 512
     # 默认阈值，未校准前只是占位；校准后由 calibrate.py 覆盖
-    tau_entail: float = 0.75
+    tau_entail: float = 0.50  # 150 条标注上校准：raw 0.50 ≈ P0.83/R0.81；等渗后工作点 0.61
     tau_contradiction: float = 0.70
     tau_link: float = 0.80
-    delta_necessity: float = 0.25
+    delta_necessity: float = 0.10  # 必要性样本弱（45:5），先用偏保守的低阈值
     premise_chars: int = 1600
 
 
@@ -315,8 +315,8 @@ def resolve_coref_heuristic(section_text: str) -> list[dict]:
 def _premise_for(rule: dict, cfg: SemanticConfig) -> str:
     """取规则对应的原文。
 
-    \quote_start/quote_end\ 是相对推荐原句（\	ext\）的偏移，所以优先用 \	ext\；
-    \support_text\ 往往是上下文背景（旧版数据里常是上一段），拿错会直接毁掉打分。
+    quote_start/quote_end 是相对推荐原句（text）的偏移，所以优先用 text；
+    support_text 往往是上下文背景（旧版数据里常是上一段），拿错会直接毁掉打分。
     """
     text = (rule.get("text") or "").strip()
     if len(text) >= 40:
@@ -385,6 +385,53 @@ def score_conflict(rule_a: dict, rule_b: dict, nli, cfg: SemanticConfig) -> dict
 # --------------------------------------------------------------------------------------
 
 
+def atom_status(atom_score: dict, cfg: SemanticConfig) -> str:
+    """把分数映射成四档状态。
+
+    ``pass``            偏移命中且蕴含达标
+    ``pass_paraphrase`` 偏移没命中（模型改写了引文），但蕴含达标且有概念链接
+    ``review``          介于两者之间，进人工复核队列
+    ``reject``          蕴含很低，或与原文矛盾
+    """
+    if atom_score.get("contradiction", 0.0) >= 0.9:
+        return "reject"
+    e = atom_score.get("entail", 0.0)
+    if atom_score.get("offset_hit") and e >= cfg.tau_entail:
+        return "pass"
+    if not atom_score.get("offset_hit") and e >= cfg.tau_entail and atom_score.get("concept"):
+        return "pass_paraphrase"
+    if e >= cfg.tau_entail * 0.6:
+        return "review"
+    return "reject"
+
+
+def apply_status(payload: dict, cfg: SemanticConfig | None = None) -> dict:
+    """给已算好的分数补状态（不重新推理，可反复调整阈值）。"""
+    cfg = cfg or SemanticConfig()
+    counts: dict[str, int] = {"pass": 0, "pass_paraphrase": 0, "review": 0, "reject": 0}
+    for rule in payload["rules"].values():
+        statuses = []
+        for a in rule.get("anchor", []):
+            st = atom_status(a, cfg)
+            a["status"] = st
+            counts[st] += 1
+            statuses.append(st)
+        if "reject" in statuses:
+            rule["status"] = "reject"
+        elif "review" in statuses:
+            rule["status"] = "review"
+        elif "pass_paraphrase" in statuses:
+            rule["status"] = "pass_paraphrase"
+        else:
+            rule["status"] = "pass" if statuses else "empty"
+    payload.setdefault("config", {})["thresholds_applied"] = {
+        "tau_entail": cfg.tau_entail,
+        "delta_necessity": cfg.delta_necessity,
+    }
+    payload["status_counts"] = counts
+    return payload
+
+
 def build_scores(
     graph_path: str | Path,
     out_path: str | Path,
@@ -422,6 +469,7 @@ def build_scores(
         "calls": getattr(nli, "calls", 0),
         "rules": results,
     }
+    apply_status(payload, cfg)
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     Path(out_path).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     return payload
@@ -435,9 +483,17 @@ def main(argv: list[str] | None = None):
     ap.add_argument("--backend", choices=["real", "fake"], default="real")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--nli-model", default=SemanticConfig.nli_model)
+    ap.add_argument("--rethreshold", default="", help="只对已有分数重算状态，不做推理")
     args = ap.parse_args(argv)
 
     cfg = SemanticConfig(device=args.device, nli_model=args.nli_model)
+    if args.rethreshold:
+        payload = json.loads(Path(args.rethreshold).read_text(encoding="utf-8"))
+        apply_status(payload, cfg)
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"rethresholded -> {args.out} counts={payload['status_counts']}")
+        return 0
     payload = build_scores(args.graph, args.out, cfg, args.backend, args.limit)
     rules = payload["rules"]
     n_atoms = sum(len(r["anchor"]) for r in rules.values())
