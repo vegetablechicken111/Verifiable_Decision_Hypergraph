@@ -16,11 +16,15 @@ kg/
 ├── graphrag/<book>/                五份 GraphRAG 索引
 │   ├── entities.parquet            实体
 │   ├── relationships.parquet       关系
-│   └── communities.parquet         社区划分
+│   ├── communities.parquet         社区划分
+│   ├── community_reports.parquet.gz  社区摘要（gzip 压缩，约 26 MB）
+│   ├── settings.yaml               该份的完整构建配置
+│   └── stats.json                  各阶段耗时与内存
 ├── tables/
 │   ├── final_four_guideline_table.csv   主表（每本指南的实体/关系/规则数）
 │   ├── evalA_per_recommendation.csv     660 条推荐逐条对照
-│   └── evalA_summary.json               汇总
+│   ├── evalA_summary.json               汇总
+│   └── csv_exports.zip             25 个 CSV（图谱导出，Excel 可直接看）
 ├── scripts/                        复现脚本与配置
 │   ├── lightrag_build.py           LightRAG 建图（含节流 embedding、实体类型指引）
 │   ├── sf_proxy.py                 SiliconFlow 本地代理（限流 + 关思考）

@@ -1,0 +1,68 @@
+{
+    "total_runtime": 10466.0768096447,
+    "num_documents": 1,
+    "update_documents": 0,
+    "input_load_time": 0,
+    "workflows": {
+        "load_input_documents": {
+            "overall": 0.08062863349914551,
+            "peak_memory_bytes": 4434414,
+            "memory_delta_bytes": 734236,
+            "tracemalloc_overhead_bytes": 439216
+        },
+        "create_base_text_units": {
+            "overall": 1.849980354309082,
+            "peak_memory_bytes": 42831100,
+            "memory_delta_bytes": 24722801,
+            "tracemalloc_overhead_bytes": 29804528
+        },
+        "create_final_documents": {
+            "overall": 0.06837654113769531,
+            "peak_memory_bytes": 4297043,
+            "memory_delta_bytes": 2162052,
+            "tracemalloc_overhead_bytes": 79216
+        },
+        "extract_graph": {
+            "overall": 6145.588193178177,
+            "peak_memory_bytes": 41427239,
+            "memory_delta_bytes": 14990487,
+            "tracemalloc_overhead_bytes": 6599824
+        },
+        "finalize_graph": {
+            "overall": 5.822190523147583,
+            "peak_memory_bytes": 16240795,
+            "memory_delta_bytes": 185928,
+            "tracemalloc_overhead_bytes": 359472
+        },
+        "extract_covariates": {
+            "overall": 0.0003173351287841797,
+            "peak_memory_bytes": 3502,
+            "memory_delta_bytes": 448,
+            "tracemalloc_overhead_bytes": 2928
+        },
+        "create_communities": {
+            "overall": 2.4099233150482178,
+            "peak_memory_bytes": 10190030,
+            "memory_delta_bytes": 431876,
+            "tracemalloc_overhead_bytes": 804048
+        },
+        "create_final_text_units": {
+            "overall": 2.6204915046691895,
+            "peak_memory_bytes": 6549065,
+            "memory_delta_bytes": 112484,
+            "tracemalloc_overhead_bytes": 134416
+        },
+        "create_community_reports": {
+            "overall": 2973.8316786289215,
+            "peak_memory_bytes": 53328321,
+            "memory_delta_bytes": 12860380,
+            "tracemalloc_overhead_bytes": 7230096
+        },
+        "generate_text_embeddings": {
+            "overall": 1333.4717891216278,
+            "peak_memory_bytes": 79497928,
+            "memory_delta_bytes": 25446394,
+            "tracemalloc_overhead_bytes": 15177696
+        }
+    }
+}
