@@ -105,6 +105,36 @@ eject | entail 太低，或 contradiction ≥ 0.9 |
 python -m hgx.semantic --rethreshold out/semantic_scores.json --out out/semantic_scores.json
 `
 
+
+---
+
+## 3.2 接入 verify.py（I1b）
+
+erify() 现在会在存在 out/semantic_scores.json 时自动追加一段 I1b_semantic_support：
+
+| 字段 | 含义 |
+|---|---|
+| 
+ules_closed / closure_rate | 所有原子都通过（pass / pass_paraphrase）的规则数 |
+| tom_status | 各状态计数 |
+| tom_basis | semantic / lexical 各多少 |
+| 
+ejected_rules | 含 reject 原子的规则（前 60 条） |
+
+summary_line() 也会带上 I1b。
+
+**旧版图（740 条规则）上的结果：**
+
+`
+I1 100.0% (708/708)  ...  I1b 51.5% (365/708)
+`
+
+字符级证据闭包 100%，语义支持只有 51.5%。差距说明：**引文能按字符搜到，不等于它支持这条规则**——
+这正是论文 §4.6 里 A2 假设被违反的量化形式。
+
+> 注意：I1b 要求规则内每个原子都通过，因此 12% 的原子级 reject 会放大成 ~48% 的规则级不通过。
+> 报告时要区分原子级与规则级两个口径。
+
 ---
 
 ## 4. 扩展到 UMLS / 共指模型
