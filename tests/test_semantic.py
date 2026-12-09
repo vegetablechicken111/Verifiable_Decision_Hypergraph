@@ -106,7 +106,8 @@ class TestAnchorAndNecessity(unittest.TestCase):
         # 前件原子带偏移；结论原子在示例里没有 quote_start，应为 False
         self.assertTrue(all(a["offset_hit"] for a in scores[:3]))
         self.assertFalse(scores[3]["offset_hit"])
-        self.assertIsNone(scores[0]["concept"])  # hypertension 不在词典里
+        # 注册表接入后 hypertension 会被归一为自身，应返回非空概念名
+        self.assertEqual(scores[0]["concept"], "hypertension")
 
     def test_necessity_records_delta(self):
         r = make_rule()
@@ -123,7 +124,8 @@ class TestConflict(unittest.TestCase):
         b = make_rule("B", tail=[{"var": "egfr", "op": "lt", "value": 30}])
         res = semantic.score_conflict(a, b, nli, cfg)
         self.assertEqual(res["numeric"], "disjoint")
-        self.assertTrue(res["same_var_numeric_disjoint"])
+        self.assertEqual(res["reason"], "mutually_exclusive_numeric")
+        self.assertFalse(res["conflict"])  # 数值互斥 = 不可能同时触发，不是冲突
 
 
 class TestBuildScores(unittest.TestCase):

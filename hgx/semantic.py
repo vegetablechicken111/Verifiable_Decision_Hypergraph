@@ -40,6 +40,7 @@ class SemanticConfig:
     tau_contradiction: float = 0.70
     tau_link: float = 0.80
     delta_necessity: float = 0.10  # 必要性样本弱（45:5），先用偏保守的低阈值
+    min_population_overlap: float = 0.5  # 冲突要求人群前件交集达到该比例，避免"共享一个 af_present"就算同一群人
     premise_chars: int = 1600
 
 
@@ -226,6 +227,15 @@ class SimpleLinker:
         self.alias = dict(SYNONYMS)
 
     def link(self, mention: str) -> str | None:
+        # 先走项目已有的变量注册表（438 行的别名归一），命中就不必再查词典
+        try:
+            from . import registry
+
+            canon, changed = registry.normalize_var(mention or "")
+            if changed and canon and canon != "unnamed":
+                return canon
+        except Exception:  # noqa: BLE001 - 注册表不可用时退回内置词典
+            pass
         key = re.sub(r"[^a-z0-9\- ]+", " ", (mention or "").lower()).strip()
         key = re.sub(r"\s+", " ", key)
         if key in self.alias:
@@ -376,23 +386,91 @@ def score_necessity(rule: dict, nli, cfg: SemanticConfig) -> dict:
     return out
 
 
-def score_conflict(rule_a: dict, rule_b: dict, nli, cfg: SemanticConfig) -> dict:
-    """两条规则是否语义矛盾；数值原子再补一条区间关系。"""
-    sa = nli.score([(_premise_for(rule_a, cfg), verbalize_rule(rule_b))])[0]
-    sb = nli.score([(_premise_for(rule_b, cfg), verbalize_rule(rule_a))])[0]
-    contra = max(sa["contradiction"], sb["contradiction"])
-    num = "unknown"
-    for a in rule_a.get("tail") or []:
-        for b in rule_b.get("tail") or []:
-            if a.get("var") == b.get("var"):
-                num = numeric_relation(a, b)
-                break
-    return {
-        "contradiction": round(contra, 4),
-        "numeric": num,
-        "conflict": contra >= cfg.tau_contradiction,
-        "same_var_numeric_disjoint": num == "disjoint",
-    }
+def decision_signature(rule: dict) -> dict:
+    """把规则压成"决策对象": (结论变量, 取值, 前件变量集合)。"""
+    head = rule.get("head") or {}
+    var = head.get("var")
+    val = head.get("value")
+    if isinstance(val, bool):
+        val = bool(val)
+    tails = {a.get("var") for a in rule.get("tail") or [] if a.get("var")}
+    return {"var": var, "value": val, "tails": tails}
+
+
+def _polarity_opposite(a, b) -> bool:
+    """布尔取值相反（True vs False）视为相反决策；其余取值的相等/不等单独处理。"""
+    if isinstance(a, bool) and isinstance(b, bool):
+        return a != b
+    return False
+
+
+def _numeric_head_relation(rule_a: dict, rule_b: dict) -> str:
+    """比较两条规则里同名数值前件的区间关系（disjoint 表示两者无法同时成立）。"""
+    ta = {a.get("var"): a for a in rule_a.get("tail") or []}
+    tb = {a.get("var"): a for a in rule_b.get("tail") or []}
+    for var in set(ta) & set(tb):
+        rel = numeric_relation(ta[var], tb[var])
+        if rel == "disjoint":
+            return "disjoint"
+    return "unknown"
+
+
+def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | None = None) -> dict:
+    """冲突判定：先对齐决策对象，再看人群是否重叠，NLI 只用于人群短语。
+
+    整句 NLI 判矛盾在本数据上是假阳性机器："不应单用抗血小板" 与 "应长期抗凝" 会被判
+    矛盾 1.00，但两者在决策上完全一致。所以这里改成三步：
+
+    1. **决策对象是否同一个**：head.var 必须相同，否则根本不是同一件事；
+    2. **取值是否相反**：布尔值相反才算冲突候选（True vs False）；
+    3. **人群是否重叠**：前件变量有交集才算"同一群人"，交集为空则只是不同人群的不同建议。
+
+    三项都满足才判冲突；nli 仅用于可选的人群短语等价，不参与整句矛盾判断。
+    """
+    cfg = cfg or SemanticConfig()
+    sa, sb = decision_signature(rule_a), decision_signature(rule_b)
+    out = {"conflict": False, "reason": "", "overlap": 0.0, "nli": None}
+
+    if not sa["var"] or sa["var"] != sb["var"]:
+        out["reason"] = "different_head"
+        return out
+
+    inter = sa["tails"] & sb["tails"]
+    union = sa["tails"] | sb["tails"]
+    overlap = len(inter) / max(1, len(union))
+    out["overlap"] = round(overlap, 4)
+    out["shared"] = sorted(inter)
+
+    # 1) 取值相反 + 人群重叠 → 真冲突候选
+    if _polarity_opposite(sa["value"], sb["value"]):
+        if not inter:
+            out["reason"] = "disjoint_population"
+            return out
+        if overlap < cfg.min_population_overlap:
+            out["reason"] = "weak_population_overlap"
+            return out
+        out["conflict"] = True
+        out["reason"] = "opposite_decision_same_population"
+        if nli is not None:
+            pa = " and ".join(sorted(sa["tails"]))
+            pb = " and ".join(sorted(sb["tails"]))
+            sc = nli.score([(pa, pb)])[0]
+            out["nli"] = {"population_entail": sc["entail"],
+                          "population_contradiction": sc["contradiction"]}
+        return out
+
+    # 2) 取值不相反：同名数值前件区间互斥（且去掉该变量后人群仍重叠）才算冲突
+    num = _numeric_head_relation(rule_a, rule_b)
+    out["numeric"] = num
+    if num != "disjoint":
+        out["reason"] = "same_polarity"
+        return out
+    rest_overlap = len(sa["tails"] & sb["tails"]) / max(1, len(sa["tails"] | sb["tails"]))
+    # 数值互斥意味着两条规则不可能同时触发（{eGFR<30} 与 {eGFR>=30}），
+    # 这是「互斥」而不是「冲突」——冲突要求两条规则可以同时适用于同一患者。
+    out["conflict"] = False
+    out["reason"] = "mutually_exclusive_numeric"
+    return out
 
 
 # --------------------------------------------------------------------------------------
