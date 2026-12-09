@@ -541,6 +541,34 @@ def apply_status(payload: dict, cfg: SemanticConfig | None = None) -> dict:
     return payload
 
 
+def export_review(payload: dict, out_dir: str | Path) -> dict:
+    """把待复核 / 被拒绝的原子导成两份 jsonl，便于人工处理。"""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    review, rejected = [], []
+    for rid, rule in payload.get("rules", {}).items():
+        for a in rule.get("anchor", []):
+            row = {
+                "rule": rid,
+                "var": a.get("var"),
+                "status": a.get("status"),
+                "basis": a.get("basis"),
+                "entail": a.get("entail"),
+                "contradiction": a.get("contradiction"),
+                "offset_hit": a.get("offset_hit"),
+                "concept": a.get("concept"),
+            }
+            if a.get("status") == "review":
+                review.append(row)
+            elif a.get("status") == "reject":
+                rejected.append(row)
+    for name, rows in (("needs_review.jsonl", review), ("rejected.jsonl", rejected)):
+        with open(out / name, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return {"review": len(review), "rejected": len(rejected)}
+
+
 def build_scores(
     graph_path: str | Path,
     out_path: str | Path,
@@ -579,6 +607,7 @@ def build_scores(
         "rules": results,
     }
     apply_status(payload, cfg)
+    export_review(payload, Path(out_path).parent)
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     Path(out_path).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     return payload

@@ -114,6 +114,25 @@
 
 接口层超边 32 条，带出处 32 条（100.0%）。
 
+### 3.1 语义支持（I1b，冻结 NLI 模型）
+
+| 指标 | 数值 | 比例 | 口径 |
+|---|---|---|---|
+| I1b 语义支持 | 365/708 | 51.5% | 规则内每个原子都需通过（pass / pass_paraphrase） |
+| 原子状态 | pass 1975 / review 262 / reject 252 |  | 共 2489 个原子 |
+| 判断依据 | semantic 2091 / lexical 398 |  | lexical 只判引文是否在原文里，不计入语义支持 |
+> 对比：字符级证据闭包 **100.0%**，语义支持 **51.5%**。
+> 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.5, 'delta_necessity': 0.1}。
+
+**语义 reject 规则样例**
+
+- AF-R001-0: decision_aids_useful
+- AF-R002-0: initial_workup_recommended
+- AF-R003-0: additional_signs_or_symptoms
+- AF-R004-0: af_present
+- AF-R006-0: maximum_sensitivity_sought, af_present
+- AF-R019-0: oac_recommended
+
 > **I2 样本警告**：真正进入合法性审计的跨域派生读取不足 10 条，100% 不能当作强证据，只能说明当前图中未发现违规。
 
 ## 4. 冲突

@@ -135,6 +135,52 @@ I1 100.0% (708/708)  ...  I1b 51.5% (365/708)
 > 注意：I1b 要求规则内每个原子都通过，因此 12% 的原子级 reject 会放大成 ~48% 的规则级不通过。
 > 报告时要区分原子级与规则级两个口径。
 
+
+---
+
+## 3.3 冲突判定改版（2026-12-09）
+
+整句 NLI 判矛盾在本数据上是假阳性机器：跨指南 2,714 对候选里，NLI 打 1.00 的 top-10
+全部不是真冲突（不应单用抗血小板 vs 应长期抗凝 在决策上完全一致）。
+
+改成三步判定：
+
+| 步 | 检查 | 不通过时的 reason |
+|---|---|---|
+| 1 | head.var 相同 | different_head |
+| 2 | 布尔取值相反（True vs False） | same_polarity |
+| 3 | 前件交集 / 并集 ≥ min_population_overlap（默认 0.5） | disjoint_population / weak_population_overlap |
+
+数值前件互斥（eGFR≥30 vs <30）归为 mutually_exclusive_numeric——**互斥不是冲突**，
+两条规则不可能同时触发。
+
+跨指南 2,714 对的判定分布：
+
+| reason | 数量 |
+|---|---|
+| same_polarity | 2,615 |
+| disjoint_population | 62 |
+| weak_population_overlap | 33 |
+| mutually_exclusive_numeric | 4 |
+| **真冲突** | **0** |
+
+结论：AHA/ACC 这一族指南在决策层**互相不冲突**。冲突检测的价值主要在跨版本，
+不在跨指南——这也解释了为什么单本指南的 100 对候选里一个正例都没有。
+
+## 3.4 产物
+
+| 文件 | 内容 |
+|---|---|
+| out/semantic_scores.json | 每条规则的锚定/必要性/共指分数与状态 |
+| out/needs_review.jsonl | 待复核原子（284 条） |
+| out/rejected.jsonl | 被拒绝原子（267 条） |
+| out/invariants.json → I1b_semantic_support | 语义支持率与原子状态分布 |
+| out/report.md → §3.1 | 报告里的语义小节 |
+
+实体链接已接项目自带的 
+egistry 别名表（438 行归一逻辑），UMLS 后端与神经共指模型
+仍是 TODO——两者都需要额外下载 0.5–1.5 GB 模型，且不影响当前结论。
+
 ---
 
 ## 4. 扩展到 UMLS / 共指模型
