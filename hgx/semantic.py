@@ -400,6 +400,16 @@ def score_conflict(rule_a: dict, rule_b: dict, nli, cfg: SemanticConfig) -> dict
 # --------------------------------------------------------------------------------------
 
 
+# 这些变量是抽象的决策名词，无法构成可判定的自然语言假设（"gdmt is present" 无法验证），
+# 对它们只做词面/概念层判断并显式标注 basis=lexical，避免制造假阴性。
+LEXICAL_ONLY_VARS = {
+    "referral", "clinical_recommendation_pending", "clinician_review_required",
+    "rhythm_control", "revascularization", "diagnostic_testing", "monitoring",
+    "lifestyle", "gdmt", "antiplatelet_therapy", "hospitalization", "statin",
+    "condition", "action", "procedure", "contraindication",
+}
+
+
 def atom_status(atom_score: dict, cfg: SemanticConfig) -> str:
     """把分数映射成四档状态。
 
@@ -408,6 +418,8 @@ def atom_status(atom_score: dict, cfg: SemanticConfig) -> str:
     ``review``          介于两者之间，进人工复核队列
     ``reject``          蕴含很低，或与原文矛盾
     """
+    if atom_score.get("var") in LEXICAL_ONLY_VARS:
+        return "pass" if atom_score.get("offset_hit") else "review"
     if atom_score.get("contradiction", 0.0) >= 0.9:
         return "reject"
     e = atom_score.get("entail", 0.0)
@@ -424,12 +436,15 @@ def apply_status(payload: dict, cfg: SemanticConfig | None = None) -> dict:
     """给已算好的分数补状态（不重新推理，可反复调整阈值）。"""
     cfg = cfg or SemanticConfig()
     counts: dict[str, int] = {"pass": 0, "pass_paraphrase": 0, "review": 0, "reject": 0}
+    basis: dict[str, int] = {"semantic": 0, "lexical": 0}
     for rule in payload["rules"].values():
         statuses = []
         for a in rule.get("anchor", []):
             st = atom_status(a, cfg)
             a["status"] = st
+            a["basis"] = "lexical" if a.get("var") in LEXICAL_ONLY_VARS else "semantic"
             counts[st] += 1
+            basis[a["basis"]] += 1
             statuses.append(st)
         if "reject" in statuses:
             rule["status"] = "reject"
@@ -444,6 +459,7 @@ def apply_status(payload: dict, cfg: SemanticConfig | None = None) -> dict:
         "delta_necessity": cfg.delta_necessity,
     }
     payload["status_counts"] = counts
+    payload["basis_counts"] = basis
     return payload
 
 
