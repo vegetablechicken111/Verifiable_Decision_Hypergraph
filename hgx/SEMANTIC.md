@@ -181,6 +181,27 @@ I1 100.0% (708/708)  ...  I1b 51.5% (365/708)
 egistry 别名表（438 行归一逻辑），UMLS 后端与神经共指模型
 仍是 TODO——两者都需要额外下载 0.5–1.5 GB 模型，且不影响当前结论。
 
+
+## 3.5 神经共指（可选后端）
+
+代词消解现在有两级：
+
+| 级别 | 实现 | 覆盖 |
+|---|---|---|
+| 默认 | `resolve_coref_heuristic()`：同一段上一句的介词短语 | 零依赖，覆盖 50 条规则 |
+| 可选 | `out/coref.json`（fastcoref `biu-nlp/f-coref`，347 MB，CPU 可跑） | 覆盖 61 条规则 |
+
+神经共指放在独立 venv 里跑（主环境不装 fastcoref），产物是纯数据：
+
+```powershell
+.venv-coref\Scripts\python.exe tools/coref_annotate.py      # 生成 out/coref.json
+python -m hgx.semantic --coref-cache out/coref.json ...        # 语义层读取缓存
+```
+
+实测：明确写出人群的段落（"Adults with hypertension and CKD ... These patients"）能正确指回；
+"Such patients" 偶尔漏检。指南正文里代词本身不多——250 段里只有 12 段含可消解代词，
+因此这一项对整体指标影响很小，它的价值在于把人群条件挂回去供 I2 使用。
+
 ---
 
 ## 4. 扩展到 UMLS / 共指模型
