@@ -154,6 +154,21 @@
     "naive_pairs": 273430,
     "pruning_factor": 1047.6
   },
+  "I3b_conflict_decision": {
+    "pairs": 250278,
+    "conflicts": 0,
+    "conflict_rate": 0.0,
+    "by_reason": {
+      "different_head": 245812,
+      "generic_head": 2359,
+      "same_polarity": 1975,
+      "weak_population_overlap": 64,
+      "disjoint_population": 49,
+      "mutually_exclusive_numeric": 19
+    },
+    "min_population_overlap": 0.5,
+    "examples": []
+  },
   "I4_safe_exit": {
     "high_risk_rules": 122,
     "covered": 122,

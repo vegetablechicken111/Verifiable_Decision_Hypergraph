@@ -445,6 +445,10 @@ def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | N
     if not sa["var"] or sa["var"] != sb["var"]:
         out["reason"] = "different_head"
         return out
+    if sa["var"] in GENERIC_HEAD_VARS:
+        # 折叠后的通用决策变量无法承载"同一件事"的语义，判冲突没有意义
+        out["reason"] = "generic_head"
+        return out
 
     inter = sa["tails"] & sb["tails"]
     union = sa["tails"] | sb["tails"]
@@ -488,6 +492,14 @@ def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | N
 # 批量入口
 # --------------------------------------------------------------------------------------
 
+
+# 这些结论变量被本体折叠成"大口袋"（ontology.py 把 185 个 head 折到 23 个），
+# 同一个变量底下混着不同主题（lifestyle 里既有饮食又有饮酒），因此不能用来判冲突。
+GENERIC_HEAD_VARS = {
+    "lifestyle", "monitoring", "rhythm_control", "revascularization", "diagnostic_testing",
+    "referral", "risk_assessment", "hospitalization", "procedure", "condition", "action",
+    "antiplatelet_therapy", "statin",
+}
 
 # 这些变量是抽象的决策名词，无法构成可判定的自然语言假设（"gdmt is present" 无法验证），
 # 对它们只做词面/概念层判断并显式标注 basis=lexical，避免制造假阴性。

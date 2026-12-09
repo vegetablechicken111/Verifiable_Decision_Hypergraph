@@ -229,6 +229,37 @@ def check_conflicts(edges: list[Hyperedge], conflicts: list[dict]) -> dict:
     }
 
 
+def check_conflicts_decision(edges: list) -> dict:
+    """I3b：按「决策对象」判定冲突，与 check_conflicts（按 head 分桶）并列。
+
+    冲突的定义收紧为：同一结论变量 + 布尔取值相反 + 前件交集占比 ≥ 0.5。
+    整数/数值互斥归为 mutually_exclusive（不是冲突）。
+    """
+    from itertools import combinations
+
+    from . import semantic
+
+    cfg = semantic.SemanticConfig()
+    pool = [e for e in edges if e.origin != "interface"]
+    reasons: dict[str, int] = {}
+    conflicts = []
+    for a, b in combinations(pool, 2):
+        r = semantic.score_conflict(a.to_dict(), b.to_dict(), None, cfg)
+        reasons[r["reason"]] = reasons.get(r["reason"], 0) + 1
+        if r["conflict"]:
+            conflicts.append({"a": a.id, "b": b.id, "head": a.head.var,
+                              "overlap": r["overlap"], "shared": r.get("shared")})
+    total = sum(reasons.values())
+    return {
+        "pairs": total,
+        "conflicts": len(conflicts),
+        "conflict_rate": round(len(conflicts) / max(1, total), 6),
+        "by_reason": dict(sorted(reasons.items(), key=lambda x: -x[1])),
+        "min_population_overlap": cfg.min_population_overlap,
+        "examples": conflicts[:30],
+    }
+
+
 def check_safe_exit(edges: list[Hyperedge]) -> dict:
     """检查高风险动作是否有安全出口，并区分原始出口和系统补全出口。"""
     exits = [e for e in edges if e.head.var in EXIT_HEADS]
@@ -412,6 +443,7 @@ def verify(graph_data: dict | None = None, recs: list[dict] | None = None,
         "I1_evidence_closure": check_evidence(edges),
         "I2_context_legality": check_context(edges, variables),
         "I3_conflict_resolvability": check_conflicts(edges, data.get("conflicts", [])),
+        "I3b_conflict_decision": check_conflicts_decision(edges),
         "I4_safe_exit": check_safe_exit(edges),
         "counterfactual_necessity": check_minimality(edges, minimality_limit),
         "coverage": coverage(edges, recs),

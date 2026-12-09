@@ -216,6 +216,16 @@ def build_report(graph_data: dict, invariants: dict, out: Path | None = None) ->
             for v in i1b["rejected_rules"][:6]:
                 add(f"- {v['rule']}: {', '.join(v['rejected'])}")
             add("")
+    i3b = invariants.get("I3b_conflict_decision")
+    if i3b:
+        add("### 3.2 冲突口径对比（I3b：决策对象）\n")
+        add(_table(
+            [["I3b 真冲突", f"{i3b['conflicts']}", f"{i3b['conflict_rate']:.4%}",
+              f"候选对 {i3b['pairs']}，要求人群交集 ≥ {i3b['min_population_overlap']}"],
+             ["判定分布", ", ".join(f"{k} {v}" for k, v in list(i3b["by_reason"].items())[:4]), "",
+              "same_polarity 占绝大多数说明结构检测是召回导向"]],
+            ["指标", "数值", "比例", "口径"]))
+        add("")
     if i2.get("sample_warning"):
         add("> **I2 样本警告**：真正进入合法性审计的跨域派生读取不足 10 条，"
             "100% 不能当作强证据，只能说明当前图中未发现违规。\n")
