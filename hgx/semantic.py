@@ -304,6 +304,17 @@ PRONOUN_RE = re.compile(r"\b(these|such|those|this)\s+(patients|individuals|pers
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
 
+def load_coref_cache(path: str | Path | None = None) -> dict:
+    """读取离线神经共指标注（由 work/coref_annotate.py 用 fastcoref 生成）。"""
+    p = Path(path) if path else (Path("out") / "coref.json")
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def resolve_coref_heuristic(section_text: str) -> list[dict]:
     """把 ``these patients`` 指回同段上一句的主语短语。
 
@@ -569,12 +580,22 @@ def export_review(payload: dict, out_dir: str | Path) -> dict:
     return {"review": len(review), "rejected": len(rejected)}
 
 
+def resolve_coref(text: str, cache: dict | None = None) -> list[dict]:
+    """优先用神经共指缓存，缺失时退回启发式。"""
+    if cache:
+        k = __import__("hashlib").sha256((text or "").encode("utf-8")).hexdigest()[:16]
+        if k in cache:
+            return cache[k]
+    return resolve_coref_heuristic(text)
+
+
 def build_scores(
     graph_path: str | Path,
     out_path: str | Path,
     cfg: SemanticConfig | None = None,
     backend: str = "real",
     limit: int | None = None,
+    coref_path: str | Path | None = None,
 ) -> dict:
     cfg = cfg or SemanticConfig()
     graph = json.loads(Path(graph_path).read_text(encoding="utf-8"))
@@ -583,6 +604,7 @@ def build_scores(
         edges = edges[:limit]
     nli = NliScorer(cfg) if backend == "real" else FakeNli()
     linker = SimpleLinker()
+    coref_cache = load_coref_cache(coref_path)
 
     results = {}
     for e in edges:
@@ -590,7 +612,7 @@ def build_scores(
         results[rid] = {
             "anchor": score_anchor(e, nli, linker, cfg),
             "necessity": score_necessity(e, nli, cfg),
-            "coref": resolve_coref_heuristic(e.get("support_text") or e.get("text") or ""),
+            "coref": resolve_coref(e.get("support_text") or e.get("text") or "", coref_cache),
             "meta": {"guideline": e.get("guideline"), "origin": e.get("origin")},
         }
 
@@ -622,6 +644,7 @@ def main(argv: list[str] | None = None):
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--nli-model", default=SemanticConfig.nli_model)
     ap.add_argument("--rethreshold", default="", help="只对已有分数重算状态，不做推理")
+    ap.add_argument("--coref-cache", default=None, help="神经共指结果 out/coref.json")
     args = ap.parse_args(argv)
 
     cfg = SemanticConfig(device=args.device, nli_model=args.nli_model)
@@ -632,7 +655,7 @@ def main(argv: list[str] | None = None):
         Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"rethresholded -> {args.out} counts={payload['status_counts']}")
         return 0
-    payload = build_scores(args.graph, args.out, cfg, args.backend, args.limit)
+    payload = build_scores(args.graph, args.out, cfg, args.backend, args.limit, args.coref_cache)
     rules = payload["rules"]
     n_atoms = sum(len(r["anchor"]) for r in rules.values())
     print(f"rules={len(rules)} atoms={n_atoms} calls={payload['calls']} -> {args.out}")
