@@ -64,12 +64,27 @@ def humanize(name: str) -> str:
     return (name or "").replace("_", " ").strip()
 
 
+DECISION_HINTS = (    "recommend", "useful", "benefit", "required", "reasonable", "indicated",
+    "advised", "considered", "preferred", "referral", "testing", "monitoring",
+)
+
+
+def _is_decision_var(var: str) -> bool:
+    v = (var or "").lower()
+    return any(h in v for h in DECISION_HINTS)
+
+
 def verbalize_atom(atom: dict) -> str:
     var = humanize(atom.get("var", ""))
     op = OP_WORDS.get(str(atom.get("op") or "eq"), "is")
     val = atom.get("value")
     if isinstance(val, bool):
-        text = var if val else f"no {var}"
+        # 决策型变量用 recommended / should not be used；
+        # 属性型变量用 present / absent（否则 "hypertension is recommended" 这种假设不成立）。
+        if _is_decision_var(atom.get("var", "")):
+            text = f"{var} is recommended" if val else f"{var} should not be used"
+        else:
+            text = f"{var} is present" if val else f"{var} is absent"
     elif val is None:
         text = var
     else:
