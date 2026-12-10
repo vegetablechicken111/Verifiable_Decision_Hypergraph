@@ -1,107 +1,15 @@
 {
-  "links_checked": 26018,
-  "links_valid": 26018,
+  "links_checked": 0,
+  "links_valid": 0,
   "links_rejected": 0,
   "rejected_examples": [],
-  "by_rel": {
-    "enables": 26018
-  },
-  "by_origin": {
-    "aligned": 26018
-  },
-  "cycles": [
-    {
-      "size": 401,
-      "members": [
-        "AF-R006-0",
-        "AF-R010-0",
-        "AF-R011-0",
-        "AF-R012-0",
-        "AF-R014-0",
-        "AF-R017-0",
-        "AF-R018-0",
-        "AF-R020-0",
-        "AF-R021-0",
-        "AF-R022-0",
-        "AF-R023-0",
-        "AF-R024-0",
-        "AF-R025-0",
-        "AF-R034-0",
-        "AF-R035-0",
-        "AF-R036-0",
-        "AF-R047-0",
-        "AF-R053-0",
-        "AF-R054-0",
-        "AF-R055-0"
-      ],
-      "has_negation": true
-    },
-    {
-      "size": 4,
-      "members": [
-        "G-0031-900",
-        "G-0031-901",
-        "L-00173-5",
-        "L-00173-6"
-      ],
-      "has_negation": false
-    },
-    {
-      "size": 2,
-      "members": [
-        "G-0026-900",
-        "L-00144-3"
-      ],
-      "has_negation": false
-    },
-    {
-      "size": 2,
-      "members": [
-        "G-0039-900",
-        "L-00211-0"
-      ],
-      "has_negation": false
-    },
-    {
-      "size": 2,
-      "members": [
-        "G-0042-900",
-        "L-00232-5"
-      ],
-      "has_negation": false
-    }
-  ],
-  "cycle_count": 5,
-  "negation_cycles": [
-    {
-      "size": 401,
-      "members": [
-        "AF-R006-0",
-        "AF-R010-0",
-        "AF-R011-0",
-        "AF-R012-0",
-        "AF-R014-0",
-        "AF-R017-0",
-        "AF-R018-0",
-        "AF-R020-0",
-        "AF-R021-0",
-        "AF-R022-0",
-        "AF-R023-0",
-        "AF-R024-0",
-        "AF-R025-0",
-        "AF-R034-0",
-        "AF-R035-0",
-        "AF-R036-0",
-        "AF-R047-0",
-        "AF-R053-0",
-        "AF-R054-0",
-        "AF-R055-0"
-      ],
-      "has_negation": true
-    }
-  ],
-  "negation_cycle_count": 1,
+  "by_rel": {},
+  "by_origin": {},
+  "cycles": [],
+  "cycle_count": 0,
+  "negation_cycles": [],
+  "negation_cycle_count": 0,
   "contradictory_pairs": [],
   "contradictory_count": 0,
-  "pass": false
+  "pass": true
 }

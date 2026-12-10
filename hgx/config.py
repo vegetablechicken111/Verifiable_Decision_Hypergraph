@@ -34,6 +34,11 @@ DEEP_HYPEREDGES_JSON = DATA_DIR / "hyperedges_deep.json"
 LOCAL_UNITS_JSON = DATA_DIR / "local_units.json"
 GLOBAL_UNITS_JSON = DATA_DIR / "global_units.json"
 GRAPH_JSON = DATA_DIR / "hypergraph.json"
+# 对照实验的两张图：不做语义后处理 / 用 NLP 做同样的后处理
+GRAPH_NOPOST_JSON = DATA_DIR / "hypergraph.nopost.json"
+GRAPH_NLPPOST_JSON = DATA_DIR / "hypergraph.nlppost.json"
+# 确定性后处理的图（对照组之一）
+GRAPH_DET_JSON = DATA_DIR / "hypergraph.det.json"
 
 # --------------------------------------------------------------------------- #
 # 切分方式（按文档树对齐）
@@ -92,6 +97,14 @@ def apply_chunk_mode(mode: str | None = None) -> str:
 apply_chunk_mode()
 
 INVARIANTS_JSON = OUT_DIR / "invariants.json"
+# NLP 三件套（embedding 召回 / rerank 排序 / decision 判定）的磁盘缓存
+NLP_CACHE_DIR = DATA_DIR / "nlp_cache"
+# LLM 裁判评测层（judge_eval.py）：固定锚清单 + 判定结果 + 缓存
+JUDGE_ANCHORS_JSON = DATA_DIR / "eval_anchors.json"
+JUDGE_EVAL_JSON = OUT_DIR / "judge_eval.json"
+JUDGE_EVAL_MD = OUT_DIR / "judge_eval.md"
+JUDGE_TRACE_JSONL = OUT_DIR / "judge_eval_trace.jsonl"
+JUDGE_CACHE_DIR = DATA_DIR / "judge_cache"
 REPORT_MD = OUT_DIR / "report.md"
 NEO4J_DIR = OUT_DIR / "neo4j"
 HTML_PATH = OUT_DIR / "hypergraph.html"
@@ -104,6 +117,20 @@ DEFAULT_ENV = {
     "local_api_base": "http://127.0.0.1:8888/v1",
     "local_api_key": "",
     "local_api_model": "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL",
+    # NLP 审计层三个服务（Embedding / Rerank / Decision）的默认地址；
+    # 真实值写在 .env 里，这里只是缺省，避免没有 .env 时直接崩。
+    "local_decision_base": "http://127.0.0.1:8888",
+    "local_ollama_base": "http://localhost:11434",
+    "local_ollama_model": "embeddinggemma-2:740m",
+    "siliconflow_api_base": "https://api.siliconflow.cn/v1/rerank",
+    "siliconflow_api_key": "",
+    "siliconflow_model_name": "BAAI/bge-reranker-v2-m3",
+    # 裁判（LLM-as-a-judge）用的对话模型与端点；.env 里只写模型名即可
+    "siliconflow_judge_llm": "XingChenAGI/Xing4.1-Preview",
+    "siliconflow_chat_base": "https://api.siliconflow.cn/v1/chat/completions",
+    # 裁判模型的推理参数（硅基流动顶层字段）：默认关思考，预算 1000 token
+    "judge_enable_thinking": "0",
+    "judge_thinking_budget": "1000",
     # Neo4j 只给无敏感信息的默认值；NEO4J_PASSWORD 必须由环境或 .env 提供。
     "neo4j_uri": "bolt://127.0.0.1:7687",
     "neo4j_user": "neo4j",

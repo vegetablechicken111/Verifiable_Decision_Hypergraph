@@ -24,8 +24,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import (
-    config, contextualize, deep_extract, enrich, extract, fallback, fusion, graph,
-    linkage, ontology, parse_guidelines, quote_repair, registry, safety,
+    config, contextualize, deep_extract, edits as edits_mod, enrich, extract, fallback,
+    fusion, graph, linkage, ontology, parse_guidelines, quote_repair, registry, safety,
 )
 from . import validate as validate_mod
 from .schema import Hyperedge, dump_json
@@ -155,6 +155,10 @@ def build(
     recs_path: Path | None = None,
     edges_path: Path | None = None,
     fuse_llm: bool = False,
+    postprocess: str = "deterministic",
+    out_path: Path | None = None,
+    nlp_workers: int = 6,
+    nlp_limit: int | None = None,
 ) -> dict:
     edges, _variables = extract.load(edges_path)
     recs = parse_guidelines.load(recs_path)
@@ -172,61 +176,104 @@ def build(
             "请先运行 python main.py extract --source deep --chunk-mode tree"
         )
 
-    # 1) 先用确定性规则补前件、折叠决策名。
-    #    注意：正则补全只对表格推荐规则做。局部/全局边的 text 是整段正文，
-    #    用推荐表那套正则会补出大量噪音前件。
-    enrichment = enrich.enrich([e for e in edges if e.origin == "guideline"])
-    ontology_stats = ontology.apply(edges + deep_edges, tails=True)
+    enrichment: dict = {}
+    ontology_stats: dict = {}
+    value_stats: dict = {}
+    quote_stats: dict = {}
+    nlp_stats: dict = {}
+    generated_exits: list[Hyperedge] = []
+    ledger = edits_mod.EditLedger(postprocess) if postprocess != "none" else None
 
-    # 2) 先加入人工接口层并去重。注意：去重可能让某条推荐失去唯一规则，
-    #    所以 fallback 必须在去重之后再算，否则覆盖率会漏掉这 4 条。
-    iface = linkage.interface_edges()
-    combined = edges + deep_edges + iface
-    for e in combined:
-        for atom in e.tail + [e.head]:
-            atom.var, _ = registry.normalize_var(atom.var)
-    combined, dupes = dedupe(combined)
+    if postprocess == "deterministic":
+        # 1) 先用确定性规则补前件、折叠决策名。
+        #    注意：正则补全只对表格推荐规则做。局部/全局边的 text 是整段正文，
+        #    用推荐表那套正则会补出大量噪音前件。
+        snap = edits_mod.snapshot(list(edges) + list(deep_edges))
+        enrichment = enrich.enrich([e for e in edges if e.origin == "guideline"])
+        ontology_stats = ontology.apply(edges + deep_edges, tails=True)
+        if ledger:
+            ledger.diff("enrich+ontology", snap, edits_mod.snapshot(list(edges) + list(deep_edges)))
 
-    # 3) 模型完全没返回的推荐不能静默丢失，补成显式的人工复核节点。
-    fallback_edges, fallback_unresolved = fallback.complete_missing(recs, combined)
-    combined.extend(fallback_edges)
+        # 2) 先加入人工接口层并去重。注意：去重可能让某条推荐失去唯一规则，
+        #    所以 fallback 必须在去重之后再算，否则覆盖率会漏掉这 4 条。
+        iface = linkage.interface_edges()
+        combined = edges + deep_edges + iface
+        snap = edits_mod.snapshot(combined)
+        for e in combined:
+            for atom in e.tail + [e.head]:
+                atom.var, _ = registry.normalize_var(atom.var)
+        if ledger:
+            ledger.diff("variable_normalize", snap, edits_mod.snapshot(combined))
+        combined, dupes = dedupe(combined)
 
-    # 4) 变量取值归一 + 引文修复；前者修 uncertain/bp_target 假冲突，后者修 I1。
-    value_stats = registry.normalize_edge_values(combined)
-    quote_stats = quote_repair.repair_edge_quotes(combined)
+        # 3) 模型完全没返回的推荐不能静默丢失，补成显式的人工复核节点。
+        fallback_edges, fallback_unresolved = fallback.complete_missing(recs, combined)
+        combined.extend(fallback_edges)
 
-    # 归一化后可能又出现重复规则，再收一次。
-    combined, dupes2 = dedupe(combined)
-    dupes.extend(dupes2)
+        # 4) 变量取值归一 + 引文修复；前者修 uncertain/bp_target 假冲突，后者修 I1。
+        value_stats = registry.normalize_edge_values(combined)
+        quote_stats = quote_repair.repair_edge_quotes(combined)
 
-    # 5) 按老师 Algorithm 4 补齐高风险规则的安全出口。
-    _exits, generated_exits = safety.complete_safe_exits(combined)
-    combined.extend(generated_exits)
+        # 归一化后可能又出现重复规则，再收一次。
+        combined, dupes2 = dedupe(combined)
+        dupes.extend(dupes2)
+
+        # 5) 按老师 Algorithm 4 补齐高风险规则的安全出口。
+        snap = edits_mod.snapshot(combined)
+        _exits, generated_exits = safety.complete_safe_exits(combined)
+        combined.extend(generated_exits)
+        if ledger:
+            ledger.diff("safety_exits", snap, edits_mod.snapshot(combined))
+
+        # 7) 跨块融合：实体对齐 + 规则间关系发现。
+        fusable = [e for e in combined if e.origin != "fallback"]
+        fusion_client = None
+        if fuse_llm:
+            try:
+                fusion_client = extract.LLMClient(workers=2)
+                if not fusion_client.health().get("ok"):
+                    print("  [fusion] 模型不可用，退回确定性融合", flush=True)
+                    fusion_client = None
+            except Exception as exc:  # noqa: BLE001
+                print(f"  [fusion] 初始化模型客户端失败，退回确定性融合: {exc}", flush=True)
+                fusion_client = None
+        fused = fusion.fuse(
+            fusable, client=fusion_client, use_llm=bool(fuse_llm and fusion_client),
+        )
+        fusion.save_links(fused["links"])
+        conflicts = head_conflicts(combined)
+        if ledger:
+            edits_mod.conflict_edits(ledger, conflicts)
+    else:
+        # 对照组与 NLP 组共用这段「原始组装」：不做任何语义后处理，
+        # 只保留人工接口层、精确去重和覆盖率兜底（fallback）。
+        iface = linkage.interface_edges()
+        combined = edges + deep_edges + iface
+        combined, dupes = dedupe(combined)
+        fallback_edges, fallback_unresolved = fallback.complete_missing(recs, combined)
+        combined.extend(fallback_edges)
+        if postprocess == "nlp":
+            from . import nlp_post
+
+            combined, nlp_stats = nlp_post.apply(
+                combined, workers=nlp_workers, limit=nlp_limit, ledger=ledger,
+            )
+            # exit_edges 是 Hyperedge 对象，不能进 meta；只在内存里用于计数，
+            # 序列化前从统计里摘掉。
+            generated_exits = nlp_stats.pop("exit_edges", [])
+            enrichment = nlp_stats.get("enrich", {})
+            ontology_stats = nlp_stats.get("ontology", {})
+            value_stats = nlp_stats.get("value", {})
+            quote_stats = nlp_stats.get("quote", {})
+            conflicts = nlp_stats.get("conflicts", [])
+        else:
+            conflicts = []
+        fused = {"links": [], "stats": {"mode": postprocess, "links": 0}}
 
     # 6) 全局上下文补全：把每条规则放回它所属的章节，记录章节内位置。
-    #    这一步纯确定性，不调用模型，只为后面的“跨块融合”提供分组依据。
+    #    这一步纯确定性，不调用模型，也不改语义，两个变体都保留。
     context_stats = contextualize.contextualize(combined)
     contextualize.save_index(combined)
-
-    # 7) 跨块融合：实体对齐 + 规则间关系发现。
-    #    fallback 是“转人工复核”的占位节点，没有真实语义，不参与融合。
-    fusable = [e for e in combined if e.origin != "fallback"]
-    fusion_client = None
-    if fuse_llm:
-        # 模型不可用时不要让整个 build 挂掉：退回确定性融合即可，
-        # 因为确定性部分才是图结构的基础，模型关系只是补充。
-        try:
-            fusion_client = extract.LLMClient(workers=2)
-            if not fusion_client.health().get("ok"):
-                print("  [fusion] 模型不可用，退回确定性融合", flush=True)
-                fusion_client = None
-        except Exception as exc:  # noqa: BLE001
-            print(f"  [fusion] 初始化模型客户端失败，退回确定性融合: {exc}", flush=True)
-            fusion_client = None
-    fused = fusion.fuse(
-        fusable, client=fusion_client, use_llm=bool(fuse_llm and fusion_client),
-    )
-    fusion.save_links(fused["links"])
 
     # 8) 全局一致性校验：端点存在、引文可定位、不出现含否定的环。
     validation = validate_mod.validate(combined, fused["links"])
@@ -244,7 +291,6 @@ def build(
     scc = graph.scc_stats(combined, adj, via)
     flow = graph.guideline_flow(combined)
     v_scc = graph.variable_scc(combined)
-    conflicts = head_conflicts(combined)
 
     var_table = [v.to_dict() for v in registry.build_variable_table(combined)]
     for v in var_table:
@@ -257,11 +303,16 @@ def build(
     payload = {
         "meta": {
             "graph_id": hashlib.sha256(
-                "|".join(sorted(e.id for e in combined)).encode()
+                (postprocess + "|" + "|".join(sorted(e.id for e in combined))).encode()
             ).hexdigest()[:16],
             # 记下本次 build 实际读了哪一路局部抽取结果，论文/复现时一眼可查。
             "deep_source": config.DEEP_HYPEREDGES_JSON.name,
             "chunk_mode": getattr(config, "CHUNK_MODE", "legacy"),
+            # 后处理模式：none=不做语义后处理（对照组）；deterministic=原来的关键词/正则；
+            # nlp=同一批步骤改由裁判模型完成。论文里对照的就是 none 和 nlp。
+            "postprocess": postprocess,
+            "postprocess_stats": nlp_stats,
+            "edits": ledger.summary() if ledger else {},
             "extracted": len(edges),
             # 局部抽取 + 全局校验的规模
             "local_edges": sum(1 for e in deep_edges if e.origin == "local"),
@@ -303,7 +354,7 @@ def build(
         # 规则到规则的关系单独放一个字段，和“变量到变量”的超边区分开。
         "links": [l.to_dict() for l in fused["links"]],
     }
-    dump_json(config.GRAPH_JSON, payload)
+    dump_json(Path(out_path) if out_path else config.GRAPH_JSON, payload)
     return payload
 
 

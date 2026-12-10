@@ -386,7 +386,13 @@ def cmd_build(args) -> int:
         )
         return 1
     _say(f"读取局部抽取结果: {config.display_path(config.DEEP_HYPEREDGES_JSON)}")
-    data = build_mod.build(fuse_llm=getattr(args, "fuse_llm", False))
+    data = build_mod.build(
+        fuse_llm=getattr(args, "fuse_llm", False),
+        postprocess=getattr(args, "postprocess", "deterministic"),
+        out_path=getattr(args, "out", None),
+        nlp_workers=getattr(args, "nlp_workers", 6),
+        nlp_limit=getattr(args, "nlp_limit", None),
+    )
     meta = data["meta"]
     _say(
         f"built graph {meta['graph_id']}: {meta['total']} hyperedges "
@@ -399,10 +405,12 @@ def cmd_build(args) -> int:
     _say(
         f"  after dedupe by origin: {meta.get('by_origin', {})}"
     )
+    qr = meta.get("quote_repair") or {}
+    vn = meta.get("value_normalization") or {}
     _say(
-        f"repairs: quote {meta['quote_repair']['repaired']}/"
-        f"{meta['quote_repair']['checked']} repaired, "
-        f"values {meta['value_normalization']['atoms_changed']} changed"
+        f"repairs: quote {qr.get('repaired', 0)}/{qr.get('checked', 0)} repaired, "
+        f"values {vn.get('atoms_changed', 0)} changed, "
+        f"postprocess={meta.get('postprocess', 'deterministic')}"
     )
     _say(
         f"SCC: {meta['scc']['components']} components, "
@@ -436,6 +444,7 @@ def cmd_build(args) -> int:
     val = meta.get("validation", {})
     if val:
         _say(validate_mod.summary_line(val))
+
     return 0
 
 
@@ -658,6 +667,31 @@ def cmd_all(args) -> int:
     return 0
 
 
+def cmd_judge_eval(args) -> int:
+    """第七阶段（只读）：固定锚清单 + LLM 裁判的可比指标评测。
+
+    参数整体透传给 ``hgx/judge_eval.py``，因为它自己有一套子命令
+    （anchors / verify / plan / run / check / report）。
+    """
+    from . import judge_eval
+
+    rest = list(getattr(args, "judge_args", None) or [])
+    return judge_eval.main(rest or ["plan"])
+
+
+def cmd_edit_eval(args) -> int:
+    """只读：逐条评判编辑账本，写 out/edit_eval.json / .md。"""
+    from . import eval_edits
+
+    argv = ["--n", str(args.n), "--workers", str(args.workers),
+            "--methods", *args.methods]
+    if args.json:
+        argv += ["--json", args.json]
+    if args.md:
+        argv += ["--md", args.md]
+    return eval_edits.main(argv)
+
+
 def _add_neo4j_args(sp, *, include_upload: bool) -> None:
     """给 export/all/upload 复用同一组 Neo4j 连接参数。"""
     if include_upload:
@@ -678,6 +712,18 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
+
+    # judge-eval / edit-eval 有自己完整的子命令和 --help，直接整体转交，
+    # 不要让外层 argparse 用 REMAINDER 抢参数（否则 `judge-eval --help` 会失效）。
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["judge-eval"]:
+        from . import judge_eval
+
+        return judge_eval.main(raw[1:])
+    if raw[:1] == ["edit-eval"]:
+        from . import eval_edits
+
+        return eval_edits.main(raw[1:])
 
     p = argparse.ArgumentParser(
         prog="hypergraph",
@@ -749,6 +795,16 @@ def main(argv: list[str] | None = None) -> int:
                          "legacy=hyperedges_deep.json（默认）")
     sp.add_argument("--fuse-llm", action="store_true",
                     help="额外用模型做章节级规则关系抽取（默认只跑确定性融合，不调模型）")
+    sp.add_argument("--postprocess", choices=["deterministic", "none", "nlp"],
+                    default="deterministic",
+                    help="后处理方式：deterministic=原来的关键词/正则；"
+                         "none=不做语义后处理（对照组）；nlp=同一批步骤改由裁判模型完成")
+    sp.add_argument("--out", default=None,
+                    help="输出图路径；默认 data/hypergraph.json。做对照时分别写 "
+                         "data/hypergraph.nopost.json / data/hypergraph.nlppost.json")
+    sp.add_argument("--nlp-workers", type=int, default=6, help="NLP 后处理的并发数，默认 6")
+    sp.add_argument("--nlp-limit", type=int, default=None,
+                    help="NLP 后处理每步最多判定多少条（先小样本跑通用），默认全量")
     sp.set_defaults(func=cmd_build)
 
     sp = sub.add_parser("verify", help="检查四条不变量和反事实必要性")
@@ -799,6 +855,18 @@ def main(argv: list[str] | None = None) -> int:
 
     sp = sub.add_parser("doctor", help="检查本地大模型接口和输入指南文件")
     sp.set_defaults(func=cmd_doctor)
+
+    sp = sub.add_parser(
+        "judge-eval",
+        help="可比指标评测（子命令：all/anchors/plan/run/report，见 judge-eval --help）",
+    )
+    sp.set_defaults(func=lambda a: 0)
+
+    sp = sub.add_parser(
+        "edit-eval",
+        help="编辑级评判（参数见 edit-eval --help）",
+    )
+    sp.set_defaults(func=lambda a: 0)
 
     sp = sub.add_parser("all", help="依次执行 parse、extract、build、verify、export")
     sp.add_argument("--source", choices=["table", "deep", "all"], default="table",

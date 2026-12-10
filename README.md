@@ -16,7 +16,7 @@
 e = (T_e, h_e, g_e, Φ_e)
 ```
 
-导师 VeriDG 稿的四条不变量被落成了图上的确定性检查，而不是“再问一次 LLM”。
+导师 VeriDG 稿的四条不变量（证据闭包、上下文合法性、冲突可消解、安全退出）现在落成了**可在任意系统上计算的违规集指标**：结构层由确定性代码给出基线，语义层由 embedding/rerank/decision 三件套补证据、许可、裁决与出口。设计说明与通俗讲解见根目录 `报告-NLP后处理与评估.md`。
 
 ---
 
@@ -54,7 +54,10 @@ NEO4J_DATABASE=neo4j
 python main.py doctor    # 检查本地 LLM 与指南文件
 python main.py parse     # Markdown -> 660 条结构化推荐
 python main.py extract --source all --chunk-mode tree   # 推荐 -> 超边（按章节树切块）
-python main.py build --chunk-mode tree                  # 组装超图 + 依赖图 + SCC
+python main.py build --chunk-mode tree                  # 组装超图 + 确定性后处理
+python main.py build --postprocess none                  # 对照：不做任何语义后处理
+python main.py build --postprocess nlp                   # NLP 后处理（embedding/rerank/decision）
+python main.py edit-eval                                 # 逐条评判后处理编辑
 python main.py verify    # 四条不变量 + 反事实必要性
 python main.py export    # Neo4j CSV + HTML + Markdown 报告（只写本地）
 python main.py upload    # 把 out/neo4j/*.csv 自动导入 Neo4j
@@ -79,6 +82,13 @@ python main.py extract --no-cache --chunk-mode tree                # 禁用缓�
 python main.py extract --no-resume --chunk-mode tree               # 忽略断点，48 组全部重过新闸门
 python main.py extract --retry-errors --chunk-mode tree            # 只重跑仍有问题的批次
 python main.py extract --mock --chunk-mode tree                    # 只读缓存；缓存未命中会直接报错
+python main.py build --postprocess none --out data/hypergraph.nopost.json   # 对照组
+python main.py build --postprocess nlp  --out data/hypergraph.nlppost.json   # 实验组
+python main.py build --postprocess nlp --nlp-limit 40 --nlp-workers 4       # 小样本先跑通
+python main.py edit-eval --n 40 --workers 4                                  # 编辑级评判（带 95%CI）
+python main.py judge-eval plan                                               # 只看锚覆盖率，不调模型
+python main.py judge-eval run --workers 4                                    # 三图对照（无后处理/确定性/NLP）
+python -m hgx.invariant_eval                                                 # 四不变量违规集口径
 python main.py run --explain oac_recommended     # 解释“是否推荐口服抗凝”这个结论
 python main.py run --patient data/patient.json   # 用自己的患者事实 JSON
 python main.py verify --minimality-limit 100     # 反事实审计只查前 100 条
@@ -265,7 +275,11 @@ data/hypergraph.json               最终图
 - `data/hyperedges_deep_tree.json`：树模式抽取结果 + 章节任务描述
 - `data/context_index.json`：章节 → 规则索引
 - `data/global_links.json`：规则间关系
+- `data/nlp_cache/`：embedding 向量、rerank 结果与 decision 判定的内容寻址缓存
 - `out/validation.json`：一致性校验报告
+- `out/edits.deterministic.jsonl` / `out/edits.nlp.jsonl`：后处理编辑账本
+- `out/edit_eval.md`：编辑级评判（精确率 / 有害率 / 95%CI）
+- `out/judge_eval.md`：三图对照（固定锚清单 + LLM 裁判），只作回归检查
 
 ```powershell
 python main.py extract --source all --chunk-mode tree       # 表格 + 按树切块的局部/全局
@@ -339,6 +353,62 @@ python main.py export                                   # Neo4j CSV + HTML + 报
 - 换切法或改了闸门之后，用 `--no-resume` 做一次干净重跑：模型回答仍走缓存，
   但 48 个组会全部重新过闸门。否则旧断点会把修复前的原子带回来。
 
+#### 3.2.2 NLP 后处理层（`build --postprocess nlp`）
+
+确定性后处理（正则补全、别名折叠、复制出口）是占位方法，不是贡献。现在同一批
+步骤改由本地三件套完成，产物写到 `data/hypergraph.nlppost.json`，与两张对照图并列：
+
+| 图 | 命令 | 后处理 |
+|---|---|---|
+| `hypergraph.nopost.json` | `build --postprocess none` | 无（只做接口层、精确去重、覆盖率兜底） |
+| `hypergraph.det.json` | `build --postprocess deterministic` | 原来的关键词/正则 |
+| `hypergraph.nlppost.json` | `build --postprocess nlp` | 本地三件套 |
+
+三件套分工固定，不能互换：
+
+| 服务 | 只做什么 | 在本项目中的用途 |
+|---|---|---|
+| Embedding（Ollama） | **召回**：把候选从几千缩到几十 | 结论名/变量名的语义 blocking；条件句、出口句召回 |
+| Rerank（SiliconFlow） | **排序**：候选内排前 k | 在召回的句子里挑最可能的候选；分数不是概率 |
+| Decision（127.0.0.1:8888） | **判定**：固定选项 + 概率 | 实体是否同概念、条件是否必需、出口动作是哪一种、冲突关系 |
+
+四类编辑，全部进账本：
+
+1. **结论名消解**：blocking → 成对判 `same/broader/narrower/different` → 并查集聚类；
+   只接受 `same` 且高置信，代表名取簇内出现最多的。
+2. **变量消解**：同一套两阶段消解，只动 `tail`；要求共享结论名或 p≥0.95。
+3. **限定条件补全**：正则只触发候选句，decision 判“是否真的是本推荐的条件”；
+   数值用正则从被判定的那句里取，证据必须在原文里。
+4. **安全出口**：先判有没有出口，再判是哪种动作（hold/reduce/stop/refer/admit/reassess）；
+   证据句必须含出口动词且能在原文找到，否则不生成。
+5. **冲突分类**：人群关系五选一 + 真矛盾三选一，记作 `classify_conflict`；
+   这只是分类，不等于给出可执行消解。编辑评判把“分类正确”和“未给消解”分开报。
+
+规则近重复合并**不自动执行**：decision 判 `same_rule` 的候选只写进账本，
+`merged=0`，等人工复核——合并是不可逆操作。
+
+## 3.6 评估协议
+
+主指标是**编辑级**，不是整图率：
+
+```powershell
+python main.py edit-eval --n 40 --workers 4     # 逐条判改名/加条件/加出口/合并
+python main.py judge-eval plan                  # 只做锚覆盖率，不调模型
+python main.py judge-eval run --workers 4       # 三图对照，作回归检查
+```
+
+- 账本：`out/edits.<method>.jsonl`，每条带规则、动作、改前改后、证据、模型标签与概率；
+- 编辑评判：`out/edit_eval.md`，报精确率、有害率、弃权率和 **95% Wilson 区间**；
+- 整图评判：`out/judge_eval.md`，固定锚清单（120 命题 / 16 冲突 / 60 高风险推荐），
+  分母与系统无关，三个配置可横向相减；
+- 整图指标只做回归，不承担主结论：改名和归一会让整条规则的“忠实度”下降，
+  这是指标口径问题，不是编辑错误。
+- 参考阈值：字面匹配 0.95、语义判定 0.7；低于阈值的判定进弃权，不硬判。
+
+> 决策模型与抽取模型共用 `127.0.0.1:8888` 时，Unsloth 一次只服务一个已加载模型，
+> 换模型可能返回 503。NLP 后处理会先探测服务；decision 不可用时整步跳过并在
+> `meta.postprocess_stats` 里记明，不会用相似度凑判定。
+
 ### 3.3 接口层（强连通的来源）
 
 从文本抽出的规则只读患者事实、写治疗决策，四个指南天然互不相连。跨指南的真实临床耦合被写成 `origin="interface"` 的超边，每条带 `citation`，**与抽取规则分开统计**：
@@ -353,54 +423,102 @@ bp_target → bp_controlled → treatment_intensification → bp_target
 
 ---
 
-## 4. 四条不变量怎么检查
+## 3.5 自己扩大锚、重跑评测（命令速查）
 
-| 不变量 | 检查方式 |
-|---|---|
-| I1 证据闭包 | 每个 tail 原子和 head 都必须有引文，且 `text[start:end]` 与引文归一后相等 |
-| I2 上下文合法性 | 跨域读取派生变量必须有接口层桥接或显式 `license`；患者事实（年龄、eGFR、AF、HF…）不受限 |
-| I3 冲突可消解 | 按 head 变量建索引，只在同变量的桶内两两比较；尾不相交或优先级不同即算可消解 |
-| I4 安全退出 | 高风险动作要有尾集包含于触发尾的退出超边，或有一条读取该动作本身的退出超边 |
+命令行只有 5 个子命令，参数都用 `--size` 一个档位控制，不用记三个数字：
 
-额外审计：**反事实必要性**。给每条规则造一个满足其尾集的“见证患者”，遮掉一个前件变量重跑引擎；结论消失则该原子必要。这是确定性符号计算，不调用 LLM。
+| 档位 `--size` | 命题锚 | 冲突候选 | 高风险出口锚 | 大概耗时 |
+|---|---|---|---|---|
+| `tiny` | 20 | 10 | 20 | 几十秒 |
+| `small` | 120 | 40 | 60 | 几分钟 |
+| `medium`（默认） | 300 | 100 | 120 | ~25 分钟 |
+| `large` | 500 | 150 | 180 | ~40 分钟 |
+| `full` | 660 | 240 | 192 | ~1 小时 |
 
-统计口径在 `out/invariants.json`，摘要在 `out/report.md`。
+### 一条命令跑完整流程
 
-## 4.1 本次构建实测
+```powershell
+python main.py judge-eval                       # 默认 medium，五系统，四维度
+python main.py judge-eval --size large           # 换规模
+python main.py judge-eval --smoke 20            # 小样本，结果写 out/_smoke.*
+```
 
-> 这是加入“章节/COR/LOE 上下文 + 文献编号清洗 + 降级重试”之后的一轮结果。
-> 提示词已升到 v5，下次重新抽取后数字还会变化，以 `out/invariants.json` 为准。
+它依次做四件事，并打印每一步在干什么：
 
-| 指标 | 数值 |
-|---|---|
-| 指南推荐 | 660 条；真正抽取覆盖 649 条（98.33%），fallback 11 条（1.67%） |
-| 超边 | 658 抽取 + 11 fallback + 32 接口 + 43 自动安全出口 − 9 重复 = 735 |
-| 变量 / 依赖弧 | 745 / 2327 |
-| 平均前件长度 | 2.490 |
-| I1 证据闭包 | 99.15%（697/703 规则；2473 槽位都有引文，2467 个偏移可回查；含 33 条保守引文修复） |
-| I2 上下文合法性 | 100%，但本轮真正审计的跨域派生读取为 **0** 条（93 次全是患者事实豁免，`sample_warning=True`，不能当强证据） |
-| I3 冲突可消解 | 95.62%（284/297 对；时间性不同已纳入消解，仍有 13 对是不同药物选择） |
-| I4 安全退出 | 补全后 100%；**原始抽取覆盖仍为 34.71%**，自动出口 43 条 |
-| 反事实必要性 | 87.68%（1496/1781 前件原子） |
-| 规则层最大 SCC | 16 / 735（2.18%），5 个非平凡 SCC，29 条规则在环里，**最大 SCC 含否定** |
-| 变量层最大 SCC | 7 / 745（0.94%） |
-| 指南模块层 | 4 个模块、12 条有向流全部存在 → **强连通** |
+| 步骤 | 做什么 | 耗时 | 调模型 |
+|---|---|---|---|
+| 1/4 | 生成锚清单（默认含裁判挖冲突锚） | ~3 分钟 | 调 |
+| 2/4 | 打印各系统对锚的覆盖率 | 10 秒 | 不调 |
+| 3/4 | 逐题判定 | 20–45 分钟 | 调 |
+| 4/4 | 四不变量违规集口径 | 2 秒 | 不调 |
 
-**I1 未闭包的是 6 条**：其中 4 条是模型把“溶栓/血管内治疗”脑补成引文 `acute ischemic stroke`（原文没有这句话），另外 2 条是删掉文献编号或改写措辞。这类**语义脑补不能自动修复**，保留为违规并转人工复核，比伪造一个原文位置更诚实。
+### 拆成四步跑（想中途检查就用这个）
 
-> 口径说明：`fallback` 是“模型没返回规则、转人工复核”的审计占位，自动安全出口是结构性兜底。两者都不能算作模型抽取得分；因此本表同时给出“原始抽取覆盖”和“补全后覆盖”。
+```powershell
+python main.py judge-eval anchors --size medium   # 第 1 步：造锚（会调裁判挖冲突）
+python main.py judge-eval plan                    # 第 2 步：看覆盖率，不花钱
+python main.py judge-eval run --workers 8         # 第 3 步：正式判定
+python -m hgx.invariant_eval                      # 第 4 步：四不变量，2 秒
+```
 
-本次已落地的 P0 项：
+### 想先小样本试跑
 
-- 值归一化：`uncertain` 不再和 `True` 制造假冲突；`bp_target` 按收缩压/舒张压分量比较。
-- I2 新口径：同时报告总跨域读取、患者事实豁免数、真正审计数，并在样本过小时给出警告。
-- fallback：模型未返回规则的推荐保留为 `origin=fallback` 的人工复核节点，不再静默丢失。
-- 引文修复：对改写/少空格/缩写展开的引文做保守的原文窗口修复，当前 33 条已回查到原文；4 条模型脑补的引文不伪造修复，保留违规。
-- 自动安全出口：按 Algorithm 4 为高风险规则补 `origin=safety_exit` 的转诊出口，并单独报告原始抽取覆盖率。
-- 患者适配层：`patient-template` 生成模板，`run --patient` 支持 JSON/单行 CSV，并报告缺失变量。
-- Neo4j 自动上传：`upload` / `export --upload`，关系带稳定 `rid`，避免多重 `TAIL`/`EVIDENCED_BY` 被合并。
+```powershell
+python main.py judge-eval run --smoke 20          # 写 out/_smoke.json，不覆盖正式结果
+python main.py judge-eval run --tasks m1t --systems vhd_nlppost --smoke 20
+```
 
-**注意**：本轮构建的最大 SCC **含有否定前件**（`negation_free_in_giant=false`，如 `AF-R024` 的“非风湿性二尖瓣狭窄/非机械瓣”、`CAD-R216` 的“非高出血风险”），所以**不能无条件声称最小不动点良定义**；这一点必须在论文里如实说明。这个标志会随抽取结果变化，每次构建后都要重新读取，不能引用上一轮的结论。强行让所有规则落在同一个 SCC 需要编造临床依赖，本项目没有这么做。
+`--smoke N` 会把三类锚各截到 N 条，并把结果写到 `out/_smoke.*`。
+要写到别处用 `--out out/xxx.json`。
+
+### 关于速度
+
+| 命令 | 耗时 | 为什么 |
+|---|---|---|
+| `python -m hgx.invariant_eval` | **2 秒** | 纯读 JSON 算数，不调模型 |
+| `python main.py judge-eval plan` | **10 秒** | 只做文本映射，不调模型 |
+| `python main.py judge-eval anchors` | ~3 分钟 | 35 次裁判调用 |
+| `python main.py judge-eval run` | 每 1000 题约 6 分钟 | 裁判接口是瓶颈 |
+
+提速手段：
+
+1. **`--workers` 调大**：默认 8，实测 8 比 4 快约 30%。硅基流动超过 8 容易 429，代码里已做指数退避。
+2. **别加 `--no-cache`**：裁判结果按“题目内容 + 提示词版本 + 思考参数”缓存，重跑是 0 次调用。
+3. **`--tasks` 只选要评的维度**：四类全跑 vs 只跑 `m1t`，量差 4 倍。
+4. **`--smoke` 先小样本**：确认口径对了再全量。
+5. 思考模式默认关闭（`.env` 里 `judge_enable_thinking=0`），开着每题更慢且 JSON 容易截断。
+
+---
+
+## 4. 四条不变量怎么检查（违规集口径）
+
+旧版是“在系统自己的字段上算一个率”，对照组没有这些字段就只能记 N/A。现在四个不变量都改成**在违规集上算闭合率**，任何系统（VDH、CPGPrompt、NICE2ASP、GraphRAG/LightRAG）都能算：
+
+| 不变量 | 违规集（分母） | 闭合条件 |
+|---|---|---|
+| I1 证据闭包 | 原版里引文为空/引文在原文找不到的原子 | 该原子被补上可回查引文，或被判定不支持后删除 |
+| I2 上下文合法性 | 跨块读取的原子（`local` / `global_audit`） | 标为 `in_section` 或 `licensed`；无跨读 = 空真安全 |
+| I3 冲突可消解 | 预注册的 16 对冲突 | 图里有该冲突记录，且带 `resolver`（优先级/人群分流/时序） |
+| I4 安全退出 | 每张图自己的高风险规则 | 有可回查的出口边，或显式标注 `no_exit`/`monitoring_only` |
+
+I4 必须分两层报，不能混：
+- **grounded_exit_rate**：真有原文依据的出口；
+- **fail_safe_closure**：有出口 **或** 显式承认没有出口（不允许静默通过）。
+
+统计实现：`hgx/invariant_eval.py` → `out/invariant_eval.md`。当前（本地 zerank-2 reranker）：
+
+| 指标 | 原版 | 确定性 | NLP |
+|---|---|---|---|
+| I1 证据闭包（283 个违规原子） | 0% | — | **68.5%** |
+| I2 上下文许可 | 0% | 0% | **96.4%** |
+| I3 冲突可消解 | 0% | 31.2% | **12.5%** |
+| I4 fail-safe 闭合 | 0% | 64.3% | **99.1%** |
+
+> I3 仍是弱项：NLP 只覆盖 16 对预注册冲突里的 2 对；确定性靠 2778 对候选覆盖了 5 对。下一步应放开冲突候选，而不是调低判定阈值。
+
+**对照组怎么比**：同一批锚、同一个裁判、同一套选项；没有引文/许可字段的系统用“可恢复支持率”“跨读暴露数”这类与字段无关的口径，详见根目录 `报告-NLP后处理与评估.md`。
+
+额外审计：**反事实必要性**仍保留，给每条规则造见证患者、遮掉一个前件重跑引擎；这是确定性符号计算，不调用 LLM。口径在 `out/invariants.json`。
 
 ---
 
