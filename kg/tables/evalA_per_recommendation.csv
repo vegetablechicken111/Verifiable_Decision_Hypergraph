@@ -1,0 +1,661 @@
+﻿id,guideline,cor,text_len,vdh_has_rule,vdh_conditions,vdh_anchored,rag_available,rag_entities,rag_has_any,rag_examples
+AF-R001,AF,2b,235,1,1,1,1,2,1,decision aids|stroke
+AF-R002,AF,1,441,1,2,2,1,8,1,bleeding risk|laboratory testing|management|risk factors|stroke|thyroid
+AF-R003,AF,3:nobenefit,275,1,4,4,1,2,1,acute coronary syndrome|pulmonary embolism
+AF-R004,AF,1,244,1,2,2,1,0,0,
+AF-R005,AF,1,276,1,2,2,1,3,1,atria|cardiac rhythm device|pacemaker
+AF-R006,AF,2a,197,1,4,4,1,3,1,implantable cardiac monitor|systemic thromboembolic event|thromboembolic event
+AF-R007,AF,2a,340,1,1,1,1,6,1,atria|automated algorithms|cardiac rhythm device|electrocardiographic monitors|implantable cardiac monitor|implantable cardiac monitors
+AF-R008,AF,2a,213,1,2,2,1,1,1,cardiac monitoring
+AF-R009,AF,1,210,1,4,4,1,7,1,alcohol|alcohol consumption|diabetes|hypertension|obesity|physical inactivity
+AF-R010,AF,1,250,1,1,1,1,4,1,exercise|exercise training|moderate-to-vigorous exercise training|sinus rhythm
+AF-R011,AF,1,246,1,2,2,1,4,1,complications|gdmt for tobacco cessation|smoking|vascular complications
+AF-R012,AF,1,141,1,2,2,1,3,1,alcohol|alcohol consumption|rhythm-control strategy
+AF-R013,AF,1,140,1,2,2,1,1,1,hypertension
+AF-R014,AF,2b,243,1,1,1,1,5,1,obstructive sleep apnea|sinus rhythm|sleep apnea|sleep-disordered breathing|sleep-disordered breathing (sdb)
+AF-R015,AF,1,212,1,1,1,1,3,1,af burden|comprehensive care|stroke
+AF-R016,AF,2a,230,1,1,1,1,1,1,clinical care pathways
+AF-R017,AF,1,150,1,1,1,1,3,1,cha2ds2-vasc|thromboembolic event|thromboembolic events
+AF-R018,AF,1,264,1,2,2,1,4,1,anticoagulation|bleeding risk|drugs|previous bleeding
+AF-R019,AF,2a,324,1,4,4,1,5,1,cha2ds2-vasc|cha2ds2-vasc score|stroke|thromboembolic event|thromboembolic events
+AF-R020,AF,3:nobenefit,257,1,1,1,1,5,1,anticoagulation|bleeding risk|oral anticoagulation|risk factors|stroke
+AF-R021,AF,1,311,1,2,2,1,4,1,stroke|thromboembolic event|thromboembolic events|thromboembolism
+AF-R022,AF,1,234,1,2,2,1,4,1,bleeding risk|net clinical benefit|stroke|stroke risk
+AF-R023,AF,1,217,1,2,2,1,7,1,anticoagulation|cha2ds2-vasc|cha2ds2-vasc score|stroke|systemic thromboembolism|thromboembolic risk
+AF-R024,AF,1,274,1,4,4,1,10,1,anticoagulation|doacs|heart|mechanical heart valve|mitral stenosis|mortality
+AF-R025,AF,2a,232,1,4,4,1,7,1,anticoagulation|cha2ds2-vasc|cha2ds2-vasc score|stroke|systemic thromboembolism|thromboembolic risk
+AF-R026,AF,3:harm,248,1,3,3,1,6,1,anticoagulation|antiplatelet therapy|aspirin|clopidogrel|stroke|stroke risk
+AF-R027,AF,3:nobenefit,135,1,2,2,1,5,1,aspirin|risk factors|stroke|thromboembolic event|thromboembolic events
+AF-R028,AF,1,237,1,4,4,1,8,1,cyp3a|cyp3a4|doacs|drugs|management|p-glycoprotein
+AF-R029,AF,1,327,1,2,2,1,6,1,drug-drug interactions|major bleeding|management|thromboembolism|vitamin k|warfarin
+AF-R030,AF,3:harm,172,1,1,1,1,3,1,doacs|major bleeding|thromboembolism
+AF-R031,AF,2a,285,1,3,3,1,8,1,anticoagulation|atria|atrial high-rate episode|cha2ds2-vasc|cha2ds2-vasc score|oral anticoagulation
+AF-R032,AF,2b,276,1,4,4,1,5,1,anticoagulation|cha2ds2-vasc|cha2ds2-vasc score|stroke|stroke risk
+AF-R033,AF,3:nobenefit,159,1,3,3,1,2,1,anticoagulation|oral anticoagulation
+AF-R034,AF,2a,224,1,4,4,1,7,1,anticoagulation|cha2ds2-vasc|cha2ds2-vasc score|oral anticoagulation|plaao|stroke
+AF-R035,AF,2b,352,1,4,4,1,5,1,anticoagulation|major bleeding|oral anticoagulation|plaao|stroke
+AF-R036,AF,1,239,1,3,3,1,10,1,anticoagulation|cardiac surgery|cha2ds2-vasc|cha2ds2-vasc score|laa exclusion|stroke
+AF-R037,AF,1,248,1,3,3,1,4,1,cardiac surgery|laa exclusion|surgery|transesophageal echocardiography
+AF-R038,AF,2b,253,1,4,4,1,10,1,anticoagulation|cardiac surgery|cha2ds2-vasc|cha2ds2-vasc score|laa exclusion|stroke
+AF-R039,AF,1,184,1,3,3,1,4,1,anticoagulation|dabigatran|idarucizumab|life-threatening bleeding
+AF-R040,AF,2a,241,1,4,4,1,7,1,activated prothrombin complex concentrate|anticoagulation|dabigatran|idarucizumab|life-threatening bleeding|prothrombin complex concentrate
+AF-R041,AF,1,295,1,3,3,1,9,1,4-factor prothrombin complex concentrate|andexanet alfa|anticoagulation|apixaban|edoxaban|factor xa inhibitors
+AF-R042,AF,1,303,1,3,3,1,8,1,4-factor prothrombin complex concentrate|fresh frozen plasma|intravenous|intravenous vitamin k|life-threatening bleeding|prothrombin complex concentrate
+AF-R043,AF,2b,301,1,4,4,1,5,1,anticoagulation|anticoagulation therapy|gastrointestinal bleeding|oral anticoagulation|oral anticoagulation therapy
+AF-R044,AF,2a,285,1,4,4,1,5,1,heart|mechanical heart valve|rheumatic heart disease|thromboembolic event|thromboembolic events
+AF-R045,AF,2b,210,1,3,3,1,3,1,anticoagulation|complications|hemorrhagic complications
+AF-R046,AF,2b,225,1,2,2,1,3,1,anticoagulation|cerebral amyloid angiopathy|recurrent ich
+AF-R047,AF,1,344,1,4,4,1,10,1,anticoagulation|bridging anticoagulation|defibrillator implantation|erato|generator change|heparin
+AF-R048,AF,2a,239,1,4,4,1,8,1,anticoagulation|cha2ds2-vasc|cha2ds2-vasc score|defibrillator implantation|erato|generator change
+AF-R049,AF,1,303,1,4,4,1,6,1,anticoagulation|bleeding risk|invasive procedure|renal function|surgery|table 1
+AF-R050,AF,2a,381,1,4,4,1,4,1,anticoagulation|bleeding risk|invasive procedure|surgery
+AF-R051,AF,3:harm,293,1,4,4,1,9,1,anticoagulation|bridging anticoagulation|heparin|low-molecular-weight heparin|mechanical valve|recent stroke
+AF-R052,AF,1,181,1,3,3,1,3,1,clinically relevant bleeding|doacs|stroke
+AF-R053,AF,1,321,1,4,4,1,8,1,anticoagulation|antithrombotic therapy|aspirin|clinically relevant bleeding|dual antithrombotic therapy|oral anticoagulation
+AF-R054,AF,1,326,1,4,4,1,8,1,anticoagulation|aspirin|combination therapy|major bleeding|oral anticoagulation|oral anticoagulation monotherapy
+AF-R055,AF,2a,201,1,2,2,1,5,1,anticoagulation|aspirin|dual therapy|oral anticoagulation|p2y12 inhibitor
+AF-R056,AF,1,231,1,4,4,1,5,1,ckd stage 3|factor xa inhibitors|stroke|table 1|warfarin
+AF-R057,AF,2a,165,1,4,4,1,4,1,ckd stage 4|doacs|stroke|warfarin
+AF-R058,AF,2b,271,1,5,5,1,7,1,anticoagulation|apixaban|dialysis|end-stage ckd|oral anticoagulation|stroke
+AF-R059,AF,1,282,1,3,3,1,9,1,anticoagulation|cha2ds2-vasc|cha2ds2-vasc score|death|doacs|mitral stenosis
+AF-R060,AF,1,152,1,4,4,1,4,1,doacs|heart|mechanical heart valve|mitral stenosis
+AF-R061,AF,1,110,1,2,2,1,0,0,
+AF-R062,AF,1,186,1,3,3,1,3,1,anticoagulation|cardioversion|sinus rhythm
+AF-R063,AF,1,205,1,4,4,1,4,1,anticoagulation|cti ablation|oral anticoagulation|typical afl
+AF-R064,AF,1,325,1,6,6,1,4,1,anticoagulation|cti ablation|thromboembolic risk|typical afl
+AF-R065,AF,2b,391,1,6,6,1,9,1,anticoagulation|chronic obstructive pulmonary disease|cti ablation|inducible af|la enlargement|pulmonary disease
+AF-R066,AF,1,295,0,1,0,1,0,0,
+AF-R067,AF,2a,222,1,3,3,1,3,1,heart|heart rate|resting heart rate
+AF-R068,AF,1,248,1,4,4,1,10,1,amica|beta blocker|beta blockers|calcium channel blockers|diltiazem|nondihydropyridine calcium channel blocker
+AF-R069,AF,2a,276,1,3,3,1,8,1,beta blocker|beta blockers|calcium channel blockers|digoxin|nondihydropyridine calcium channel blocker|nondihydropyridine calcium channel blockers
+AF-R070,AF,2a,184,1,2,2,1,5,1,intravenous|intravenous magnesium|magnesium|rapid ventricular response|rate control
+AF-R071,AF,2b,281,1,4,4,1,10,1,amiodarone|beta blocker|beta blockers|calcium channel blockers|intravenous|intravenous amiodarone
+AF-R072,AF,3:harm,230,1,3,3,1,5,1,calcium channel blockers|intravenous|nondihydropyridine calcium channel blocker|nondihydropyridine calcium channel blockers|rapid ventricular response
+AF-R073,AF,1,237,1,1,1,1,9,1,beta blocker|beta blockers|calcium channel blockers|diltiazem|long-term rate control|nondihydropyridine calcium channel blocker
+AF-R074,AF,2a,125,1,2,2,1,2,1,digoxin|serum digoxin levels
+AF-R075,AF,2a,230,1,2,2,1,3,1,digoxin|long-term rate control|rate control
+AF-R076,AF,3:harm,159,1,2,2,1,2,1,drugs|nondihydropyridine calcium channel-blocking drugs
+AF-R077,AF,3:harm,142,1,3,3,1,5,1,dronedarone|long-term rate control|permanent af|rate control|risk factors
+AF-R078,AF,1,189,1,3,3,1,4,1,death|pacemaker|rapid ventricular response|sudden death
+AF-R079,AF,2a,234,1,4,4,1,2,1,rapid ventricular response|rhythm control
+AF-R080,AF,1,225,1,2,2,1,1,1,pacemaker
+AF-R081,AF,2b,146,1,3,3,1,1,1,conduction system pacing
+AF-R082,AF,1,193,1,3,3,1,2,1,reduced lv function|rhythm control
+AF-R083,AF,2a,89,1,2,2,1,1,1,rhythm control
+AF-R084,AF,2a,140,1,2,2,1,5,1,hospitalization|hospitalizations|mortality|rhythm control|stroke
+AF-R085,AF,2a,171,1,2,2,1,4,1,hospitalization|hospitalizations|mortality|rhythm control
+AF-R086,AF,2a,112,1,1,1,1,0,0,
+AF-R087,AF,2b,221,1,2,2,1,2,1,cardioversion|rhythm control
+AF-R088,AF,2b,167,0,1,0,1,1,1,dementia
+AF-R089,AF,1,210,1,2,2,1,3,1,anticoagulation|cardioversion|intracardiac thrombus
+AF-R090,AF,1,217,1,2,2,1,3,1,anticoagulation|cardioversion|thromboembolism
+AF-R091,AF,1,254,1,3,3,1,2,1,anticoagulation|cardioversion
+AF-R092,AF,2b,204,1,3,3,1,3,1,anticoagulation|cardioversion|device-related thrombosis
+AF-R093,AF,2b,145,1,3,3,1,2,1,anticoagulation|cardioversion
+AF-R094,AF,2b,298,1,5,5,1,8,1,anticoagulation|cardiac surgery|cardioversion|cha2ds2-vasc|cha2ds2-vasc score|intracardiac thrombus
+AF-R095,AF,2b,289,1,3,3,1,7,1,anticoagulation|cardioversion|cha2ds2-vasc|thromboembolic event|thromboembolic events|thromboembolic risk
+AF-R096,AF,1,144,1,2,2,1,3,1,cardioversion|electrical cardioversion|sinus rhythm
+AF-R097,AF,1,185,1,2,2,1,5,1,amica|cardioversion|electrical cardioversion|pharmacological cardioversion|rhythm-control strategy
+AF-R098,AF,1,161,1,2,2,1,2,1,cardioversion|electrical cardioversion
+AF-R099,AF,2a,201,1,2,2,1,3,1,biphasic energy|cardioversion|electrical cardioversion
+AF-R100,AF,2a,269,1,3,3,1,4,1,antiarrhythmic drugs|cardioversion|drugs|electrical cardioversion
+AF-R101,AF,2b,186,1,2,2,1,4,1,cardioversion|electrical cardioversion|manual pressure augmentation|obesity
+AF-R102,AF,2a,241,1,2,2,1,4,1,amica|cardioversion|electrical cardioversion|pharmacological cardioversion
+AF-R103,AF,2a,141,1,3,3,1,3,1,cardioversion|ibutilide|pharmacological cardioversion
+AF-R104,AF,2a,184,1,1,1,1,5,1,amiodarone|cardioversion|intravenous|intravenous amiodarone|pharmacological cardioversion
+AF-R105,AF,2a,340,1,4,4,1,7,1,atrioventricular|atrioventricular nodal blocking agent|cardioversion|flecainide|pharmacological cardioversion|pill-in-the-pocket
+AF-R106,AF,2b,178,1,2,2,1,5,1,cardioversion|intravenous|intravenous procainamide|pharmacological cardioversion|procainamide
+AF-R107,AF,1,307,1,2,2,1,2,1,dofetilide|proarrhythmia
+AF-R108,AF,2a,253,1,1,1,1,3,1,bradycardia|proarrhythmia|sotalol
+AF-R109,AF,2a,300,1,3,3,1,6,1,atrioventricular|atrioventricular nodal blocking drugs|drugs|flecainide|proarrhythmia|propafenone
+AF-R110,AF,1,229,1,3,3,1,4,1,antiarrhythmic drugs|catheter ablation|drugs|rhythm control
+AF-R111,AF,1,248,1,4,4,1,4,1,catheter ablation|paroxysmal af|persistent af|rhythm control
+AF-R112,AF,1,119,1,2,2,1,1,1,catheter ablation
+AF-R113,AF,2a,197,1,2,2,1,0,0,
+AF-R114,AF,2a,240,1,5,5,1,3,1,catheter ablation|persistent af|rhythm-control strategy
+AF-R115,AF,2b,173,1,3,3,1,2,1,catheter ablation|complications
+AF-R116,AF,1,158,1,2,2,1,0,0,
+AF-R117,AF,2b,266,1,2,2,1,5,1,complex fractionated electrograms|low voltage areas|noninducibility|posterior wall|rotors
+AF-R118,AF,1,180,1,4,4,1,3,1,antiarrhythmic drug therapy|catheter ablation|repeat catheter ablation
+AF-R119,AF,2a,206,1,3,3,1,5,1,antiarrhythmic drug therapy|atria|catheter ablation|hospitalization|short-term antiarrhythmic drug therapy
+AF-R120,AF,1,185,1,3,3,1,3,1,anticoagulation|catheter ablation|warfarin
+AF-R121,AF,1,180,1,3,3,1,3,1,anticoagulation|catheter ablation|oral anticoagulation
+AF-R122,AF,1,197,1,2,2,1,3,1,anticoagulation|catheter ablation|oral anticoagulation
+AF-R123,AF,1,199,1,3,3,1,7,1,anticoagulation|catheter ablation|cha2ds2-vasc|cha2ds2-vasc score|oral anticoagulation|stroke
+AF-R124,AF,1,303,1,3,3,1,3,1,atrioventricular|bradycardia|ventricular pacing
+AF-R125,AF,2b,188,1,3,3,1,4,1,atria|atrial tachyarrhythmia|pacemaker|ventricular pacing
+AF-R126,AF,2b,139,1,2,2,1,2,1,conduction system pacing|ventricular pacing
+AF-R127,AF,3:nobenefit,168,1,1,1,1,2,1,atria|atrial pacing algorithms
+AF-R128,AF,2a,146,1,2,2,1,3,1,cardiac surgery|surgery|surgical ablation
+AF-R129,AF,2a,178,1,1,1,1,5,1,anticoagulation|anticoagulation therapy|stroke|surgical ablation|systemic embolism
+AF-R130,AF,2b,209,1,4,4,1,4,1,antiarrhythmic drug therapy|atria|hybrid epicardial and endocardial ablation|persistent af
+AF-R131,AF,1,196,1,4,4,1,3,1,arrhythmia-induced cardiomyopathy|hfref|rhythm control
+AF-R132,AF,1,241,1,4,4,1,2,1,catheter ablation|hfref
+AF-R133,AF,2a,170,1,4,4,1,2,1,catheter ablation|hfpef
+AF-R134,AF,2a,178,1,2,2,1,2,1,digoxin|rate control
+AF-R135,AF,2a,210,1,4,4,1,7,1,amiodarone|beta blocker|beta blockers|calcium channel blockers|intravenous|intravenous amiodarone
+AF-R136,AF,2a,240,1,6,6,1,6,1,biventricular pacing|biventricular pacing therapy|hfref|rapid ventricular response|rhythm control|ventricular pacing
+AF-R137,AF,2a,274,1,4,4,1,3,1,biventricular pacing|biventricular pacing therapy|ventricular pacing
+AF-R138,AF,2a,223,1,3,3,1,1,1,arrhythmia-induced cardiomyopathy
+AF-R139,AF,2b,268,1,3,3,1,4,1,exercise|heart|heart rate|rate-control strategy
+AF-R140,AF,2b,229,1,3,3,1,4,1,biventricular pacing|conduction system pacing|hfref|ventricular pacing
+AF-R141,AF,3:harm,168,1,2,2,1,2,1,drugs|nondihydropyridine calcium channel-blocking drugs
+AF-R142,AF,3:harm,289,1,3,3,1,3,1,dronedarone|mortality|sinus rhythm
+AF-R143,AF,2b,280,1,4,4,1,3,1,physiological study|supraventricular tachyarrhythmias|targeted ablation
+AF-R144,AF,2b,254,1,4,4,1,2,1,genetic testing|risk factors
+AF-R145,AF,2a,190,1,2,2,1,4,1,athletes|catheter ablation|exercise|rhythm control
+AF-R146,AF,2a,136,1,3,3,1,6,1,class iii obesity|doacs|obesity|stroke|stroke risk|warfarin
+AF-R147,AF,2b,185,1,2,2,1,6,1,bariatric surgery|doacs|stroke|stroke risk|surgery|warfarin
+AF-R148,AF,1,150,1,3,3,1,2,1,cardioversion|electrical cardioversion
+AF-R149,AF,1,139,1,2,2,1,2,1,accessory pathway|catheter ablation
+AF-R150,AF,1,249,1,3,3,1,6,1,cardioversion|ibutilide|intravenous|intravenous procainamide|pharmacological cardioversion|procainamide
+AF-R151,AF,3:harm,314,1,2,2,1,9,1,accessory pathway|adenosine|amiodarone|atrioventricular|beta blocker|beta blockers
+AF-R152,AF,1,247,1,3,3,1,2,1,congenital heart disease|heart
+AF-R153,AF,1,268,1,3,3,1,4,1,congenital heart disease|electrophysiological procedures|erato|heart
+AF-R154,AF,1,254,1,5,5,1,5,1,amica|congenital heart disease|heart|persistent af|rhythm control
+AF-R155,AF,2a,183,1,4,4,1,2,1,congenital heart disease|heart
+AF-R156,AF,2b,217,1,4,4,1,3,1,congenital heart disease|heart|right atrium
+AF-R157,AF,2b,324,1,3,3,1,7,1,anticoagulation|circulation|congenital heart disease|fontan circulation|heart|thromboembolic event
+AF-R158,AF,2a,215,1,3,3,1,5,1,amiodarone|beta blocker|beta blockers|cardiac surgery|surgery
+AF-R159,AF,2a,204,1,2,2,1,1,1,posterior left pericardiotomy
+AF-R160,AF,1,226,1,2,2,1,6,1,beta blocker|beta blockers|cardiac surgery|nondihydropyridine calcium channel blocker|rate control|surgery
+AF-R161,AF,1,321,1,3,3,1,5,1,amica|cardiac surgery|heart|heart rate|surgery
+AF-R162,AF,1,350,1,3,3,1,6,1,antiarrhythmic drug therapy|anticoagulation|cardiac surgery|cardioversion|direct current cardioversion|surgery
+AF-R163,AF,2a,293,1,3,3,1,4,1,anticoagulation|cardiac surgery|complications|surgery
+AF-R164,AF,2a,303,1,4,4,1,6,1,anticoagulation|cardiac surgery|cardioversion|rate-control strategy|sinus rhythm|surgery
+AF-R165,AF,1,192,1,2,2,1,2,1,acute medical illness|surgery
+AF-R166,AF,2a,293,1,2,2,1,4,1,acute medical illness|surgery|thromboembolic risk|thromboembolic risk stratification
+AF-R167,AF,2b,189,1,2,2,1,5,1,anticoagulation|critical illness|sepsis|stroke|stroke prevention
+AF-R168,AF,1,235,1,3,3,1,6,1,anticoagulation|hyperthyroidism|sinus rhythm|stroke|thyroid|thyroid function
+AF-R169,AF,2a,171,1,2,2,1,4,1,beta blocker|beta blockers|cardioselective beta blockers|rate control
+AF-R170,AF,2a,201,1,5,5,1,4,1,hypertension|pulmonary hypertension|rhythm-control strategy|vascular disease
+AF-R171,AF,1,151,1,2,2,1,0,0,
+AF-R172,AF,2b,226,1,4,4,1,8,1,amica|cardioversion|heart|intravenous|intravenous procainamide|pharmacological cardioversion
+AF-R173,AF,2a,212,1,3,3,1,6,1,flecainide|heart|pregnancy|sinus rhythm|sotalol|structural heart disease
+AF-R174,AF,2a,262,1,3,3,1,8,1,beta blocker|beta blockers|digoxin|metoprolol|persistent af|pregnancy
+AF-R175,AF,2b,295,1,3,3,1,3,1,anticoagulation|stroke|table 2
+AF-R176,AF,1,312,1,2,2,1,5,1,cancer|drug-drug interactions|multidisciplinary communication|proarrhythmia|thromboembolism
+AF-R177,AF,2a,226,1,3,3,1,2,1,cancer|cancer therapies
+AF-R178,AF,2a,164,1,3,3,1,5,1,active cancer|cancer|doacs|stroke|stroke risk
+CAD-R001,CAD,1,461,1,3,3,1,24,1,adverse cardiovascular events|cardiovascular events|cardiovascular magnetic resonance|decision-making|echocardiography|event
+CAD-R002,CAD,1,241,1,3,3,1,11,1,angina|anginal symptoms|angiography|coronary angiography|decision-making|functional capacity
+CAD-R003,CAD,2a,285,1,4,4,1,9,1,diagnostic accuracy|functional capacity|nondiagnostic test results|nuclear mpi|patients|patients with ccd
+CAD-R004,CAD,2a,305,1,3,3,1,10,1,angina|angina pectoris|exercise|exercise treadmill testing|functional capacity|management
+CAD-R005,CAD,2a,209,1,2,2,1,9,1,blood flow|diagnostic accuracy|myocardial blood flow reserve|patients|patients with ccd|pet mpi
+CAD-R006,CAD,2a,266,1,4,4,1,10,1,angiography|bypass graft|coronary ct angiography|coronary revascularization|functional capacity|patients
+CAD-R007,CAD,1,345,1,1,1,1,11,1,cardiovascular death|death|diagnostic testing|nonfatal mi|patients|patients with ccd
+CAD-R008,CAD,1,80,1,1,1,1,2,1,patients|patients with ccd
+CAD-R009,CAD,1,185,1,3,3,1,7,1,coronary anatomy|heart|heart failure|lv systolic function|patients|patients with ccd
+CAD-R010,CAD,3:nobenefit,267,1,5,5,1,12,1,chest pain|heart|heart failure|invasive test|left main|left main disease
+CAD-R011,CAD,1,269,1,2,2,1,6,1,complications|interventions|patients|patients with ccd|symptom|treatment
+CAD-R012,CAD,2b,166,1,1,1,1,4,1,health status|patients|patients with ccd|symptom
+CAD-R013,CAD,1,199,1,2,2,1,8,1,ascvd|ascvd risk|health outcomes|patients|patients with ccd|risk factor
+CAD-R014,CAD,1,186,1,1,1,1,10,1,education|lifestyle changes|management|patients|patients with ccd|risk factor
+CAD-R015,CAD,1,148,1,1,1,1,5,1,education|medication|medication adherence|patients|patients with ccd
+CAD-R016,CAD,1,226,1,2,2,1,7,1,benefit tradeoff|decision-making|evidence|patients|patients with ccd|shared decision-making
+CAD-R017,CAD,2b,230,1,4,4,1,9,1,angina|decision aid|decision-making|patients|patients with ccd|revascularization
+CAD-R018,CAD,1,188,1,1,1,1,8,1,assessment|patients|patients with ccd|recommendation|recommendations|routine assessment
+CAD-R019,CAD,1,162,1,1,1,1,11,1,cvd events|event|fruits|lean protein|legumes|patients
+CAD-R020,CAD,2a,268,1,1,1,1,11,1,calorie|complex carbohydrates|cvd events|dietary fiber|dietary monounsaturated and polyunsaturated fat|event
+CAD-R021,CAD,2a,207,1,1,1,1,7,1,cvd events|event|patients|patients with ccd|processed meat|processed meats
+CAD-R022,CAD,2a,334,1,1,1,1,12,1,cvd events|event|fruit drinks|patients|patients with ccd|refined carbohydrates
+CAD-R023,CAD,3:harm,149,1,1,1,1,8,1,intake of trans fat|morbidity|mortality|mortality rate|mortality rates|patients
+CAD-R024,CAD,3:nobenefit,214,1,1,1,1,12,1,acute|beta-carotene|calcium|cvd events|dietary supplements|event
+CAD-R025,CAD,2a,188,1,1,1,1,6,1,evaluation|management|mental health|patients|patients with ccd|screening
+CAD-R026,CAD,2a,185,1,2,2,1,8,1,cardiovascular outcomes|mental health|mental health conditions|non-pharmacologic therapies|patients|patients with ccd
+CAD-R027,CAD,1,188,1,1,1,1,4,1,interventions|patients|patients with ccd|tobacco use
+CAD-R028,CAD,1,92,1,2,2,1,2,1,patients|patients with ccd
+CAD-R029,CAD,1,270,1,2,2,1,9,1,behavioral interventions|bupropion|interventions|nicotine replacement therapy|nicotine replacement therapy (nrt)|patients
+CAD-R030,CAD,2b,136,1,2,2,1,4,1,bupropion|patients|patients with ccd|varenicline
+CAD-R031,CAD,2b,246,1,2,2,1,8,1,e-cigarette|e-cigarettes|nicotine-containing e-cigarettes|patients|patients with ccd|safety
+CAD-R032,CAD,3:harm,106,1,1,1,1,7,1,cardiovascular events|event|patients|patients with ccd|risk of cardiovascular events|secondhand smoke
+CAD-R033,CAD,1,107,1,2,2,1,5,1,ascvd|cvd events|event|patients|patients with ccd
+CAD-R034,CAD,2a,178,1,2,2,1,6,1,alcohol|all-cause death|death|patients|patients with ccd|women
+CAD-R035,CAD,3:nobenefit,111,1,1,1,1,3,1,alcohol|patients|patients with ccd
+CAD-R036,CAD,2a,173,1,1,1,1,6,1,exercise|exercise capacity|patients|patients with ccd|postprocedural healing|sexual activity
+CAD-R037,CAD,2a,157,0,1,0,1,9,1,cardiac|cardiac rehabilitation|cardiovascular complications|complications|exercise|patients
+CAD-R038,CAD,3:harm,160,1,2,2,1,6,1,medication|medications|nitrate medications|patients|patients with ccd|phosphodiesterase type 5 inhibitors
+CAD-R039,CAD,1,160,1,1,1,1,7,1,high-intensity statin therapy|ldl-c|ldl-c levels|patients|patients with ccd|statin
+CAD-R040,CAD,1,237,1,1,1,1,6,1,high-intensity statin therapy|ldl-c|ldl-c levels|patients|statin|statin therapy
+CAD-R041,CAD,1,317,1,1,1,1,7,1,12 months|lipid|lipids|medication|patients|patients with ccd
+CAD-R042,CAD,2a,230,1,4,4,1,9,1,ezetimibe|ldl-c|patients|patients with ccd|statin|statin therapy
+CAD-R043,CAD,2a,345,1,4,4,1,13,1,cholesterol|ezetimibe|hdl-c|ldl-c|monoclonal antibody|patients
+CAD-R044,CAD,2b,319,1,5,5,1,10,1,cardiovascular death|death|icosapent ethyl|ldl-c|patients|patients with ccd
+CAD-R045,CAD,2b,227,1,4,4,1,6,1,ezetimibe|ldl-c|patients|patients with ccd|statin|statin therapy
+CAD-R046,CAD,2b,341,1,4,4,1,12,1,bempedoic acid|ezetimibe|inclisiran|ldl-c|ldl-c levels|monoclonal antibody
+CAD-R047,CAD,3:nobenefit,199,1,2,2,1,10,1,cardiovascular risk|dietary supplements|fenofibrate|niacin|omega-3 fatty acid|omega-3 fatty acids
+CAD-R048,CAD,1,166,1,3,3,1,2,1,table|table 1
+CAD-R049,CAD,1,137,1,3,3,1,5,1,all-cause death|cvd events|death|event|hypertension
+CAD-R050,CAD,1,560,1,4,4,1,16,1,angina|beta blocker|beta blockers|calcium|calcium channel blocker|calcium channel blockers
+CAD-R051,CAD,1,199,1,2,2,1,8,1,diabetes|glp-1|glp-1 receptor agonist|patients|patients with ccd|sglt2
+CAD-R052,CAD,1,239,1,4,4,1,13,1,cardiovascular death|death|diabetes|heart|heart failure|hospitalization
+CAD-R053,CAD,2a,208,1,4,4,1,10,1,diabetes|heart|heart failure|hospitalization|hospitalizations|patients
+CAD-R054,CAD,1,131,1,1,1,1,4,1,assessment|patients|patients with ccd|waist circumference
+CAD-R055,CAD,1,123,0,1,0,1,6,1,obesity|overweight|patients|patients with ccd|weight|weight loss
+CAD-R056,CAD,2a,295,1,3,3,1,11,1,glp-1|glp-1 receptor agonist|liraglutide|obesity|overweight|patients
+CAD-R057,CAD,2a,292,1,4,4,1,11,1,bariatric procedure|cardiovascular risk|obesity|patients|patients with ccd|risk factor
+CAD-R058,CAD,3:harm,91,0,1,0,1,5,1,patients|patients with ccd|sympathomimetic weight loss drugs|weight|weight loss
+CAD-R059,CAD,1,134,1,2,2,1,4,1,cardiac|cardiac rehabilitation|patients|patients with ccd
+CAD-R060,CAD,1,316,1,2,2,1,13,1,150 minutes/wk|75 minutes/wk|contraindication|contraindications|exercise|exercise regimen
+CAD-R061,CAD,1,222,1,2,2,1,13,1,cardiovascular risk|cardiovascular risk factor control|contraindication|contraindications|exercise|functional capacity
+CAD-R062,CAD,2a,340,1,3,3,1,8,1,cardiovascular risk|contraindication|contraindications|functional capacity|lower-intensity lifestyle activities|patients
+CAD-R063,CAD,2a,136,1,1,1,1,8,1,air pollution|ambient air pollution|cardiovascular events|event|patients|patients with ccd
+CAD-R064,CAD,2b,176,1,1,1,1,7,1,cardiovascular events|event|patients|patients with ccd|risk of cardiovascular events|vascular events
+CAD-R065,CAD,1,161,1,2,2,1,11,1,anticoagulant|anticoagulant therapy|aspirin|atherosclerotic event|atherosclerotic events|event
+CAD-R066,CAD,1,234,1,2,2,1,13,1,antiplatelet|antiplatelet therapy|aspirin|bleeding|bleeding events|clopidogrel
+CAD-R067,CAD,2a,223,1,4,4,1,11,1,12 months|bleeding|bleeding risk|complete|drug-eluting stent|monotherapy
+CAD-R068,CAD,2b,181,1,3,3,1,7,1,12 months|bleeding|bleeding risk|low bleeding risk|patients|patients with ccd
+CAD-R069,CAD,2b,185,1,3,3,1,10,1,aspirin|aspirin therapy|history|history of mi|history of stroke|patients
+CAD-R070,CAD,2b,126,1,2,2,1,4,1,incidence|patients|patients with ccd|saphenous vein graft
+CAD-R071,CAD,3:nobenefit,160,1,4,4,1,6,1,aspirin|aspirin therapy|clopidogrel|patients|patients with ccd|recent acs
+CAD-R072,CAD,3:harm,153,1,2,2,1,7,1,bleeding|major bleeding|patients|patients with ccd|risk of major bleeding|stroke
+CAD-R073,CAD,3:harm,138,1,2,2,1,5,1,bleeding|patients|patients with ccd|prasugrel|stroke
+CAD-R074,CAD,3:harm,156,1,1,1,1,7,1,anti-inflammatory|bleeding|bleeding complications|complications|nonsteroidal anti-inflammatory drugs|patients
+CAD-R075,CAD,1,218,1,3,3,1,9,1,1 to 4 weeks|anticoagulant|anticoagulant therapy|clopidogrel|clopidogrel alone|oral anticoagulant
+CAD-R076,CAD,2a,240,1,5,5,1,13,1,anticoagulant|anticoagulant therapy|aspirin|bleeding|bleeding risk|clopidogrel
+CAD-R077,CAD,2b,224,1,3,3,1,11,1,1 year|anticoagulation|aspirin|aspirin therapy|atherothrombotic risk|bleeding
+CAD-R078,CAD,2b,168,1,3,3,1,10,1,acute|anticoagulation|antiplatelet|antiplatelet therapy|doac monotherapy|monotherapy
+CAD-R079,CAD,2a,304,1,4,4,1,13,1,aspirin|aspirin 81 mg daily|bleeding|bleeding risk|event|ischemic events
+CAD-R080,CAD,2a,113,1,2,2,1,8,1,bleeding|bleeding risk|gastrointestinal|gastrointestinal bleeding|gastrointestinal bleeding risk|patients
+CAD-R081,CAD,1,183,1,2,2,1,9,1,beta-blocker|beta-blocker therapy|cardiovascular death|death|lvef ≤40%|patients
+CAD-R082,CAD,1,205,1,2,2,1,9,1,beta blocker|beta blockers|bisoprolol|carvedilol|metoprolol|metoprolol succinate
+CAD-R083,CAD,2b,299,1,6,6,1,10,1,1 year|angina|arrhythmias|beta-blocker|beta-blocker therapy|history
+CAD-R084,CAD,3:nobenefit,202,1,5,5,1,5,1,beta-blocker|beta-blocker therapy|patients|patients with ccd|previous mi
+CAD-R085,CAD,1,195,1,6,6,1,11,1,", diabetes|ace inhibitor|ace inhibitors|cardiovascular events|diabetes|event"
+CAD-R086,CAD,2b,166,1,5,5,1,10,1,", diabetes|ace inhibitor|ace inhibitors|cardiovascular events|diabetes|event"
+CAD-R087,CAD,2b,131,1,2,2,1,7,1,ascvd|colchicine|cvd events|event|patients|patients with ccd
+CAD-R088,CAD,1,153,1,1,1,1,12,1,all-cause death|annual influenza vaccination|cardiovascular death|cardiovascular morbidity|death|influenza
+CAD-R089,CAD,1,154,1,1,1,1,8,1,complications|covid-19|guideline|guidelines|patients|patients with ccd
+CAD-R090,CAD,2a,136,1,1,1,1,9,1,all-cause death|cardiovascular morbidity|death|morbidity|mortality|patients
+CAD-R091,CAD,1,175,1,2,2,1,7,1,angina|antianginal therapy|beta blocker|long-acting nitrate|patients|patients with ccd
+CAD-R092,CAD,1,263,1,3,3,1,12,1,angina|beta blocker|beta blockers|long-acting nitrate|long-acting nitrates|nitrates
+CAD-R093,CAD,1,166,1,2,2,1,8,1,beta blocker|beta blockers|long-acting nitrate|patients|patients with ccd|ranolazine
+CAD-R094,CAD,1,158,1,1,1,1,7,1,angina|nitroglycerin|nitroglycerin spray|patients|patients with ccd|sublingual nitroglycerin
+CAD-R095,CAD,3:harm,134,1,2,2,1,5,1,angina|ivabradine|lv function|patients|patients with ccd
+CAD-R096,CAD,2b,155,1,3,3,1,7,1,angina|patients|patients with ccd|refractory angina|symptom|treatment
+CAD-R097,CAD,1,201,1,4,4,1,5,1,angina|patients|patients with ccd|revascularization|symptom
+CAD-R098,CAD,1,230,1,3,3,1,10,1,left main|left main disease|lv dysfunction|medical therapy|medical therapy alone|multivessel disease
+CAD-R099,CAD,2a,259,1,3,3,1,13,1,cardiac|cardiac death|cardiovascular events|death|event|multivessel cad
+CAD-R100,CAD,2a,191,1,4,4,1,7,1,left main|left main stenosis|patients|patients with ccd|revascularization|stenosis
+CAD-R101,CAD,1,267,1,4,4,1,5,1,angina|evaluation|ischemia|patients|patients with ccd
+CAD-R102,CAD,1,261,1,2,2,1,10,1,3-vessel disease|cardiac|cardiac surgery|cardiology|heart|heart team
+CAD-R103,CAD,1,194,1,4,4,1,8,1,cabg is recommended in preference to pci|left main|left main involvement|patients|patients with ccd|revascularization
+CAD-R104,CAD,2a,194,1,5,5,1,10,1,cabg over pci|complex and diffuse cad|it is reasonable to choose cabg over pci|multivessel cad|patients|patients with ccd
+CAD-R105,CAD,2a,179,1,3,3,1,7,1,it is reasonable to choose pci over cabg|patients|patients with ccd|poor candidates for surgery|revascularization|surgery
+CAD-R106,CAD,1,328,1,5,5,1,10,1,", diabetes|cabg (with a left internal mammary artery to the left anterior descending artery) is recommended in preference to pci|diabetes|left anterior descending artery|left internal mammary artery|mortality"
+CAD-R107,CAD,2b,198,1,4,4,1,9,1,diabetes|left main|left main stenosis|patients|patients with ccd|pci may be considered as an alternative
+CAD-R108,CAD,1,142,1,2,2,1,2,1,patients|patients with ccd
+CAD-R109,CAD,2a,169,1,2,2,1,4,1,evaluation|patients|patients with ccd|underlying vasculopathies
+CAD-R110,CAD,2b,133,1,2,2,1,6,1,beta-blocker|beta-blocker therapy|incidence|patients|patients with ccd|recurrent scad
+CAD-R111,CAD,2a,197,1,2,2,1,8,1,angina|angina severity|medical therapy|nonobstructive cad|obstructive cad|patients
+CAD-R112,CAD,2a,246,1,3,3,1,13,1,cardiovascular events|cardiovascular risk|cardiovascular risk factors|evaluation|event|nontraditional cardiovascular risk factors
+CAD-R113,CAD,1,157,1,2,2,1,4,1,cancer|cardiology|patients|patients with ccd
+CAD-R114,CAD,1,180,1,3,3,1,3,1,fetal outcomes|pregnancy|women
+CAD-R115,CAD,1,276,1,3,3,1,5,1,concept|fetal outcomes|postpartum|pregnancy|women
+CAD-R116,CAD,2b,86,1,3,3,1,4,1,pregnancy|statin|statin use|women
+CAD-R117,CAD,3:harm,254,1,4,4,1,8,1,ace inhibitor|ace inhibitors|aldosterone antagonists|angiotensin receptor-neprilysin inhibitors|direct renin inhibitors|event
+CAD-R118,CAD,3:harm,181,1,3,3,1,7,1,embolism|hormone therapy|mortality|postmenopausal hormone therapy|stemi|venous thromboembolism
+CAD-R119,CAD,1,124,1,2,2,1,4,1,acute|patients|patients with ccd|treatment
+CAD-R120,CAD,1,117,1,3,3,1,5,1,antiretroviral therapy|cardiovascular events|event|risk of cardiovascular events|vascular events
+CAD-R121,CAD,2a,208,1,3,3,1,8,1,antiretroviral therapy|cardiovascular risk|drug interactions|drug-drug interaction|drug-drug interactions|lipid
+CAD-R122,CAD,3:harm,135,1,4,4,1,4,1,lovastatin|protease inhibitors|simvastatin|statin
+CAD-R123,CAD,2a,182,1,3,3,1,6,1,cardiovascular events|disease-modifying anti-rheumatoid drugs|event|rheumatoid arthritis|risk of cardiovascular events|vascular events
+CAD-R124,CAD,2b,208,1,3,3,1,7,1,biologics|cardiovascular events|event|immune modulating therapies|risk of cardiovascular events|treatment
+CAD-R125,CAD,3:harm,190,1,3,3,1,6,1,cardiovascular risk|glucocorticoids|high-dose glucocorticoids|patients|patients with ccd|rheumatoid arthritis
+CAD-R126,CAD,1,117,1,1,1,1,9,1,allograft vasculopathy|cardiac|cardiac allograft vasculopathy|event|patients|secondary prevention
+CAD-R127,CAD,2a,119,1,1,1,1,8,1,allograft vasculopathy|aspirin|cardiac|cardiac allograft vasculopathy|event|patients
+CAD-R128,CAD,2a,219,1,2,2,1,7,1,allograft vasculopathy|cardiac|cardiac allograft vasculopathy|patients|revascularization|table
+CAD-R129,CAD,2b,281,1,4,4,1,15,1,cardiovascular risk|cardiovascular risk factors|coronary revascularization|interventions|lifestyle intervention|lifestyle interventions
+CAD-R130,CAD,3:nobenefit,238,1,3,3,1,9,1,change in clinical or functional status|coronary cta|decision-making|patients|patients with ccd|routine periodic testing
+CAD-R131,CAD,3:nobenefit,181,1,2,2,1,7,1,assessment|change in clinical or functional status|decision-making|lv function|patients|patients with ccd
+CAD-R132,CAD,3:harm,188,1,2,2,1,8,1,angiography|change in clinical or functional status|coronary angiography|decision-making|invasive coronary angiography|patients
+CAD-R133,CAD,1,276,1,1,1,1,8,1,cost-related nonadherence|event|medication|medications|out-of-pocket costs|patients
+CAD-R134,CAD,1,169,1,2,2,1,6,1,10 minutes|12-lead ecg|first medical contact|patients|spect|stemi
+CAD-R135,CAD,1,281,1,3,3,1,7,1,ischemic changes|patients|serial ecgs|spect|stemi|stent
+CAD-R136,CAD,1,239,1,2,2,1,7,1,90 minutes|fmc-to-first-device time|patients|pci-capable hospital|primary pci|spect
+CAD-R137,CAD,1,220,1,1,1,1,10,1,cardiac|cardiac catheterization|catheter|patients|pci-capable hospital|person
+CAD-R138,CAD,1,146,1,3,3,1,6,1,10 minutes|ecg within 10 minutes|interpretation|management|patients|spect
+CAD-R139,CAD,1,268,1,3,3,1,7,1,12-lead ecg|ischemic changes|patients|serial 12-lead ecgs|spect|stent
+CAD-R140,CAD,1,138,1,2,2,1,3,1,hs-ctn|patients|spect
+CAD-R141,CAD,1,268,1,3,3,1,5,1,conventional ctn assays|hs-ctn|patients|repeat measurements|spect
+CAD-R142,CAD,1,141,1,3,3,1,7,1,arrest|cardiac|cardiac arrest|patients|patients with cardiac arrest and stemi|stemi
+CAD-R143,CAD,1,206,1,3,3,1,7,1,arrest|cardiac|cardiac arrest|evidence|patients|stemi
+CAD-R144,CAD,2b,172,1,4,4,1,7,1,arrest|assessment|cardiac|cardiac arrest|evidence|patients
+CAD-R145,CAD,3:nobenefit,207,1,4,4,1,11,1,angiography|arrest|cardiac|cardiac arrest|evidence|hemodynamically stable
+CAD-R146,CAD,1,145,1,1,1,1,5,1,aspirin|death|loading dose|low-dose aspirin|patients
+CAD-R147,CAD,1,113,1,1,1,1,5,1,aspirin|oral p2y12 inhibitor|p2y12|p2y12 inhibitor|patients
+CAD-R148,CAD,3:harm,149,1,1,1,1,9,1,clinical outcome|clinical outcomes|history|history of stroke|patients|prasugrel
+CAD-R149,CAD,1,123,1,3,3,1,7,1,nste-acs|patients|prasugrel|stent|stent thrombosis|thrombosis
+CAD-R150,CAD,1,126,1,3,3,1,4,1,evaluation|nste-acs|patients|ticagrelor
+CAD-R151,CAD,1,163,1,2,2,1,5,1,clopidogrel|nste-acs|patients|prasugrel|ticagrelor
+CAD-R152,CAD,2b,206,1,3,3,1,8,1,24 hours|angiography|clopidogrel|nste-acs|patients|ticagrelor
+CAD-R153,CAD,2b,168,1,3,3,1,7,1,cangrelor|event|ischemic events|p2y12|p2y12 inhibitor|patients
+CAD-R154,CAD,2a,246,1,3,3,1,8,1,glycoprotein iib/iiia inhibitor|infarct size|no-reflow|patients|patients with acs undergoing pci|slow flow
+CAD-R155,CAD,3:harm,161,1,1,1,1,5,1,bleeding|glycoprotein iib/iiia inhibitor|glycoprotein iib/iiia inhibitors|patients|risk of bleeding
+CAD-R156,CAD,1,109,1,1,1,1,6,1,event|heparin|ischemic events|nste-acs|patients|unfractionated heparin
+CAD-R157,CAD,1,184,1,2,2,1,8,1,early invasive approach|enoxaparin|event|fondaparinux|invasive approach|ischemic events
+CAD-R158,CAD,1,201,1,2,2,1,7,1,anticoagulation|coronary revascularization|event|ischemic events|parenteral anticoagulation|patients
+CAD-R159,CAD,1,98,1,2,2,1,4,1,event|ischemic events|patients|patients with acs undergoing pci
+CAD-R160,CAD,1,127,1,2,2,1,5,1,bivalirudin|bleeding|mortality|patients|stemi
+CAD-R161,CAD,2b,127,1,3,3,1,4,1,bivalirudin|bleeding|nste-acs|patients
+CAD-R162,CAD,2b,145,1,2,2,1,4,1,enoxaparin|event|ischemic events|patients
+CAD-R163,CAD,3:harm,119,1,1,1,1,5,1,catheter|catheter thrombosis|fondaparinux|patients|thrombosis
+CAD-R164,CAD,1,242,1,3,3,1,10,1,anticoagulation|duration|event|fibrinolytic|fibrinolytic therapy|ischemic events
+CAD-R165,CAD,1,195,1,3,3,1,9,1,anticoagulant|enoxaparin|event|fibrinolytic|fibrinolytic therapy|invasive approach
+CAD-R166,CAD,1,188,1,3,3,1,8,1,event|fibrinolytic|fibrinolytic therapy|fondaparinux|invasive approach|ischemic events
+CAD-R167,CAD,1,101,1,1,1,1,4,1,high-intensity statin therapy|patients|statin|statin therapy
+CAD-R168,CAD,1,245,1,3,3,1,9,1,cholesterol|ldl-c|lipid|low-density lipoprotein cholesterol|low-density lipoprotein cholesterol (ldl-c)|nonstatin lipid-lowering agent
+CAD-R169,CAD,1,146,1,2,2,1,5,1,ldl-c|lipid|lipid-lowering therapy|patients|statin
+CAD-R170,CAD,2a,218,1,4,4,1,6,1,ldl-c|lipid|nonstatin lipid-lowering agent|patients|statin|statin therapy
+CAD-R171,CAD,2b,157,1,2,2,1,3,1,ezetimibe|patients|statin
+CAD-R172,CAD,1,260,1,5,5,1,12,1,", diabetes|all-cause death|angiotensin receptor blocker|death|diabetes|diabetes mellitus"
+CAD-R173,CAD,1,175,1,4,4,1,8,1,all-cause death|death|diabetes|diabetes mellitus|lvef ≤40%|mineralocorticoid receptor antagonist
+CAD-R174,CAD,2a,111,1,2,2,1,1,1,patients
+CAD-R175,CAD,1,241,1,1,1,1,5,1,patients|pre-hospital|regional systems of stemi care|stemi|survival
+CAD-R176,CAD,1,229,1,2,2,1,14,1,1. in patients with stemi presenting <12 hours after symptom onset|12 hours|120 minutes|90 minutes|device activation|fmc to device activation
+CAD-R177,CAD,1,217,1,2,2,1,10,1,2. in patients with acs and cardiogenic shock|cardiogenic shock|hemodynamic instability|patients|revascularization|shock
+CAD-R178,CAD,2a,127,1,3,3,1,10,1,12 to 24 hours after symptom onset|24 hours|3. in patients with stemi presenting 12 to 24 hours after symptom onset|clinical outcome|clinical outcomes|patients
+CAD-R179,CAD,2a,197,1,3,3,1,12,1,24 hours|4. in patients with stemi presenting >24 hours after symptom onset with the presence of ongoing ischemia or life-threatening arrhythmia|clinical outcome|clinical outcomes|ischemia|life-threatening arrhythmia
+CAD-R180,CAD,3:nobenefit,281,1,5,5,1,15,1,"24 hours|5. in patients who are stable with stemi who have a totally occluded infarct-related artery >24 hours after symptom onset and are without evidence of ongoing ischemia, acute severe hf, or life-threatening arrhythmia, ppci should not be performed due to lac|acute|acute severe hf|evidence|infarct-related artery"
+CAD-R181,CAD,2a,193,1,3,3,1,9,1,area of myocardium at risk|cabg surgery|clinical outcome|clinical outcomes|myocardium at risk|patients
+CAD-R182,CAD,1,229,1,2,2,1,10,1,120 minutes|contraindication|device activation|fibrinolytic|fibrinolytic therapy|fmc to device activation
+CAD-R183,CAD,1,210,1,4,4,1,9,1,12 hours|120 minutes|contraindication|fibrinolytic|fibrinolytic therapy|patients
+CAD-R184,CAD,2a,158,1,3,3,1,8,1,24 hours|infarct size|patients|pci-capable hospital|stemi|symptom
+CAD-R185,CAD,3:harm,210,1,1,1,1,12,1,bleeding|depression|fibrinolytic|fibrinolytic therapy|hemorrhagic stroke|noncerebral bleeding
+CAD-R186,CAD,1,267,1,4,4,1,8,1,event|hospitalization|invasive approach|ischemic events|nste-acs|patients
+CAD-R187,CAD,1,222,1,3,3,1,8,1,event|invasive approach|ischemic events|nste-acs|patients|revascularization
+CAD-R188,CAD,1,151,1,2,2,1,9,1,"bleeding|bleeding, vascular complications, and death|complications|death|femoral approach|patients"
+CAD-R189,CAD,3:nobenefit,159,1,2,2,1,4,1,aspiration thrombectomy|patients|stemi|thrombectomy
+CAD-R190,CAD,1,273,1,3,3,1,12,1,complex lesions|coronary stent|event|intracoronary imaging|intravascular ultrasound|ischemic events
+CAD-R191,CAD,1,303,1,5,5,1,11,1,angina|death|death or mi|hemodynamically stable|hemodynamically stable patients|infarct-related artery
+CAD-R192,CAD,2a,310,1,4,4,1,12,1,cabg surgery|cardiovascular events|event|infarct-related artery|left anterior descending artery|left main
+CAD-R193,CAD,2b,299,1,5,5,1,12,1,cabg surgery|cardiovascular events|event|hemodynamically stable|hemodynamically stable patients|multivessel pci
+CAD-R194,CAD,3:harm,206,1,2,2,1,8,1,cardiogenic shock|death|infarct-related artery|patients|renal|renal failure
+CAD-R195,CAD,1,165,1,3,3,1,6,1,comorbidities|multivessel pci|nste-acs|nste-acs with mvd|patients|revascularization
+CAD-R196,CAD,1,294,1,6,6,1,10,1,cabg surgery|left main|left main stenosis|nonculprit lesion|nste-acs|nste-acs with mvd
+CAD-R197,CAD,2b,182,1,4,4,1,7,1,assessment|multivessel pci|nste-acs|patients|physiological assessment|revascularization
+CAD-R198,CAD,3:harm,213,1,3,3,1,5,1,cardiogenic shock|death|nste-acs|patients|shock
+CAD-R199,CAD,1,221,1,2,2,1,9,1,cardiogenic shock|hemodynamic instability|patients|revascularization|shock|spect
+CAD-R200,CAD,3:harm,202,1,2,2,1,7,1,cardiogenic shock|death|infarct-related artery|patients|renal|renal failure
+CAD-R201,CAD,2a,161,1,3,3,1,5,1,cardiogenic shock|death|patients|shock|stemi
+CAD-R202,CAD,2a,146,1,2,2,1,7,1,bridge to surgery|hemodynamic stabilization|mcs devices|mechanical complication|patients|short-term mcs devices
+CAD-R203,CAD,3:nobenefit,217,1,2,2,1,12,1,cardiogenic shock|extracorporeal membrane oxygenation|intra-aortic balloon|intra-aortic balloon pump|oxygen|oxygenation
+CAD-R204,CAD,1,114,1,2,2,1,3,1,cardiac|mechanical complication|patients
+CAD-R205,CAD,2a,148,0,1,0,1,7,1,bridge to surgery|hemodynamic stabilization|mcs devices|mechanical complication|patients|short-term mcs devices
+CAD-R206,CAD,1,235,1,5,5,1,7,1,death|implantable cardioverter-defibrillator|lvef ≤40%|patients|revascularization|table
+CAD-R207,CAD,2a,178,1,3,3,1,5,1,arrhythmias|icd implantation|patients|survival|ventricular arrhythmias
+CAD-R208,CAD,2b,157,1,2,2,1,5,1,lvef ≤35%|patients|survival|temporary wearable cardioverter-defibrillator|wearable cardioverter-defibrillator
+CAD-R209,CAD,1,287,1,2,2,1,5,1,atrioventricular block|evidence|patients|permanent pacing|stent
+CAD-R210,CAD,1,203,1,2,2,1,13,1,angina|arrhythmias|cardiogenic shock|cardiovascular events|event|hemodynamic instability
+CAD-R211,CAD,2b,161,1,2,2,1,9,1,acute|anemia|blood transfusion|cardiovascular events|event|hemoglobin
+CAD-R212,CAD,1,137,1,1,1,1,9,1,cardiac|cardiac risk|cardiovascular events|duration|event|patients
+CAD-R213,CAD,1,138,1,1,1,1,5,1,assessment|discharge|hospital discharge|patients|risk stratification
+CAD-R214,CAD,1,181,1,1,1,1,5,1,death|discharge|hospital discharge|patients|readmission
+CAD-R215,CAD,2a,146,1,1,1,1,3,1,center-based cr|home-based cr|patients
+CAD-R216,CAD,1,166,1,3,3,1,9,1,1 year|aspirin|bleeding|bleeding risk|high bleeding risk|oral p2y12 inhibitor
+CAD-R217,CAD,1,158,1,3,3,1,7,1,bleeding|bleeding risk|monotherapy|patients|ticagrelor|ticagrelor monotherapy
+CAD-R218,CAD,1,190,1,1,1,1,10,1,anticoagulant|anticoagulants|bleeding|gastrointestinal|gastrointestinal bleeding|oral anticoagulant
+CAD-R219,CAD,2b,179,1,3,3,1,9,1,bleeding|bleeding risk|clopidogrel|de-escalation|patients|patients with acs undergoing pci
+CAD-R220,CAD,2b,199,1,4,4,1,14,1,antiplatelet|antiplatelet therapy|aspirin|bleeding|bleeding risk|high bleeding risk
+CAD-R221,CAD,1,267,1,4,4,1,15,1,1 to 4 weeks|anticoagulant|anticoagulant therapy|antithrombotic|antithrombotic therapy|aspirin
+CAD-R222,CAD,1,185,1,3,3,1,3,1,lipid|lipid-lowering therapy|patients
+CAD-R223,CAD,2b,90,1,1,1,1,3,1,colchicine|low-dose colchicine|patients
+CAD-R224,CAD,1,136,1,2,2,1,7,1,annual influenza vaccination|contraindication|death|influenza|influenza vaccination|patients
+HF-R001,HF,1,200,1,1,1,1,7,1,clinical congestion|congestion|diuretic|diuretics|management|medication
+HF-R002,HF,1,157,1,2,2,1,2,1,advanced hf|physical examination
+HF-R003,HF,1,190,1,1,1,1,3,1,cardiomyopathy|disease|family history
+HF-R004,HF,1,195,1,1,1,1,3,1,disease|management|physical examination
+HF-R005,HF,1,294,1,1,1,1,3,1,lifestyle|physical examination|social determinants of health
+HF-R006,HF,1,149,1,1,1,1,4,1,cause of hf|laboratory testing|management|testing
+HF-R007,HF,1,288,1,1,1,1,16,1,blood|blood urea nitrogen|complete blood count|electrolytes|evaluation|function
+HF-R008,HF,1,122,1,2,2,1,2,1,12-lead ecg|management
+HF-R009,HF,1,214,1,1,1,1,6,1,b-type natriuretic peptide|diagnosis|dyspnea|n-terminal prohormone of b-type natriuretic peptide|natriuretic peptide|nt-probnp
+HF-R010,HF,1,123,1,2,2,1,3,1,bnp or nt-probnp|nt-probnp|risk stratification
+HF-R011,HF,1,137,1,3,3,1,4,1,bnp or nt-probnp|hospital|nt-probnp|prognosis
+HF-R012,HF,2a,225,1,1,1,1,7,1,bnp or nt-probnp|event|function|lv dysfunction|nt-probnp|screening
+HF-R013,HF,2a,182,1,2,2,1,7,1,bnp or nt-probnp|discharge|hospital|nt-probnp|postdischarge|prognosis
+HF-R014,HF,1,258,1,3,3,1,7,1,cardiomyopathies|death|disease|genetic screening|screening|sudden death
+HF-R015,HF,2a,201,1,2,2,1,6,1,cardiomyopathy|genetic counseling|ischemic cardiomyopathy|nonischemic cardiomyopathy|testing|treatment
+HF-R016,HF,1,302,1,1,1,1,13,1,"acute decompensated hf|alternative cardiac, pulmonary, and other diseases|chest|chest x-ray|congestion|decompensated hf"
+HF-R017,HF,1,181,1,1,1,1,6,1,cardiac structure|echocardiography|evaluation|function|spect|transthoracic echocardiography
+HF-R018,HF,1,295,1,2,2,1,4,1,device|function|structural remodeling|valvular function
+HF-R019,HF,1,218,1,1,1,1,6,1,assessment of lvef|cardiac computed tomography|cardiac magnetic resonance|computed tomography|echocardiography|magnetic resonance
+HF-R020,HF,2a,96,1,1,1,1,3,1,cardiomyopathy|diagnosis|management
+HF-R021,HF,2a,139,1,1,1,1,6,1,disease|evaluation|heart|heart disease|ischemic heart disease|management
+HF-R022,HF,2a,134,1,2,2,1,3,1,diagnosis|endomyocardial biopsy|spect
+HF-R023,HF,2a,207,1,3,3,1,5,1,amics|hemodynamic monitoring|management|symptoms|worsening
+HF-R024,HF,3:nobenefit,96,1,1,1,1,1,1,hemodynamic monitoring
+HF-R025,HF,3:harm,142,1,2,2,1,3,1,complications|endomyocardial biopsy|evaluation
+HF-R026,HF,2b,380,1,5,5,1,16,1,device|elevated natriuretic peptide|hf hospitalization|hf hospitalizations|hospital|hospitalization
+HF-R027,HF,1,149,1,1,1,1,7,1,classification|eligibility|function|functional class|nyha functional class|nyha functional classification
+HF-R028,HF,1,188,1,3,3,1,9,1,ambulatory patients|cardiopulmonary exercise test|cardiopulmonary exercise testing|exercise|heart|heart transplant
+HF-R029,HF,2a,130,1,2,2,1,4,1,6-minute walk test|ambulatory patients|function|functional capacity
+HF-R030,HF,2a,112,1,2,2,1,2,1,ambulatory patients|dyspnea
+HF-R031,HF,1,143,1,1,1,1,4,1,blood|blood pressure|event|hypertension
+HF-R032,HF,1,160,1,2,2,1,9,1,cardiovascular risk|diabetes|event|hospital|hospitalization|hospitalizations
+HF-R033,HF,1,212,1,1,1,1,2,1,lifestyle|lifestyle habits
+HF-R034,HF,2a,279,1,1,1,1,7,1,biomarker|event|function|lv dysfunction|natriuretic peptide|screening
+HF-R035,HF,2a,131,1,1,1,1,4,1,incident hf|multivariable risk scores|risk score|scores
+HF-R036,HF,1,104,1,1,1,1,3,1,event|lvef ≤40%|mortality
+HF-R037,HF,1,150,1,2,2,1,4,1,cardiovascular events|event|recent or remote history of mi or acs|statins
+HF-R038,HF,1,145,1,3,3,1,4,1,event|lvef ≤40%|mortality|recent mi
+HF-R039,HF,1,173,1,3,3,1,5,1,beta blocker|beta blockers|beta blockers should be used|lvef ≤40%|mortality
+HF-R040,HF,1,284,1,5,5,1,16,1,1 year|at least 40 days post-mi|death|event|lvef ≤30% and nyha class i symptoms|mortality
+HF-R041,HF,1,94,1,1,1,1,5,1,beta blocker|beta blockers|beta blockers should be used|event|lvef ≤40%
+HF-R042,HF,3:harm,139,1,1,1,1,8,1,hospital|hospitalization|hospitalizations|increase|lvef <50%|thiazolidinedione
+HF-R043,HF,3:harm,130,1,1,1,1,3,1,calcium channel blockers|lvef <50%|nondihydropyridine calcium channel blockers
+HF-R044,HF,1,235,1,1,1,1,7,1,hospital|hospitalization|hospitalization for hf|multidisciplinary teams|rehospitalization|self-care
+HF-R045,HF,1,131,1,1,1,1,1,1,self-care
+HF-R046,HF,2a,108,1,1,1,1,1,1,mortality
+HF-R047,HF,2a,202,1,2,2,1,8,1,depression|frailty|health literacy|management|poor self-care|screening
+HF-R048,HF,2a,116,1,2,2,1,3,1,sodium|stage c|symptoms
+HF-R049,HF,1,183,1,2,2,1,4,1,exercise|exercise training|function|functional status
+HF-R050,HF,2a,158,1,1,1,1,8,1,cardiac rehabilitation|cardiac rehabilitation program|exercise|exercise tolerance|function|functional capacity
+HF-R051,HF,1,147,1,2,2,1,8,1,congestion|diuretic|diuretics|event|fluid retention|symptoms
+HF-R052,HF,1,259,1,3,3,1,8,1,diuretic|diuretics|electrolyte abnormalities|loop diuretic|loop diuretics|metolazone
+HF-R053,HF,1,132,1,3,3,1,6,1,hfref|mortality|nyha class|nyha class i|nyha class ii|symptoms
+HF-R054,HF,1,175,1,4,4,1,3,1,hfref|mortality|symptoms
+HF-R055,HF,1,238,1,5,5,1,6,1,angioedema|cough|edema|hfref|mortality|symptoms
+HF-R056,HF,1,254,1,4,4,1,12,1,beta blocker|beta blockers|bisoprolol|carvedilol|hfref|hospital
+HF-R057,HF,1,412,1,5,5,1,16,1,diuretic|diuretic dosing|eplerenone|function|hfref|hyperkalemia
+HF-R058,HF,3:harm,156,1,2,2,1,2,1,hyperkalemia|potassium
+HF-R059,HF,1,187,1,5,5,1,10,1,cardiovascular mortality|diabetes|hfref|hospital|hospitalization|hospitalization for hf
+HF-R060,HF,1,256,1,5,5,1,13,1,hfref|hydralazine|hydralazine and isosorbide dinitrate|isosorbide dinitrate|medical therapy|mortality
+HF-R061,HF,2b,291,1,4,4,1,7,1,hfref|hydralazine|hydralazine and isosorbide dinitrate|isosorbide dinitrate|mortality|renal insufficiency
+HF-R062,HF,2b,215,1,2,2,1,7,1,hospital|hospitalization|hospitalizations|mortality|omega-3 polyunsaturated fatty acid|polyunsaturated fatty acid
+HF-R063,HF,2b,325,1,3,3,1,11,1,aldosterone|angiotensin|hyperkalemia|outcomes|patiromer|potassium
+HF-R064,HF,3:nobenefit,207,1,4,4,1,8,1,anticoagulation|cardioembolic source|event|hfref|previous thromboembolic event|thromboembolic event
+HF-R065,HF,3:nobenefit,117,1,2,2,1,3,1,dihydropyridine calcium channel-blocking drugs|hfref|treatment
+HF-R066,HF,3:nobenefit,153,1,2,2,1,1,1,hfref
+HF-R067,HF,3:harm,105,1,2,2,1,3,1,dihydropyridine calcium channel-blocking drugs|hfref|nondihydropyridine calcium channel-blocking drugs
+HF-R068,HF,3:harm,122,1,2,2,1,6,1,class ic antiarrhythmic medications|dronedarone|hfref|increase|medication|mortality
+HF-R069,HF,3:harm,118,1,2,2,1,11,1,hf symptoms|hfref|hospital|hospitalization|hospitalizations|increase
+HF-R070,HF,3:harm,229,1,3,3,1,13,1,alogliptin|cardiovascular risk|diabetes|dipeptidyl peptidase-4|dpp-4|hf hospitalization
+HF-R071,HF,3:harm,114,1,2,2,1,4,1,hf symptoms|hfref|nsaids|symptoms
+HF-R072,HF,1,243,1,2,2,1,12,1,cardiovascular mortality|guideline|guideline-directed medication dosing|hf hospitalization|hf hospitalizations|hfref
+HF-R073,HF,2a,235,1,2,2,1,6,1,guideline|hfref|management|medication|symptoms|vital signs
+HF-R074,HF,2a,321,1,6,6,1,16,1,beta blocker|cardiovascular death|death|heart|heart rate|hf hospitalization
+HF-R075,HF,2b,159,1,3,3,1,5,1,digoxin|hfref|hospital|hospitalization|hospitalizations
+HF-R076,HF,2b,223,1,5,5,1,9,1,cardiovascular death|death|guanylate cyclase|hf hospitalization|hfref|hospital
+HF-R077,HF,1,310,1,5,5,1,23,1,1 year|at least 40 days post-mi|disease|event|heart|heart disease
+HF-R078,HF,1,258,1,5,5,1,15,1,1 year|at least 40 days post-mi|event|lvef ≤30% and nyha class i symptoms|mortality|nyha class
+HF-R079,HF,1,276,0,1,0,1,19,1,"duration|hospital|hospitalization|hospitalizations|ii, iii, or ambulatory iv symptoms|left bundle branch block"
+HF-R080,HF,2a,276,0,1,0,1,18,1,duration|hospital|hospitalization|hospitalizations|mortality|non-lbbb pattern
+HF-R081,HF,2a,187,0,1,0,1,12,1,heart|heart block|high-degree or complete heart block|hospital|hospitalization|hospitalizations
+HF-R082,HF,2a,265,0,1,0,1,17,1,"duration|hospital|hospitalization|hospitalizations|ii, iii, or ambulatory iv symptoms|mortality"
+HF-R083,HF,2a,349,0,1,0,1,11,1,ablation|af and lvef ≤35%|atrioventricular nodal ablation|increase|mortality|rate control
+HF-R084,HF,2a,302,0,1,0,1,12,1,device|device implantation|hospital|hospitalization|hospitalizations|mortality
+HF-R085,HF,2a,181,0,1,0,1,6,1,arrhythmogenic cardiomyopathy|cardiomyopathy|death|genetic arrhythmogenic cardiomyopathy with high-risk features|genetic arrhythmogenic cardiomyopathy with high-risk features of sudden death|sudden death
+HF-R086,HF,2b,274,0,1,0,1,17,1,duration|hospital|hospitalization|hospitalizations|mortality|non-lbbb pattern
+HF-R087,HF,2b,234,1,6,6,1,14,1,cause of hf|duration|hospital|hospitalization|hospitalizations|ischemic cause of hf
+HF-R088,HF,3:nobenefit,74,1,1,1,1,3,1,duration|qrs duration|qrs duration <120 ms
+HF-R089,HF,3:nobenefit,135,1,3,3,1,7,1,duration|non-lbbb pattern|nyha class|nyha class i|qrs duration|qrs duration <150 ms
+HF-R090,HF,3:nobenefit,205,1,1,1,1,11,1,1 year|cardiac resynchronization|cardiac resynchronization therapy|cardiac resynchronization therapy with defibrillation|comorbidities|crt-d
+HF-R091,HF,1,231,1,3,3,1,10,1,all-cause mortality|hospital|hospitalization|hospitalizations|long-term all-cause mortality|mortality
+HF-R092,HF,1,196,1,2,2,1,8,1,clinical outcomes|clinical practice guideline|clinical practice guidelines|event|guideline|guidelines
+HF-R093,HF,1,174,1,2,2,1,4,1,function|hfref|lv dysfunction|optimization of gdmt
+HF-R094,HF,2a,120,1,1,1,1,9,1,cardiovascular mortality|hf hospitalization|hf hospitalizations|hfmref|hospital|hospitalization
+HF-R095,HF,2b,322,1,4,4,1,10,1,beta blocker|beta blockers|cardiovascular mortality|hf hospitalization|hfmref|hfref
+HF-R096,HF,1,164,1,2,2,1,7,1,asymptomatic|event|function|hfimpef|lv dysfunction|relapse
+HF-R097,HF,1,187,1,2,1,1,10,1,blood|blood pressure|clinical practice guideline|clinical practice guidelines|event|guideline
+HF-R098,HF,2a,116,1,1,1,1,9,1,cardiovascular mortality|hf hospitalization|hf hospitalizations|hfpef|hospital|hospitalization
+HF-R099,HF,2a,75,1,2,2,1,3,1,hfpef|management|symptoms
+HF-R100,HF,2b,164,1,2,2,1,5,1,hfpef|hospital|hospitalization|hospitalizations|spect
+HF-R101,HF,2b,174,1,2,2,1,5,1,hfpef|hospital|hospitalization|hospitalizations|spect
+HF-R102,HF,2b,166,1,2,2,1,5,1,hfpef|hospital|hospitalization|hospitalizations|spect
+HF-R103,HF,1,232,1,1,1,1,10,1,amyloidosis|cardiac amyloid|cardiac amyloidosis|free light chain|immunofixation electrophoresis|screening
+HF-R104,HF,1,232,1,2,2,1,6,1,amyloidosis|bone scintigraphy|cardiac amyloid|cardiac amyloidosis|transthyretin|transthyretin cardiac amyloidosis
+HF-R105,HF,1,227,1,1,1,1,12,1,amyloidosis|cardiac amyloid|cardiac amyloidosis|diagnosis|genetic testing|hereditary variant
+HF-R106,HF,1,239,1,3,3,1,13,1,amyloidosis|cardiac amyloid|cardiac amyloidosis|hf symptoms|mortality|nyha class
+HF-R107,HF,2a,320,1,6,6,1,18,1,age 65 to 74 years|age ≥75 years|amyloidosis|anticoagulation|cardiac amyloid|cardiac amyloidosis
+HF-R108,HF,1,296,1,2,2,1,10,1,advanced hf|advanced hf therapies|cardiac transplantation|goals of care|inotropes|management
+HF-R109,HF,2b,133,1,2,2,1,5,1,advanced hf|benefit|fluid restriction|hyponatremia|symptoms
+HF-R110,HF,2a,227,1,3,3,1,9,1,bridge|bridge therapy|cardiac transplantation|continuous intravenous inotropic support|device|inotropic support
+HF-R111,HF,2b,285,1,4,4,1,12,1,cardiac transplantation|continuous intravenous inotropic support|device|function|functional status|inotropic support
+HF-R112,HF,3:harm,216,1,3,3,1,4,1,bridge|long-term use|palliative|palliative care
+HF-R113,HF,1,249,1,3,3,1,14,1,advanced hf|durable lvad|function|functional status|hfref|inotropes
+HF-R114,HF,2a,206,1,3,3,1,10,1,advanced hf|durable mcs|function|functional class|hfref|mortality
+HF-R115,HF,2a,231,1,2,2,1,11,1,advanced hf|bridge|bridge to decision|bridge to recovery|device|hemodynamic compromise
+HF-R116,HF,1,127,1,2,2,1,4,1,advanced hf|cardiac transplantation|survival|transplant
+HF-R117,HF,1,154,1,2,2,1,10,1,"hfref|hfref requiring hospitalization|hospital|hospitalization|in patients with hfref requiring hospitalization|in patients with hfref requiring hospitalization, preexisting gdmt should be continued and optimized to improve outcomes, unless contraindicated"
+HF-R118,HF,1,199,1,2,2,1,15,1,asymptomatic|asymptomatic reduction of blood pressure|blood|blood pressure|diuresis|function
+HF-R119,HF,1,126,1,4,4,1,6,1,"clinical stability|gdmt should be initiated during hospitalization after clinical stability is achieved|hfref|hospital|hospitalization|in patients with hfref, gdmt should be initiated during hospitalization after clinical stability is achieved"
+HF-R120,HF,1,166,1,4,4,1,7,1,"discontinuation of gdmt|hfref|hospital|hospitalization|if discontinuation of gdmt is necessary during hospitalization|in patients with hfref, if discontinuation of gdmt is necessary during hospitalization, it should be reinitiated and further optimized as soon as possible"
+HF-R121,HF,1,174,1,3,3,1,6,1,diuretic|diuretics|intravenous loop diuretic|loop diuretic|loop diuretics|symptoms
+HF-R122,HF,1,221,1,2,2,1,13,1,clinical evidence|congestion|diuretic|diuretics|goal to resolve clinical evidence of congestion|guideline
+HF-R123,HF,1,180,1,3,3,1,13,1,decrease rehospitalizations|discharge|discharge regimen|diuretic|diuretic treatment|diuretics
+HF-R124,HF,2a,264,1,3,3,1,12,1,addition of a second diuretic|congestion|diuresis|diuretic|diuretics|higher doses of intravenous loop diuretics
+HF-R125,HF,1,119,1,2,2,1,4,1,disease|event|hospital|venous thromboembolic disease
+HF-R126,HF,1,156,1,1,1,1,4,1,cardiogenic shock|inotropic support|intravenous inotropic support|shock
+HF-R127,HF,2a,170,1,2,2,1,5,1,cardiac function|cardiogenic shock|function|shock|temporary mcs
+HF-R128,HF,2a,121,1,1,1,1,3,1,cardiogenic shock|management|shock
+HF-R129,HF,2b,167,1,1,1,1,5,1,cardiogenic shock|hemodynamic subsets|management|management strategies|shock
+HF-R130,HF,2b,172,1,1,1,1,4,1,management|shock|temporary mcs|triage
+HF-R131,HF,1,216,1,3,3,1,7,1,disease|disease management programs|hfref|hospital|hospitalization|hospitalizations
+HF-R132,HF,1,178,1,1,1,1,7,1,discharge|discharge instructions|hospital|transition|transitional care|worsening
+HF-R133,HF,2a,215,1,1,1,1,7,1,benchmarking|hospital|increase|performance measures|quality of care|worsening
+HF-R134,HF,2a,207,1,1,1,1,7,1,discharge|early follow-up|hospital|hospitalization|rehospitalization|worsening
+HF-R135,HF,2a,156,1,2,2,1,5,1,anemia|function|functional status|hfref|iron deficiency
+HF-R136,HF,3:harm,129,1,2,2,1,4,1,anemia|erythropoietin|erythropoietin-stimulating agents|mortality
+HF-R137,HF,1,124,1,2,2,1,2,1,hfref|hypertension
+HF-R138,HF,2a,202,1,2,2,1,4,1,central sleep apnea|diagnosis|sleep apnea|sleep-disordered breathing
+HF-R139,HF,2a,173,1,2,2,1,4,1,continuous positive airway pressure|obstructive sleep apnea|positive airway pressure|sleep apnea
+HF-R140,HF,3:harm,118,1,3,3,1,8,1,adaptive servo-ventilation|central sleep apnea|hfref|nyha class|nyha class i|nyha class ii
+HF-R141,HF,1,170,1,2,2,1,5,1,diabetes|management|mortality|sglt2i|type 2 diabetes
+HF-R142,HF,1,176,1,3,3,1,3,1,anticoagulant|cha2ds2-vasc|cha2ds2-vasc score
+HF-R143,HF,1,132,1,3,3,1,1,1,warfarin
+HF-R144,HF,2a,110,1,3,3,1,4,1,ablation|af ablation|symptoms|symptoms and qol
+HF-R145,HF,2a,238,1,4,4,1,7,1,ablation|atrioventricular nodal ablation|crt device|device|medical therapy|rhythm control
+HF-R146,HF,2a,171,1,3,3,1,1,1,anticoagulant
+HF-R147,HF,1,268,1,2,2,1,7,1,disparities|health disparities|management|management strategies|outcomes|risk assessment
+HF-R148,HF,1,134,1,1,1,1,2,1,disparities|health disparities
+HF-R149,HF,1,262,1,1,1,1,5,1,benefit|cancer therapy|cancer therapy-related cardiomyopathy|cardiomyopathy|management
+HF-R150,HF,2a,190,1,3,3,1,9,1,asymptomatic|beta blocker|beta blockers|cancer therapy|cancer therapy-related cardiomyopathy|cardiac function
+HF-R151,HF,2a,283,1,2,2,1,7,1,cancer therapy|cardiac function|cardiovascular risk|cardiovascular risk factors|disease|evaluation
+HF-R152,HF,2a,244,1,2,2,1,6,1,cardiac function|cardiomyopathy|cardiovascular risk|cardiovascular risk factors|disease|function
+HF-R153,HF,2b,196,1,1,1,1,11,1,acei/arb|benefit|beta blocker|beta blockers|cancer therapy|cancer therapy-related cardiomyopathy
+HF-R154,HF,2b,170,1,1,1,1,3,1,cardiac troponin|risk stratification|troponin
+HF-R155,HF,1,172,1,1,1,1,6,1,clinical practice guideline|clinical practice guidelines|guideline|guidelines|performance measures|quality of care
+HF-R156,HF,2a,284,1,1,1,1,4,1,clinical practice guideline|guideline|performance measures|quality of care
+HF-R157,HF,2a,231,1,1,1,1,4,1,function|functional status|health status|prognosis
+HTN-R001,HTN,1,131,1,2,2,1,6,1,elevated|event|hypertension|normal|prevent|table 4
+HTN-R002,HTN,1,165,1,2,2,1,6,1,figure 3|in-office bp|measurement|method|office bp|standardized methods
+HTN-R003,HTN,2a,145,1,2,2,1,5,1,auscultatory method|in-office bp|method|office bp|oscillometric method
+HTN-R004,HTN,1,346,1,2,2,1,14,1,12-lead ecg|complete blood count|creatinine|hba1c|hemoglobin a1c|hypertension
+HTN-R005,HTN,1,155,1,3,3,1,5,1,diagnosis|hypertension|measurement|office bp|out-of-office bp
+HTN-R006,HTN,1,240,1,2,2,1,5,1,antihypertensive medication|cointerventions|counseling|medication|telehealth
+HTN-R007,HTN,3:nobenefit,110,1,1,1,1,3,1,cuffless bp devices|diagnosis|management
+HTN-R008,HTN,2a,253,1,6,6,1,8,1,130 mm hg|diagnosis|hypertension|office bp|office bp monitoring|out-of-office bp
+HTN-R009,HTN,2a,174,1,3,3,1,9,1,diagnosis|hypertension|masked hypertension|office bp|office bp monitoring|out-of-office bp
+HTN-R010,HTN,2a,187,1,2,2,1,9,1,hypertension|office bp|office bp monitoring|out-of-office bp|out-of-office bp monitoring|pseudoresistance
+HTN-R011,HTN,2a,294,1,3,3,1,11,1,130 mm hg|antihypertensive medication|elevated|hypertension|medication|office bp
+HTN-R012,HTN,2b,162,0,1,0,1,7,1,130 mm hg|hypertension|masked hypertension|office bp|office bp monitoring|out-of-office bp
+HTN-R013,HTN,2b,210,0,1,0,1,11,1,130 mm hg|antihypertensive medication|controlled hypertension|hypertension|masked uncontrolled hypertension|medication
+HTN-R014,HTN,1,231,1,1,1,1,6,1,adults with hypertension|detection|diagnosis|hypertension|screening|secondary hypertension
+HTN-R015,HTN,1,214,0,1,0,1,7,1,detection|diagnosis|hypertension|hypokalemia|primary aldosteronism|resistant hypertension
+HTN-R016,HTN,2a,213,1,2,2,1,6,1,hypertension|referral|screening|screening test|secondary hypertension|treatment
+HTN-R017,HTN,1,450,1,2,2,1,13,1,adrenal mass|adults with hypertension|condition|detection|diagnosis|diuretic
+HTN-R018,HTN,2b,167,1,3,3,1,6,1,detection|diagnosis|hypertension|primary aldosteronism|screening|stage 2 hypertension
+HTN-R019,HTN,1,275,1,2,2,1,6,1,aldosterone|aldosterone to renin activity ratio|primary aldosteronism|renin|renin activity|screening
+HTN-R020,HTN,1,270,1,2,2,1,8,1,antihypertensive medication|antihypertensive medications|medication|medications|mineralocorticoid receptor antagonist|mineralocorticoid receptor antagonists
+HTN-R021,HTN,1,319,1,3,3,1,11,1,adults with hypertension|evaluation|hypertension|organ damage|primary aldosteronism|referral
+HTN-R022,HTN,1,153,1,3,3,1,5,1,adults with hypertension|hypertension|kidney|mortality|renal artery stenosis
+HTN-R023,HTN,2a,300,1,4,4,1,10,1,adults with hypertension|hypertension|kidney|kidney function|management|percutaneous renal artery angioplasty
+HTN-R024,HTN,2b,210,1,3,3,1,4,1,adults with hypertension|hypertension|renal artery stenosis|revascularization
+HTN-R025,HTN,2a,200,1,4,4,1,4,1,adults with hypertension|hypertension|treatment|weight loss
+HTN-R026,HTN,2a,116,1,4,4,1,3,1,hypertension|resistant hypertension|treatment
+HTN-R027,HTN,2b,226,1,2,2,1,11,1,elevated|elevated bp|event|hypertension|lifestyle|medication
+HTN-R028,HTN,2b,254,1,2,2,1,12,1,breathing control|breathing control techniques|elevated|elevated bp|event|hypertension
+HTN-R029,HTN,1,187,1,3,3,1,10,1,adults with hypertension|cardiovascular events|event|hypertension|initiation|medication
+HTN-R030,HTN,1,186,1,3,3,1,10,1,adults with hypertension|cardiovascular events|event|hypertension|initiation|medication
+HTN-R031,HTN,1,200,1,4,4,1,12,1,130 mm hg|adults with hypertension|cardiovascular events|clinical cvd|event|hypertension
+HTN-R032,HTN,1,199,1,4,4,1,11,1,adults with hypertension|cardiovascular events|clinical cvd|event|hypertension|initiation
+HTN-R033,HTN,1,312,1,7,7,1,16,1,10-year cvd risk|130 mm hg|adults with hypertension|clinical cvd|cvd events|cvd risk
+HTN-R034,HTN,1,281,1,5,5,1,15,1,10-year cvd risk|adults with hypertension|clinical cvd|cvd events|cvd risk|diabetes
+HTN-R035,HTN,1,323,1,3,3,1,15,1,10-year cvd risk|130 mm hg|adults with hypertension|clinical cvd|cvd risk|event
+HTN-R036,HTN,1,314,1,3,3,1,14,1,10-year cvd risk|adults with hypertension|clinical cvd|cvd risk|event|hypertension
+HTN-R037,HTN,1,186,1,1,1,1,9,1,acei or arb|dihydropyridine ccb|diuretic|diuretics|event|long-acting dihydropyridine ccb
+HTN-R038,HTN,1,264,1,3,3,1,8,1,adherence|bp control|first-line agent|first-line agents|hypertension|initiation
+HTN-R039,HTN,2a,280,1,3,3,1,4,1,bp control|hypertension|initiation|stage 1 hypertension
+HTN-R040,HTN,3:harm,156,1,2,2,1,3,1,adults with hypertension|hypertension|renin
+HTN-R041,HTN,1,160,1,2,2,1,6,1,adherence|adults with hypertension|antihypertensive medication|hypertension|medication|medication adherence
+HTN-R042,HTN,1,153,1,2,2,1,5,1,adherence|adults with hypertension|hypertension|medication|medication adherence
+HTN-R043,HTN,2a,164,0,1,0,1,9,1,adherence|adults with hypertension|educational or self-management interventions|hypertension|management|medication
+HTN-R044,HTN,1,241,1,3,3,1,8,1,130 mm hg|cardiovascular events|event|hypertension|mortality|sbp goal
+HTN-R045,HTN,2b,215,1,3,3,1,3,1,130 mm hg|hypertension|sbp goal
+HTN-R046,HTN,1,183,1,3,3,1,6,1,cardiovascular events|event|hypertension|mortality|total mortality|vascular events
+HTN-R047,HTN,2b,170,1,3,3,1,4,1,cardiovascular events|event|hypertension|vascular events
+HTN-R048,HTN,1,242,1,3,3,1,4,1,130 mm hg|hypertension|mortality|treatment
+HTN-R049,HTN,1,188,0,1,0,1,3,1,hypertension|mortality|treatment
+HTN-R050,HTN,1,198,1,2,2,1,6,1,antihypertensive agents|diuretic|diuretics|hypertension|thiazide-type diuretic|thiazide-type diuretics
+HTN-R051,HTN,1,292,1,5,5,1,7,1,acei or arb|albuminuria|diabetes|diabetes and hypertension|hypertension|kidney
+HTN-R052,HTN,2b,213,1,3,3,1,8,1,adults with hypertension|glp-1|glp-1 receptor agonist|glp-1 receptor agonists|hypertension|incretin mimetic
+HTN-R053,HTN,2b,234,1,3,3,1,6,1,adults with hypertension|bariatric surgery|behavioral interventions|hypertension|obesity|weight loss
+HTN-R054,HTN,1,112,1,2,2,1,3,1,130 mm hg|adults with hypertension|hypertension
+HTN-R055,HTN,1,111,1,2,2,1,2,1,adults with hypertension|hypertension
+HTN-R056,HTN,1,210,1,4,4,1,10,1,130 mm hg|adults with hypertension|albuminuria|all-cause mortality|creatinine|hypertension
+HTN-R057,HTN,1,230,1,4,4,1,8,1,acei or arb|adults with hypertension|albuminuria|hypertension|hypertension and ckd|kidney
+HTN-R058,HTN,2a,311,1,4,4,1,9,1,130 mm hg|antihypertensive medication|antihypertensive medications|intracerebral hemorrhage|intracerebral hemorrhage (ich)|medication
+HTN-R059,HTN,2a,245,1,3,3,1,2,1,acute spontaneous ich|outcome
+HTN-R060,HTN,3:harm,152,1,3,3,1,4,1,130 mm hg|acute spontaneous ich|adverse events|event
+HTN-R061,HTN,1,168,1,1,1,1,6,1,acute ischemic stroke|hypotension|hypovolemia|ischemic stroke|stroke|support
+HTN-R062,HTN,1,347,1,2,2,1,5,1,110 mm hg|elevated|elevated bp|iv thrombolytics|treatment
+HTN-R063,HTN,2a,211,1,1,1,1,5,1,endovascular treatment|event|outcome|prevent|treatment
+HTN-R064,HTN,2b,292,1,3,3,1,7,1,antihypertensive treatment|comorbid conditions|condition|endovascular treatment|outcome|stroke
+HTN-R065,HTN,3:nobenefit,349,1,4,4,1,11,1,acute ischemic stroke|antihypertensive treatment|condition|endovascular treatment|event|hypertension
+HTN-R066,HTN,3:harm,232,1,4,4,1,8,1,12-14|brain reperfusion|endovascular treatment|large vessel occlusion|lowering sbp <140 mm hg|outcome
+HTN-R067,HTN,1,240,1,2,2,1,7,1,diuretic|hypertension|ischemic stroke|recurrent stroke|stroke|thiazide-type diuretic
+HTN-R068,HTN,1,218,1,2,2,1,8,1,130/80 mm hg|event|hypertension|ischemic stroke|recurrent stroke|sbp/dbp goal
+HTN-R069,HTN,2a,283,1,4,4,1,10,1,130/80 mm hg|antihypertensive medication|event|hypertension|ischemic stroke|medication
+HTN-R070,HTN,1,125,1,2,2,1,9,1,130 mm hg|130 mm hg sbp|adults with hypertension|cognitive impairment|dementia|event
+HTN-R071,HTN,1,124,1,3,3,1,5,1,bp control|controlled hypertension|hypertension|team-based care|uncontrolled hypertension
+HTN-R072,HTN,1,206,1,3,3,1,6,1,bp control|care plan|controlled hypertension|hypertension|team-based care|uncontrolled hypertension
+HTN-R073,HTN,1,216,1,3,3,1,6,1,bp control|controlled hypertension|hypertension|measurement|treatment|uncontrolled hypertension
+HTN-R074,HTN,1,219,1,3,3,1,7,1,adherence|controlled hypertension|evaluation|hypertension|medication|treatment
+HTN-R075,HTN,1,361,1,2,2,1,8,1,adherence|bp control|controlled hypertension|hypertension|management|medication
+HTN-R076,HTN,1,233,1,2,2,1,5,1,controlled hypertension|electronic health record|hypertension|screening|uncontrolled hypertension
+HTN-R077,HTN,2a,143,1,2,2,1,7,1,bp control|controlled hypertension|hypertension|office bp|telehealth|telehealth interventions
+HTN-R078,HTN,1,200,1,3,3,1,5,1,extended-release nifedipine|hypertension|labetalol|nifedipine|pregnancy
+HTN-R079,HTN,1,209,1,3,3,1,6,1,aspirin|benefit|eclampsia|hypertension|preeclampsia|pregnancy
+HTN-R080,HTN,1,251,1,3,3,1,8,1,110 mm hg|adverse events|antihypertensive medication|event|measurement|medication
+HTN-R081,HTN,1,301,1,4,4,1,9,1,140/90 mm hg|antihypertensive therapy|event|hypertension|mortality|perinatal morbidity
+HTN-R082,HTN,3:harm,205,1,2,2,1,9,1,"acei, arb, direct renin inhibitors|atenolol|direct renin inhibitors|fetal harm|hypertension|nitroprusside"
+HTN-R083,HTN,1,248,1,3,3,1,7,1,evaluation|hypertension|medication|medications|resistant hypertension|secondary causes
+HTN-R084,HTN,1,313,1,6,6,1,9,1,acei or arb|antihypertensive therapy|chlorthalidone|diuretic|hypertension|indapamide
+HTN-R085,HTN,2a,317,1,5,5,1,13,1,alpha-blocker|alpha-blockers|amiloride|central sympatholytic drugs|direct vasodilator|direct vasodilators
+HTN-R086,HTN,2b,410,1,6,6,1,10,1,12-14|diastolic hypertension|hypertension|lifestyle|lifestyle modification|medication
+HTN-R087,HTN,1,169,1,2,2,1,3,1,12-14|hypertension|resistant hypertension
+HTN-R088,HTN,1,296,1,2,2,1,3,1,benefit|hypertension|shared decision-making
+HTN-R089,HTN,1,96,1,2,2,1,3,1,adults with hypertension|bp control|hypertension
+HTN-R090,HTN,2a,175,1,2,2,1,5,1,130 mm hg|benefit|cvd and mortality benefit|mortality|treatment
+HTN-R091,HTN,2a,190,1,3,3,1,6,1,130 mm hg|adults with hypertension|condition|hypertension|medication|treatment
+HTN-R092,HTN,1,327,1,2,2,1,8,1,acute target organ damage|bp >180 and/or >120 mm hg|evidence of acute target organ damage|hypertensive emergency|intensive care unit|organ damage
+HTN-R093,HTN,1,307,1,2,2,1,7,1,acute aortic dissection|acute aortic syndrome|aortic dissection|compelling condition|condition|first hour
+HTN-R094,HTN,1,347,1,2,2,1,9,1,130 to 140 mm hg|160/100 mm hg|2 to 6 hours|24 to 48 hours|compelling condition|condition
+HTN-R095,HTN,3:harm,269,1,4,4,1,15,1,acute target organ damage|antihypertensive medication|antihypertensive medications|cardiac|condition|evidence of acute target organ damage
+HTN-R096,HTN,1,184,1,3,3,1,3,1,bp control|hypertension|major surgery
+HTN-R097,HTN,2a,170,1,2,2,1,4,1,hypertension|major surgery|medication|medications
+HTN-R098,HTN,2b,169,1,3,3,1,7,1,acei or arb|discontinuation|event|hypertension|hypotension|major surgery
+HTN-R099,HTN,2b,211,1,4,4,1,2,1,110 mm hg|major surgery
+HTN-R100,HTN,3:harm,176,1,3,3,1,5,1,clonidine|discontinuation|hypertension|rebound hypertension|result
+HTN-R101,HTN,3:harm,185,1,3,3,1,3,1,hypertension|mortality|postoperative mortality

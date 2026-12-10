@@ -1,0 +1,11 @@
+Classify each entity using one of the following clinical types. If no type fits, use `Other`.
+
+- Disease: a clinical condition or syndrome (e.g. hypertension, chronic kidney disease)
+- Drug: a medication or drug class (e.g. ACE inhibitor, thiazide diuretic)
+- Procedure: a test, intervention or therapy (e.g. ambulatory blood pressure monitoring, renal denervation)
+- PatientPopulation: a group defined by age, comorbidity or risk (e.g. adults with diabetes)
+- Biomarker: a measurable physiological quantity or threshold (e.g. eGFR, serum potassium, blood pressure target)
+- ClinicalFinding: a sign, symptom or measurement result (e.g. elevated blood pressure, albuminuria)
+- Device: a medical device (e.g. implantable monitor)
+
+Do not extract bibliographic metadata: author names, writing-committee members, professional societies, journal names, affiliations, or citation lists are not clinical entities.

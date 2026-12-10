@@ -1,0 +1,91 @@
+{
+ "kg_stats": {
+  "HTN": {
+   "graph": true,
+   "entities_total": 3462,
+   "nonclinical_share": 0.2574,
+   "clinical_entities": 2167
+  },
+  "AF": {
+   "graph": true,
+   "entities_total": 3846,
+   "nonclinical_share": 0.4103,
+   "clinical_entities": 2054
+  },
+  "HF": {
+   "graph": true,
+   "entities_total": 4858,
+   "nonclinical_share": 0.1811,
+   "clinical_entities": 3343
+  },
+  "CAD": {
+   "graph": true,
+   "entities_total": 7169,
+   "nonclinical_share": 0.2624,
+   "clinical_entities": 4181
+  }
+ },
+ "all_660": {
+  "label": "all",
+  "n": 660,
+  "vdh_rule_coverage": 0.9712,
+  "vdh_mean_conditions": 2.576,
+  "vdh_anchor_rate": 0.9882,
+  "rag_available_n": 660,
+  "rag_rec_coverage": 0.9894,
+  "rag_mean_matched": 6.659
+ },
+ "sample_32": {
+  "label": "sample",
+  "n": 32,
+  "vdh_rule_coverage": 0.9688,
+  "vdh_mean_conditions": 2.656,
+  "vdh_anchor_rate": 0.9882,
+  "rag_available_n": 32,
+  "rag_rec_coverage": 1.0,
+  "rag_mean_matched": 7.406
+ },
+ "by_book": {
+  "HTN": {
+   "label": "HTN",
+   "n": 101,
+   "vdh_rule_coverage": 0.9505,
+   "vdh_mean_conditions": 2.792,
+   "vdh_anchor_rate": 0.9823,
+   "rag_available_n": 101,
+   "rag_rec_coverage": 1.0,
+   "rag_mean_matched": 7.228
+  },
+  "AF": {
+   "label": "AF",
+   "n": 178,
+   "vdh_rule_coverage": 0.9888,
+   "vdh_mean_conditions": 2.843,
+   "vdh_anchor_rate": 0.996,
+   "rag_available_n": 178,
+   "rag_rec_coverage": 0.9607,
+   "rag_mean_matched": 4.309
+  },
+  "HF": {
+   "label": "HF",
+   "n": 157,
+   "vdh_rule_coverage": 0.949,
+   "vdh_mean_conditions": 2.191,
+   "vdh_anchor_rate": 0.9738,
+   "rag_available_n": 157,
+   "rag_rec_coverage": 1.0,
+   "rag_mean_matched": 7.229
+  },
+  "CAD": {
+   "label": "CAD",
+   "n": 224,
+   "vdh_rule_coverage": 0.9821,
+   "vdh_mean_conditions": 2.536,
+   "vdh_anchor_rate": 0.993,
+   "rag_available_n": 224,
+   "rag_rec_coverage": 1.0,
+   "rag_mean_matched": 7.871
+  }
+ },
+ "notes": "LightRAG entity matching = entity name appears verbatim (case-insensitive) in the recommendation text; person/organization entities excluded as bibliographic noise."
+}
