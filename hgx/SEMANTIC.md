@@ -82,10 +82,23 @@ python -m hgx.calibrate --scores out/semantic_scores.json --labels labels.csv --
 | AUC（支持 vs 不支持） | 0.874 |
 | ECE（原始分） | **0.099** |
 | ECE（等渗，out-of-fold） | 0.143（**比原始分更差，说明 150 条样本不足以拟合等渗**） |
-| 工作点（平衡） | 原始分 **0.50**（F1 最优，P≈0.81 / R≈0.82） |
-| 工作点（安全优先，FP 代价 3 倍） | 原始分 **0.75**（P=0.9032 / R=0.5283） |
+| 工作点·最小错误（漏检=误报） | **0.29**（P=0.7937 / R=0.9434） |
+| 工作点·代码默认 | **0.50**（P≈0.81 / R≈0.82，介于两者之间） |
+| 工作点·安全优先（误报 3 倍代价） | **0.75**（P=0.9032 / R=0.5283） |
 
-`out/calibration.json` 存了完整的等渗曲线、两个工作点与 ECE，可直接复查。
+`out/calibration.json` 存了完整的等渗曲线、三个工作点与 ECE，可直接复查。
+
+三个工作点都可以从文件切：
+
+```python
+SemanticConfig.from_calibration("out/calibration.json")                       # 最小错误
+SemanticConfig.from_calibration("out/calibration.json", operating_point="safety")  # 安全优先
+SemanticConfig()                                                              # 默认 0.50
+```
+
+选哪个取决于"漏掉一条不支持的规则"和"多送一条去人工复核"哪个更贵。
+论文里报数时必须写明用的是哪个口径。
+
 
 SemanticConfig.tau_entail 已从 0.75 改为 **0.50**。原来的 0.75 在标注集上只有 0.44 召回。
 

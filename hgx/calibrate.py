@@ -105,12 +105,16 @@ def calibrate_all(labels_dir: Path, scores_path: Path, fp_cost: float = 3.0) -> 
         iso = fit_isotonic(raw_a, y_a)
         thr_raw = choose_threshold(raw_a, y_a, fp_cost)
         thr_cal = choose_threshold(oof, y_a, fp_cost)
+        thr_bal = choose_threshold(raw_a, y_a, 1.0)   # 漏检与误报同代价
+        thr_safe = choose_threshold(raw_a, y_a, 3.0)  # 误报更贵，阈值更高
         report["tasks"]["entail"] = {
             "n": used,
             "positives": int(y_a.sum()),
             "ece_raw": round(ece(raw_a, y_a), 4),
             "ece_isotonic_oof": round(ece(oof, y_a), 4),
             "threshold_on_raw": thr_raw,
+            "threshold_on_raw_balanced": thr_bal,
+            "threshold_on_raw_safety": thr_safe,
             "threshold_on_calibrated": thr_cal,
             "isotonic_knots": [
                 [round(float(x), 4), round(float(y_), 4)]

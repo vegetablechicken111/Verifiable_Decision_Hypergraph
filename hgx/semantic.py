@@ -41,6 +41,26 @@ class SemanticConfig:
     tau_link: float = 0.80
     delta_necessity: float = 0.10  # 必要性样本弱（45:5），先用偏保守的低阈值
     min_population_overlap: float = 0.5  # 冲突要求人群前件交集达到该比例，避免"共享一个 af_present"就算同一群人
+
+
+    @classmethod
+    def from_calibration(cls, path: str | Path, operating_point: str = "balanced", **kwargs) -> "SemanticConfig":
+        """从 calibration.json 读阈值。
+
+        ``operating_point``：``balanced``（漏检与误报同价，F1 最优）或 ``safety``
+        （误报更贵，阈值更高，宁可多送人工复核）。
+        """
+        cfg = cls(**kwargs)
+        p = Path(path)
+        if not p.exists():
+            return cfg
+        data = json.loads(p.read_text(encoding="utf-8"))
+        entail = data.get("tasks", {}).get("entail", {})
+        key = "threshold_on_raw_safety" if operating_point == "safety" else "threshold_on_raw_balanced"
+        thr = (entail.get(key) or entail.get("threshold_on_raw", {})).get("threshold")
+        if thr is not None:
+            cfg.tau_entail = float(thr)
+        return cfg
     premise_chars: int = 1600
 
 
@@ -712,9 +732,11 @@ def main(argv: list[str] | None = None):
     ap.add_argument("--rethreshold", default="", help="只对已有分数重算状态，不做推理")
     ap.add_argument("--coref-cache", default=None, help="神经共指结果 out/coref.json")
     ap.add_argument("--umls-map", default=None, help="UMLS 映射 out/umls_links.json")
+    ap.add_argument("--calibration", default=None, help="out/calibration.json，从中读取阈值")
     args = ap.parse_args(argv)
 
-    cfg = SemanticConfig(device=args.device, nli_model=args.nli_model)
+    cfg = (SemanticConfig.from_calibration(args.calibration, device=args.device, nli_model=args.nli_model)
+           if args.calibration else SemanticConfig(device=args.device, nli_model=args.nli_model))
     if args.rethreshold:
         payload = json.loads(Path(args.rethreshold).read_text(encoding="utf-8"))
         apply_status(payload, cfg)
