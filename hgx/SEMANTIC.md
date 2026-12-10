@@ -263,6 +263,28 @@ embedding 相似度只产出"建议清单"（`out/concept_merges.json`），不�
 **结论**：要让冲突检测有意义，结论变量必须够具体（`diet_recommended` / `alcohol_advice` 分开），
 而不是折叠成 `lifestyle`。这条对图谱本体设计的影响，比语义模型本身更大。
 
+
+## 3.8 UMLS 实体链接（已接通，覆盖面有限）
+
+之前判断"UMLS 做不了"是**错的**——S3 一直可达，是 PowerShell 的 HEAD 请求失败让我误判。
+重做后的链路：
+
+1. `scispacy` 0.6.2 + `en_core_sci_sm`（装在 Python 3.12 的独立 venv，主环境不动）
+2. 下载 UMLS 知识库 `umls_2022_ab_cat0129.jsonl`（**628 MB**，8 分钟）
+3. **不用** scispacy 的 TF-IDF ANN 索引（要建 360 万概念的索引，实测 7.8 GB 内存、半小时以上，已中止）
+4. 改用 `tools/build_umls_map.py`：流式扫 KB，只保留与本项目变量名/引文 n-gram 匹配的别名 → `out/umls_links.json`（610 条别名 / 759 个概念，30 秒）
+
+匹配策略做过一次修正：
+
+| 版本 | 覆盖率 | 精度 |
+|---|---|---|
+| 任意 2–4 元窗口匹配 | 40.0% | 差（`referral` → NYHA Class II） |
+| **整串匹配 + 去后缀** | **11.5%** | 好（`ckd_stage_3` → C2316787、`fibrinolytic_therapy` → C0040044） |
+
+结论：**宁可覆盖率低，也不要假链接**。11.5% 的原子拿到了 CUI，抽样检查正确；
+覆盖面低是因为 VDH 的变量名是 `af_present`、`hf_type` 这类速记，本身不是 UMLS 别名。
+要提升覆盖率只能上真正的实体链接器（ANN 索引），代价是内存与时间。
+
 ---
 
 ## 4. 扩展到 UMLS / 共指模型

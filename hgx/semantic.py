@@ -360,7 +360,58 @@ def _premise_for(rule: dict, cfg: SemanticConfig) -> str:
     return ((rule.get("support_text") or "")[: cfg.premise_chars]) or text
 
 
-def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig) -> list[dict]:
+def _cui_for(atom: dict, umls: dict | None) -> str | None:
+    if not umls:
+        return None
+    for field in ("var", "quote"):
+        cui = mention_to_cui(atom.get(field, "") or "", umls)
+        if cui:
+            return cui
+    return None
+
+
+def load_umls_map(path: str | Path | None = None) -> dict:
+    """读取离线 UMLS 映射（tools/build_umls_map.py 生成）。"""
+    p = Path(path) if path else (Path("out") / "umls_links.json")
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+SUFFIXES = ("_present", "_recommended", "_useful", "_required", "_absent", "_history",
+            "_status", "_effective", "_beneficial", "_reasonable", "_considered")
+
+
+def _norm_mention(text: str) -> str:
+    key = re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower()).replace("_", " ")
+    return re.sub(r"\s+", " ", key).strip()
+
+
+def mention_to_cui(mention: str, umls: dict) -> str | None:
+    """把短语对到 UMLS CUI：只接受整串命中，或去掉常见后缀后的整串命中。
+
+    不做任意 n-gram 窗口匹配——那会把引文里无关的短语（"admitted to"、"changing"）
+    当成原子的概念，制造大量假链接。
+    """
+    if not umls:
+        return None
+    key = _norm_mention(mention)
+    if not key:
+        return None
+    if key in umls:
+        return umls[key]["cui"]
+    for suf in SUFFIXES:
+        if key.endswith(suf.replace("_", " ")):
+            stem = key[: -len(suf.replace("_", " "))].strip()
+            if stem in umls:
+                return umls[stem]["cui"]
+    return None
+
+
+def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig, umls: dict | None = None) -> list[dict]:
     """逐 atom 打分：偏移 + 概念 + 蕴含。"""
     premise = _premise_for(rule, cfg)
     atoms = list(rule.get("tail") or []) + [rule.get("head") or {}]
@@ -377,6 +428,7 @@ def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig) -> 
             "entail": s["entail"],
             "neutral": s["neutral"],
             "contradiction": s["contradiction"],
+            "cui": _cui_for(a, umls),
         })
     return out
 
@@ -608,9 +660,11 @@ def build_scores(
     backend: str = "real",
     limit: int | None = None,
     coref_path: str | Path | None = None,
+    umls_path: str | Path | None = None,
 ) -> dict:
     cfg = cfg or SemanticConfig()
     graph = json.loads(Path(graph_path).read_text(encoding="utf-8"))
+    umls = load_umls_map(umls_path)
     edges = graph.get("hyperedges") or []
     if limit:
         edges = edges[:limit]
@@ -622,7 +676,7 @@ def build_scores(
     for e in edges:
         rid = e.get("id")
         results[rid] = {
-            "anchor": score_anchor(e, nli, linker, cfg),
+            "anchor": score_anchor(e, nli, linker, cfg, umls),
             "necessity": score_necessity(e, nli, cfg),
             "coref": resolve_coref(e.get("support_text") or e.get("text") or "", coref_cache),
             "meta": {"guideline": e.get("guideline"), "origin": e.get("origin")},
@@ -657,6 +711,7 @@ def main(argv: list[str] | None = None):
     ap.add_argument("--nli-model", default=SemanticConfig.nli_model)
     ap.add_argument("--rethreshold", default="", help="只对已有分数重算状态，不做推理")
     ap.add_argument("--coref-cache", default=None, help="神经共指结果 out/coref.json")
+    ap.add_argument("--umls-map", default=None, help="UMLS 映射 out/umls_links.json")
     args = ap.parse_args(argv)
 
     cfg = SemanticConfig(device=args.device, nli_model=args.nli_model)
@@ -667,7 +722,7 @@ def main(argv: list[str] | None = None):
         Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"rethresholded -> {args.out} counts={payload['status_counts']}")
         return 0
-    payload = build_scores(args.graph, args.out, cfg, args.backend, args.limit, args.coref_cache)
+    payload = build_scores(args.graph, args.out, cfg, args.backend, args.limit, args.coref_cache, args.umls_map)
     rules = payload["rules"]
     n_atoms = sum(len(r["anchor"]) for r in rules.values())
     print(f"rules={len(rules)} atoms={n_atoms} calls={payload['calls']} -> {args.out}")

@@ -517,6 +517,8 @@
       "lexical": 398
     },
     "atoms_scored": 2489,
+    "atoms_with_cui": 251,
+    "cui_rate": 0.1008,
     "thresholds": {
       "tau_entail": 0.5,
       "delta_necessity": 0.1

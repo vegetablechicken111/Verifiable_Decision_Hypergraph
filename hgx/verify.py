@@ -100,6 +100,7 @@ def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None
     if not semantic or "rules" not in semantic:
         return None
     per_rule, status_counts, basis_counts = [], {}, {}
+    with_cui = 0
     closed = 0
     for e in edges:
         if e.origin == "interface":
@@ -113,6 +114,7 @@ def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None
             status_counts[s] = status_counts.get(s, 0) + 1
         for b in bases:
             basis_counts[b] = basis_counts.get(b, 0) + 1
+        with_cui += sum(1 for a in rec.get("anchor", []) if a.get("cui"))
         ok = all(s in ("pass", "pass_paraphrase") for s in statuses) and bool(statuses)
         if ok:
             closed += 1
@@ -130,6 +132,8 @@ def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None
         "atom_status": status_counts,
         "atom_basis": basis_counts,
         "atoms_scored": scored,
+        "atoms_with_cui": with_cui,
+        "cui_rate": round(with_cui / max(1, scored), 4),
         "thresholds": (semantic.get("config") or {}).get("thresholds_applied"),
         "nli_model": (semantic.get("config") or {}).get("nli_model"),
         "rejected_rules": per_rule[:60],
