@@ -233,6 +233,45 @@ def check_conflicts(edges: list[Hyperedge], conflicts: list[dict]) -> dict:
     }
 
 
+def check_semantic_necessity(edges: list, semantic: dict | None, delta: float = 0.10) -> dict | None:
+    """I5：用「遮掉原文片段后蕴含下降多少」判条件是否必要。
+
+    与 check_minimality（遮变量、重跑符号引擎）互补：
+    符号版回答"删掉这个变量结论还成立吗"，语义版回答"删掉这段原文依据还成立吗"。
+    """
+    if not semantic or "rules" not in semantic:
+        return None
+    checked = necessary = 0
+    per_rule = []
+    for e in edges:
+        rec = semantic["rules"].get(e.id)
+        if not rec:
+            continue
+        nec = rec.get("necessity") or {}
+        if not nec:
+            continue
+        vals = [v.get("delta", 0.0) for v in nec.values()]
+        checked += len(vals)
+        necessary += sum(1 for d in vals if d >= delta)
+        per_rule.append({
+            "rule": e.id,
+            "atoms": len(vals),
+            "necessary": sum(1 for d in vals if d >= delta),
+            "redundant": [k for k, v in nec.items() if v.get("delta", 0.0) < delta][:5],
+        })
+    if not checked:
+        return None
+    return {
+        "rules": len(per_rule),
+        "atoms_checked": checked,
+        "necessary": necessary,
+        "necessity_rate": round(necessary / checked, 4),
+        "delta_threshold": delta,
+        "redundant_examples": [r for r in per_rule if r["redundant"]][:20],
+        "note": "遮原文 span 后蕴含下降 ≥ delta 视为必要；与 counterfactual_necessity（遮变量）互补",
+    }
+
+
 def check_conflicts_decision(edges: list) -> dict:
     """I3b：按「决策对象」判定冲突，与 check_conflicts（按 head 分桶）并列。
 
@@ -460,6 +499,9 @@ def verify(graph_data: dict | None = None, recs: list[dict] | None = None,
     semantic_block = check_semantic(edges, sem)
     if semantic_block:
         result["I1b_semantic_support"] = semantic_block
+    necessity_block = check_semantic_necessity(edges, sem)
+    if necessity_block:
+        result["I5_semantic_necessity"] = necessity_block
     dump_json(config.INVARIANTS_JSON, result)
     return result
 

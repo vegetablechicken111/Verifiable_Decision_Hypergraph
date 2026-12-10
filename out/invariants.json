@@ -970,5 +970,188 @@
       }
     ],
     "note": "basis=lexical 的原子只做了词面判断，不计入语义支持率"
+  },
+  "I5_semantic_necessity": {
+    "rules": 708,
+    "atoms_checked": 1764,
+    "necessary": 855,
+    "necessity_rate": 0.4847,
+    "delta_threshold": 0.1,
+    "redundant_examples": [
+      {
+        "rule": "AF-R002-0",
+        "atoms": 2,
+        "necessary": 0,
+        "redundant": [
+          "diagnostic_testing",
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R003-0",
+        "atoms": 4,
+        "necessary": 0,
+        "redundant": [
+          "diagnostic_testing",
+          "additional_signs_or_symptoms",
+          "acs_present",
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R004-0",
+        "atoms": 2,
+        "necessary": 1,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R005-0",
+        "atoms": 2,
+        "necessary": 0,
+        "redundant": [
+          "intracardiac_rhythm_device",
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R006-0",
+        "atoms": 4,
+        "necessary": 0,
+        "redundant": [
+          "systemic_thromboembolic_event",
+          "known_af_history",
+          "maximum_sensitivity_sought",
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R007-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R008-0",
+        "atoms": 2,
+        "necessary": 0,
+        "redundant": [
+          "af_present",
+          "monitoring"
+        ]
+      },
+      {
+        "rule": "AF-R009-0",
+        "atoms": 4,
+        "necessary": 3,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R010-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R011-0",
+        "atoms": 2,
+        "necessary": 0,
+        "redundant": [
+          "af_present",
+          "lifestyle"
+        ]
+      },
+      {
+        "rule": "AF-R012-0",
+        "atoms": 2,
+        "necessary": 0,
+        "redundant": [
+          "af_present",
+          "rhythm_control"
+        ]
+      },
+      {
+        "rule": "AF-R013-0",
+        "atoms": 2,
+        "necessary": 1,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R015-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R016-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R017-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R018-0",
+        "atoms": 2,
+        "necessary": 1,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R019-0",
+        "atoms": 4,
+        "necessary": 2,
+        "redundant": [
+          "af_present",
+          "oac_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R020-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "stroke_risk"
+        ]
+      },
+      {
+        "rule": "AF-R021-0",
+        "atoms": 2,
+        "necessary": 1,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R022-0",
+        "atoms": 2,
+        "necessary": 0,
+        "redundant": [
+          "af_present",
+          "stroke_risk"
+        ]
+      }
+    ],
+    "note": "遮原文 span 后蕴含下降 ≥ delta 视为必要；与 counterfactual_necessity（遮变量）互补"
   }
 }
