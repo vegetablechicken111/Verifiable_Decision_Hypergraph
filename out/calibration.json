@@ -1,0 +1,129 @@
+{
+ "labels_dir": "..\\work\\labeling",
+ "scores": "out\\semantic_scores.json",
+ "tasks": {
+  "entail": {
+   "n": 150,
+   "positives": 106,
+   "ece_raw": 0.0994,
+   "ece_isotonic_oof": 0.1428,
+   "threshold_on_raw": {
+    "threshold": 0.75,
+    "cost": 68.0,
+    "precision": 0.9032,
+    "recall": 0.5283,
+    "flagged": 62,
+    "n": 150
+   },
+   "threshold_on_raw_balanced": {
+    "threshold": 0.29,
+    "cost": 32.0,
+    "precision": 0.7937,
+    "recall": 0.9434,
+    "flagged": 126,
+    "n": 150
+   },
+   "threshold_on_raw_safety": {
+    "threshold": 0.75,
+    "cost": 68.0,
+    "precision": 0.9032,
+    "recall": 0.5283,
+    "flagged": 62,
+    "n": 150
+   },
+   "threshold_on_calibrated": {
+    "threshold": 0.81,
+    "cost": 71.0,
+    "precision": 0.8889,
+    "recall": 0.5283,
+    "flagged": 63,
+    "n": 150
+   },
+   "isotonic_knots": [
+    [
+     0.0023,
+     0.2222
+    ],
+    [
+     0.2311,
+     0.2222
+    ],
+    [
+     0.2324,
+     0.3333
+    ],
+    [
+     0.285,
+     0.3333
+    ],
+    [
+     0.3221,
+     0.6
+    ],
+    [
+     0.3679,
+     0.6
+    ],
+    [
+     0.3803,
+     0.6538
+    ],
+    [
+     0.5882,
+     0.6538
+    ],
+    [
+     0.5901,
+     0.7188
+    ],
+    [
+     0.7402,
+     0.7188
+    ],
+    [
+     0.7405,
+     0.9
+    ],
+    [
+     0.899,
+     0.9
+    ],
+    [
+     0.901,
+     0.9048
+    ],
+    [
+     0.9554,
+     0.9048
+    ],
+    [
+     0.9564,
+     1.0
+    ],
+    [
+     0.957,
+     1.0
+    ]
+   ]
+  },
+  "necessity": {
+   "n": 50,
+   "positives": 45,
+   "auc_note": "样本严重不平衡（正例占绝大多数），阈值只作参考",
+   "threshold_on_delta": {
+    "threshold": 0.05,
+    "cost": 22.0,
+    "precision": 0.963,
+    "recall": 0.5778,
+    "flagged": 27,
+    "n": 50
+   }
+  },
+  "contradiction": {
+   "n": 100,
+   "positives": 0,
+   "calibratable": false,
+   "note": "抽样中无真冲突，无法校准；冲突判定已改为决策对象口径，不使用 NLI 矛盾分"
+  }
+ }
+}

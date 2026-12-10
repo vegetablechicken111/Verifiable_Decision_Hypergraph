@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """第四阶段：用确定性计算检查四条不变量和反事实必要性。
 
 这里不会再问大模型“这条规则靠不靠谱”。所有判断都是对图和原文的计算：
@@ -40,7 +40,7 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
-def check_evidence(edges: list[Hyperedge]) -> dict:
+def check_evidence(edges: list[Hyperedge], semantic: dict | None = None) -> dict:
     per_rule = []
     slot_total = slot_ok = 0
     offset_ok = offset_total = 0
@@ -88,6 +88,56 @@ def check_evidence(edges: list[Hyperedge]) -> dict:
         "interface_cited": iface_cited,
         "interface_citation_rate": round(iface_cited / max(1, len(iface)), 4),
         "violations": [r for r in per_rule if not r["closed"]][:60],
+    }
+
+
+def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None:
+    """把语义层的四档状态汇总成一条"语义证据闭包"不变量。
+
+    与 ``check_evidence`` 的区别：那边只问"引文能不能按字符找到"，这里问"原子是否被原文
+    语义支持"。两者分开统计，不互相覆盖——抽象变量（basis=lexical）单独计数。
+    """
+    if not semantic or "rules" not in semantic:
+        return None
+    per_rule, status_counts, basis_counts = [], {}, {}
+    with_cui = 0
+    closed = 0
+    for e in edges:
+        if e.origin == "interface":
+            continue
+        rec = semantic["rules"].get(e.id)
+        if not rec:
+            continue
+        statuses = [a.get("status") for a in rec.get("anchor", [])]
+        bases = [a.get("basis", "semantic") for a in rec.get("anchor", [])]
+        for s in statuses:
+            status_counts[s] = status_counts.get(s, 0) + 1
+        for b in bases:
+            basis_counts[b] = basis_counts.get(b, 0) + 1
+        with_cui += sum(1 for a in rec.get("anchor", []) if a.get("cui"))
+        ok = all(s in ("pass", "pass_paraphrase") for s in statuses) and bool(statuses)
+        if ok:
+            closed += 1
+        elif any(s == "reject" for s in statuses):
+            per_rule.append({
+                "rule": e.id,
+                "guideline": e.guideline,
+                "rejected": [a.get("var") for a in rec.get("anchor", []) if a.get("status") == "reject"][:5],
+            })
+    scored = sum(status_counts.values())
+    return {
+        "rules": len([1 for e in edges if e.origin != "interface" and e.id in semantic["rules"]]),
+        "rules_closed": closed,
+        "closure_rate": round(closed / max(1, len([1 for e in edges if e.origin != "interface" and e.id in semantic["rules"]])), 4),
+        "atom_status": status_counts,
+        "atom_basis": basis_counts,
+        "atoms_scored": scored,
+        "atoms_with_cui": with_cui,
+        "cui_rate": round(with_cui / max(1, scored), 4),
+        "thresholds": (semantic.get("config") or {}).get("thresholds_applied"),
+        "nli_model": (semantic.get("config") or {}).get("nli_model"),
+        "rejected_rules": per_rule[:60],
+        "note": "basis=lexical 的原子只做了词面判断，不计入语义支持率",
     }
 
 
@@ -180,6 +230,76 @@ def check_conflicts(edges: list[Hyperedge], conflicts: list[dict]) -> dict:
         "pruning_factor": round(
             (len(edges) * (len(edges) - 1) // 2) / max(1, total), 1
         ),
+    }
+
+
+def check_semantic_necessity(edges: list, semantic: dict | None, delta: float = 0.10) -> dict | None:
+    """I5：用「遮掉原文片段后蕴含下降多少」判条件是否必要。
+
+    与 check_minimality（遮变量、重跑符号引擎）互补：
+    符号版回答"删掉这个变量结论还成立吗"，语义版回答"删掉这段原文依据还成立吗"。
+    """
+    if not semantic or "rules" not in semantic:
+        return None
+    checked = necessary = 0
+    per_rule = []
+    for e in edges:
+        rec = semantic["rules"].get(e.id)
+        if not rec:
+            continue
+        nec = rec.get("necessity") or {}
+        if not nec:
+            continue
+        vals = [v.get("delta", 0.0) for v in nec.values()]
+        checked += len(vals)
+        necessary += sum(1 for d in vals if d >= delta)
+        per_rule.append({
+            "rule": e.id,
+            "atoms": len(vals),
+            "necessary": sum(1 for d in vals if d >= delta),
+            "redundant": [k for k, v in nec.items() if v.get("delta", 0.0) < delta][:5],
+        })
+    if not checked:
+        return None
+    return {
+        "rules": len(per_rule),
+        "atoms_checked": checked,
+        "necessary": necessary,
+        "necessity_rate": round(necessary / checked, 4),
+        "delta_threshold": delta,
+        "redundant_examples": [r for r in per_rule if r["redundant"]][:20],
+        "note": "遮原文 span 后蕴含下降 ≥ delta 视为必要；与 counterfactual_necessity（遮变量）互补",
+    }
+
+
+def check_conflicts_decision(edges: list) -> dict:
+    """I3b：按「决策对象」判定冲突，与 check_conflicts（按 head 分桶）并列。
+
+    冲突的定义收紧为：同一结论变量 + 布尔取值相反 + 前件交集占比 ≥ 0.5。
+    整数/数值互斥归为 mutually_exclusive（不是冲突）。
+    """
+    from itertools import combinations
+
+    from . import semantic
+
+    cfg = semantic.SemanticConfig()
+    pool = [e for e in edges if e.origin != "interface"]
+    reasons: dict[str, int] = {}
+    conflicts = []
+    for a, b in combinations(pool, 2):
+        r = semantic.score_conflict(a.to_dict(), b.to_dict(), None, cfg)
+        reasons[r["reason"]] = reasons.get(r["reason"], 0) + 1
+        if r["conflict"]:
+            conflicts.append({"a": a.id, "b": b.id, "head": a.head.var,
+                              "overlap": r["overlap"], "shared": r.get("shared")})
+    total = sum(reasons.values())
+    return {
+        "pairs": total,
+        "conflicts": len(conflicts),
+        "conflict_rate": round(len(conflicts) / max(1, total), 6),
+        "by_reason": dict(sorted(reasons.items(), key=lambda x: -x[1])),
+        "min_population_overlap": cfg.min_population_overlap,
+        "examples": conflicts[:30],
     }
 
 
@@ -341,7 +461,8 @@ def coverage(edges: list[Hyperedge], recs: list[dict]) -> dict:
 
 
 def verify(graph_data: dict | None = None, recs: list[dict] | None = None,
-           minimality_limit: int | None = None) -> dict:
+           minimality_limit: int | None = None,
+           semantic_path: str | Path | None = None) -> dict:
     data = graph_data or json.loads(config.GRAPH_JSON.read_text(encoding="utf-8"))
     edges = [Hyperedge.from_dict(d) for d in data["hyperedges"]]
     variables = data["variables"]
@@ -365,10 +486,22 @@ def verify(graph_data: dict | None = None, recs: list[dict] | None = None,
         "I1_evidence_closure": check_evidence(edges),
         "I2_context_legality": check_context(edges, variables),
         "I3_conflict_resolvability": check_conflicts(edges, data.get("conflicts", [])),
+        "I3b_conflict_decision": check_conflicts_decision(edges),
         "I4_safe_exit": check_safe_exit(edges),
         "counterfactual_necessity": check_minimality(edges, minimality_limit),
         "coverage": coverage(edges, recs),
     }
+    sem = None
+    if semantic_path:
+        sem = json.loads(Path(semantic_path).read_text(encoding="utf-8"))
+    elif config.OUT_DIR.joinpath("semantic_scores.json").exists():
+        sem = json.loads(config.OUT_DIR.joinpath("semantic_scores.json").read_text(encoding="utf-8"))
+    semantic_block = check_semantic(edges, sem)
+    if semantic_block:
+        result["I1b_semantic_support"] = semantic_block
+    necessity_block = check_semantic_necessity(edges, sem)
+    if necessity_block:
+        result["I5_semantic_necessity"] = necessity_block
     dump_json(config.INVARIANTS_JSON, result)
     return result
 
@@ -379,12 +512,14 @@ def summary_line(v: dict) -> str:
     i3 = v["I3_conflict_resolvability"]
     i4 = v["I4_safe_exit"]
     cf = v["counterfactual_necessity"]
+    sem = v.get("I1b_semantic_support")
+    sem_txt = f"  I1b {sem['closure_rate']:.1%} ({sem['rules_closed']}/{sem['rules']})" if sem else ""
     return (
         f"I1 {i1['closure_rate']:.1%} ({i1['rules_closed']}/{i1['rules']})  "
         f"I2 {i2['legality_rate']:.1%} (audited {i2.get('audited_reads', i2['cross_domain_reads'])})  "
         f"I3 {i3['resolvability_rate']:.1%} ({i3['candidate_pairs']} pairs)  "
         f"I4 {i4['coverage_rate']:.1%} (extracted {i4.get('extracted_coverage_rate', 0):.1%})  "
-        f"necessity {cf['necessity_rate']:.1%}"
+        f"necessity {cf['necessity_rate']:.1%}" + sem_txt
     )
 
 

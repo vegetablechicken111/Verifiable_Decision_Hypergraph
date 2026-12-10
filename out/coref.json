@@ -1,0 +1,170 @@
+{
+ "faf3017b5975196f": [
+  {
+   "pronoun": "this population",
+   "antecedent": "Patients at intermediate risk (1%-2%/y)",
+   "pronoun_span": [
+    678,
+    693
+   ],
+   "antecedent_span": [
+    541,
+    580
+   ]
+  }
+ ],
+ "c9ca49d7a32ae006": [
+  {
+   "pronoun": "this population",
+   "antecedent": "patients on dialysis",
+   "pronoun_span": [
+    970,
+    985
+   ],
+   "antecedent_span": [
+    825,
+    845
+   ]
+  }
+ ],
+ "eb511ce772b912ff": [
+  {
+   "pronoun": "those patients undergoing catheter ablation of AF who are taking warfarin for their oral anticoagulation",
+   "antecedent": "their",
+   "pronoun_span": [
+    746,
+    850
+   ],
+   "antecedent_span": [
+    824,
+    829
+   ]
+  }
+ ],
+ "6644ffc286cc9b83": [
+  {
+   "pronoun": "these patients",
+   "antecedent": "athletes",
+   "pronoun_span": [
+    1077,
+    1091
+   ],
+   "antecedent_span": [
+    942,
+    950
+   ]
+  }
+ ],
+ "5cc34049ee7af1fb": [
+  {
+   "pronoun": "this population",
+   "antecedent": "patients with AF who have undergone bariatric surgery",
+   "pronoun_span": [
+    744,
+    759
+   ],
+   "antecedent_span": [
+    610,
+    663
+   ]
+  }
+ ],
+ "1eb92dfd344a8408": [
+  {
+   "pronoun": "these patients",
+   "antecedent": "patients with PH, which is especially well described in World Health Organization groups 1 and 4",
+   "pronoun_span": [
+    936,
+    950
+   ],
+   "antecedent_span": [
+    763,
+    859
+   ]
+  }
+ ],
+ "50c1576f03365ec2": [
+  {
+   "pronoun": "such individuals",
+   "antecedent": "individuals with CCD",
+   "pronoun_span": [
+    309,
+    325
+   ],
+   "antecedent_span": [
+    269,
+    289
+   ]
+  }
+ ],
+ "6563c1facb41554c": [
+  {
+   "pronoun": "these patients",
+   "antecedent": "patients with CCD and stable angina",
+   "pronoun_span": [
+    304,
+    318
+   ],
+   "antecedent_span": [
+    112,
+    147
+   ]
+  }
+ ],
+ "fc001f90ac442796": [
+  {
+   "pronoun": "these patients",
+   "antecedent": "patients with LVEF on the lower end of this spectrum",
+   "pronoun_span": [
+    433,
+    447
+   ],
+   "antecedent_span": [
+    271,
+    323
+   ]
+  }
+ ],
+ "cfc40b8a12b1aae4": [
+  {
+   "pronoun": "this population",
+   "antecedent": "A subset of patients with chronic HF",
+   "pronoun_span": [
+    167,
+    182
+   ],
+   "antecedent_span": [
+    0,
+    36
+   ]
+  }
+ ],
+ "559f29c37fa04ef3": [
+  {
+   "pronoun": "these patients",
+   "antecedent": "ischemic stroke or ICH survivors",
+   "pronoun_span": [
+    367,
+    381
+   ],
+   "antecedent_span": [
+    143,
+    175
+   ]
+  }
+ ],
+ "e4e14f1a4001943b": [
+  {
+   "pronoun": "these patients",
+   "antecedent": "patients with severe hypertension without evidence of acute target organ damage (previously called hypertensive urgency)",
+   "pronoun_span": [
+    1410,
+    1424
+   ],
+   "antecedent_span": [
+    1050,
+    1170
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "task": "entail（150 条标注，item 级）",
+ "MiniLM": {
+  "model": "cross-encoder/nli-MiniLM2-L6-H768",
+  "auc": 0.754,
+  "best_f1": 0.862,
+  "threshold": 0.29,
+  "atoms_pass": 1975,
+  "atoms_reject": 267,
+  "entail_mean": 0.621,
+  "top_label": {
+   "entail": 113,
+   "neutral": 28,
+   "contradiction": 9
+  }
+ },
+ "DeBERTa": {
+  "model": "cross-encoder/nli-deberta-v3-base",
+  "auc": 0.634,
+  "best_f1": 0.428,
+  "threshold": 0.05,
+  "atoms_pass": 648,
+  "atoms_reject": 1856,
+  "entail_mean": 0.133,
+  "top_label": {
+   "neutral": 126,
+   "entail": 17,
+   "contradiction": 7
+  }
+ },
+ "diagnosis": {
+  "hypothesis": "DeBERTa 把绝大多数对判成 neutral，因为我们的假设是 'af_present is present' 这类短碎片",
+  "test": "40 条样本上比较 DeBERTa 的蕴含均值",
+  "terse_verbalization": 0.178,
+  "quote_as_hypothesis": 0.609,
+  "conclusion": "瓶颈在假设的措辞，不在模型大小；改用更大的模型无效"
+ },
+ "decision": "继续用 MiniLM；提升方向是模板化 verbalization，而不是换模型"
+}

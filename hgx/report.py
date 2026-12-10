@@ -194,6 +194,47 @@ def build_report(graph_data: dict, invariants: dict, out: Path | None = None) ->
     add("")
     add(f"接口层超边 {i1['interface_rules']} 条，带出处 {i1['interface_cited']} 条"
         f"（{_pct(i1['interface_citation_rate'])}）。\n")
+
+    # 语义层（可选）：字符命中 ≠ 语义支持
+    i1b = invariants.get("I1b_semantic_support")
+    if i1b:
+        add("### 3.1 语义支持（I1b，冻结 NLI 模型）\n")
+        st = i1b.get("atom_status", {})
+        bs = i1b.get("atom_basis", {})
+        add(_table(
+            [["I1b 语义支持", f"{i1b['rules_closed']}/{i1b['rules']}", _pct(i1b["closure_rate"]),
+              "规则内每个原子都需通过（pass / pass_paraphrase）"],
+             ["原子状态", f"pass {st.get('pass',0)} / review {st.get('review',0)} / reject {st.get('reject',0)}",
+              "", f"共 {i1b.get('atoms_scored',0)} 个原子"],
+             ["判断依据", f"semantic {bs.get('semantic',0)} / lexical {bs.get('lexical',0)}",
+              "", "lexical 只判引文是否在原文里，不计入语义支持"]],
+            ["指标", "数值", "比例", "口径"]))
+        add(f"> 对比：字符级证据闭包 **{_pct(i1['closure_rate'])}**，语义支持 **{_pct(i1b['closure_rate'])}**。\n"
+            f"> 模型 {i1b.get('nli_model')}，阈值 {i1b.get('thresholds')}。\n")
+        if i1b.get("rejected_rules"):
+            add("**语义 reject 规则样例**\n")
+            for v in i1b["rejected_rules"][:6]:
+                add(f"- {v['rule']}: {', '.join(v['rejected'])}")
+            add("")
+    i5 = invariants.get("I5_semantic_necessity")
+    if i5:
+        add("### 3.3 语义必要性（I5：遮原文片段）\n")
+        add(_table(
+            [["I5 必要原子", f"{i5['necessary']}/{i5['atoms_checked']}", _pct(i5["necessity_rate"]),
+              f"遮掉原文 span 后蕴含下降 ≥ {i5['delta_threshold']}"]],
+            ["指标", "数值", "比例", "口径"]))
+        add(f"> 与 I1b 的区别：I1b 问\"原文是否支持这个原子\"，I5 问\"删掉这段原文依据后还成立吗\"。\n")
+        add("")
+    i3b = invariants.get("I3b_conflict_decision")
+    if i3b:
+        add("### 3.2 冲突口径对比（I3b：决策对象）\n")
+        add(_table(
+            [["I3b 真冲突", f"{i3b['conflicts']}", f"{i3b['conflict_rate']:.4%}",
+              f"候选对 {i3b['pairs']}，要求人群交集 ≥ {i3b['min_population_overlap']}"],
+             ["判定分布", ", ".join(f"{k} {v}" for k, v in list(i3b["by_reason"].items())[:4]), "",
+              "same_polarity 占绝大多数说明结构检测是召回导向"]],
+            ["指标", "数值", "比例", "口径"]))
+        add("")
     if i2.get("sample_warning"):
         add("> **I2 样本警告**：真正进入合法性审计的跨域派生读取不足 10 条，"
             "100% 不能当作强证据，只能说明当前图中未发现违规。\n")

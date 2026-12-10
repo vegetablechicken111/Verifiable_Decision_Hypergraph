@@ -1,0 +1,1034 @@
+{
+ "tau": 0.95,
+ "auto_merges": [
+  {
+   "score": 0.9950555562973022,
+   "a": "noninfarct_related_artery_pci",
+   "b": "pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9949856400489807,
+   "a": "cardiac_surgery_undergoing",
+   "b": "undergoing_cardiac_surgery"
+  },
+  {
+   "score": 0.9906660914421082,
+   "a": "bp_severe",
+   "b": "severe_bp"
+  },
+  {
+   "score": 0.982692301273346,
+   "a": "days_post_mi",
+   "b": "post_mi_days"
+  }
+ ],
+ "suggested_merges": [
+  {
+   "score": 0.9930502772331238,
+   "a": "rapid_ventricular_rates",
+   "b": "ventricular_rate_rapid"
+  },
+  {
+   "score": 0.9919841289520264,
+   "a": "cti_ablation_success",
+   "b": "cti_ablation_successful"
+  },
+  {
+   "score": 0.9912337064743042,
+   "a": "mi_acs_history",
+   "b": "mi_or_acs_history"
+  },
+  {
+   "score": 0.9897720217704773,
+   "a": "select_patient",
+   "b": "select_patients"
+  },
+  {
+   "score": 0.9871813654899597,
+   "a": "oac_initiation_may_be_reasonable",
+   "b": "oac_initiation_reasonable"
+  },
+  {
+   "score": 0.9859206080436707,
+   "a": "days_post_mi",
+   "b": "time_post_mi_days"
+  },
+  {
+   "score": 0.9837210178375244,
+   "a": "post_mi_days",
+   "b": "time_post_mi_days"
+  },
+  {
+   "score": 0.9830666780471802,
+   "a": "iv_thrombolysis_or_endovascular_absent",
+   "b": "iv_thrombolytic_or_endovascular_absent"
+  },
+  {
+   "score": 0.9828017950057983,
+   "a": "chronic_hypertension",
+   "b": "chronic_hypertension_definition"
+  },
+  {
+   "score": 0.9825936555862427,
+   "a": "hydralazine_isosorbide_dinitrate_considered",
+   "b": "hydralazine_isosorbide_dinitrate_recommended"
+  },
+  {
+   "score": 0.981583833694458,
+   "a": "very_high_risk",
+   "b": "very_high_risk_condition"
+  },
+  {
+   "score": 0.9813783168792725,
+   "a": "antiarrhythmic_refractory",
+   "b": "refractory_to_antiarrhythmic_drug_therapy"
+  },
+  {
+   "score": 0.9811602234840393,
+   "a": "af_history",
+   "b": "previous_af_history"
+  },
+  {
+   "score": 0.9810670614242554,
+   "a": "left_main_stenosis",
+   "b": "significant_left_main_stenosis"
+  },
+  {
+   "score": 0.980877697467804,
+   "a": "pci_noninfarct_related_artery",
+   "b": "routine_pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9808557033538818,
+   "a": "high_risk",
+   "b": "very_high_risk"
+  },
+  {
+   "score": 0.9802079200744629,
+   "a": "other_bb_indication",
+   "b": "other_primary_bb_indication"
+  },
+  {
+   "score": 0.979487955570221,
+   "a": "adult",
+   "b": "is_adult"
+  },
+  {
+   "score": 0.9792376160621643,
+   "a": "af_history",
+   "b": "known_af_history"
+  },
+  {
+   "score": 0.9790001511573792,
+   "a": "hemodynamic_stability",
+   "b": "hemodynamically_stable"
+  },
+  {
+   "score": 0.9789751172065735,
+   "a": "considered_for_cardiotoxic_anticancer_therapy",
+   "b": "considered_for_cardiotoxic_therapies"
+  },
+  {
+   "score": 0.978297233581543,
+   "a": "sbp_below_130",
+   "b": "sbp_below_140"
+  },
+  {
+   "score": 0.9781225323677063,
+   "a": "select_patients",
+   "b": "selected_patients"
+  },
+  {
+   "score": 0.978087306022644,
+   "a": "noninfarct_related_artery_pci",
+   "b": "routine_pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9780535697937012,
+   "a": "scheduled_for_elective_major_surgery",
+   "b": "scheduled_for_major_surgery"
+  },
+  {
+   "score": 0.9774578213691711,
+   "a": "ckd_stage",
+   "b": "ckd_stage_3"
+  },
+  {
+   "score": 0.9773577451705933,
+   "a": "nondihydropyridine_ccb",
+   "b": "nondihydropyridine_ccb_administered"
+  },
+  {
+   "score": 0.9773556590080261,
+   "a": "vorapaxar_added_to_aspirin",
+   "b": "vorapaxar_added_to_dapt"
+  },
+  {
+   "score": 0.9768544435501099,
+   "a": "cardiac_surgery",
+   "b": "cardiac_surgery_undergoing"
+  },
+  {
+   "score": 0.9768340587615967,
+   "a": "nondihydropyridine_ccb_administered",
+   "b": "nondihydropyridine_ccb_recommended"
+  },
+  {
+   "score": 0.9763070940971375,
+   "a": "nondihydropyridine_ccb",
+   "b": "nondihydropyridine_ccb_recommended"
+  },
+  {
+   "score": 0.9757341146469116,
+   "a": "cancer_therapy_related_cardiomyopathy",
+   "b": "cancer_therapy_related_cardiomyopathy_or_hf"
+  },
+  {
+   "score": 0.9753168225288391,
+   "a": "known_af_history",
+   "b": "previous_af_history"
+  },
+  {
+   "score": 0.9747799634933472,
+   "a": "avna_beneficial",
+   "b": "avna_useful"
+  },
+  {
+   "score": 0.9746699333190918,
+   "a": "ahre_detected",
+   "b": "device_detected_ahre"
+  },
+  {
+   "score": 0.9746057987213135,
+   "a": "surgical_ablation_undergoing",
+   "b": "undergoing_ablation"
+  },
+  {
+   "score": 0.9743549823760986,
+   "a": "serial_12_lead_ecgs_performed",
+   "b": "serial_ecgs_performed"
+  },
+  {
+   "score": 0.9742048382759094,
+   "a": "cabg_over_pci",
+   "b": "cabg_preferred_over_pci"
+  },
+  {
+   "score": 0.9741501808166504,
+   "a": "ace_inhibitor_or_arb",
+   "b": "on_acei_or_arb"
+  },
+  {
+   "score": 0.9731984734535217,
+   "a": "cabg_noninfarct_related_artery",
+   "b": "noninfarct_related_artery_pci"
+  },
+  {
+   "score": 0.9728289246559143,
+   "a": "at_risk_of_cancer_therapy_related_cardiomyopathy",
+   "b": "cancer_therapy_related_cardiomyopathy"
+  },
+  {
+   "score": 0.9727136492729187,
+   "a": "considered_for_cardiotoxic_anticancer_therapy",
+   "b": "receiving_cardiotoxic_anticancer_therapy"
+  },
+  {
+   "score": 0.9726822376251221,
+   "a": "cardiac_surgery",
+   "b": "undergoing_cardiac_surgery"
+  },
+  {
+   "score": 0.9719484448432922,
+   "a": "doac_monotherapy",
+   "b": "doac_therapy"
+  },
+  {
+   "score": 0.9717905521392822,
+   "a": "cabg_preferred_over_pci",
+   "b": "pci_over_cabg"
+  },
+  {
+   "score": 0.9713003039360046,
+   "a": "doac_recommended",
+   "b": "doacs_recommended"
+  },
+  {
+   "score": 0.9712966084480286,
+   "a": "selected_patients_younger_few_comorbidities",
+   "b": "younger_few_comorbidities"
+  },
+  {
+   "score": 0.9708683490753174,
+   "a": "ttr_cardiac_amyloidosis",
+   "b": "ttr_cardiac_amyloidosis_dx"
+  },
+  {
+   "score": 0.9706722497940063,
+   "a": "endomyocardial_biopsy",
+   "b": "endomyocardial_biopsy_useful"
+  },
+  {
+   "score": 0.9704190492630005,
+   "a": "mi_acs_history",
+   "b": "mi_history"
+  },
+  {
+   "score": 0.9703683853149414,
+   "a": "cabg_noninfarct_related_artery",
+   "b": "pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9703304171562195,
+   "a": "gdmt_continued_optimized",
+   "b": "optimized_gdmt"
+  },
+  {
+   "score": 0.9701985716819763,
+   "a": "select_patient",
+   "b": "selected_patients"
+  },
+  {
+   "score": 0.9700034260749817,
+   "a": "af_symptomatic",
+   "b": "af_symptoms"
+  },
+  {
+   "score": 0.9696367979049683,
+   "a": "af_risk",
+   "b": "af_risk_increased"
+  },
+  {
+   "score": 0.9689425826072693,
+   "a": "noninfarct_related_artery_pci",
+   "b": "noninfarct_related_artery_stenosed"
+  },
+  {
+   "score": 0.9689067602157593,
+   "a": "counseling_provided",
+   "b": "counseling_recommended"
+  },
+  {
+   "score": 0.9688313603401184,
+   "a": "oac_indication",
+   "b": "other_oac_indication"
+  },
+  {
+   "score": 0.9684780836105347,
+   "a": "stroke_risk",
+   "b": "stroke_risk_increased"
+  },
+  {
+   "score": 0.9683580994606018,
+   "a": "noninfarct_related_artery_lad_or_left_main_stenosed",
+   "b": "noninfarct_related_artery_stenosed"
+  },
+  {
+   "score": 0.9681355953216553,
+   "a": "enoxaparin_considered",
+   "b": "enoxaparin_recommended"
+  },
+  {
+   "score": 0.9680039286613464,
+   "a": "high_risk",
+   "b": "very_high_risk_condition"
+  },
+  {
+   "score": 0.9675339460372925,
+   "a": "bp_categorized",
+   "b": "bp_category"
+  },
+  {
+   "score": 0.9674205780029297,
+   "a": "doac_interrupted",
+   "b": "doac_uninterrupted_or_interrupted"
+  },
+  {
+   "score": 0.9668685793876648,
+   "a": "lvef",
+   "b": "lvef_assessment"
+  },
+  {
+   "score": 0.9667110443115234,
+   "a": "gdmt_optimization",
+   "b": "optimized_gdmt"
+  },
+  {
+   "score": 0.9664680361747742,
+   "a": "pci_alternative_to_cabg",
+   "b": "pci_equivalent_to_cabg"
+  },
+  {
+   "score": 0.9663785099983215,
+   "a": "dapt",
+   "b": "dapt_duration"
+  },
+  {
+   "score": 0.9663365483283997,
+   "a": "af_symptomatic",
+   "b": "symptomatic_paroxysmal_af"
+  },
+  {
+   "score": 0.9662507772445679,
+   "a": "high_risk_af_development",
+   "b": "high_risk_postoperative_af"
+  },
+  {
+   "score": 0.9660001993179321,
+   "a": "stroke_risk_elevated",
+   "b": "stroke_risk_increased"
+  },
+  {
+   "score": 0.9657415151596069,
+   "a": "gdmt_continued",
+   "b": "gdmt_continued_optimized"
+  },
+  {
+   "score": 0.9653826951980591,
+   "a": "high_risk",
+   "b": "high_risk_feature"
+  },
+  {
+   "score": 0.9652748703956604,
+   "a": "bmi",
+   "b": "bmi_assessment"
+  },
+  {
+   "score": 0.9651325345039368,
+   "a": "gdmt_continued",
+   "b": "gdmt_ongoing"
+  },
+  {
+   "score": 0.964919924736023,
+   "a": "multidisciplinary_discussion_recommended",
+   "b": "multidisciplinary_team_recommended"
+  },
+  {
+   "score": 0.9648547768592834,
+   "a": "conduction_system_pacing",
+   "b": "conduction_system_pacing_useful"
+  },
+  {
+   "score": 0.9647886753082275,
+   "a": "bp_controlled",
+   "b": "bp_uncontrolled"
+  },
+  {
+   "score": 0.9647528529167175,
+   "a": "recurrent",
+   "b": "recurrent_af"
+  },
+  {
+   "score": 0.9645476341247559,
+   "a": "cabg_noninfarct_related_artery",
+   "b": "noninfarct_related_artery_stenosed"
+  },
+  {
+   "score": 0.9639827609062195,
+   "a": "continuous_iv_inotropic_support",
+   "b": "iv_inotropic_support"
+  },
+  {
+   "score": 0.9635865092277527,
+   "a": "ace_inhibitor_or_arb",
+   "b": "oral_acei_arb"
+  },
+  {
+   "score": 0.96353679895401,
+   "a": "mi_history",
+   "b": "mi_or_acs_history"
+  },
+  {
+   "score": 0.9635061025619507,
+   "a": "stroke_history_or_tia",
+   "b": "stroke_tia_ich_history"
+  },
+  {
+   "score": 0.9633916616439819,
+   "a": "af_symptomatic",
+   "b": "af_symptomatic_or_hemodynamically_significant"
+  },
+  {
+   "score": 0.9632929563522339,
+   "a": "high_risk",
+   "b": "high_risk_hf"
+  },
+  {
+   "score": 0.9631478786468506,
+   "a": "hf_present",
+   "b": "hf_risk_present"
+  },
+  {
+   "score": 0.9631238579750061,
+   "a": "most_patients",
+   "b": "some_patients"
+  },
+  {
+   "score": 0.9628554582595825,
+   "a": "avna_undergoing",
+   "b": "avna_undergone"
+  },
+  {
+   "score": 0.9626298546791077,
+   "a": "routine_pci_nonculprit_artery",
+   "b": "routine_pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9625930786132812,
+   "a": "gdmt_received",
+   "b": "gdmt_receiving"
+  },
+  {
+   "score": 0.9619656205177307,
+   "a": "af_symptomatic",
+   "b": "hf_symptomatic"
+  },
+  {
+   "score": 0.9619616270065308,
+   "a": "arrhythmia",
+   "b": "ventricular_arrhythmia"
+  },
+  {
+   "score": 0.9616236686706543,
+   "a": "lv_systolic_dysfunction",
+   "b": "moderate_or_severe_lv_systolic_dysfunction"
+  },
+  {
+   "score": 0.9615466594696045,
+   "a": "gdmt_optimal",
+   "b": "optimized_gdmt"
+  },
+  {
+   "score": 0.9613895416259766,
+   "a": "bp_controlled",
+   "b": "improved_bp_control"
+  },
+  {
+   "score": 0.9610787034034729,
+   "a": "enoxaparin_recommended",
+   "b": "fondaparinux_recommended"
+  },
+  {
+   "score": 0.9610223770141602,
+   "a": "pci_undergone",
+   "b": "undergoing_pci"
+  },
+  {
+   "score": 0.9608977437019348,
+   "a": "symptomatic",
+   "b": "symptomatic_status"
+  },
+  {
+   "score": 0.9608194828033447,
+   "a": "noninfarct_related_artery_stenosed",
+   "b": "pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.960573673248291,
+   "a": "scheduled_for_major_surgery",
+   "b": "scheduled_for_surgery"
+  },
+  {
+   "score": 0.9604198932647705,
+   "a": "stroke_risk",
+   "b": "stroke_risk_factors"
+  },
+  {
+   "score": 0.9602136015892029,
+   "a": "mra",
+   "b": "mra_therapy"
+  },
+  {
+   "score": 0.9601949453353882,
+   "a": "oac_recommended",
+   "b": "oac_required"
+  },
+  {
+   "score": 0.9601542949676514,
+   "a": "cardiac_amyloidosis",
+   "b": "ttr_cardiac_amyloidosis"
+  },
+  {
+   "score": 0.9599594473838806,
+   "a": "stroke_risk",
+   "b": "stroke_risk_elevated"
+  },
+  {
+   "score": 0.9595620036125183,
+   "a": "arb_considered",
+   "b": "arb_recommended"
+  },
+  {
+   "score": 0.9595550298690796,
+   "a": "mra",
+   "b": "mra_considered"
+  },
+  {
+   "score": 0.9595527648925781,
+   "a": "annual_stroke_risk",
+   "b": "stroke_risk"
+  },
+  {
+   "score": 0.9593122601509094,
+   "a": "gdmt",
+   "b": "gdmt_initiated"
+  },
+  {
+   "score": 0.9592599868774414,
+   "a": "pci_performed",
+   "b": "pci_undergone"
+  },
+  {
+   "score": 0.958891749382019,
+   "a": "ckd",
+   "b": "ckd_stage"
+  },
+  {
+   "score": 0.9588637351989746,
+   "a": "high_risk",
+   "b": "high_risk_acs"
+  },
+  {
+   "score": 0.9588176608085632,
+   "a": "rapid_ventricular_rates",
+   "b": "rapid_ventricular_response"
+  },
+  {
+   "score": 0.9588099718093872,
+   "a": "pci_significant_nonculprit_lesions",
+   "b": "routine_pci_nonculprit_artery"
+  },
+  {
+   "score": 0.9586243629455566,
+   "a": "laao_exclusion",
+   "b": "surgical_laao_exclusion"
+  },
+  {
+   "score": 0.9582748413085938,
+   "a": "meaningful_survival_gt_1yr",
+   "b": "survival_expectation_gt_1yr"
+  },
+  {
+   "score": 0.9581958651542664,
+   "a": "mra",
+   "b": "mra_addition"
+  },
+  {
+   "score": 0.9578419327735901,
+   "a": "cabg_noninfarct_related_artery",
+   "b": "routine_pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9578128457069397,
+   "a": "at_risk_of_cancer_therapy_related_cardiomyopathy",
+   "b": "cancer_therapy_related_cardiomyopathy_or_hf"
+  },
+  {
+   "score": 0.9577322602272034,
+   "a": "gdmt_continued_optimized",
+   "b": "gdmt_optimization"
+  },
+  {
+   "score": 0.9575023651123047,
+   "a": "ace_arb_indication",
+   "b": "ace_inhibitor_or_arb"
+  },
+  {
+   "score": 0.9573881030082703,
+   "a": "bleeding_risk",
+   "b": "gi_bleeding_risk"
+  },
+  {
+   "score": 0.9572446346282959,
+   "a": "high_risk_af_development",
+   "b": "high_risk_hf"
+  },
+  {
+   "score": 0.9571177363395691,
+   "a": "counsel_low_dose_aspirin",
+   "b": "low_dose_aspirin_recommended"
+  },
+  {
+   "score": 0.9568873643875122,
+   "a": "mra_considered",
+   "b": "mra_indicated"
+  },
+  {
+   "score": 0.9568861722946167,
+   "a": "selected",
+   "b": "selected_patients"
+  },
+  {
+   "score": 0.9560767412185669,
+   "a": "hemodynamic_instability",
+   "b": "hemodynamic_stability"
+  },
+  {
+   "score": 0.9559980630874634,
+   "a": "rapid_ventricular_response",
+   "b": "ventricular_rate_rapid"
+  },
+  {
+   "score": 0.9556807279586792,
+   "a": "reasonable_expectation_of_benefit",
+   "b": "reasonable_expectation_of_procedural_benefit"
+  },
+  {
+   "score": 0.9556103944778442,
+   "a": "cardiovascular_risk_factors",
+   "b": "cardiovascular_risk_factors_or_known_cardiac_disease"
+  },
+  {
+   "score": 0.955538809299469,
+   "a": "annual_stroke_risk",
+   "b": "annual_thromboembolism_risk"
+  },
+  {
+   "score": 0.9553074836730957,
+   "a": "pci_performed",
+   "b": "undergoing_pci"
+  },
+  {
+   "score": 0.9551986455917358,
+   "a": "mra",
+   "b": "mra_indicated"
+  },
+  {
+   "score": 0.9551236629486084,
+   "a": "arni_considered",
+   "b": "arni_recommended"
+  },
+  {
+   "score": 0.9549741744995117,
+   "a": "multivessel_cad",
+   "b": "multivessel_pci_considered"
+  },
+  {
+   "score": 0.954838216304779,
+   "a": "depressed_lv_function",
+   "b": "lv_systolic_dysfunction"
+  },
+  {
+   "score": 0.9545975923538208,
+   "a": "noninfarct_related_artery_stenosed",
+   "b": "routine_pci_noninfarct_related_artery"
+  },
+  {
+   "score": 0.9545581340789795,
+   "a": "endovascular_reperfusion",
+   "b": "endovascular_treatment"
+  },
+  {
+   "score": 0.9545261859893799,
+   "a": "digoxin_considered",
+   "b": "digoxin_recommended"
+  },
+  {
+   "score": 0.9544969797134399,
+   "a": "prior_stroke_tia_ich",
+   "b": "stroke_tia_ich_history"
+  },
+  {
+   "score": 0.954009473323822,
+   "a": "on_acei_or_arb",
+   "b": "oral_acei_arb"
+  },
+  {
+   "score": 0.9537644386291504,
+   "a": "bivalirudin_reasonable",
+   "b": "bivalirudin_recommended"
+  },
+  {
+   "score": 0.9537365436553955,
+   "a": "doac_therapy",
+   "b": "doac_use"
+  },
+  {
+   "score": 0.9535174369812012,
+   "a": "high_cardiovascular_risk",
+   "b": "high_risk"
+  },
+  {
+   "score": 0.9532765746116638,
+   "a": "ischemic_risk",
+   "b": "recurrent_ischemic_risk"
+  },
+  {
+   "score": 0.9532597064971924,
+   "a": "iv_nondhp_ccb_administered",
+   "b": "nondihydropyridine_ccb_administered"
+  },
+  {
+   "score": 0.9530375003814697,
+   "a": "cabg_over_medical_alone",
+   "b": "cabg_over_pci"
+  },
+  {
+   "score": 0.952996551990509,
+   "a": "af_symptomatic_or_hemodynamically_significant",
+   "b": "symptomatic_or_clinically_significant_afl"
+  },
+  {
+   "score": 0.9529085159301758,
+   "a": "cabg_noninfarct_related_artery",
+   "b": "noninfarct_related_artery_lad_or_left_main_stenosed"
+  },
+  {
+   "score": 0.9528429508209229,
+   "a": "gdmt",
+   "b": "gdmt_continued"
+  },
+  {
+   "score": 0.9527875185012817,
+   "a": "depressed_lv_function",
+   "b": "lv_function"
+  },
+  {
+   "score": 0.9526749849319458,
+   "a": "medical_therapy",
+   "b": "optimal_medical_therapy"
+  },
+  {
+   "score": 0.9526513814926147,
+   "a": "high_risk_feature",
+   "b": "very_high_risk_condition"
+  },
+  {
+   "score": 0.9523902535438538,
+   "a": "high_risk_feature",
+   "b": "very_high_risk"
+  },
+  {
+   "score": 0.9521469473838806,
+   "a": "significant_left_main_or_multivessel",
+   "b": "significant_left_main_stenosis"
+  },
+  {
+   "score": 0.9516453742980957,
+   "a": "doac_recommended",
+   "b": "doac_use"
+  },
+  {
+   "score": 0.9516295790672302,
+   "a": "lv_function",
+   "b": "lv_systolic_dysfunction"
+  },
+  {
+   "score": 0.9514352679252625,
+   "a": "cardiac_arrest",
+   "b": "cardiac_arrest_resuscitated"
+  },
+  {
+   "score": 0.9513561725616455,
+   "a": "rapid_ventricular_response",
+   "b": "refractory_rapid_ventricular_response"
+  },
+  {
+   "score": 0.9512090682983398,
+   "a": "gdmt",
+   "b": "gdmt_optimal"
+  },
+  {
+   "score": 0.9511028528213501,
+   "a": "bp_control_optimal",
+   "b": "improved_bp_control"
+  },
+  {
+   "score": 0.9510631561279297,
+   "a": "during_pregnancy",
+   "b": "pregnant"
+  },
+  {
+   "score": 0.9510357975959778,
+   "a": "af_symptomatic_or_hemodynamically_significant",
+   "b": "symptomatic_paroxysmal_af"
+  },
+  {
+   "score": 0.9508671164512634,
+   "a": "gdmt_continued_optimized",
+   "b": "gdmt_maximally_tolerated_stable"
+  },
+  {
+   "score": 0.9506703615188599,
+   "a": "high_risk_acs",
+   "b": "high_risk_hf"
+  },
+  {
+   "score": 0.9505535364151001,
+   "a": "af_type",
+   "b": "hf_type"
+  },
+  {
+   "score": 0.9505419731140137,
+   "a": "depressed_lv_function",
+   "b": "lv_systolic_function_reduced_or_hf"
+  },
+  {
+   "score": 0.9504274725914001,
+   "a": "noninfarct_related_artery_lad_or_left_main_stenosed",
+   "b": "noninfarct_related_artery_pci"
+  },
+  {
+   "score": 0.9502559900283813,
+   "a": "doac_recommended",
+   "b": "doac_therapy"
+  },
+  {
+   "score": 0.9500554800033569,
+   "a": "hf_symptomatic",
+   "b": "symptomatic"
+  }
+ ],
+ "blocked": [
+  {
+   "score": 0.9975883960723877,
+   "a": "cabg_over_pci",
+   "b": "pci_over_cabg",
+   "reason": "reversed_preference"
+  },
+  {
+   "score": 0.9825562834739685,
+   "a": "ahre_duration_hours",
+   "b": "ahre_duration_minutes",
+   "reason": "unit"
+  },
+  {
+   "score": 0.9739599227905273,
+   "a": "left_main_stenosis",
+   "b": "no_left_main_stenosis",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9690641760826111,
+   "a": "cardiogenic_shock",
+   "b": "cardiogenic_shock_present",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9690380692481995,
+   "a": "at_risk_hf",
+   "b": "high_risk_hf",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9674292802810669,
+   "a": "no_left_main_stenosis",
+   "b": "significant_left_main_stenosis",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.967255175113678,
+   "a": "af_risk",
+   "b": "high_risk_af_development",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9626144766807556,
+   "a": "cabg_preferred_over_pci",
+   "b": "pci_alternative_to_cabg",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9614996910095215,
+   "a": "gdmt_optimization",
+   "b": "gdmt_optimization_before_intervention",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9608362913131714,
+   "a": "cardiac_arrest",
+   "b": "cardiac_arrest_present",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.960801899433136,
+   "a": "at_risk_hf",
+   "b": "hf_risk_present",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9601089358329773,
+   "a": "doac_over_vka",
+   "b": "doacs_preferred_over_vkas_with_apt",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9587079286575317,
+   "a": "dapt_duration",
+   "b": "extended_dapt_beyond_12_months",
+   "reason": "unit"
+  },
+  {
+   "score": 0.9579945802688599,
+   "a": "symptomatic_after_initial_treatment",
+   "b": "symptomatic_despite_initial_antianginal_therapy",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9573016166687012,
+   "a": "hf_risk_present",
+   "b": "high_risk_hf",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9571996927261353,
+   "a": "oac_monotherapy_preferred",
+   "b": "oac_monotherapy_reasonable_over_dual_therapy",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9560561180114746,
+   "a": "symptom_onset_hours",
+   "b": "time_from_onset",
+   "reason": "unit"
+  },
+  {
+   "score": 0.9533534049987793,
+   "a": "osa",
+   "b": "osa_present",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.95317143201828,
+   "a": "pci_alternative_to_cabg",
+   "b": "pci_over_cabg",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.95277339220047,
+   "a": "af_risk_increased",
+   "b": "high_risk_af_development",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9523999691009521,
+   "a": "complex_mv_disease",
+   "b": "low_complexity_mv_disease",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9522157907485962,
+   "a": "cardiovascular_risk_factors",
+   "b": "high_cardiovascular_risk",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9515578746795654,
+   "a": "ecg_within_10min_fmc",
+   "b": "ecg_within_minutes",
+   "reason": "unit"
+  },
+  {
+   "score": 0.9513856172561646,
+   "a": "cabg_over_pci",
+   "b": "pci_alternative_to_cabg",
+   "reason": "polarity"
+  },
+  {
+   "score": 0.9505797624588013,
+   "a": "diuresis_and_gdmt_not_routinely_discontinued",
+   "b": "gdmt_discontinued",
+   "reason": "polarity"
+  }
+ ]
+}

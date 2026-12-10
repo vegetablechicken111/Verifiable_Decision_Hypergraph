@@ -114,6 +114,40 @@
 
 接口层超边 32 条，带出处 32 条（100.0%）。
 
+### 3.1 语义支持（I1b，冻结 NLI 模型）
+
+| 指标 | 数值 | 比例 | 口径 |
+|---|---|---|---|
+| I1b 语义支持 | 365/708 | 51.5% | 规则内每个原子都需通过（pass / pass_paraphrase） |
+| 原子状态 | pass 1975 / review 262 / reject 252 |  | 共 2489 个原子 |
+| 判断依据 | semantic 2091 / lexical 398 |  | lexical 只判引文是否在原文里，不计入语义支持 |
+> 对比：字符级证据闭包 **100.0%**，语义支持 **51.5%**。
+> 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.5, 'delta_necessity': 0.1}。
+
+**语义 reject 规则样例**
+
+- AF-R001-0: decision_aids_useful
+- AF-R002-0: initial_workup_recommended
+- AF-R003-0: additional_signs_or_symptoms
+- AF-R004-0: af_present
+- AF-R006-0: maximum_sensitivity_sought, af_present
+- AF-R019-0: oac_recommended
+
+### 3.3 语义必要性（I5：遮原文片段）
+
+| 指标 | 数值 | 比例 | 口径 |
+|---|---|---|---|
+| I5 必要原子 | 855/1764 | 48.5% | 遮掉原文 span 后蕴含下降 ≥ 0.1 |
+> 与 I1b 的区别：I1b 问"原文是否支持这个原子"，I5 问"删掉这段原文依据后还成立吗"。
+
+
+### 3.2 冲突口径对比（I3b：决策对象）
+
+| 指标 | 数值 | 比例 | 口径 |
+|---|---|---|---|
+| I3b 真冲突 | 0 | 0.0000% | 候选对 250278，要求人群交集 ≥ 0.5 |
+| 判定分布 | different_head 245812, generic_head 2359, same_polarity 1975, weak_population_overlap 64 |  | same_polarity 占绝大多数说明结构检测是召回导向 |
+
 > **I2 样本警告**：真正进入合法性审计的跨域派生读取不足 10 条，100% 不能当作强证据，只能说明当前图中未发现违规。
 
 ## 4. 冲突
