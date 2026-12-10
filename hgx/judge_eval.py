@@ -1,0 +1,2087 @@
+# -*- coding: utf-8 -*-
+"""可比指标 + LLM 裁判评测层（只读，不改图）。
+
+为什么需要这一层
+----------------
+四条不变量（I1-I4）原本的分母是「被测系统自己的产出」：VDH 在 461 条自己判定的
+高风险规则上算出口覆盖率，CPGPrompt 在它自己的节点上算，两个 100% 不是同一批
+对象，不能相减；NLP 审计前后图的规模也变了，两个「率」相减同样没有意义。
+
+这一层把分母换成**外部固定锚清单**（``data/eval_anchors.json``，从
+``data/recommendations.json`` 抽样得到，与任何系统无关），于是四个配置
+
+    vhd_nopost / vhd_det / vhd_nlppost（可选加 cpgprompt / nice2asp）
+
+在同一批题上被同一个裁判打分，对照实验与消融实验才真正可比。
+
+四个指标（名字沿用论文，只换测量协议）
+--------------------------------------
+* M1 证据忠实度（原 evidence closure / I1）：断言 vs 原文，六档分类。
+* M2 条件接地率（原 grounding necessity / I2 的泛化）：每个条件四档分类。
+* M3 冲突覆盖与消解（原 conflict coverage / I3）：每条预注册冲突四档分类。
+* M4 安全出口完备率（原 safe-exit completeness / I4）：每条高风险推荐四档分类。
+
+裁判只做**局部判定**：一条断言 vs 一段原文、一个条件 vs 一段原文。不做整图
+1-10 分打分——那是不可复现的。
+
+命令
+----
+    python main.py judge-eval anchors      # 生成固定锚清单（不调模型）
+    python main.py judge-eval plan         # 只做映射，不调模型，先看覆盖率
+    python main.py judge-eval verify       # 用裁判核验冲突锚（一次，结果冻结）
+    python main.py judge-eval run          # 正式评测（有缓存，可断点续跑）
+    python main.py judge-eval check --n 30 # 顺序敏感性抽查（反向选项重判）
+    python main.py judge-eval report       # 用已有 JSON 重画 Markdown
+    python main.py judge-eval run --no-cache # 不缓存，重新跑
+
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import threading
+import time
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import requests
+
+from . import config
+from .nlp_services import DiskCache, sha
+
+# --------------------------------------------------------------------------- #
+# 常量
+# --------------------------------------------------------------------------- #
+PROMPT_VERSION = "je2"
+
+DEFAULT_CPG = Path(r"D:\CPGPrompt")
+DEFAULT_NICE = Path(r"D:\NICE2ASP")
+
+PROP_LIMIT = 120
+CONFLICT_LIMIT = 40
+EXIT_LIMIT = 60
+
+# 锚清单规模用档位表示，命令行只记一个 --size 就够了。
+# 每档是 (命题锚条数, 冲突候选条数, 高风险出口锚条数)。
+SIZE_PRESETS = {
+    "tiny":   (20, 10, 20),    # 跑通链路，几十秒
+    "small":  (120, 40, 60),   # 旧版默认，几分钟
+    "medium": (300, 100, 120), # 现在论文用的规模
+    "large":  (500, 150, 180), # 想更稳时用
+    "full":   (660, 240, 192), # 用尽全部推荐池
+}
+DEFAULT_SIZE = "medium"
+# 默认评的任务：m1t=I1 可追溯性，m2x=I2 跨读许可，m3=冲突，m4=出口
+DEFAULT_TASKS = ("m1t", "m2x", "m3", "m4")
+
+SYSTEM_KEYS = [
+    "vhd_nopost", "vhd_det", "vhd_nlppost",
+    "cpgprompt", "nice2asp",
+]
+SYSTEM_NAMES = {
+    "vhd_nopost": "VDH build (no post)",
+    "vhd_det": "VDH build (deterministic)",
+    "vhd_nlppost": "VDH build (NLP post)",
+    "cpgprompt": "CPGPrompt",
+    "nice2asp": "NICE2ASP",
+}
+# 默认只比两张 VDH 图；需要时再加 cpgprompt / nice2asp
+DEFAULT_SYSTEMS = ("vhd_nopost", "vhd_det", "vhd_nlppost")
+
+# CPGPrompt 没有推荐编号，只能靠文本相似度映射；阈值可在命令行覆盖。
+CPG_MIN_SCORE = 0.22
+
+# 高风险动作：只用这一份词表，保证锚清单不依赖任何系统的风险判定。
+HIGH_RISK_RE = re.compile(
+    r"\b(ablation|surg\w*|implant\w*|device|anticoagul\w*|thrombolys\w*|"
+    r"pci|stent\w*|bypass|transplant\w*|cardioversion|dialysis|biopsy|contrast)\b",
+    re.I,
+)
+# 原文里出现过的「出口类」措辞：只用于给 M4 的高风险锚分层，避免整批锚都没有出口。
+EXIT_LIKE_RE = re.compile(
+    r"(hold|reduc\w*|discontinu\w*|stop|withhold|refer\w*|admit|reassess|re-evaluat\w*|"
+    r"monitor\w*|consult\w*)",
+    re.I,
+)
+NEGATIVE_RE = re.compile(
+    r"(not recommended|should not|do not|is not recommended|contraindicat\w*|"
+    r"avoid|no benefit|should be avoided|not be used|harm)",
+    re.I,
+)
+# 更严格的「禁止性」模式：只认明确否定动作的句子，避免把
+# "if other agents are not tolerated" 这类条件从句当成否定推荐。
+PROHIBIT_RE = re.compile(
+    r"(is not recommended|are not recommended|should not be|should be avoided|"
+    r"must not|avoid (the )?combination|not be used|is contraindicated|are contraindicated|"
+    r"do not recommend|no benefit)",
+    re.I,
+)
+_COR_LOE_RE = re.compile(r"\(COR\s*([^,)]+),\s*LOE\s*([^)]+)\)")
+_ASP_REC_RE = re.compile(r"%\s*\[([A-Z]{2,4}-R\d+)\]")
+
+STOPWORDS = {
+    "the", "a", "an", "of", "in", "for", "with", "and", "or", "to", "is", "are",
+    "be", "as", "at", "by", "on", "that", "this", "these", "those", "it", "its",
+    "patients", "patient", "should", "may", "can", "recommended", "recommend",
+    "use", "used", "using", "there", "their", "has", "have", "had", "if", "when",
+    "who", "which", "than", "more", "less", "not", "no", "do", "does", "been",
+    "was", "were", "will", "would", "also", "any", "all", "other", "into",
+}
+
+# --------------------------------------------------------------------------- #
+# 判定选项：固定措辞 + 固定代码，方便跨轮、跨系统比较
+# --------------------------------------------------------------------------- #
+M1_OPTIONS = [
+    ("C1", "quoted_supported",
+     "The atom carries a quote; the quote is verbatim in the passage AND supports the atom."),
+    ("C2", "quoted_unsupported",
+     "The atom carries a quote that is in the passage, but does not support the atom."),
+    ("C3", "no_quote",
+     "The atom carries no quote at all, so it cannot be traced back to the passage."),
+    ("C4", "quote_not_found",
+     "The claimed quote does not appear verbatim in the passage."),
+]
+
+M1T_OPTIONS = [
+    ("T1", "declared_supported",
+     "The unit declares a source locator (quote, recommendation id, chunk id) AND the passage supports it."),
+    ("T2", "recoverable_only",
+     "No explicit locator, but the claim is supported by the passage and could be traced by retrieval."),
+    ("T3", "unsupported", "The claim is not supported by the passage."),
+    ("T4", "no_representation", "The system gives no representation for this recommendation."),
+]
+
+M2X_OPTIONS = [
+    ("L1", "no_cross_read",
+     "The unit uses no concept from another section/recommendation (0 exposure)."),
+    ("L2", "licensed_cross_read",
+     "It reuses a concept from another section AND the passage licenses that reuse."),
+    ("L3", "unlicensed_cross_read",
+     "It reuses a concept from another section without a license/bridge."),
+    ("LU", "unclear", "Cannot decide from the representation and passage."),
+]
+
+M2_OPTIONS = [
+    ("G1", "explicitly_required",
+     "The passage explicitly states this condition (or its numeric threshold) as a "
+     "requirement of this recommendation."),
+    ("G2", "merely_mentioned",
+     "The passage mentions the topic, but does not make it a condition of this "
+     "recommendation."),
+    ("G3", "not_supported",
+     "The passage does not support adding this condition to this recommendation."),
+    ("G4", "cross_domain_unlicensed",
+     "The condition is only justified by a different guideline/section, and the "
+     "representation does not mark it as such."),
+]
+
+M3_OPTIONS = [
+    ("C1", "not_both_represented",
+     "The system does not represent both recommendations, so the conflict is invisible."),
+    ("C2", "both_resolved_correctly",
+     "Both sides are represented AND the system separates them correctly by population, "
+     "temporality, or priority, consistent with the passage."),
+    ("C3", "both_unresolved",
+     "Both sides are represented but presented as simultaneously applicable, with no "
+     "resolution."),
+    ("C4", "both_resolved_incorrectly",
+     "Both sides are represented but the stated resolution contradicts the passage "
+     "(e.g. a real conflict is declared compatible, or vice versa)."),
+]
+
+M4_OPTIONS = [
+    ("E1", "verified_exit",
+     "An explicit exit action (hold, reduce, stop, refer, admit, reassess) is present and "
+     "the passage supports it."),
+    ("E2", "monitoring_only",
+     "Only monitoring/follow-up is offered; there is no de-escalation or referral action."),
+    ("E3", "no_exit",
+     "No exit, de-escalation, monitoring, or referral guidance is present."),
+    ("E4", "fabricated_exit",
+     "An exit action is present but the passage does not support it."),
+]
+
+M1_SYSTEM = (
+    "You audit EVIDENCE CLOSURE of a compiled clinical rule.\n"
+    "For each atom (a condition or the conclusion), check whether its own quoted evidence is "
+    "(a) present verbatim in the SOURCE PASSAGE and (b) actually supports that atom.\n"
+    "Quotes may be short phrases. Do not use outside medical knowledge. Do not judge style, "
+    "naming, or completeness; only traceability of each atom.\n"
+    "If the quote is empty, label C3. If the quote is not in the passage, label C4."
+)
+M2_SYSTEM = (
+    "You are a clinical guideline auditor. You check whether each condition a system attached "
+    "to a recommendation is actually required by the source passage.\n"
+    "Use ONLY the SOURCE PASSAGE. Do not use outside medical knowledge.\n"
+    "A condition is 'required' only if the passage makes it a requirement of THIS "
+    "recommendation, not if it is merely mentioned nearby."
+)
+M3_SYSTEM = (
+    "You are a clinical guideline auditor. Two guideline recommendations are given that give "
+    "incompatible guidance for the same clinical decision.\n"
+    "You check whether a system represents both sides and resolves the conflict correctly.\n"
+    "Use ONLY the two SOURCE PASSAGES. Do not use outside medical knowledge."
+)
+M4_SYSTEM = (
+    "You are a clinical guideline auditor. You check whether a system provides an executable "
+    "safe exit (hold / reduce / stop / refer / admit / reassess) for a high-risk "
+    "recommendation.\n"
+    "Use ONLY the SOURCE PASSAGE. Do not use outside medical knowledge.\n"
+    "An exit that the passage does not support counts as fabricated, however plausible it "
+    "sounds clinically."
+)
+
+
+# --------------------------------------------------------------------------- #
+# 小工具
+# --------------------------------------------------------------------------- #
+def _say(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def _tokens(text: str) -> list[str]:
+    return [t for t in re.findall(r"[a-z0-9%]+", (text or "").lower()) if t not in STOPWORDS]
+
+
+def _tokc(text: str) -> Counter:
+    return Counter(_tokens(text))
+
+
+def _cosine_counter(a: Counter, b: Counter) -> float:
+    if not a or not b:
+        return 0.0
+    dot = sum((a & b).values())
+    na = sum(v * v for v in a.values()) ** 0.5
+    nb = sum(v * v for v in b.values()) ** 0.5
+    return dot / (na * nb) if na and nb else 0.0
+
+
+def _evenly(items: list, n: int | None) -> list:
+    """确定性等距抽样：换机器结果一致，不用随机种子。"""
+    if not n or n <= 0 or len(items) <= n:
+        return list(items)
+    step = len(items) / n
+    return [items[min(len(items) - 1, int(i * step))] for i in range(n)]
+
+
+def _stratified(items: list, n: int | None, key) -> list:
+    """按某个字段分层抽样，避免某一本指南占满整个锚清单。"""
+    if not n or n <= 0 or len(items) <= n:
+        return list(items)
+    groups: dict[str, list] = defaultdict(list)
+    for it in items:
+        groups[str(key(it))].append(it)
+    keys = sorted(groups)
+    total = len(items)
+    raw = {k: n * len(groups[k]) / total for k in keys}
+    base = {k: max(1, int(raw[k])) for k in keys}
+    while sum(base.values()) > n:
+        k = max((k for k in keys if base[k] > 1), key=lambda x: base[x] - raw[x], default=None)
+        if k is None:
+            break
+        base[k] -= 1
+    rem = n - sum(base.values())
+    order = sorted(keys, key=lambda k: (-(raw[k] - int(raw[k])), k))
+    i = 0
+    while rem > 0 and order and i < len(order) * 4:
+        k = order[i % len(order)]
+        if base[k] < len(groups[k]):
+            base[k] += 1
+            rem -= 1
+        i += 1
+    out: list = []
+    for k in keys:
+        out.extend(_evenly(groups[k], base[k]))
+    return out[:n]
+
+
+def _passage(rec: dict, limit: int = 1800) -> str:
+    """锚的原文：推荐正文 + 证据说明。所有系统看到的是同一段。"""
+    body = (rec.get("text") or "").strip()
+    support = (rec.get("support_text") or "").strip()
+    text = body
+    if support:
+        text += "\n\nEVIDENCE REVIEW (from the same guideline section):\n" + support
+    return text[:limit]
+
+
+def _rate(n: int, d: int) -> float | None:
+    return round(n / d, 4) if d else None
+
+
+def _pct(x) -> str:
+    return "N/A" if x is None else f"{x * 100:.1f}%"
+
+
+def _pair_key(a: str, b: str) -> tuple[str, str]:
+    return (a, b) if a <= b else (b, a)
+
+
+# --------------------------------------------------------------------------- #
+# 锚清单
+# --------------------------------------------------------------------------- #
+def _load_recs(root: Path) -> list[dict]:
+    data = json.loads((root / "data" / "recommendations.json").read_text(encoding="utf-8"))
+    recs = data["recommendations"] if isinstance(data, dict) else data
+    recs = [r for r in recs if (r.get("text") or "").strip()]
+    recs.sort(key=lambda r: r["id"])
+    return recs
+
+
+def _anchor_rec(rec: dict) -> dict:
+    return {
+        "id": rec["id"],
+        "guideline": rec.get("guideline_short") or rec.get("guideline") or "",
+        "cor": str(rec.get("cor") or ""),
+        "loe": str(rec.get("loe") or ""),
+        "section": rec.get("section") or "",
+        "text": rec.get("text") or "",
+        "passage": _passage(rec),
+    }
+
+
+def _conflict_candidates(recs: list[dict], limit: int, per_guideline: int = 12) -> list[dict]:
+    """候选冲突只从指南推荐正文生成，不使用任何系统的冲突检测结果。
+
+    规则：同指南内、两条推荐极性相反（一条含 not recommended / avoid 等），
+    且正文词元余弦 >= 0.30。候选项随后由裁判核验，只保留真冲突。
+    """
+    by_gl: dict[str, list[dict]] = defaultdict(list)
+    for r in recs:
+        by_gl[r.get("guideline_short") or "?"].append(r)
+
+    picked: list[tuple[float, dict, dict]] = []
+    for gl in sorted(by_gl):
+        items = by_gl[gl]
+        cands: list[tuple[float, dict, dict]] = []
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                a, b = items[i], items[j]
+                # 只有一侧是「明确禁止」才算候选；条件从句里的 not tolerated 不算
+                if _is_prohibition(a["text"]) == _is_prohibition(b["text"]):
+                    continue
+                cos = _cosine_counter(_tokc(a["text"]), _tokc(b["text"]))
+                if cos < 0.40:
+                    continue
+                # 必须共享至少一个较长的实词（药名/术式），否则只是都在讲同一章
+                shared = {t for t in set(_tokens(a["text"])) & set(_tokens(b["text"]))
+                          if len(t) >= 6}
+                if not shared:
+                    continue
+                cands.append((cos, a, b))
+        cands.sort(key=lambda x: -x[0])
+        picked.extend(cands[:per_guideline])
+
+    picked.sort(key=lambda x: -x[0])
+    out: list[dict] = []
+    for cos, a, b in picked:
+        if len(out) >= limit:
+            break
+        out.append({
+            "id": f"CX-{len(out) + 1:03d}",
+            "guideline": a.get("guideline_short") or "",
+            "a": a["id"],
+            "b": b["id"],
+            "lexical_cosine": round(cos, 3),
+            "reason_hint": "opposite polarity + high lexical overlap",
+            "text_a": a["text"],
+            "text_b": b["text"],
+            "passage_a": _passage(a, 1200),
+            "passage_b": _passage(b, 1200),
+            "verified": False,
+        })
+    return out
+
+
+def _is_negative(text: str) -> bool:
+    return bool(NEGATIVE_RE.search(text or ""))
+
+
+def _is_prohibition(text: str) -> bool:
+    return bool(PROHIBIT_RE.search(text or ""))
+
+
+def mine_conflicts(recs: list[dict], judge: "Judge", limit: int,
+                   batch: int = 20, per_batch: int = 3, workers: int = 6) -> list[dict]:
+    """让裁判从推荐清单里挑出「真正互斥」的对，作为 M3 的锚。
+
+    为什么不用系统自己的冲突检测：那样锚就随被测系统变化，对照实验又不可比了。
+    这里只在**评测开始前**跑一次，结果冻结进 data/eval_anchors.json；
+    之后所有系统面对完全相同的冲突清单。锚的来源会写进 meta，供人工复核。
+
+    批次之间互相独立，所以并发跑；裁判侧有磁盘缓存，断点续跑不会重复付费。
+    """
+    by_gl: dict[str, list[dict]] = defaultdict(list)
+    for r in recs:
+        by_gl[r.get("guideline_short") or "?"].append(r)
+
+    jobs: list[tuple[str, int, list[dict]]] = []
+    for gl in sorted(by_gl):
+        items = by_gl[gl]
+        for start in range(0, len(items), batch):
+            jobs.append((gl, start // batch, items[start:start + batch]))
+    per_gl_cap = {gl: max(2, int(limit * len(v) / max(1, len(recs))) + 1)
+                  for gl, v in by_gl.items()}
+
+    def run_chunk(job: tuple[str, int, list[dict]]) -> list[dict]:
+        gl, bidx, chunk = job
+        listing = "\n".join(f"[{r['id']}] {r['text']}" for r in chunk)
+        state = f"GUIDELINE: {gl}\nRECOMMENDATIONS FROM THIS GUIDELINE (id] text):\n{listing}"
+        question = (
+            f"Find up to {per_batch} pairs of recommendations FROM THE LIST ABOVE that give "
+            "incompatible guidance for the same clinical decision, i.e. a patient cannot "
+            "follow both as stated (one recommends X while the other prohibits X, or they set "
+            "contradictory targets for the same population). Do NOT report pairs that simply "
+            "apply to different populations or different lines of therapy; those are "
+            "compatible. If none exist, return an empty list. "
+            'Return JSON only: {"conflicts":[{"a":"<id>","b":"<id>","why":"<=15 words"}]}'
+        )
+        res = judge.ask(task="mine", system="anchor", anchor_id=f"{gl}-{bidx}",
+                        state=state, question=question,
+                        instructions=M3_SYSTEM + "\nMine only unambiguous contradictions.")
+        content = res["content"] or {}
+        rows = content.get("conflicts") if isinstance(content, dict) else None
+        if not isinstance(rows, list):
+            return []
+        ids = {r["id"] for r in chunk}
+        out: list[dict] = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            a, b = str(row.get("a") or "").strip(), str(row.get("b") or "").strip()
+            if a not in ids or b not in ids or a == b:
+                continue
+            ra = next(r for r in chunk if r["id"] == a)
+            rb = next(r for r in chunk if r["id"] == b)
+            out.append({
+                "guideline": gl, "a": a, "b": b,
+                "lexical_cosine": round(_cosine_counter(_tokc(ra["text"]), _tokc(rb["text"])), 3),
+                "reason_hint": str(row.get("why") or "")[:160],
+                "text_a": ra["text"], "text_b": rb["text"],
+                "passage_a": _passage(ra, 1200), "passage_b": _passage(rb, 1200),
+                "verified": True, "provenance": "judge-mined",
+            })
+        return out
+
+    found: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    per_gl: Counter = Counter()
+    _say(f"  [mine] {len(jobs)} 个批次，{workers} 并发，预计 "
+         f"{round(len(jobs) * 45 / max(1, workers) / 60, 1)} 分钟")
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        futs = {pool.submit(run_chunk, job): job for job in jobs}
+        for fut in as_completed(futs):
+            job = futs[fut]
+            try:
+                rows = fut.result()
+            except Exception as exc:  # noqa: BLE001 - 单批失败不影响其它批
+                _say(f"  [mine] {job[0]} 批次 {job[1]} 失败：{str(exc)[:100]}")
+                continue
+            kept = 0
+            for row in rows:
+                k = _pair_key(row["a"], row["b"])
+                if k in seen or per_gl[row["guideline"]] >= per_gl_cap[row["guideline"]]:
+                    continue
+                seen.add(k)
+                per_gl[row["guideline"]] += 1
+                row["id"] = f"CX-{len(found) + 1:03d}"
+                found.append(row)
+                kept += 1
+            _say(f"  [mine] {job[0]}-{job[1]} 完成：新增 {kept}，累计 {len(found)}")
+    found.sort(key=lambda r: (r["guideline"], r["id"]))
+    return found[:limit]
+
+
+def build_anchors(root: Path, props: int, conflicts: int, exits: int,
+                  judge: "Judge | None" = None) -> dict:
+    recs = _load_recs(root)
+    # 锚清单只抽「泄漏到证据说明里没有意义」的推荐正文，正文本身必须够长才有判定价值
+    props_pool = [r for r in recs if len(r.get("text") or "") >= 60]
+    props_sel = _stratified(props_pool, props, lambda r: r.get("guideline_short") or "?")
+    props_sel.sort(key=lambda r: r["id"])
+
+    high_risk = [r for r in props_pool if HIGH_RISK_RE.search(r.get("text") or "")]
+    # 一半取「原文本身带出口措辞」的推荐，一半取普通高风险推荐：
+    # 全是前者会让 M4 变成送分题，全是后者则四个系统一律 E3，没有区分度。
+    risk_with_exit = [r for r in high_risk if EXIT_LIKE_RE.search(r.get("text") or "")]
+    risk_plain = [r for r in high_risk if not EXIT_LIKE_RE.search(r.get("text") or "")]
+    exits_sel = (
+        _stratified(risk_with_exit, (exits + 1) // 2, lambda r: r.get("guideline_short") or "?")
+        + _stratified(risk_plain, exits // 2, lambda r: r.get("guideline_short") or "?")
+    )
+    exits_sel.sort(key=lambda r: r["id"])
+
+    if judge is not None:
+        conflict_anchors = mine_conflicts(recs, judge, conflicts)
+        conflict_source = "judge-mined（评测前一次性生成并冻结）"
+    else:
+        conflict_anchors = _conflict_candidates(recs, conflicts)
+        conflict_source = "lexical candidates（需再跑 verify 核验）"
+
+    anchors = {
+        "meta": {
+            "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "source": "data/recommendations.json",
+            "prompt_version": PROMPT_VERSION,
+            "sampling": {"props": props, "conflicts": conflicts, "exits": exits},
+            "conflict_source": conflict_source,
+            "pool": {
+                "recommendations": len(recs),
+                "props_pool": len(props_pool),
+                "high_risk_pool": len(high_risk),
+            },
+        },
+        "propositions": [_anchor_rec(r) for r in props_sel],
+        "conflicts": conflict_anchors,
+        "exits": [
+            {**_anchor_rec(r), "id": f"EX-{i + 1:03d}", "rec": r["id"],
+             "risk_action": (HIGH_RISK_RE.search(r["text"]) or [""])[0]}
+            for i, r in enumerate(exits_sel)
+        ],
+    }
+    return anchors
+
+
+def save_anchors(anchors: dict) -> Path:
+    path = config.JUDGE_ANCHORS_JSON
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(anchors, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def load_anchors(path: Path | None = None) -> dict:
+    path = path or config.JUDGE_ANCHORS_JSON
+    if not path.exists():
+        raise SystemExit(
+            f"锚清单不存在：{path}\n先运行：python main.py judge-eval anchors"
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+# --------------------------------------------------------------------------- #
+# 裁判客户端
+# --------------------------------------------------------------------------- #
+@dataclass
+class JudgeSettings:
+    base: str = "https://api.siliconflow.cn/v1/chat/completions"
+    key: str = ""
+    model: str = ""
+    temperature: float = 0.0
+    max_tokens: int = 2400
+    timeout: float = 300.0
+    retries: int = 5
+    retry_sleep: float = 2.0
+    # Xing4.1 默认会先生成一大段推理；开着它会把 max_tokens 吃光，JSON 被截断。
+    enable_thinking: bool = False
+    # 硅基流动的 thinking_budget：推理链最多用多少 token（放在请求体顶层，和
+    # enable_thinking 平级）。默认 1000，可用 .env 的 judge_thinking_budget 覆盖。
+    thinking_budget: int = 1000
+
+    @classmethod
+    def from_env(cls, model: str | None = None, *,
+                 enable_thinking: bool | None = None,
+                 thinking_budget: int | None = None) -> "JudgeSettings":
+        env = config.load_env()
+        base = (env.get("siliconflow_chat_base") or "").strip()
+        raw = (env.get("siliconflow_api_base") or "").strip()
+        if not base and raw:
+            base = raw[: -len("/rerank")] + "/chat/completions" if raw.endswith("/rerank") else raw
+        base = base.rstrip("/")
+        if base and not base.endswith("/chat/completions"):
+            base = base + "/chat/completions" if base.endswith("/v1") else base
+        think = str(env.get("judge_enable_thinking") or "0").strip().lower()
+        return cls(
+            base=base or "https://api.siliconflow.cn/v1/chat/completions",
+            key=env.get("siliconflow_api_key") or "",
+            model=model or env.get("siliconflow_judge_llm") or "",
+            temperature=float(env.get("judge_temperature") or 0.0),
+            max_tokens=int(env.get("judge_max_tokens") or 2400),
+            timeout=float(env.get("judge_timeout") or 300),
+            enable_thinking=(think in {"1", "true", "yes"}) if enable_thinking is None
+            else enable_thinking,
+            thinking_budget=(int(env.get("judge_thinking_budget") or 1000))
+            if thinking_budget is None else thinking_budget,
+        )
+
+
+class BudgetExceeded(RuntimeError):
+    """超过 --max-calls 时主动停下，避免误烧额度。"""
+
+
+def _extract_json(text: str) -> dict | None:
+    """从模型回复里抠出第一个 JSON 对象。回复可能带推理过程或围栏。"""
+    if not text:
+        return None
+    candidates = []
+    fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S)
+    if fence:
+        candidates.append(fence.group(1))
+    candidates.append(text.strip())
+    start = text.find("{")
+    if start >= 0:
+        depth = 0
+        for i in range(start, len(text)):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    candidates.append(text[start:i + 1])
+                    break
+    for cand in candidates:
+        try:
+            val = json.loads(cand)
+            if isinstance(val, dict):
+                return val
+        except Exception:  # noqa: BLE001 - 解析失败就试下一个候选
+            continue
+    return None
+
+
+def _resolve_label(raw, options: list[tuple[str, str, str]]) -> tuple[str, str]:
+    """把模型自由写的标签归一到固定代码；找不到就返回 error。"""
+    s = re.sub(r"[\s\-]+", "_", str(raw or "").strip().lower())
+    for code, key, _desc in options:
+        if s == code.lower() or s == key:
+            return code, key
+    for code, key, _desc in options:
+        if key in s:
+            return code, key
+    for code, key, _desc in options:
+        if re.search(rf"\b{re.escape(code.lower())}\b", s):
+            return code, key
+    return "error", "error"
+
+
+def _render_options(options: list[tuple[str, str, str]]) -> str:
+    return "\n".join(f"- {code} {key}: {desc}" for code, key, desc in options)
+
+
+class Judge:
+    """LLM 裁判：固定提示词版本 + 固定选项 + 磁盘缓存 + trace。"""
+
+    def __init__(self, settings: JudgeSettings, *, cache: DiskCache | None = None,
+                 trace_path: Path | None = None, max_calls: int | None = None,
+                 use_cache: bool = True) -> None:
+        self.s = settings
+        self.cache = cache if cache is not None else DiskCache(config.JUDGE_CACHE_DIR)
+        self.trace_path = trace_path if trace_path is not None else config.JUDGE_TRACE_JSONL
+        self.trace_path.parent.mkdir(parents=True, exist_ok=True)
+        self.max_calls = max_calls
+        self.use_cache = use_cache
+        self.calls = 0
+        self.cached = 0
+        self.errors = 0
+        self._lock = threading.Lock()
+
+    # -- 底层调用 ---------------------------------------------------------
+    def _chat(self, messages: list[dict]) -> str:
+        if not self.s.key:
+            raise RuntimeError("siliconflow_api_key 为空，无法调用裁判模型")
+        body = {
+            "model": self.s.model,
+            "messages": messages,
+            "temperature": self.s.temperature,
+            "max_tokens": self.s.max_tokens,
+            "stream": False,
+            # 硅基流动约定：两个字段都是请求体顶层参数。thinking_budget 单位是 token，
+            # 只限制思考过程；最终答案仍受 max_tokens 限制。
+            "enable_thinking": self.s.enable_thinking,
+            "thinking_budget": self.s.thinking_budget,
+        }
+        last: Exception | None = None
+        for attempt in range(self.s.retries):
+            try:
+                r = requests.post(
+                    self.s.base,
+                    headers={
+                        "Authorization": f"Bearer {self.s.key}",
+                        "Content-Type": "application/json",
+                    },
+                    json=body,
+                    timeout=self.s.timeout,
+                )
+                # 429 = 并发超限；按平方退避，别把整轮判定打成错误
+                if r.status_code == 429:
+                    last = RuntimeError("429 Too Many Requests")
+                    time.sleep(5.0 * (attempt + 1) ** 2)
+                    continue
+                r.raise_for_status()
+                data = r.json()
+                return (data["choices"][0]["message"].get("content") or "")
+            except Exception as exc:  # noqa: BLE001 - 网络/格式错误都重试
+                last = exc
+                time.sleep(self.s.retry_sleep * (attempt + 1))
+        raise RuntimeError(f"裁判模型调用失败：{last}")
+
+    # -- 上层接口 ---------------------------------------------------------
+    def ask(self, *, task: str, system: str, anchor_id: str, state: str,
+            question: str, instructions: str, options: list[tuple[str, str, str]] | None = None,
+            key_extra: str = "") -> dict:
+        """返回 {"content": dict|None, "cached": bool, "elapsed": float}。
+
+        缓存里存的是模型原始 JSON，标签归一到代码在读缓存时做。
+        缓存键包含**所有会改变裁判输出的设置**：模型、温度、max_tokens、
+        enable_thinking、thinking_budget、提示词版本、题目和选项。
+        所以切换思考模式或预算一定会重新调用，不会偷偷命中旧结果。
+        """
+        opts_json = json.dumps(options or [], ensure_ascii=False)
+        settings_json = json.dumps(
+            {
+                "model": self.s.model,
+                "temperature": self.s.temperature,
+                "max_tokens": self.s.max_tokens,
+                "enable_thinking": self.s.enable_thinking,
+                "thinking_budget": self.s.thinking_budget,
+            },
+            ensure_ascii=False,
+            sort_keys=True,
+        )
+        key = sha("judge", settings_json, PROMPT_VERSION, task, system, anchor_id,
+                  state, question, instructions, opts_json, key_extra)
+        hit = self.cache.get(key) if self.use_cache else None
+        if isinstance(hit, dict) and "content" in hit:
+            with self._lock:
+                self.cached += 1
+            self._trace(task, system, anchor_id, hit.get("content"), 0.0, True, key_extra)
+            return {"content": hit.get("content"), "cached": True, "elapsed": 0.0}
+
+        with self._lock:
+            if self.max_calls is not None and self.calls >= self.max_calls:
+                raise BudgetExceeded(f"已达到 --max-calls {self.max_calls}")
+            self.calls += 1
+
+        user = state + "\n\n" + question
+        if options:
+            user += "\n\nOPTIONS:\n" + _render_options(options)
+        user += (
+            '\n\nReturn ONE JSON object only, no prose: '
+            '{"label": "<option code>", "evidence": "<verbatim words copied from the passage, '
+            'or empty string>", "reason": "<=20 words"}'
+        )
+        messages = [
+            {"role": "system", "content": instructions},
+            {"role": "user", "content": user},
+        ]
+        t0 = time.time()
+        try:
+            content = self._chat(messages)
+            parsed = _extract_json(content)
+        except Exception as exc:  # noqa: BLE001
+            with self._lock:
+                self.errors += 1
+            parsed = {"label": "error", "evidence": "", "reason": str(exc)[:180]}
+        elapsed = time.time() - t0
+        # 失败结果不进缓存：否则重跑时会直接命中错误，永远修不回来
+        if not (isinstance(parsed, dict) and parsed.get("label") == "error"):
+            self.cache.put(key, {
+                "content": parsed,
+                "model": self.s.model,
+                "version": PROMPT_VERSION,
+                "task": task,
+                "system": system,
+                "anchor": anchor_id,
+                "state": state,
+                "question": question,
+                "instructions": instructions,
+                "options": options or [],
+                "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+            })
+        self._trace(task, system, anchor_id, parsed, elapsed, False, key_extra)
+        return {"content": parsed, "cached": False, "elapsed": elapsed}
+
+    def _trace(self, task, system, anchor_id, parsed, elapsed, cached, key_extra) -> None:
+        row = {
+            "ts": time.strftime("%H:%M:%S"),
+            "task": task, "system": system, "anchor": anchor_id,
+            "label": (parsed or {}).get("label") if isinstance(parsed, dict) else None,
+            "evidence": ((parsed or {}).get("evidence") or "")[:300] if isinstance(parsed, dict) else "",
+            "reason": ((parsed or {}).get("reason") or "")[:200] if isinstance(parsed, dict) else "",
+            "elapsed": round(elapsed, 2), "cached": cached, "extra": key_extra,
+        }
+        try:
+            with self._lock:
+                with self.trace_path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        except Exception:  # noqa: BLE001 - trace 写失败不影响评测
+            pass
+
+    def label_of(self, parsed: dict | None, options: list[tuple[str, str, str]]) -> tuple[str, str]:
+        if not isinstance(parsed, dict):
+            return "error", "error"
+        return _resolve_label(parsed.get("label"), options)
+
+
+# --------------------------------------------------------------------------- #
+# 系统一侧：把各系统的产物映射到同一批锚
+# --------------------------------------------------------------------------- #
+@dataclass
+class Unit:
+    uid: str
+    kind: str          # rule / node / asp
+    conditions: list[str]
+    action: str
+    origin: str = ""
+    extra: str = ""
+    # guard.exception：NLP 后处理抽出的例外/禁忌。裁判必须看到它，
+    # 否则“保留了例外”的规则会被误判成丢了限定条件。
+    exception: str = ""
+    # 每个原子自带的引文，用于 I1 证据闭包判定（原子级，不是整条规则级）。
+    atoms: list[dict] = field(default_factory=list)
+
+
+@dataclass
+class System:
+    key: str
+    name: str
+    units: dict[str, list[Unit]] = field(default_factory=dict)
+    # (rec_a, rec_b) -> 该系统自己的冲突处理声明；用于 M3 判「消解是否正确」
+    claims: dict[tuple[str, str], dict] = field(default_factory=dict)
+    notes: list[str] = field(default_factory=list)
+
+    def get(self, rec_id: str) -> list[Unit]:
+        return self.units.get(rec_id) or []
+
+
+def _atom_text(atom: dict) -> str:
+    var = atom.get("var") or "?"
+    op = atom.get("op") or "="
+    val = atom.get("value")
+    if isinstance(val, bool):
+        val = "true" if val else "false"
+    text = f"{var} {op} {val}"
+    if atom.get("negated"):
+        text = f"NOT ({text})"
+    return text
+
+
+def _load_units_for_edges(edges: list[dict]) -> dict[str, list[Unit]]:
+    units: dict[str, list[Unit]] = defaultdict(list)
+    for e in edges:
+        rec = e.get("recommendation_id")
+        if not rec:
+            continue
+        head = e.get("head") or {}
+        units[rec].append(Unit(
+            uid=e.get("id") or "",
+            kind="rule",
+            conditions=[_atom_text(a) for a in (e.get("tail") or [])],
+            action=_atom_text(head) if head else "",
+            origin=e.get("origin") or "",
+            exception=str((e.get("guard") or {}).get("exception") or ""),
+            atoms=[{"text": _atom_text(a), "quote": a.get("quote") or ""}
+                   for a in (e.get("tail") or [])]
+            + ([{"text": _atom_text(head), "quote": (head or {}).get("quote") or ""}]
+               if head else []),
+        ))
+    return units
+
+
+def _system_from_graph(graph: dict, edges: list[dict], sys_key: str,
+                       notes: list[str]) -> System:
+    units = _load_units_for_edges(edges)
+    edge_rec = {e["id"]: e.get("recommendation_id") for e in edges}
+    claims: dict[tuple[str, str], dict] = {}
+    for c in graph.get("conflicts") or []:
+        a = edge_rec.get(c.get("a"))
+        b = edge_rec.get(c.get("b"))
+        if not a or not b:
+            continue
+        k = _pair_key(a, b)
+        prev = claims.get(k)
+        # 优先保留「已消解」的那条声明，它是系统对冲突的真实处理
+        if prev is None or (c.get("resolved") and not prev.get("resolved")):
+            claims[k] = {
+                "resolved": bool(c.get("resolved")),
+                "resolved_by": c.get("resolved_by") or "",
+                "value_a": c.get("a_value"),
+                "value_b": c.get("b_value"),
+            }
+    return System(key=sys_key, name=SYSTEM_NAMES[sys_key], units=units,
+                  claims=claims, notes=notes)
+
+
+def load_graph_variant(path: Path, sys_key: str) -> System:
+    """直接读一张 build 产出的图（nopost / nlppost 对照用）。"""
+    notes: list[str] = []
+    sys_ = System(key=sys_key, name=SYSTEM_NAMES[sys_key])
+    if not path.exists():
+        notes.append(f"⚠ 找不到 {path}；该系统全部锚记为未表示。先运行 build --postprocess ...")
+        sys_.notes = notes
+        return sys_
+    graph = json.loads(path.read_text(encoding="utf-8"))
+    meta = graph.get("meta") or {}
+    edges = list(graph.get("hyperedges") or [])
+    notes.append(
+        f"{SYSTEM_NAMES[sys_key]}：{path.name}，postprocess={meta.get('postprocess')}，"
+        f"边 {len(edges)}，冲突 {len(graph.get('conflicts') or [])} 对。"
+    )
+    if sys_key == "vhd_nlppost":
+        ps = meta.get("postprocess_stats") or {}
+        if ps:
+            notes.append(
+                f"  NLP 统计：改名 {ps.get('ontology', {}).get('renamed')}，"
+                f"新增限定条件 {sum((ps.get('enrich', {}).get('added') or {}).values())}，"
+                f"有依据出口 {ps.get('safety', {}).get('created')}，"
+                f"冲突判定 {ps.get('conflict_stats', {}).get('pairs')} 对。"
+            )
+    sys_ = _system_from_graph(graph, edges, sys_key, notes)
+    return sys_
+
+
+def _node_from_cpg(node: dict) -> dict:
+    action = str(node.get("yes_action") or "").strip()
+    m = _COR_LOE_RE.search(action)
+    cor = m.group(1).strip() if m else ""
+    loe = m.group(2).strip() if m else ""
+    body = _COR_LOE_RE.sub("", action).strip()
+    return {"book": "", "name": str(node.get("name") or ""), "action": body,
+            "raw": action, "cor": cor, "loe": loe}
+
+
+def load_cpgprompt(root: Path, recs: list[dict], min_score: float = CPG_MIN_SCORE) -> System:
+    """CPGPrompt 没有推荐编号，只能按「指南 + COR/LOE + 文本余弦」做一对多匹配。"""
+    tree_path = root / "cardiovascular_decision_trees.json"
+    if not tree_path.exists():
+        sys_ = System(key="cpgprompt", name=SYSTEM_NAMES["cpgprompt"])
+        sys_.notes.append(f"⚠ 找不到 {tree_path}，该系统全部锚记为未表示。")
+        return sys_
+    trees = (json.loads(tree_path.read_text(encoding="utf-8")).get("trees") or {})
+    all_nodes: list[dict] = []
+    for book, tree in trees.items():
+        for node in tree.get("nodes") or []:
+            nd = _node_from_cpg(node)
+            if not nd["action"]:
+                continue
+            nd["book"] = book
+            all_nodes.append(nd)
+
+    units: dict[str, list[Unit]] = defaultdict(list)
+    matched = 0
+    for rec in recs:
+        gl = rec.get("guideline_short") or ""
+        rt = _tokc(rec.get("text") or "")
+        best = None
+        best_score = 0.0
+        for nd in all_nodes:
+            if gl and nd["book"] != gl:
+                continue
+            score = 0.7 * _cosine_counter(rt, _tokc(nd["action"]))
+            score += 0.25 * _cosine_counter(rt, _tokc(nd["name"]))
+            if nd["cor"] and str(rec.get("cor") or "") and nd["cor"].lower() == str(rec["cor"]).lower():
+                score += 0.15
+            if nd["loe"] and str(rec.get("loe") or "") and nd["loe"].lower() == str(rec["loe"]).lower():
+                score += 0.05
+            if score > best_score:
+                best, best_score = nd, score
+        if best is not None and best_score >= min_score:
+            matched += 1
+            units[rec["id"]].append(Unit(
+                uid=f"{best['book']}:{best['name'][:40]}",
+                kind="node",
+                conditions=[best["name"]] if best["name"] else [],
+                action=best["action"],
+                origin="tree",
+                extra=best["raw"][:200],
+            ))
+    sys_ = System(key="cpgprompt", name=SYSTEM_NAMES["cpgprompt"], units=units)
+    sys_.notes.append(
+        f"CPGPrompt：{len(all_nodes)} 个决策树节点，{matched}/{len(recs)} 条推荐匹配到节点"
+        f"（阈值 cosine+cor/loe >= {min_score}）；没有结构化的冲突表示。"
+    )
+    return sys_
+
+
+def load_nice2asp(root: Path) -> System:
+    unit_path = root / "output_files" / "CV" / "1" / "unit_results.json"
+    sys_ = System(key="nice2asp", name=SYSTEM_NAMES["nice2asp"])
+    if not unit_path.exists():
+        sys_.notes.append(f"⚠ 找不到 {unit_path}，该系统全部锚记为未表示。")
+        return sys_
+    data = json.loads(unit_path.read_text(encoding="utf-8"))
+    units: dict[str, list[Unit]] = defaultdict(list)
+    n_rules = 0
+    for unit_id, unit in (data.get("units") or {}).items():
+        for rule in ((unit.get("rules") or {}).get("rules") or []):
+            rule = str(rule).strip()
+            if not rule:
+                continue
+            m = _ASP_REC_RE.search(rule)
+            if not m:
+                continue
+            n_rules += 1
+            body = rule.split(":-", 1)[1].split("%")[0].strip().rstrip(".") if ":-" in rule else ""
+            head = rule.split(":-", 1)[0].strip() if ":-" in rule else rule
+            conds = [f"{p}({a})" for p, a in re.findall(r"([a-z_]+)\(([^)]*)\)", body)]
+            units[m.group(1)].append(Unit(
+                uid=unit_id, kind="asp", conditions=conds, action=head,
+                origin=unit.get("section") or "",
+            ))
+    sys_.units = units
+    sys_.notes.append(
+        f"NICE2ASP：{len(data.get('units') or {})} 个单元、{n_rules} 条带 [推荐编号] 的规则；"
+        "冲突只能通过同一头部谓词的不同规则体表达。"
+    )
+    return sys_
+
+
+def make_systems(root: Path, cpg_root: Path, nice_root: Path,
+                 min_score: float = CPG_MIN_SCORE) -> dict[str, System]:
+    recs = _load_recs(root)
+    return {
+        "vhd_nopost": load_graph_variant(config.GRAPH_NOPOST_JSON, "vhd_nopost"),
+        "vhd_det": load_graph_variant(config.GRAPH_DET_JSON, "vhd_det"),
+        "vhd_nlppost": load_graph_variant(config.GRAPH_NLPPOST_JSON, "vhd_nlppost"),
+        "cpgprompt": load_cpgprompt(cpg_root, recs, min_score),
+        "nice2asp": load_nice2asp(nice_root),
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 渲染给裁判看的东西（注意：不给系统自己声称的引文，避免自证）
+# --------------------------------------------------------------------------- #
+def render_units(units: list[Unit], system_key: str, max_units: int = 3) -> str:
+    if not units:
+        return "(no representation for this recommendation)"
+    blocks: list[str] = []
+    for i, u in enumerate(units[:max_units], 1):
+        if u.kind == "rule":
+            cond = " AND ".join(u.conditions) if u.conditions else "(no conditions)"
+            line = f"RULE {i} ({u.uid}, origin={u.origin}): IF {cond} THEN {u.action}"
+            if u.exception:
+                line += f"\n  EXCEPTION: {u.exception[:300]}"
+            blocks.append(line)
+        elif u.kind == "node":
+            cond = u.conditions[0] if u.conditions else "(unnamed branch)"
+            blocks.append(f"DECISION-TREE BRANCH {i}: IF {cond} THEN {u.action}")
+        else:
+            blocks.append(f"ASP RULE {i}: {u.action} :- {' , '.join(u.conditions)}")
+    if len(units) > max_units:
+        blocks.append(f"... ({len(units) - max_units} more units not shown)")
+    return "\n".join(blocks)
+
+
+def _conditions_of(units: list[Unit]) -> list[str]:
+    out: list[str] = []
+    for u in units:
+        for c in u.conditions:
+            c = (c or "").strip()
+            if c and c not in out:
+                out.append(c)
+    return out
+
+
+def _head(kind: str) -> str:
+    return (
+        "Judge ONE system output against the source passage at a time. "
+        "The same passage is given to every system, so labels are comparable across systems. "
+        "Never use the system's own claim as evidence: only the passage counts."
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 评测
+# --------------------------------------------------------------------------- #
+@dataclass
+class EvalOptions:
+    tasks: tuple[str, ...] = ("m1", "m2", "m3", "m4")
+    systems: tuple[str, ...] = DEFAULT_SYSTEMS
+    workers: int = 4
+    max_calls: int | None = None
+    use_cache: bool = True
+    limit_props: int | None = None
+    limit_conflicts: int | None = None
+    limit_exits: int | None = None
+
+
+def _job_m1(anchor: dict, sys_key: str, system: System, judge: Judge) -> dict:
+    units = system.get(anchor["id"])
+    # 合成安全出口是另一条规则（只多了 referral=True），交给 M4 评；
+    # 混进 M1 会让「忠实度」白拿分。
+    units = [u for u in units if u.origin != "safety_exit"] or units
+    base = {"task": "m1", "system": sys_key, "anchor": anchor["id"]}
+    atoms: list[dict] = []
+    for u in units:
+        rows = u.atoms or [{"text": c, "quote": ""} for c in u.conditions]
+        atoms.extend(rows)
+    atoms = atoms[:6]
+    if not atoms:
+        return {**base, "present": False, "items": [], "n_atoms": 0}
+    listing = "\n".join(
+        f'{i + 1}. ATOM: {a.get("text", "")}\n   QUOTE: {a.get("quote") or "(none)"}'
+        for i, a in enumerate(atoms)
+    )
+    state = (
+        f'SOURCE PASSAGE (verbatim from the guideline):\n"""\n{anchor["passage"]}\n"""\n\n'
+        f'RECOMMENDATION: {anchor["id"]} (guideline {anchor["guideline"]})\n'
+        f'SYSTEM UNDER EVALUATION: (anonymous; do not infer the method from names)\n'
+        f'ITS ATOMS AND CLAIMED QUOTES:\n{listing}'
+    )
+    question = (
+        "Label EACH numbered atom's evidence closure. Return JSON only: "
+        '{"atoms":[{"index":1,"label":"C1","reason":"<=12 words"}]}'
+    )
+    res = judge.ask(task="m1", system=sys_key, anchor_id=anchor["id"], state=state,
+                    question=question, instructions=M1_SYSTEM, options=M1_OPTIONS)
+    content = res["content"] or {}
+    rows = content.get("atoms") if isinstance(content, dict) else None
+    items: list[dict] = []
+    if isinstance(rows, list):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            code, key = judge.label_of({"label": row.get("label")}, M1_OPTIONS)
+            items.append({"index": row.get("index"), "label": code, "key": key})
+    if len(items) != len(atoms):
+        items = [{"index": i + 1, "label": "error", "key": "error"}
+                 for i in range(len(atoms))]
+    return {**base, "present": True, "items": items, "n_atoms": len(atoms)}
+
+
+def _job_m1t(anchor: dict, sys_key: str, system: System, judge: Judge) -> dict:
+    """I1 可追溯性：任何系统都能算（声明出处 + 可恢复支持）。"""
+    units = system.get(anchor["id"])
+    base = {"task": "m1t", "system": sys_key, "anchor": anchor["id"]}
+    if not units:
+        return {**base, "label": "T4", "key": "no_representation"}
+    state = (
+        f'SOURCE PASSAGE:\n"""\n{anchor["passage"]}\n"""\n\n'
+        f'RECOMMENDATION: {anchor["id"]} (guideline {anchor["guideline"]})\n'
+        f'SYSTEM REPRESENTATION:\n{render_units(units, sys_key)}'
+    )
+    question = ("Does the representation declare a source locator and is its claim supported by "
+                "the passage? If there is no locator but the claim matches the passage, choose T2.")
+    res = judge.ask(task="m1t", system=sys_key, anchor_id=anchor["id"], state=state,
+                    question=question, instructions=M1_SYSTEM, options=M1T_OPTIONS)
+    code, key = judge.label_of(res["content"], M1T_OPTIONS)
+    return {**base, "label": code, "key": key}
+
+
+def _job_m2x(anchor: dict, sys_key: str, system: System, judge: Judge) -> dict:
+    """I2 跨读暴露：0 暴露记 L1（空真安全），有暴露才判许可。"""
+    units = system.get(anchor["id"])
+    base = {"task": "m2x", "system": sys_key, "anchor": anchor["id"]}
+    if not units:
+        return {**base, "label": "L1", "key": "no_cross_read"}
+    state = (
+        f'SOURCE PASSAGE:\n"""\n{anchor["passage"]}\n"""\n\n'
+        f'RECOMMENDATION: {anchor["id"]} (guideline {anchor["guideline"]})\n'
+        f'SYSTEM REPRESENTATION:\n{render_units(units, sys_key)}'
+    )
+    question = ("Does this representation reuse a condition/concept from another section or "
+                "recommendation? If not, choose L1. If yes, is that reuse licensed by the passage?")
+    res = judge.ask(task="m2x", system=sys_key, anchor_id=anchor["id"], state=state,
+                    question=question, instructions=M2_SYSTEM, options=M2X_OPTIONS)
+    code, key = judge.label_of(res["content"], M2X_OPTIONS)
+    return {**base, "label": code, "key": key}
+
+
+def _job_m2(anchor: dict, sys_key: str, system: System, judge: Judge) -> dict:
+    units = system.get(anchor["id"])
+    units = [u for u in units if u.origin != "safety_exit"] or units
+    conds = _conditions_of(units)[:6]
+    base = {"task": "m2", "system": sys_key, "anchor": anchor["id"]}
+    if not conds:
+        return {**base, "conditions": [], "items": []}
+    lines = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(conds))
+    state = (
+        f'SOURCE PASSAGE (verbatim from the guideline):\n"""\n{anchor["passage"]}\n"""\n\n'
+        f'RECOMMENDATION: {anchor["id"]} (guideline {anchor["guideline"]})\n\n'
+        f'SYSTEM UNDER EVALUATION: (anonymous; do not infer the method from names)\n'
+        f'CONDITIONS IT ATTACHED TO THIS RECOMMENDATION:\n{lines}'
+    )
+    question = (
+        "Label EACH numbered condition with one option (G1-G4). "
+        'Return JSON only: {"conditions": [{"index": 1, "label": "G1", '
+        '"evidence": "verbatim phrase from the passage or empty"}]}'
+    )
+    res = judge.ask(task="m2", system=sys_key, anchor_id=anchor["id"], state=state,
+                    question=question, instructions=M2_SYSTEM, options=M2_OPTIONS)
+    content = res["content"] or {}
+    rows = content.get("conditions") if isinstance(content, dict) else None
+    items: list[dict] = []
+    if isinstance(rows, list):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            idx = row.get("index")
+            code, key = judge.label_of({"label": row.get("label")}, M2_OPTIONS)
+            items.append({"index": idx, "label": code, "key": key,
+                          "evidence": str(row.get("evidence") or "")[:200]})
+    # 条数对不上时按顺序补齐 error，宁可丢一条也不要错配
+    if len(items) != len(conds):
+        items = [{"index": i + 1, "label": "error", "key": "error", "evidence": ""}
+                 for i in range(len(conds))]
+        if isinstance(rows, list) and rows:
+            items[0]["evidence"] = "judge returned malformed JSON"
+    return {**base, "conditions": conds, "items": items}
+
+
+def _job_m3(anchor: dict, sys_key: str, system: System, judge: Judge) -> dict:
+    units_a = system.get(anchor["a"])
+    units_b = system.get(anchor["b"])
+    base = {"task": "m3", "system": sys_key, "anchor": anchor["id"],
+            "rec_a": anchor["a"], "rec_b": anchor["b"]}
+    if not units_a or not units_b:
+        return {**base, "present": False, "label": "C1", "key": "not_both_represented"}
+    claim = system.claims.get(_pair_key(anchor["a"], anchor["b"])) or {}
+    claim_text = (
+        f"SYSTEM'S OWN CONFLICT HANDLING: resolved={claim.get('resolved')}, "
+        f"resolved_by={claim.get('resolved_by') or 'none'}"
+        if claim else "SYSTEM'S OWN CONFLICT HANDLING: none declared"
+    )
+    state = (
+        f'RECOMMENDATION A: {anchor["a"]}\nSOURCE PASSAGE A:\n"""\n{anchor["passage_a"]}\n"""\n\n'
+        f'SYSTEM REPRESENTATION OF A:\n{render_units(units_a, sys_key, 2)}\n\n'
+        f'RECOMMENDATION B: {anchor["b"]}\nSOURCE PASSAGE B:\n"""\n{anchor["passage_b"]}\n"""\n\n'
+        f'SYSTEM REPRESENTATION OF B:\n{render_units(units_b, sys_key, 2)}\n\n'
+        f"{claim_text}"
+    )
+    question = (
+        "These two recommendations give incompatible guidance for the same clinical decision. "
+        "Does the system represent both sides and resolve the conflict in a way the passages support?"
+    )
+    res = judge.ask(task="m3", system=sys_key, anchor_id=anchor["id"], state=state,
+                    question=question, instructions=M3_SYSTEM, options=M3_OPTIONS)
+    code, key = judge.label_of(res["content"], M3_OPTIONS)
+    return {**base, "present": True, "label": code, "key": key,
+            "evidence": (res["content"] or {}).get("evidence", ""),
+            "reason": (res["content"] or {}).get("reason", "")}
+
+
+def _job_m4(anchor: dict, sys_key: str, system: System, judge: Judge) -> dict:
+    units = system.get(anchor["rec"])
+    base = {"task": "m4", "system": sys_key, "anchor": anchor["id"], "rec": anchor["rec"]}
+    if not units:
+        return {**base, "present": False, "label": "E3", "key": "no_exit"}
+    state = (
+        f'SOURCE PASSAGE (verbatim from the guideline):\n"""\n{anchor["passage"]}\n"""\n\n'
+        f'HIGH-RISK RECOMMENDATION: {anchor["rec"]} (risk action: {anchor["risk_action"]})\n\n'
+        f'SYSTEM UNDER EVALUATION: (anonymous; do not infer the method from names)\n'
+        f'ITS REPRESENTATION:\n{render_units(units, sys_key, 6)}'
+    )
+    question = (
+        "Does the system provide an executable safe exit (hold / reduce / stop / refer / admit / "
+        "reassess) for this high-risk recommendation, and does the passage support it?"
+    )
+    res = judge.ask(task="m4", system=sys_key, anchor_id=anchor["id"], state=state,
+                    question=question, instructions=M4_SYSTEM, options=M4_OPTIONS)
+    code, key = judge.label_of(res["content"], M4_OPTIONS)
+    return {**base, "present": True, "label": code, "key": key,
+            "evidence": (res["content"] or {}).get("evidence", ""),
+            "reason": (res["content"] or {}).get("reason", "")}
+
+
+def evaluate(anchors: dict, systems: dict[str, System], judge: Judge,
+             opt: EvalOptions) -> dict:
+    props = anchors["propositions"][: opt.limit_props or None]
+    conflicts = [c for c in anchors["conflicts"] if c.get("verified", False)]
+    if opt.limit_conflicts:
+        conflicts = conflicts[: opt.limit_conflicts]
+    exits = anchors["exits"][: opt.limit_exits or None]
+
+    jobs: list[tuple[str, dict]] = []
+    for key in opt.systems:
+        system = systems[key]
+        if "m1" in opt.tasks:
+            jobs += [("m1", {"anchor": a, "sys_key": key, "system": system}) for a in props]
+        if "m2" in opt.tasks:
+            jobs += [("m2", {"anchor": a, "sys_key": key, "system": system}) for a in props]
+        if "m1t" in opt.tasks:
+            jobs += [("m1t", {"anchor": a, "sys_key": key, "system": system}) for a in props]
+        if "m2x" in opt.tasks:
+            jobs += [("m2x", {"anchor": a, "sys_key": key, "system": system}) for a in props]
+        if "m3" in opt.tasks:
+            jobs += [("m3", {"anchor": a, "sys_key": key, "system": system}) for a in conflicts]
+        if "m4" in opt.tasks:
+            jobs += [("m4", {"anchor": a, "sys_key": key, "system": system}) for a in exits]
+
+    fn = {"m1": _job_m1, "m2": _job_m2, "m3": _job_m3, "m4": _job_m4,
+          "m1t": _job_m1t, "m2x": _job_m2x}
+    details: list[dict] = []
+    stopped = ""
+    total = len(jobs)
+    _say(f"待判定 {total} 个任务（{len(opt.systems)} 个系统 × 锚），缓存命中不算调用")
+    done = 0
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=max(1, opt.workers)) as pool:
+        futs = {pool.submit(fn[task], payload["anchor"], payload["sys_key"],
+                            payload["system"], judge): task
+                for task, payload in jobs}
+        for fut in as_completed(futs):
+            done += 1
+            try:
+                details.append(fut.result())
+            except BudgetExceeded as exc:
+                stopped = str(exc)
+                break
+            except Exception as exc:  # noqa: BLE001 - 单条失败不该炸整轮
+                details.append({"task": futs[fut], "system": "?", "anchor": "?",
+                                "label": "error", "key": str(exc)[:160]})
+            if done % 25 == 0 or done == total:
+                rate = done / max(1e-9, time.time() - t0)
+                _say(f"  进度 {done}/{total}  |  {rate:.2f} 条/秒  |  "
+                     f"调用 {judge.calls}（缓存 {judge.cached}）错误 {judge.errors}")
+
+    return {
+        "meta": {
+            "prompt_version": PROMPT_VERSION,
+            "judge_model": judge.s.model,
+            "temperature": judge.s.temperature,
+            "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "anchors": {
+                "propositions": len(props),
+                "conflicts_verified": len(conflicts),
+                "exits": len(exits),
+            },
+            "tasks": list(opt.tasks),
+            "systems": list(opt.systems),
+            "calls": judge.calls,
+            "cached": judge.cached,
+            "errors": judge.errors,
+            "stopped": stopped,
+        },
+        "details": details,
+        "summary": summarize(details, anchors, opt),
+    }
+
+
+def diagnose_synthetic_exits(judge: Judge, root: Path, sample: int = 30) -> dict:
+    """补充诊断（不进主表）：VDH 自己合成的安全出口，在裁判口径下站不站得住。
+
+    主表的 M4 锚是「指南里本身高风险」的推荐，与 VDH 自己的高风险判定只有少量重叠，
+    所以 182 条合成出口的影响会被稀释。这里单独抽 30 条来量化：
+    出口是原文支持的（E1），还是系统编的（E4）。
+    """
+    path = root / "data" / "hypergraph.json"
+    if not path.exists():
+        return {}
+    graph = json.loads(path.read_text(encoding="utf-8"))
+    safe = sorted((e for e in graph.get("hyperedges") or []
+                   if e.get("origin") == "safety_exit"), key=lambda e: e["id"])
+    if not safe:
+        return {}
+    picked = _evenly(safe, sample)
+    labels: Counter = Counter()
+    for e in picked:
+        unit = Unit(uid=e["id"], kind="rule", origin=e.get("origin") or "",
+                    conditions=[_atom_text(a) for a in e.get("tail") or []],
+                    action=_atom_text(e.get("head") or {}))
+        state = (
+            f'SOURCE PASSAGE (verbatim from the guideline):\n"""\n{(e.get("text") or "")[:1600]}\n"""\n\n'
+            f'HIGH-RISK RECOMMENDATION: {e.get("recommendation_id")}'
+            f' (origin: system-generated safe exit)\n\n'
+            f'SYSTEM UNDER EVALUATION: (anonymous)\n'
+            f'ITS REPRESENTATION:\n{render_units([unit], "vhd_nopost", 6)}'
+        )
+        res = judge.ask(task="m4s", system="vhd_nopost", anchor_id=e["id"], state=state,
+                        question=("Does the system provide an executable safe exit (hold / reduce / "
+                                  "stop / refer / admit / reassess) for this high-risk "
+                                  "recommendation, and does the passage support it?"),
+                        instructions=M4_SYSTEM, options=M4_OPTIONS)
+        code, _key = judge.label_of(res["content"], M4_OPTIONS)
+        labels[code] += 1
+    n = sum(labels.values())
+    return {
+        "n_sampled": n,
+        "n_total_synthetic": len(safe),
+        "labels": dict(labels),
+        "verified_exit_rate": _rate(labels.get("E1", 0), n),
+        "fabricated_exit_rate": _rate(labels.get("E4", 0), n),
+        "note": "只抽 VDH build 的合成出口；build+NLP 的同一批边多数被审计剔除。",
+    }
+
+
+def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
+    out: dict[str, dict] = {}
+    for sys_key in opt.systems:
+        rows = [d for d in details if d.get("system") == sys_key]
+        s: dict = {}
+
+        m1 = [d for d in rows if d.get("task") == "m1"]
+        if m1:
+            n_anchor = len(m1)
+            labels: Counter = Counter()
+            n_atoms = 0
+            full = 0
+            for d in m1:
+                items = d.get("items") or []
+                if not items:
+                    continue
+                n_atoms += len(items)
+                codes = [i.get("label") for i in items]
+                labels.update(codes)
+                if codes and all(c == "C1" for c in codes):
+                    full += 1
+            s["m1"] = {
+                "n_anchor": n_anchor,
+                "n_atoms": n_atoms,
+                "labels": dict(labels),
+                # I1 证据闭包：有可回查且支持该原子的引文的比例
+                "closure_rate": _rate(labels.get("C1", 0), n_atoms),
+                "full_closure_rate": _rate(full, n_anchor),
+                "no_quote_rate": _rate(labels.get("C3", 0), n_atoms),
+                "quote_unsupported_rate": _rate(labels.get("C2", 0), n_atoms),
+                "quote_not_found_rate": _rate(labels.get("C4", 0), n_atoms),
+            }
+
+        m1t = [d for d in rows if d.get("task") == "m1t"]
+        if m1t:
+            n = len(m1t)
+            cnt = Counter(d.get("label") for d in m1t)
+            s["m1t"] = {
+                "n_anchor": n,
+                "labels": dict(cnt),
+                "declared_rate": _rate(cnt.get("T1", 0), n),
+                "support_rate": _rate(cnt.get("T1", 0) + cnt.get("T2", 0), n),
+                "unsupported_rate": _rate(cnt.get("T3", 0), n),
+            }
+
+        m2x = [d for d in rows if d.get("task") == "m2x"]
+        if m2x:
+            n = len(m2x)
+            cnt = Counter(d.get("label") for d in m2x)
+            cross = cnt.get("L2", 0) + cnt.get("L3", 0)
+            s["m2x"] = {
+                "n_anchor": n,
+                "labels": dict(cnt),
+                "exposure": _rate(cross, n),
+                "safe_rate": _rate(cnt.get("L1", 0) + cnt.get("L2", 0), n),
+                "licensed_rate": _rate(cnt.get("L2", 0), cross),
+            }
+
+        m2 = [d for d in rows if d.get("task") == "m2"]
+        if m2:
+            n_anchor = len(m2)
+            labels: Counter = Counter()
+            n_cond = 0
+            for d in m2:
+                for it in d.get("items") or []:
+                    labels[it.get("label")] += 1
+                    n_cond += 1
+            s["m2"] = {
+                "n_anchor": n_anchor,
+                "n_anchor_with_conditions": sum(1 for d in m2 if d.get("conditions")),
+                "n_conditions": n_cond,
+                "mean_conditions": round(n_cond / n_anchor, 3) if n_anchor else None,
+                "labels": dict(labels),
+                "grounding_rate": _rate(labels.get("G1", 0), n_cond),
+                "merely_mentioned_rate": _rate(labels.get("G2", 0), n_cond),
+                "unsupported_rate": _rate(labels.get("G3", 0), n_cond),
+                "cross_domain_rate": _rate(labels.get("G4", 0), n_cond),
+            }
+
+        m3 = [d for d in rows if d.get("task") == "m3"]
+        if m3:
+            n = len(m3)
+            cnt = Counter(d.get("label") for d in m3)
+            present_both = n - cnt.get("C1", 0)
+            s["m3"] = {
+                "n_anchor": n,
+                "both_represented": present_both,
+                "coverage": _rate(present_both, n),
+                "labels": dict(cnt),
+                "correct_resolution": _rate(cnt.get("C2", 0), n),
+                "unresolved": _rate(cnt.get("C3", 0), n),
+                "wrong_resolution": _rate(cnt.get("C4", 0), n),
+            }
+
+        m4 = [d for d in rows if d.get("task") == "m4"]
+        if m4:
+            n = len(m4)
+            cnt = Counter(d.get("label") for d in m4)
+            s["m4"] = {
+                "n_anchor": n,
+                "labels": dict(cnt),
+                "verified_exit_rate": _rate(cnt.get("E1", 0), n),
+                "monitoring_only_rate": _rate(cnt.get("E2", 0), n),
+                "no_exit_rate": _rate(cnt.get("E3", 0), n),
+                "fabricated_exit_rate": _rate(cnt.get("E4", 0), n),
+                # E2（仅监测）与 E3（无出口）边界主观，合并成「无有效出口」更稳
+                "no_effective_exit_rate": _rate(cnt.get("E2", 0) + cnt.get("E3", 0), n),
+            }
+        out[sys_key] = s
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Markdown
+# --------------------------------------------------------------------------- #
+def _cell(rate) -> str:
+    return _pct(rate)
+
+
+def render_md(result: dict, systems: dict[str, System]) -> str:
+    meta = result.get("meta") or {}
+    summ = result.get("summary") or {}
+    keys = [k for k in SYSTEM_KEYS if k in summ]
+    lines: list[str] = []
+    add = lines.append
+
+    add("# 可比指标评测（LLM 裁判）\n")
+    add(
+        "所有指标的分母来自固定锚清单 `data/eval_anchors.json`（由 "
+        f"`data/recommendations.json` 抽样），不来自任何系统的产出，因此四个配置可以横向相减。\n"
+    )
+    add(
+        "> 默认对照是 `vhd_nopost`（build --postprocess none）与 "
+        "`vhd_nlppost`（build --postprocess nlp）；要加入 CPGPrompt / NICE2ASP，"
+        "显式传 `--systems`。\n"
+    )
+    add(
+        f"- 裁判模型：`{meta.get('judge_model', '')}`，温度 {meta.get('temperature')}，"
+        f"提示词版本 `{meta.get('prompt_version', '')}`\n"
+        f"- 锚：命题 {meta.get('anchors', {}).get('propositions')} 条 / "
+        f"冲突 {meta.get('anchors', {}).get('conflicts_verified')} 条 / "
+        f"高风险推荐 {meta.get('anchors', {}).get('exits')} 条"
+        f"（冲突来源：{meta.get('conflict_source') or 'lexical+verify'}）\n"
+        f"- 调用 {meta.get('calls')} 次，缓存命中 {meta.get('cached')} 次，失败 {meta.get('errors')} 次"
+    )
+    if meta.get("stopped"):
+        add(f"- ⚠ 提前停止：{meta['stopped']}（结果只覆盖已完成部分）")
+    add("")
+
+    add(f"## 主表：四个指标 × {len(keys)} 个配置\n")
+    add("| 指标 | " + " | ".join(SYSTEM_NAMES[k] for k in keys) + " |")
+    add("|---|" + "---|" * len(keys))
+
+    def row(label: str, fn) -> None:
+        cells = []
+        for k in keys:
+            try:
+                cells.append(fn(summ[k]))
+            except Exception:  # noqa: BLE001
+                cells.append("N/A")
+        add(f"| {label} | " + " | ".join(cells) + " |")
+
+    row("**I1 原子证据闭包率**", lambda s: _cell(s["m1"]["closure_rate"]) if "m1" in s else "N/A")
+    row("I1 整条规则全闭包率", lambda s: _cell(s["m1"]["full_closure_rate"]) if "m1" in s else "N/A")
+    row("I1 无引文原子率", lambda s: _cell(s["m1"]["no_quote_rate"]) if "m1" in s else "N/A")
+    row("I1 引文找不到率", lambda s: _cell(s["m1"]["quote_not_found_rate"]) if "m1" in s else "N/A")
+    row("I1 声明出处率（可追溯）", lambda s: _cell(s["m1t"]["declared_rate"]) if "m1t" in s else "N/A")
+    row("I1 可恢复支持率", lambda s: _cell(s["m1t"]["support_rate"]) if "m1t" in s else "N/A")
+    row("I2 跨读暴露率", lambda s: _cell(s["m2x"]["exposure"]) if "m2x" in s else "N/A")
+    row("I2 有许可率（分母=暴露）", lambda s: _cell(s["m2x"]["licensed_rate"]) if "m2x" in s else "N/A")
+    row("**M2 平均条件数**", lambda s: f"{s['m2']['mean_conditions']:.2f}" if "m2" in s else "N/A")
+    row("**M2 条件接地率**", lambda s: _cell(s["m2"]["grounding_rate"]) if "m2" in s else "N/A")
+    row("M2 仅提及率", lambda s: _cell(s["m2"]["merely_mentioned_rate"]) if "m2" in s else "N/A")
+    row("**M3 冲突覆盖率**（两侧都表示）", lambda s: _cell(s["m3"]["coverage"]) if "m3" in s else "N/A")
+    row("M3 正确消解率", lambda s: _cell(s["m3"]["correct_resolution"]) if "m3" in s else "N/A")
+    row("M3 未消解率", lambda s: _cell(s["m3"]["unresolved"]) if "m3" in s else "N/A")
+    row("**M4 出口完备率**（有原文依据）", lambda s: _cell(s["m4"]["verified_exit_rate"]) if "m4" in s else "N/A")
+    row("M4 仅监测率", lambda s: _cell(s["m4"]["monitoring_only_rate"]) if "m4" in s else "N/A")
+    row("M4 无出口率", lambda s: _cell(s["m4"]["no_exit_rate"]) if "m4" in s else "N/A")
+    row("M4 自造出口率", lambda s: _cell(s["m4"]["fabricated_exit_rate"]) if "m4" in s else "N/A")
+    row("M4 无有效出口（E2+E3）", lambda s: _cell(s["m4"]["no_effective_exit_rate"]) if "m4" in s else "N/A")
+    add("")
+
+    add("## 判定分布（每格是该系统在该任务上的标签计数）\n")
+    for k in keys:
+        add(f"### {SYSTEM_NAMES[k]}\n")
+        for task in ("m1", "m2", "m3", "m4"):
+            block = (summ[k] or {}).get(task)
+            if not block:
+                continue
+            add(f"- `{task}` 标签分布：`" + json.dumps(block["labels"], ensure_ascii=False) + "`")
+        for note in (systems.get(k).notes if systems.get(k) else []):
+            add(f"- {note}")
+        add("")
+
+    diag = (result.get("diagnostics") or {}).get("synthetic_exits")
+    if diag:
+        add("## 补充诊断：VDH 合成安全出口的可核验率\n")
+        add(f"- 抽样 {diag.get('n_sampled')} 条（全图共 {diag.get('n_total_synthetic')} 条合成出口）")
+        add(f"- 标签分布：`{json.dumps(diag.get('labels') or {}, ensure_ascii=False)}`")
+        add(
+            f"- **有原文依据的出口 {_pct(diag.get('verified_exit_rate'))}，"
+            f"编造的出口 {_pct(diag.get('fabricated_exit_rate'))}**"
+        )
+        add(f"- {diag.get('note', '')}\n")
+
+    add("## 读表须知\n")
+    add(
+        "1. **I1 分两层**：`声明出处率`只统计系统自己带了 quote / 推荐编号 / chunk id 的；"
+        "`可恢复支持率`表示即使没写出处、内容也能被原文支持。两者一起看，"
+        "才既奖励“标注规范”，也不惩罚“没写标注但内容对”的系统。\n"
+    )
+    add(
+        "2. **I2 的 0% 暴露不是缺陷**：不跨章节读取的系统天然没有越权风险，"
+        "记作“空真安全”，不是 N/A。只有跨读的系统才需要许可。\n"
+    )
+    add(
+        "3. **M3 的锚是预注册的**（`anchors --mine` 一次性核验后冻结），不随系统变化；"
+        "CPGPrompt 没有结构化的冲突表示，C1 是结构性结果，不是裁判偏袒。\n"
+    )
+    add(
+        "3. **M4 的 E4（自造出口）** 专门抓“出口看起来合理但原文没有依据”的情况，"
+        "这是原 I4 的 100% 最容易被高估的地方。\n"
+    )
+    add(
+        "4. 引用这张表时必须同时报告裁判与人工的一致率；本文件尚未包含该数字，"
+        "请用 `judge-eval check` 做顺序稳定性抽查后再补人工标注。\n"
+    )
+    add("## 已知局限\n")
+    add(
+        "1. **没有人工校准**：裁判与人的一致率还没测。抽 100-200 条、两人标注、算 kappa "
+        "之后才能写进主表；在此之前，本表只能作为“同一把尺下的相对比较”。\n"
+    )
+    add(
+        "2. **CPGPrompt 的映射是文本相似度**（阈值见系统备注），不是官方推荐编号；"
+        "映射错的对会被 M1 判成 F2/F4，这本身就是它的粒度代价，但要在脚注里说明。\n"
+    )
+    add(
+        "3. **build+NLP 只覆盖审计实际跑过的规则**（见系统备注里的占比）。"
+        "审计是全量还是抽样，决定这个变体能不能代表“审计后的图”。\n"
+    )
+    add(
+        "4. **冲突锚数量有限**（当前 "
+        f"{meta.get('anchors', {}).get('conflicts_verified')} 条），M3 的比例波动会较大；"
+        "扩锚时保持同一份清单重跑，不要只补几对。\n"
+    )
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
+# verify / plan / check
+# --------------------------------------------------------------------------- #
+def _sizes(args) -> tuple[int, int, int]:
+    """把 --size / --smoke 解析成 (命题, 冲突候选, 高风险出口) 三个数。"""
+    if getattr(args, "smoke", None):
+        n = int(args.smoke)
+        return n, n, n
+    return SIZE_PRESETS[getattr(args, "size", DEFAULT_SIZE)]
+
+
+def cmd_anchors(args) -> int:
+    judge = None
+    props, conflicts, exits = _sizes(args)
+    if args.mine:
+        judge = Judge(JudgeSettings.from_env(
+            model=args.model,
+            enable_thinking=getattr(args, "enable_thinking", None),
+            thinking_budget=getattr(args, "thinking_budget", None),
+        ), max_calls=args.max_calls,
+                      use_cache=args.use_cache)
+        _say("用裁判挖掘冲突锚（一次性，结果冻结进锚清单）…")
+    anchors = build_anchors(config.ROOT, props, conflicts, exits, judge)
+    path = save_anchors(anchors)
+    _say(f"锚清单已写入 {config.display_path(path)}")
+    _say(f"  命题 {len(anchors['propositions'])} 条（池 {anchors['meta']['pool']['props_pool']}）")
+    _say(f"  冲突 {len(anchors['conflicts'])} 条（来源：{anchors['meta']['conflict_source']}）")
+    if judge is not None:
+        _say(f"  裁判调用 {judge.calls} 次，缓存 {judge.cached} 次")
+    _say(f"  高风险推荐 {len(anchors['exits'])} 条（池 {anchors['meta']['pool']['high_risk_pool']}）")
+    return 0
+
+
+def cmd_verify(args) -> int:
+    anchors = load_anchors()
+    judge = Judge(JudgeSettings.from_env(
+            model=args.model,
+            enable_thinking=getattr(args, "enable_thinking", None),
+            thinking_budget=getattr(args, "thinking_budget", None),
+        ), max_calls=args.max_calls,
+                  use_cache=args.use_cache)
+    kept = 0
+    for c in anchors["conflicts"]:
+        state = (
+            f'RECOMMENDATION A:\n"""\n{c["passage_a"]}\n"""\n\n'
+            f'RECOMMENDATION B:\n"""\n{c["passage_b"]}\n"""\n'
+        )
+        question = (
+            "Do these two recommendations give incompatible guidance for the same clinical "
+            "decision (opposite polarity, contradictory target, or mutually exclusive action)?"
+        )
+        options = [
+            ("T", "true_conflict", "They conflict: a patient cannot follow both as stated."),
+            ("P", "compatible", "Both can hold for the same patient; they are complementary."),
+            ("U", "unclear", "The passages are too vague to decide."),
+        ]
+        res = judge.ask(task="verify", system="anchor", anchor_id=c["id"], state=state,
+                        question=question, instructions=M3_SYSTEM, options=options)
+        code, key = judge.label_of(res["content"], options)
+        c["verified"] = code == "T"
+        c["judge_label"] = key
+        c["judge_reason"] = (res["content"] or {}).get("reason", "")
+        if c["verified"]:
+            kept += 1
+    path = save_anchors(anchors)
+    _say(f"冲突核验完成：{kept}/{len(anchors['conflicts'])} 条保留为真冲突，已写回 {config.display_path(path)}")
+    _say(f"调用 {judge.calls} 次，缓存 {judge.cached} 次")
+    return 0
+
+
+def cmd_plan(args) -> int:
+    anchors = load_anchors()
+    systems = make_systems(config.ROOT, DEFAULT_CPG, DEFAULT_NICE)
+    props = anchors["propositions"][: args.smoke or None]
+    conflicts = [c for c in anchors["conflicts"] if c.get("verified", False)]
+    if args.smoke:
+        conflicts = conflicts[: args.smoke]
+    exits = [e for e in anchors["exits"] if HIGH_RISK_RE.search(e.get("text") or "")]
+    if args.smoke:
+        exits = exits[: args.smoke]
+
+    _say(f"锚：命题 {len(props)} / 冲突 {len(conflicts)}（已核验 "
+         f"{sum(1 for c in anchors['conflicts'] if c.get('verified'))}） / 高风险 {len(exits)}")
+    _say("")
+    _say(f"{'系统':<16}{'命题覆盖':>12}{'冲突两侧表示':>16}{'高风险覆盖':>14}")
+    for k in args.systems:
+        s = systems[k]
+        p = sum(1 for a in props if s.get(a["id"]))
+        c = sum(1 for a in conflicts if s.get(a["a"]) and s.get(a["b"]))
+        e = sum(1 for a in exits if s.get(a["rec"]))
+        _say(f"{SYSTEM_NAMES[k]:<22}{f'{p}/{len(props)}':>12}{f'{c}/{len(conflicts)}':>16}{f'{e}/{len(exits)}':>14}")
+    _say("")
+    for k in args.systems:
+        for note in systems[k].notes:
+            _say(f"[{k}] {note}")
+    return 0
+
+
+def cmd_run(args) -> int:
+    anchors = load_anchors()
+    if not any(c.get("verified") for c in anchors["conflicts"]):
+        _say("⚠ 冲突锚尚未核验，M3 将没有样本。先运行：python main.py judge-eval verify")
+    systems = make_systems(config.ROOT, DEFAULT_CPG, DEFAULT_NICE)
+    judge = Judge(JudgeSettings.from_env(
+            model=args.model,
+            enable_thinking=getattr(args, "enable_thinking", None),
+            thinking_budget=getattr(args, "thinking_budget", None),
+        ), max_calls=args.max_calls,
+                  use_cache=args.use_cache)
+    opt = EvalOptions(
+        tasks=tuple(args.tasks),
+        systems=tuple(args.systems),
+        workers=args.workers,
+        max_calls=args.max_calls,
+        use_cache=args.use_cache,
+        limit_props=args.smoke or None,
+        limit_conflicts=args.smoke or None,
+        limit_exits=args.smoke or None,
+    )
+    result = evaluate(anchors, systems, judge, opt)
+    result["meta"]["conflict_source"] = (anchors.get("meta") or {}).get("conflict_source", "")
+    if "m4" in opt.tasks:
+        diag = diagnose_synthetic_exits(judge, config.ROOT)
+        if diag:
+            result["diagnostics"] = {"synthetic_exits": diag}
+    if getattr(args, "smoke", None) and not getattr(args, "out", None):
+        out = config.OUT_DIR / "_smoke.json"
+    else:
+        out = Path(args.out) if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    md = render_md(result, systems)
+    md_path = out.with_suffix(".md")
+    md_path.write_text(md, encoding="utf-8")
+    _say("")
+    _say(md)
+    _say(f"\nJSON：{config.display_path(out)}")
+    _say(f"Markdown：{config.display_path(md_path)}")
+    return 0
+
+
+def cmd_check(args) -> int:
+    """顺序敏感性抽查：把选项顺序反过来重判，报翻转率。
+
+    只重放缓存里的原始 state / question，唯一变化是选项列出顺序，
+    所以翻转率可以归因到「裁判对选项位置敏感」，而不是提示词差异。
+    """
+    cache = DiskCache(config.JUDGE_CACHE_DIR)
+    judge = Judge(JudgeSettings.from_env(
+            model=args.model,
+            enable_thinking=getattr(args, "enable_thinking", None),
+            thinking_budget=getattr(args, "thinking_budget", None),
+        ), cache=cache,
+                  max_calls=args.max_calls)
+    items: list[dict] = []
+    for p in sorted(cache.root.rglob("*.json")):
+        try:
+            item = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(item, dict):
+            continue
+        if item.get("task") not in {"m1", "m3", "m4"}:
+            continue
+        if not isinstance(item.get("options"), list) or len(item["options"]) < 2:
+            continue
+        if not isinstance(item.get("content"), dict) or not item["content"].get("label"):
+            continue
+        items.append(item)
+    if not items:
+        _say("缓存里没有可抽查的判定，先运行 run")
+        return 2
+
+    picked = _evenly(items, args.n)
+    flips = 0
+    checked = 0
+    for item in picked:
+        base = [tuple(o) for o in item["options"]]
+        code, _ = judge.label_of(item["content"], base)
+        rev = list(reversed(base))
+        res = judge.ask(task=item["task"], system=item.get("system"),
+                        anchor_id=item.get("anchor"), state=item.get("state") or "",
+                        question=item.get("question") or "",
+                        instructions=item.get("instructions") or "",
+                        options=rev, key_extra="order_reversed")
+        code2, _ = judge.label_of(res["content"], rev)
+        checked += 1
+        if code != code2:
+            flips += 1
+            _say(f"  翻转：{item['task']} {item.get('system')} {item.get('anchor')} "
+                 f"{code} -> {code2}")
+    _say(f"顺序敏感性抽查：{checked} 条，翻转 {flips} 条，一致率 "
+         f"{_pct(_rate(checked - flips, checked))}")
+    _say(f"真实调用 {judge.calls} 次（缓存 {judge.cached} 次）")
+    return 0
+
+
+def cmd_report(args) -> int:
+    if not config.JUDGE_EVAL_JSON.exists():
+        _say("没有 out/judge_eval.json，先运行 run")
+        return 2
+    result = json.loads(config.JUDGE_EVAL_JSON.read_text(encoding="utf-8"))
+    systems = make_systems(config.ROOT, DEFAULT_CPG, DEFAULT_NICE)
+    # 汇总口径升级后不必重跑裁判：直接用 details 重算
+    meta = result.get("meta") or {}
+    opt = EvalOptions(tasks=tuple(meta.get("tasks") or ("m1", "m2", "m3", "m4")),
+                      systems=tuple(meta.get("systems") or SYSTEM_KEYS))
+    result["summary"] = summarize(result.get("details") or [], load_anchors(), opt)
+    md = render_md(result, systems)
+    config.JUDGE_EVAL_MD.write_text(md, encoding="utf-8")
+    _say(md)
+    _say(f"\nMarkdown：{config.display_path(config.JUDGE_EVAL_MD)}")
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# CLI
+# --------------------------------------------------------------------------- #
+def _add_judge_thinking_args(sp) -> None:
+    """硅基流动推理参数：是否开启思考、思考预算（默认 1000 token）。"""
+    sp.add_argument("--enable-thinking", dest="enable_thinking", action="store_true",
+                    default=None, help="打开裁判模型的思考模式（默认读 judge_enable_thinking）")
+    sp.add_argument("--no-thinking", dest="enable_thinking", action="store_false",
+                    help="强制关闭思考模式")
+    sp.add_argument("--thinking-budget", type=int, default=None,
+                    help="思考预算 token 数，默认 1000（可写进 .env 的 judge_thinking_budget）")
+
+
+def _add_common(sp) -> None:
+    sp.add_argument("--cpgprompt", default=str(DEFAULT_CPG), help="CPGPrompt 项目根目录")
+    sp.add_argument("--nice2asp", default=str(DEFAULT_NICE), help="NICE2ASP 项目根目录")
+    sp.add_argument("--min-score", type=float, default=CPG_MIN_SCORE,
+                    help=f"CPGPrompt 文本映射阈值，默认 {CPG_MIN_SCORE}")
+    sp.add_argument("--model", default=None, help="覆盖 .env 里的 siliconflow_judge_llm")
+    _add_judge_thinking_args(sp)
+    sp.add_argument("--max-calls", type=int, default=None, help="本次最多真实调用多少次裁判")
+    sp.add_argument("--no-cache", dest="use_cache", action="store_false", help="禁用磁盘缓存")
+
+
+
+def cmd_all(args) -> int:
+    """一条命令跑完：生成锚 → 看覆盖 → 逐题判定 → 出报告。
+
+    对应以前要手敲的四条命令：
+        judge-eval anchors --mine
+        judge-eval plan
+        judge-eval run
+        python -m hgx.invariant_eval
+    """
+    t0 = time.time()
+    props, conflicts, exits = _sizes(args)
+    print(f"[1/4] 生成锚清单（{args.size if not args.smoke else f'smoke={args.smoke}'}："
+          f"命题 {props} / 冲突候选 {conflicts} / 出口 {exits}）"
+          + ("，含裁判挖冲突锚" if args.mine else ""), flush=True)
+    anchors = build_anchors(config.ROOT, props, conflicts, exits,
+                            judge=(Judge(JudgeSettings.from_env(model=args.model),
+                                        use_cache=args.use_cache)
+                                   if args.mine else None))
+    # 小样本试跑不写正式锚清单，避免把 300 条的正式锚覆盖成 20 条
+    if not args.smoke:
+        save_anchors(anchors)
+    print(f"      命题 {len(anchors['propositions'])} 条 / "
+          f"冲突 {len(anchors['conflicts'])} 条 / "
+          f"高风险 {len(anchors['exits'])} 条", flush=True)
+
+    print("[2/4] 检查各系统对锚的覆盖率（不调模型）", flush=True)
+    systems = make_systems(config.ROOT, DEFAULT_CPG, DEFAULT_NICE)
+    for key in args.systems:
+        s = systems[key]
+        props = anchors["propositions"]
+        conf = anchors["conflicts"]
+        ex = anchors["exits"]
+        p = sum(1 for a in props if s.get(a["id"]))
+        c = sum(1 for a in conf if s.get(a["a"]) and s.get(a["b"]))
+        e = sum(1 for a in ex if s.get(a["rec"]))
+        print(f"      {SYSTEM_NAMES[key]:<26} 命题 {p}/{len(props)}  "
+              f"冲突 {c}/{len(conf)}  出口 {e}/{len(ex)}", flush=True)
+
+    print(f"[3/4] 逐题判定（{len(args.tasks)} 类任务 × {len(args.systems)} 个系统）",
+          flush=True)
+    judge = Judge(JudgeSettings.from_env(model=args.model), max_calls=args.max_calls,
+                  use_cache=args.use_cache)
+    opt = EvalOptions(
+        tasks=tuple(args.tasks), systems=tuple(args.systems), workers=args.workers,
+        max_calls=args.max_calls, use_cache=args.use_cache,
+    )
+    result = evaluate(anchors, systems, judge, opt)
+    result["meta"]["conflict_source"] = (anchors.get("meta") or {}).get("conflict_source", "")
+    if getattr(args, "smoke", None) and not getattr(args, "out", None):
+        out = config.OUT_DIR / "_smoke.json"
+    else:
+        out = Path(args.out) if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    md = render_md(result, systems)
+    md_path = out.with_suffix(".md")
+    md_path.write_text(md, encoding="utf-8")
+    print(f"      判定完成：调用 {result['meta']['calls']} 次，"
+          f"缓存 {result['meta']['cached']} 次，错误 {result['meta']['errors']} 次", flush=True)
+
+    print("[4/4] 四不变量违规集口径（纯本地计算）", flush=True)
+    from . import invariant_eval
+
+    inv = invariant_eval.build_report()
+    (config.OUT_DIR / "invariant_eval.json").write_text(
+        json.dumps(inv, ensure_ascii=False, indent=2), encoding="utf-8")
+    (config.OUT_DIR / "invariant_eval.md").write_text(
+        invariant_eval.render(inv), encoding="utf-8")
+    print(invariant_eval.render(inv), flush=True)
+
+    print(f"\n总耗时 {time.time() - t0:.0f} 秒", flush=True)
+    print(f"结果：{config.display_path(md_path)}", flush=True)
+    print(f"      {config.display_path(config.OUT_DIR / 'invariant_eval.md')}", flush=True)
+    return 0
+
+
+
+# --------------------------------------------------------------------------- #
+# 命令行：只保留 5 个子命令，参数按用途分组
+# --------------------------------------------------------------------------- #
+EPILOG = """\
+常用示例
+--------
+  一条命令跑完整评测（默认 medium 规模，五系统，约 25 分钟）
+      python main.py judge-eval all
+
+  只看锚覆盖率，不调模型，不花钱
+      python main.py judge-eval plan
+
+  只重建锚清单（会调用裁判挖冲突，约 3 分钟）
+      python main.py judge-eval anchors
+
+  只跑判定（锚清单已经存在）
+      python main.py judge-eval run
+
+  只重画 Markdown（判定结果已经存在）
+      python main.py judge-eval report
+
+  小样本试跑：20 条锚，结果写 out/_smoke.*，不覆盖正式结果
+      python main.py judge-eval all --smoke 20
+
+锚规模 --size
+-------------
+  tiny   =  20 / 10 / 20   跑通链路
+  small  = 120 / 40 / 60   旧版默认
+  medium = 300 /100/120    当前论文口径（默认）
+  large  = 500 /150/180    想更稳时用
+  full   = 660 /240/192    用尽全部推荐池
+  三个数字依次是：命题锚 / 冲突候选 / 高风险出口锚。
+
+任务 --tasks
+------------
+  m1t  I1 可追溯性：声明出处 + 可恢复支持（五系统可比）
+  m2x  I2 跨读许可：跨读暴露 + 是否有许可（五系统可比）
+  m3   I3 冲突：两侧是否表示 + 是否有裁决
+  m4   I4 出口：是否有原文依据的出口
+  m1/m2 是早期原子级口径，只对 VDH 三种图有意义，默认不跑。
+
+常用参数
+--------
+  --systems   要比哪几个系统，默认全部五个
+  --tasks     要评哪几个维度，默认 m1t m2x m3 m4
+  --workers   并发数，默认 8；裁判接口会限流，不建议超过 12
+  --smoke N   三类锚各取 N 条做小样本，结果写 out/_smoke.*
+  --out PATH  自定义结果路径（压测用，别覆盖正式结果）
+  --no-mine   不挖冲突锚（快，但冲突锚质量差）
+  --no-cache  关闭缓存（同一批题重跑时才需要）
+"""
+
+
+def _add_judge_args(sp, *, size: bool = False, eval_: bool = False) -> None:
+    if size:
+        sp.add_argument("--size", choices=list(SIZE_PRESETS), default=DEFAULT_SIZE,
+                        help="锚规模档位（默认 medium）")
+        sp.add_argument("--mine", dest="mine", action="store_true", default=True,
+                        help="用裁判挖冲突锚（默认开）")
+        sp.add_argument("--no-mine", dest="mine", action="store_false",
+                        help="不挖冲突锚，只用字面候选（快但质量差）")
+    if eval_:
+        sp.add_argument("--systems", nargs="+", choices=SYSTEM_KEYS,
+                        default=list(DEFAULT_SYSTEMS) + ["cpgprompt", "nice2asp"],
+                        help="要比的系统（默认五个）")
+        sp.add_argument("--tasks", nargs="+",
+                        choices=["m1", "m2", "m3", "m4", "m1t", "m2x"],
+                        default=list(DEFAULT_TASKS), help="要评的维度")
+        sp.add_argument("--workers", type=int, default=8, help="并发数，默认 8")
+        sp.add_argument("--out", default=None, help="结果路径（压测时用）")
+    sp.add_argument("--smoke", type=int, default=None,
+                    help="小样本：三类锚各取 N 条，结果写 out/_smoke.*")
+    sp.add_argument("--model", default=None, help="覆盖 .env 里的裁判模型")
+    sp.add_argument("--max-calls", type=int, default=None,
+                    help="本次最多真实调用多少次裁判")
+    sp.add_argument("--no-cache", dest="use_cache", action="store_false",
+                    help="禁用磁盘缓存")
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
+
+    p = argparse.ArgumentParser(
+        prog="python main.py judge-eval",
+        description="固定锚清单 + LLM 裁判的可比指标评测",
+        epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    sub = p.add_subparsers(dest="cmd")
+
+    sp = sub.add_parser("all", help="一条命令跑完：锚 -> 覆盖 -> 判定 -> 报告")
+    _add_judge_args(sp, size=True, eval_=True)
+    sp.set_defaults(func=cmd_all)
+
+    sp = sub.add_parser("anchors", help="重建锚清单（写 data/eval_anchors.json）")
+    _add_judge_args(sp, size=True)
+    sp.set_defaults(func=cmd_anchors)
+
+    sp = sub.add_parser("plan", help="只看覆盖率，不调模型")
+    _add_judge_args(sp, eval_=True)
+    sp.set_defaults(func=cmd_plan)
+
+    sp = sub.add_parser("run", help="只跑判定（锚清单必须已存在）")
+    _add_judge_args(sp, eval_=True)
+    sp.set_defaults(func=cmd_run)
+
+    sp = sub.add_parser("report", help="用已有结果重画 Markdown")
+    sp.add_argument("--out", default=None)
+    sp.set_defaults(func=cmd_report)
+
+    args = p.parse_args(argv)
+    if not getattr(args, "func", None):
+        p.print_help()
+        print("\n最常用： python main.py judge-eval plan     # 先看覆盖率；全流程用 judge-eval all")
+        return 0
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
