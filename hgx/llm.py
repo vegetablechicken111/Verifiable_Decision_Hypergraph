@@ -36,7 +36,9 @@ import requests
 
 from . import config
 
-PROMPT_VERSION = "v3"
+# 提示词版本。改了提示词内容（例如把章节/COR/LOE 加进 ITEM 前缀）就要升号，
+# 否则旧缓存会按“内容相同”被命中，拿到旧提示词下生成的回答。
+PROMPT_VERSION = "v5"
 
 
 @dataclass

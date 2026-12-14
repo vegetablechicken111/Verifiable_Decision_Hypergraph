@@ -35,6 +35,7 @@ from . import (
     config, engine, export_neo4j, extract, neo4j_upload,
     parse_guidelines, patient as patient_mod, report, verify, viz,
 )
+from . import validate as validate_mod
 
 
 def _say(msg: str) -> None:
@@ -97,19 +98,27 @@ def _select_book(recs, book: str | None):
 
 
 def cmd_extract(args) -> int:
-    """第二阶段：调用本地大模型，把每条推荐编译成一条或多条超边。
+    """第二阶段：调用本地大模型抽取知识。
+
+    支持三种来源，用 ``--source`` 选择：
+
+    * ``table``（默认，兼容旧行为）：只从推荐表格抽，660 条推荐 → 超边；
+    * ``deep``：从 JSON 块级文本（局部）和 Markdown 章节文本（全局）两路
+      并行抽取，覆盖表格之外的 83.5% 自然语言；
+    * ``all``：三路都跑。
 
     ``--book AF`` 只抽某一本书；``--no-resume`` 忽略旧断点。
     ``--mock`` 不是单元测试里的假数据，而是“只允许读取磁盘缓存，绝不调用模型”。
-    缓存未命中时它会直接报错。
     """
+    source = getattr(args, "source", "table")
     all_recs = parse_guidelines.load()
     recs = _select_book(all_recs, args.book)
-    if not recs:
+
+    if source in {"table", "all"} and not recs:
         books = sorted({r.guideline_short for r in all_recs})
         _say(f"no recommendations matched book={args.book!r}; available: {', '.join(books)}")
         return 2
-    _say(f"book: {args.book or 'ALL'}  recommendations: {len(recs)}")
+
     client = extract.LLMClient(
         model=args.model,
         workers=args.workers,
@@ -124,12 +133,29 @@ def cmd_extract(args) -> int:
             _say(f"LLM unreachable at {client.base_url}: {health.get('error')}")
             return 2
         _say(f"model: {client.model}  endpoint: {client.base_url}  workers: {client.workers}")
+
+    if source in {"table", "all"}:
+        rc = _extract_tables(args, recs, client)
+        if rc:
+            return rc
+    if source in {"deep", "all"}:
+        rc = _extract_deep(args, client)
+        if rc:
+            return rc
+    return 0
+
+
+def _extract_tables(args, recs, client) -> int:
+    """表格路：把每条推荐编译成超边（原有流程）。"""
+    _say(f"book: {args.book or 'ALL'}  recommendations: {len(recs)}")
     edges, summary = extract.extract_all(
         recs,
         client,
         limit=args.limit,
         resume=not args.no_resume,
         scope=args.book or "ALL",
+        retry_errors=getattr(args, "retry_errors", False),
+        max_tokens=args.max_tokens,
     )
 
     # 只抽一本书时：默认把这本书的新结果合并回全局文件，保留其他书。
@@ -173,29 +199,252 @@ def cmd_extract(args) -> int:
         _say(f"errors: {summary['error_count']}")
         for e in summary["errors"][:10]:
             _say(f"  {e}")
+    pending = summary.get("pending_recommendations", 0)
+    if pending:
+        _say(
+            f"仍有 {pending} 条推荐没抽出规则（已拆分重试过）；"
+            f"可加 --retry-errors 只重跑这些批次"
+        )
+    return 0
+
+
+def _extract_deep(args, client) -> int:
+    """局部抽取 + 全局校验的串行流水线。
+
+    每 8 个局部单元为一组：组内 8 个并行抽，组后立刻用整组原文做一次审计，
+    审计结论直接用来删错、去重、补漏、**补前件**。组与组之间串行。
+
+    切分方式由 ``--chunk-mode`` 决定：
+
+    * ``legacy``（默认）：按字数合并，产物写 ``data/local_units.json``；
+    * ``tree``：按章节树切，产物写 ``data/local_units_tree.json`` 和
+      ``data/hyperedges_deep_tree.json``，旧文件一个字节都不动。
+    """
+    from . import corpus, deep_extract
+
+    # 三个开关都从「命令行 > 环境变量 > config 默认值」取值，然后写回 config，
+    # 让 corpus / tree / chunk 读到同一套设置（它们都通过 getattr(config, ...) 取值）。
+    # apply_chunk_mode 会同时把 DEEP_HYPEREDGES_JSON 切到 _tree 文件——
+    # 这样抽完就能直接 build，不会出现「抽了但 build 看不见」的断路。
+    mode = config.apply_chunk_mode(getattr(args, "chunk_mode", None))
+    source = getattr(args, "chunk_source", None) or config.CHUNK_SOURCE
+    section_source = getattr(args, "section_source", None) or config.SECTION_SOURCE
+    if getattr(args, "merge_tiny", False):
+        config.MERGE_TINY_GROUPS = True
+    config.CHUNK_SOURCE = source
+    config.SECTION_SOURCE = section_source
+
+    tree_mode = mode == "tree"
+    local_path = config.LOCAL_UNITS_TREE_JSON if tree_mode else config.LOCAL_UNITS_JSON
+    global_path = config.GLOBAL_UNITS_TREE_JSON if tree_mode else config.GLOBAL_UNITS_JSON
+    windows_path = config.GLOBAL_WINDOWS_TREE_JSON if tree_mode else None
+    deep_path = config.DEEP_HYPEREDGES_JSON   # 已由 apply_chunk_mode 指到正确文件
+
+    _say(
+        f"chunk mode: {mode}"
+        + (f"  source: {source}  section: {section_source}" if tree_mode else "")
+    )
+
+    rebuild = getattr(args, "rebuild_units", False)
+    # 单元文件记录了切分参数指纹，参数变了就自动重建。
+    # 指纹里带 mode/source，所以 legacy ↔ tree 互切会自动重建，不会误用旧切片。
+    stale = not corpus.units_are_current(local_path, mode, source)
+    if rebuild or stale:
+        if stale and not rebuild:
+            _say("切分参数已变化，自动重建抽取单元 ...")
+        else:
+            _say("building units from document tree ..." if tree_mode
+                 else "building units from JSON blocks ...")
+        local, glob, cstats = corpus.build_all(mode=mode, source=source)
+        corpus.save_units(
+            local, glob, cstats,
+            local_path=local_path, global_path=global_path, mode=mode, source=source,
+        )
+        _say(
+            f"units: local {len(local)} ({cstats.get('local_chars', 0)} 字符) "
+            f"-> {config.display_path(local_path)}"
+        )
+    else:
+        local = corpus.load_units(local_path)
+        _say(f"units: local {len(local)} (复用已有单元 {config.display_path(local_path)})")
+
+    # 导出全局窗口，供 CPGPrompt / NICE2ASP 两个对照基线读取。
+    # 这样三个项目的输入都覆盖全文，而不是只有本项目读全文、对照组只读表格推荐。
+    win_path = corpus.save_windows(
+        local, path=windows_path, mode=mode, source=source,
+    )
+    _say(f"windows: {win_path.name} 已更新（每 8 个局部单元一组）")
+
+    # 按书筛选
+    if args.book:
+        recs = _select_book(parse_guidelines.load(), args.book)
+        shorts = {r.guideline_short for r in recs}
+        local = [u for u in local if u.guideline_short in shorts]
+        _say(f"book filter {args.book}: local {len(local)}")
+
+    group_size = 8
+    group_count = (len(local) + group_size - 1) // group_size
+    _say(
+        f"deep audit: {len(local)} 个局部单元，每 {group_size} 个一组（上限 {group_count} 组）；"
+        f"组内并行抽取，组后全局校验"
+    )
+
+    edges, stats = deep_extract.extract_with_audit(
+        local,
+        client,
+        group_size=group_size,
+        limit=args.limit,
+        resume=not args.no_resume,
+        workers=args.workers,
+    )
+    path = deep_extract.save(edges, stats, path=deep_path)
+    _say(f"build 将读取: {config.display_path(config.DEEP_HYPEREDGES_JSON)}")
+
+    audit = stats.get("audit") or {}
+    _say(
+        f"  groups: {stats.get('groups', 0)} (续跑 {stats.get('resumed', 0)}, "
+        f"错误 {stats.get('error_count', 0)})"
+    )
+    _say(
+        f"  audit: 删错 {audit.get('wrong_dropped', 0)} 条, "
+        f"去重 {audit.get('duplicates_dropped', 0)} 条, "
+        f"补漏 {audit.get('missing_added', 0)} 条"
+        f"（补漏被拒 {audit.get('missing_rejected', 0)}）, "
+        f"校验失败 {audit.get('audit_failed', 0)} 组"
+    )
+    _say(
+        f"  audit: 补前件 {audit.get('incomplete_added', 0)} 个原子"
+        f"（被拒 {audit.get('incomplete_rejected', 0)}, "
+        f"已存在跳过 {audit.get('incomplete_skipped_existing', 0)}）"
+    )
+    _say(
+        f"deep edges total {len(edges)} -> {config.display_path(path)}  "
+        f"({stats.get('seconds', 0)}s)"
+    )
+    return 0
+
+
+def cmd_audit_chunking(args) -> int:
+    """只读自检：不调用模型，检查切分结构与引文是否会被打穿。
+
+    在花钱重跑抽取之前先跑这个。三项检查的含义见 ``hgx/audit_chunking.py`` 顶部。
+    """
+    from . import audit_chunking
+
+    mode = config.apply_chunk_mode(getattr(args, "chunk_mode", None))
+    source = getattr(args, "chunk_source", None) or config.CHUNK_SOURCE
+    config.CHUNK_SOURCE = source
+    result = audit_chunking.report(
+        mode=mode,
+        source=source,
+        limit_docs=getattr(args, "limit_docs", None),
+        edges_path=None,
+    )
+    for line in audit_chunking.format_report(result):
+        _say(line)
+    if getattr(args, "json_out", None):
+        path = Path(args.json_out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        clean = json.loads(json.dumps(result, default=str))
+        for d in (clean.get("structure") or {}).get("docs", []):
+            d.pop("_tree", None)
+            d.pop("_chunks", None)
+            d.pop("_oversized", None)
+        path.write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
+        _say(f"-> {path}")
     return 0
 
 
 def cmd_build(args) -> int:
-    """第三阶段：把抽取出的超边、人工接口层、变量表和依赖图组装成最终超图。"""
-    data = build_mod.build()
+    """第三阶段：把抽取出的超边、人工接口层、变量表和依赖图组装成最终超图。
+
+    额外做三件事（见 hgx/contextualize.py、hgx/fusion.py、hgx/validate.py）：
+    全局上下文补全、跨块融合、全局一致性校验。加 ``--fuse-llm`` 才会用模型
+    做章节级关系抽取，默认只跑零成本的确定性部分。
+
+    ``--chunk-mode tree`` 时读取 ``hyperedges_deep_tree.json``；不带这个参数时
+    读取旧文件。环境变量 ``HGX_CHUNK_MODE=tree`` 等价。
+    """
+    mode = config.apply_chunk_mode(getattr(args, "chunk_mode", None))
+    if mode == "legacy":
+        # 防呆：刚抽完 tree 却忘了带 --chunk-mode tree，是这一段最容易踩的坑。
+        # 现象是「图看起来完全没变」，而且没有任何报错——比直接失败更难查。
+        tree_path = config.DEEP_HYPEREDGES_TREE_JSON
+        legacy_path = config.DEEP_HYPEREDGES_JSON
+        if tree_path.exists() and (
+            not legacy_path.exists()
+            or tree_path.stat().st_mtime > legacy_path.stat().st_mtime
+        ):
+            _say(
+                "警告：hyperedges_deep_tree.json 比 hyperedges_deep.json 新。"
+                "如果刚跑完 tree 模式抽取，请改用 python main.py build --chunk-mode tree"
+            )
+    if mode == "tree" and not config.DEEP_HYPEREDGES_JSON.exists():
+        _say(
+            f"错误：tree 模式需要 {config.display_path(config.DEEP_HYPEREDGES_JSON)}，"
+            "但文件不存在。请先跑 python main.py extract --source deep --chunk-mode tree"
+        )
+        return 1
+    _say(f"读取局部抽取结果: {config.display_path(config.DEEP_HYPEREDGES_JSON)}")
+    data = build_mod.build(
+        fuse_llm=getattr(args, "fuse_llm", False),
+        postprocess=getattr(args, "postprocess", "deterministic"),
+        out_path=getattr(args, "out", None),
+        nlp_workers=getattr(args, "nlp_workers", 6),
+        nlp_limit=getattr(args, "nlp_limit", None),
+    )
     meta = data["meta"]
     _say(
         f"built graph {meta['graph_id']}: {meta['total']} hyperedges "
-        f"({meta['extracted']} extracted + {meta['fallback']} fallback + "
-        f"{meta['interface']} interface + {meta['safe_exits_generated']} safe-exit), "
+        f"({meta['extracted']} table + {meta.get('local_edges', 0)} local + "
+        f"{meta.get('global_edges', 0)} global 抽取前 / "
+        f"{meta['fallback']} fallback + {meta['interface']} interface + "
+        f"{meta['safe_exits_generated']} safe-exit), "
         f"{meta['variables']} variables, {meta['dependency_arcs']} dependency arcs"
     )
     _say(
-        f"repairs: quote {meta['quote_repair']['repaired']}/"
-        f"{meta['quote_repair']['checked']} repaired, "
-        f"values {meta['value_normalization']['atoms_changed']} changed"
+        f"  after dedupe by origin: {meta.get('by_origin', {})}"
+    )
+    qr = meta.get("quote_repair") or {}
+    vn = meta.get("value_normalization") or {}
+    _say(
+        f"repairs: quote {qr.get('repaired', 0)}/{qr.get('checked', 0)} repaired, "
+        f"values {vn.get('atoms_changed', 0)} changed, "
+        f"postprocess={meta.get('postprocess', 'deterministic')}"
     )
     _say(
         f"SCC: {meta['scc']['components']} components, "
         f"giant {meta['scc']['giant_size']} ({meta['scc']['giant_share']:.1%}), "
         f"in cycles {meta['scc']['in_cycle']}"
     )
+
+    # 第六到第八阶段：上下文补全、跨块融合、一致性校验。
+    ctx = meta.get("contextualize", {})
+    if ctx:
+        _say(
+            f"context: {ctx.get('sections')} sections, "
+            f"{ctx.get('rules')} rules placed, "
+            f"largest section {ctx.get('largest_section')}"
+        )
+    fus = meta.get("fusion", {})
+    if fus:
+        by_rel = fus.get("by_rel") or {}
+        rel_txt = ", ".join(f"{k}={v}" for k, v in list(by_rel.items())[:5])
+        _say(
+            f"fusion: {fus.get('total_links', 0)} links "
+            f"(deterministic {fus.get('deterministic_links', 0)}, "
+            f"llm {fus.get('llm_links', 0)}) {rel_txt}"
+        )
+        align = fus.get("entity_alignment") or {}
+        if align.get("suspicious_count"):
+            _say(
+                f"  entity alignment: {align['suspicious_count']} 对变量名疑似指同一概念，"
+                f"明细见 data/global_links.json 同级输出"
+            )
+    val = meta.get("validation", {})
+    if val:
+        _say(validate_mod.summary_line(val))
+
     return 0
 
 
@@ -235,6 +484,67 @@ def cmd_upload(args) -> int:
         _say(f"no CSV directory: {config.display_path(config.NEO4J_DIR)}; run `python main.py export` first")
         return 2
     return _do_upload(args)
+
+
+def cmd_hgdb(args) -> int:
+    """把超图导入 Hypergraph-DB（原生超边）并可选启动可视化。
+
+    和 Neo4j 的区别：Neo4j 是属性图，超边必须拆成“超边节点 + 二元关系”；
+    Hypergraph-DB 原生支持超边，所以这里能直接用“变量是顶点、规则是超边”
+    的方式存，超边在图上是完整的一条，而不是散成多条边。
+    """
+    from . import hypergraphdb_upload as hgdb
+
+    data = build_mod.load_graph()
+    # 默认排除 fallback 占位节点；显式传 --origins 时才完全按用户给的来。
+    origins = (
+        tuple(o.strip() for o in args.origins.split(",") if o.strip())
+        if args.origins
+        else hgdb.DEFAULT_ORIGINS
+    )
+
+    try:
+        if args.mode == "rule":
+            db, stats = hgdb.build_rule_mode(
+                data,
+                origins=origins,
+                max_edges=args.max_edges,
+                min_degree=args.min_degree,
+            )
+        else:
+            db, stats = hgdb.build_variable_mode(
+                data, origins=origins, max_edges=args.max_edges
+            )
+    except RuntimeError as exc:
+        _say(str(exc))
+        return 2
+
+    _say(f"hypergraph-db: {args.mode} 模式")
+    for line in hgdb.describe(stats):
+        _say(f"  {line}")
+
+    if args.no_save:
+        _say("  --no-save：只在内存里建图，不写文件")
+    else:
+        path = hgdb.save(db, Path(args.out) if args.out else None)
+        _say(f"  saved -> {config.display_path(path)}")
+        if args.hif:
+            hif = hgdb.save_hif(db)
+            _say(f"  hif   -> {config.display_path(hif)}")
+
+    if args.draw:
+        _say(f"  draw  -> http://127.0.0.1:{args.port}  （Ctrl+C 退出）")
+        try:
+            hgdb.draw(
+                db,
+                port=args.port,
+                open_browser=not args.no_browser,
+                blocking=True,
+                refresh_assets=getattr(args, "refresh_assets", False),
+            )
+        except KeyboardInterrupt:
+            _say("  可视化服务已停止")
+    return 0
 
 
 def cmd_patient_template(args) -> int:
@@ -357,6 +667,31 @@ def cmd_all(args) -> int:
     return 0
 
 
+def cmd_judge_eval(args) -> int:
+    """第七阶段（只读）：固定锚清单 + LLM 裁判的可比指标评测。
+
+    参数整体透传给 ``hgx/judge_eval.py``，因为它自己有一套子命令
+    （anchors / verify / plan / run / check / report）。
+    """
+    from . import judge_eval
+
+    rest = list(getattr(args, "judge_args", None) or [])
+    return judge_eval.main(rest or ["plan"])
+
+
+def cmd_edit_eval(args) -> int:
+    """只读：逐条评判编辑账本，写 out/edit_eval.json / .md。"""
+    from . import eval_edits
+
+    argv = ["--n", str(args.n), "--workers", str(args.workers),
+            "--methods", *args.methods]
+    if args.json:
+        argv += ["--json", args.json]
+    if args.md:
+        argv += ["--md", args.md]
+    return eval_edits.main(argv)
+
+
 def _add_neo4j_args(sp, *, include_upload: bool) -> None:
     """给 export/all/upload 复用同一组 Neo4j 连接参数。"""
     if include_upload:
@@ -377,6 +712,18 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
+
+    # judge-eval / edit-eval 有自己完整的子命令和 --help，直接整体转交，
+    # 不要让外层 argparse 用 REMAINDER 抢参数（否则 `judge-eval --help` 会失效）。
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["judge-eval"]:
+        from . import judge_eval
+
+        return judge_eval.main(raw[1:])
+    if raw[:1] == ["edit-eval"]:
+        from . import eval_edits
+
+        return eval_edits.main(raw[1:])
 
     p = argparse.ArgumentParser(
         prog="hypergraph",
@@ -401,7 +748,32 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("parse", help="解析指南 Markdown，生成推荐记录 JSON")
     sp.set_defaults(func=cmd_parse)
 
-    sp = sub.add_parser("extract", help="用本地大模型把推荐编译成超边（tqdm 进度 + 批次断点续传）")
+    sp = sub.add_parser(
+        "audit-chunking",
+        help="只读自检：检查按章节树切分是否安全（不调用模型、不写抽取产物）",
+    )
+    sp.add_argument("--chunk-mode", choices=["legacy", "tree"], default=config.CHUNK_MODE,
+                    help="要检查的切分方式，默认当前配置")
+    sp.add_argument("--chunk-source", choices=["auto", "json", "markdown"], default=config.CHUNK_SOURCE,
+                    help="tree 模式的输入源")
+    sp.add_argument("--limit-docs", type=int, default=None, help="只检查前 N 本指南")
+    sp.add_argument("--json-out", default=None, help="把完整结果另存为 JSON")
+    sp.set_defaults(func=cmd_audit_chunking)
+
+    sp = sub.add_parser("extract", help="用本地大模型抽取知识（表格推荐 / 块级局部 + 全局校验 / 全部）")
+    sp.add_argument("--source", choices=["table", "deep", "all"], default="table",
+                    help="抽取来源：table=只抽推荐表格（旧行为）；deep=块级局部+全局审计；all=三路都跑")
+    sp.add_argument("--chunk-mode", choices=["legacy", "tree"], default=config.CHUNK_MODE,
+                    help="切分方式：legacy=按字数合并（默认，行为与旧版一致）；"
+                         "tree=按章节树切，产物写 *_tree.json，不改旧文件")
+    sp.add_argument("--chunk-source", choices=["auto", "json", "markdown"], default=config.CHUNK_SOURCE,
+                    help="tree 模式的输入源：auto=JSON 优先、缺失时用 Markdown；json/markdown=强制一种")
+    sp.add_argument("--section-source", choices=["legacy", "tree"], default=config.SECTION_SOURCE,
+                    help="section 字段来源：legacy=复刻旧行为（保证 A/B 只差切分）；tree=真实章标题")
+    sp.add_argument("--merge-tiny", action="store_true",
+                    help="把章尾不足 3 个单元的窗口并进同一章的上一组（默认关闭）")
+    sp.add_argument("--rebuild-units", action="store_true",
+                    help="强制重建局部/全局抽取单元（改了切分逻辑时使用）")
     sp.add_argument("--book", "--guideline", dest="book", default=None,
                     help="只抽一本书：AF/HF/HTN/CAD，或目录名如 Atrial_Fibrillation")
     sp.add_argument("--limit", type=int, default=None, help="只处理前 N 个批次，用于调试")
@@ -412,10 +784,27 @@ def main(argv: list[str] | None = None) -> int:
                     help="覆盖 .env：none|minimal|low|medium|high|max|xhigh")
     sp.add_argument("--no-cache", action="store_true", help="禁用大模型回答的磁盘缓存")
     sp.add_argument("--no-resume", action="store_true", help="忽略断点，从头开始抽（缓存仍可用）")
+    sp.add_argument("--retry-errors", action="store_true",
+                    help="只重跑“上次跑完但仍有推荐没抽出来”的批次，不影响其他批次")
     sp.add_argument("--mock", action="store_true", help="只读取缓存，绝不调用大模型；未命中则报错")
     sp.set_defaults(func=cmd_extract)
 
-    sp = sub.add_parser("build", help="组装超图、依赖图和强连通分量")
+    sp = sub.add_parser("build", help="组装超图、依赖图、SCC，并做上下文补全/跨块融合/一致性校验")
+    sp.add_argument("--chunk-mode", choices=["legacy", "tree"], default=config.CHUNK_MODE,
+                    help="读哪一路局部抽取结果：tree=hyperedges_deep_tree.json；"
+                         "legacy=hyperedges_deep.json（默认）")
+    sp.add_argument("--fuse-llm", action="store_true",
+                    help="额外用模型做章节级规则关系抽取（默认只跑确定性融合，不调模型）")
+    sp.add_argument("--postprocess", choices=["deterministic", "none", "nlp"],
+                    default="deterministic",
+                    help="后处理方式：deterministic=原来的关键词/正则；"
+                         "none=不做语义后处理（对照组）；nlp=同一批步骤改由裁判模型完成")
+    sp.add_argument("--out", default=None,
+                    help="输出图路径；默认 data/hypergraph.json。做对照时分别写 "
+                         "data/hypergraph.nopost.json / data/hypergraph.nlppost.json")
+    sp.add_argument("--nlp-workers", type=int, default=6, help="NLP 后处理的并发数，默认 6")
+    sp.add_argument("--nlp-limit", type=int, default=None,
+                    help="NLP 后处理每步最多判定多少条（先小样本跑通用），默认全量")
     sp.set_defaults(func=cmd_build)
 
     sp = sub.add_parser("verify", help="检查四条不变量和反事实必要性")
@@ -425,6 +814,27 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("export", help="生成 Neo4j CSV/Cypher、HTML 和报告；--upload 时自动写库")
     _add_neo4j_args(sp, include_upload=True)
     sp.set_defaults(func=cmd_export)
+
+    sp = sub.add_parser("hgdb", help="把超图导入 Hypergraph-DB（原生超边）并可视化")
+    sp.add_argument("--mode", choices=["variable", "rule"], default="variable",
+                    help="variable=变量为顶点、规则为超边（默认，超图本义）；"
+                         "rule=规则为顶点、变量为超边（对偶视图）")
+    sp.add_argument("--out", default=None, help=".hgdb 输出路径，默认 out/hypergraph.hgdb")
+    sp.add_argument("--origins", default=None,
+                    help="只导这些来源，逗号分隔，如 guideline,local,global_audit；"
+                         "默认全部（不含 fallback 占位）")
+    sp.add_argument("--max-edges", type=int, default=None,
+                    help="最多导多少条超边，用于大图先看一小部分")
+    sp.add_argument("--min-degree", type=int, default=1,
+                    help="rule 模式下只保留被至少 N 条规则引用的变量，默认 1")
+    sp.add_argument("--draw", action="store_true", help="生成后启动可视化服务")
+    sp.add_argument("--port", type=int, default=8080, help="可视化端口，默认 8080")
+    sp.add_argument("--no-browser", action="store_true", help="不自动打开浏览器")
+    sp.add_argument("--refresh-assets", action="store_true",
+                    help="强制重新下载可视化前端资源（g6 / React / hypergraph-viz）到 out/hgdb_assets")
+    sp.add_argument("--hif", action="store_true", help="同时导出 HIF 标准交换文件")
+    sp.add_argument("--no-save", action="store_true", help="只建内存图并打印统计，不写文件")
+    sp.set_defaults(func=cmd_hgdb)
 
     sp = sub.add_parser("upload", help="把 out/neo4j 下的 CSV 自动导入 Neo4j")
     _add_neo4j_args(sp, include_upload=False)
@@ -446,7 +856,31 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("doctor", help="检查本地大模型接口和输入指南文件")
     sp.set_defaults(func=cmd_doctor)
 
+    sp = sub.add_parser(
+        "judge-eval",
+        help="可比指标评测（子命令：all/anchors/plan/run/report，见 judge-eval --help）",
+    )
+    sp.set_defaults(func=lambda a: 0)
+
+    sp = sub.add_parser(
+        "edit-eval",
+        help="编辑级评判（参数见 edit-eval --help）",
+    )
+    sp.set_defaults(func=lambda a: 0)
+
     sp = sub.add_parser("all", help="依次执行 parse、extract、build、verify、export")
+    sp.add_argument("--source", choices=["table", "deep", "all"], default="table",
+                    help="透传给 extract：table=推荐表格；deep=块级局部+全局审计；all=三路")
+    sp.add_argument("--chunk-mode", choices=["legacy", "tree"], default=config.CHUNK_MODE,
+                    help="透传给 extract：legacy=按字数；tree=按章节树")
+    sp.add_argument("--chunk-source", choices=["auto", "json", "markdown"], default=config.CHUNK_SOURCE,
+                    help="透传给 extract：tree 模式的输入源")
+    sp.add_argument("--section-source", choices=["legacy", "tree"], default=config.SECTION_SOURCE,
+                    help="透传给 extract：section 字段来源")
+    sp.add_argument("--merge-tiny", action="store_true",
+                    help="透传给 extract：章尾小组并入上一组")
+    sp.add_argument("--rebuild-units", action="store_true",
+                    help="透传给 extract：强制重建局部/全局单元")
     sp.add_argument("--book", "--guideline", dest="book", default=None,
                     help="透传给 extract：只抽一本书")
     sp.add_argument("--limit", type=int, default=None, help="透传给 extract：只处理前 N 个批次")
@@ -456,8 +890,12 @@ def main(argv: list[str] | None = None) -> int:
     sp.add_argument("--reasoning-effort", default=None, help="透传给 extract 的推理强度")
     sp.add_argument("--no-cache", action="store_true", help="透传给 extract：禁用缓存")
     sp.add_argument("--no-resume", action="store_true", help="透传给 extract：忽略断点从头抽")
+    sp.add_argument("--retry-errors", action="store_true",
+                    help="透传给 extract：只重跑有残留错误的批次")
     sp.add_argument("--mock", action="store_true", help="透传给 extract：只读取缓存")
     sp.add_argument("--minimality-limit", type=int, default=None, help="透传给 verify 的反事实审计上限")
+    sp.add_argument("--fuse-llm", action="store_true",
+                    help="透传给 build：额外用模型做章节级规则关系抽取")
     _add_neo4j_args(sp, include_upload=True)
     sp.set_defaults(func=cmd_all)
 

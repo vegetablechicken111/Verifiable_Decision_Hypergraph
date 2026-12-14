@@ -76,7 +76,7 @@ RULES
 - Include every modifier the text actually states: age, sex, comorbidity, severity class,
   risk score, current medication, timing, contraindication. Do not invent conditions.
 - head = the single conclusion. For "should not" / "is not recommended" use value false.
-- quote must be copied verbatim from the item text.
+- quote must be copied verbatim from the item text: never expand abbreviations, never paraphrase, never add or delete words. If the text says "HFpEF" or "HFimpEF", the quote must be exactly that, not "HF with preserved/improved ejection fraction". If a concept is only implied by the section title, do not put it in a quote.
 - var is lowercase snake_case naming a clinical variable, not a sentence.
 - op gte/lte for numeric thresholds, in for category sets, eq otherwise.
 - risk_level is high when the action can cause harm if wrongly applied.
@@ -108,10 +108,29 @@ class Batch:
 
 
 def build_prompt(batch: Batch) -> str:
+    """把一批推荐拼成提示词。
+
+    这里比早期版本多做了一件事：把``章节标题``、``推荐强度 COR``和
+    ``证据等级 LOE``一起交给模型。原因是按文档顺序每 8 条切一批时，
+    一批里的推荐常常来自不同章节（实测 83 批里有 78 批跨章节），
+    模型看不到“这句话属于哪一节”，只能靠正文猜。
+    补上这三个字段几乎不增加成本，却能把上下文缺失补回来大半。
+    """
     items = []
     for rec in batch.recs:
         text = rec.text if len(rec.text) <= 700 else rec.text[:700] + "..."
-        items.append(f"ITEM {rec.id}: {text}")
+        # 用方括号做前缀，方便模型区分“元信息”和“正文”。
+        ctx = []
+        if rec.section:
+            ctx.append(f"section: {rec.section}")
+        if rec.cor:
+            ctx.append(f"COR {rec.cor}")
+        if rec.loe:
+            ctx.append(f"LOE {rec.loe}")
+        head = f"ITEM {rec.id}"
+        if ctx:
+            head += f" [{' | '.join(ctx)}]"
+        items.append(f"{head}: {text}")
     ids = ", ".join(f'"id":"{r.id}"' for r in batch.recs)
     return (
         SCHEMA_BLOCK
@@ -285,39 +304,127 @@ def validate_rule(raw: dict, rec: Recommendation, idx: int) -> tuple[Hyperedge |
     return edge, "ok"
 
 
-def extract_batch(batch: Batch, client: LLMClient) -> tuple[list[Hyperedge], dict]:
-    prompt = build_prompt(batch)
-    # ok=False 表示大模型调用本身失败，这种批次不写断点，下次会自动重试。
-    stats = {"batch": batch.key, "items": len(batch.recs), "edges": 0, "errors": [], "ok": False}
-    try:
-        payload = client.chat_json(SYSTEM, prompt, max_tokens=MAX_TOKENS, retries=1)
-    except Exception as exc:  # noqa: BLE001
-        stats["errors"].append(f"llm_failed: {exc}")
-        return [], stats
-
-    stats["ok"] = True
+def _rules_by_id(payload: object) -> dict[str, list[dict]]:
+    """把一次模型回复整理成 ``{推荐编号: [规则, ...]}``。"""
     rules = _as_rule_list(payload)
     by_id: dict[str, list[dict]] = {}
     for r in rules:
         rid = str(r.get("id") or r.get("recommendation_id") or "").strip()
         if rid:
             by_id.setdefault(rid, []).append(r)
-    if not by_id and len(batch.recs) == 1:
-        by_id[batch.recs[0].id] = rules
+    return by_id
+
+
+def _request_once(
+    recs: list[Recommendation], client: LLMClient, max_tokens: int
+) -> tuple[dict[str, list[dict]], str, bool]:
+    """对一组推荐发一次请求。
+
+    返回 ``(按编号分组的规则, 错误说明, 是否不可恢复的失败)``。
+
+    这里要区分两种失败，因为它们该走不同的补救路线：
+
+    * **输出格式坏了**（模型回答了但 JSON 拼不出来）：值得拆小重试，
+      因为 8 条挤在一起时一处格式错误会拖垮整批；
+    * **服务层失败**（连不上、超时）：拆得再小也连不上，拆批只会把
+      一次失败放大成八次，所以直接判整批失败，留给下次运行。
+    """
+    batch = Batch(key="tmp", recs=recs)
+    try:
+        payload = client.chat_json(
+            SYSTEM, build_prompt(batch), max_tokens=max_tokens, retries=2
+        )
+    except Exception as exc:  # noqa: BLE001
+        msg = str(exc)
+        recoverable = ("no valid JSON" in msg) or ("parseable JSON" in msg)
+        return {}, f"llm_failed: {exc}", not recoverable
+
+    by_id = _rules_by_id(payload)
+    # 单条请求时模型经常直接返回一个规则对象、不写 id，这里兜底。
+    if not by_id and len(recs) == 1:
+        by_id[recs[0].id] = _as_rule_list(payload)
+    return by_id, "", False
+
+
+def _collect_rules(
+    recs: list[Recommendation],
+    client: LLMClient,
+    max_tokens: int,
+    depth: int = 0,
+    max_depth: int = 3,
+) -> tuple[dict[str, list[dict]], list[str], int]:
+    """递归收集规则：整批 -> 二分 -> 单条。
+
+    返回 ``(分组规则, 错误列表, 总请求次数)``。
+
+    为什么要拆：8 条推荐一次输出时，模型只要有一处格式瑕疵，
+    整批 JSON 就解析不出来，8 条会一起掉进 fallback。
+    拆小以后“坏的那条”只拖累自己，其余推荐照常拿到结果。
+    拆分只发生在“有推荐没拿到规则”的时候，所以正常情况下不会多花请求。
+    """
+    by_id, err, unrecoverable = _request_once(recs, client, max_tokens)
+    errors = [err] if err else []
+    found = {r.id: by_id[r.id] for r in recs if r.id in by_id}
+    missing = [r for r in recs if r.id not in found]
+
+    if not missing:
+        return found, errors, 1
+    if unrecoverable:
+        # 服务不可用：拆了也没用，整批留给下次运行。
+        for rec in missing:
+            errors.append(f"{rec.id}: llm_unavailable")
+        return found, errors, 1
+    if len(recs) > 1 and depth < max_depth:
+        mid = max(1, len(missing) // 2)
+        attempts = 1
+        for part in (missing[:mid], missing[mid:]):
+            if not part:
+                continue
+            sub_found, sub_errs, sub_tries = _collect_rules(
+                part, client, max_tokens, depth + 1, max_depth
+            )
+            found.update(sub_found)
+            errors.extend(sub_errs)
+            attempts += sub_tries
+        return found, errors, attempts
+
+    # 已经拆到单条还拿不到：模型确实没给这条规则，记下来给 --retry-errors。
+    for rec in missing:
+        errors.append(f"{rec.id}: no_rule_returned")
+    return found, errors, 1
+
+
+def extract_batch(
+    batch: Batch, client: LLMClient, max_tokens: int = MAX_TOKENS
+) -> tuple[list[Hyperedge], dict]:
+    """抽取一个批次，带“整批 -> 二分 -> 单条”的降级重试。"""
+    by_id, errors, attempts = _collect_rules(batch.recs, client, max_tokens)
 
     out: list[Hyperedge] = []
+    pending_ids: list[str] = []  # 这次仍没抽出来的推荐编号，供 --retry-errors 使用
     for rec in batch.recs:
         raws = by_id.get(rec.id, [])
         if not raws:
-            stats["errors"].append(f"{rec.id}: no_rule_returned")
+            pending_ids.append(rec.id)
             continue
         for k, raw in enumerate(raws):
             edge, why = validate_rule(raw, rec, k)
             if edge is None:
-                stats["errors"].append(f"{rec.id}: {why}")
+                errors.append(f"{rec.id}: {why}")
+                pending_ids.append(rec.id)
             else:
                 out.append(edge)
-    stats["edges"] = len(out)
+
+    stats = {
+        "batch": batch.key,
+        "items": len(batch.recs),
+        "edges": len(out),
+        "errors": errors,
+        "pending": pending_ids,
+        "attempts": attempts,
+        # 只要拿到至少一条规则就写断点；一条都没有说明整批失败，不写，下次重跑。
+        "ok": bool(by_id),
+    }
     return out, stats
 
 
@@ -397,11 +504,19 @@ def _write_checkpoint(path: Path, meta: dict, batches: dict[str, dict]) -> None:
 
 
 def _batch_record(batch: Batch, edges: list[Hyperedge], stats: dict) -> dict:
+    """把一个批次的完成情况写进断点。
+
+    ``pending`` 是这次仍然没抽出来的推荐编号。有了它，``--retry-errors``
+    就能精确找到“上次没搞定的批次”，只重跑这些，不用整本重来。
+    旧断点没有这个字段，读出来是空列表，行为保持兼容。
+    """
     return {
         "ok": True,
         "recs": [r.id for r in batch.recs],
         "edges": [e.to_dict() for e in edges],
         "errors": list(stats.get("errors", [])),
+        "pending": list(stats.get("pending", [])),
+        "attempts": int(stats.get("attempts", 1) or 1),
     }
 
 
@@ -446,6 +561,8 @@ def extract_all(
     resume: bool = True,
     scope: str | None = None,
     checkpoint_dir: Path | None = None,
+    retry_errors: bool = False,
+    max_tokens: int = MAX_TOKENS,
 ) -> tuple[list[Hyperedge], dict]:
     """处理批次并支持断点续传，返回 ``(超边列表, 汇总信息)``。
 
@@ -457,6 +574,9 @@ def extract_all(
     4. 每完成一个批次，立刻把该批结果写回断点文件。
 
     所以中途 Ctrl+C 后，再运行同一条命令会从还没完成的批次继续。
+
+    ``retry_errors=True``（命令行 ``--retry-errors``）会额外把“上次跑完、
+    但仍有推荐没抽出来”的批次也重新排队，只重跑这些，不影响其他批次。
     """
     batches = make_batches(recs, batch_size)
     if limit:
@@ -470,10 +590,16 @@ def extract_all(
     errors: list[str] = []
     pending: list[Batch] = []
     skipped = 0
+    retried = 0
     for b in batches:
         record = completed.get(b.key)
         expected = [r.id for r in b.recs]
         if resume and record and record.get("ok") and record.get("recs") == expected:
+            # --retry-errors：这一批上次还有没抽出来的推荐，这次重新排队。
+            if retry_errors and record.get("pending"):
+                pending.append(b)
+                retried += 1
+                continue
             e, err = _record_edges(record)
             edges.extend(e)
             errors.extend(err)
@@ -486,15 +612,19 @@ def extract_all(
             f"  [checkpoint] 已完成 {skipped}/{len(batches)} 批，从 {config.display_path(checkpoint)} 续跑",
             flush=True,
         )
+    if retried:
+        print(f"  [checkpoint] --retry-errors：重新排队 {retried} 个上次有残留错误的批次", flush=True)
 
     started = time.time()
     done = skipped
+    pending_recs = 0
     pbar = _progress_bar(len(batches), skipped, scope, quiet)
 
     def handle(batch: Batch, new_edges: list[Hyperedge], stats: dict) -> None:
-        nonlocal done
+        nonlocal done, pending_recs
         edges.extend(new_edges)
         errors.extend(stats.get("errors", []))
+        pending_recs += len(stats.get("pending", []))
         if stats.get("ok"):
             completed[batch.key] = _batch_record(batch, new_edges, stats)
             _write_checkpoint(checkpoint, meta, completed)
@@ -505,13 +635,19 @@ def extract_all(
         else:
             _progress(done, len(batches), len(edges), started, quiet)
 
+    # 续跑时被跳过的批次也可能带着上次的 pending，一并统计进去。
+    for b in batches:
+        record = completed.get(b.key)
+        if record and b not in pending:
+            pending_recs += len(record.get("pending", []))
+
     if client.workers <= 1:
         for b in pending:
-            e, s = extract_batch(b, client)
+            e, s = extract_batch(b, client, max_tokens)
             handle(b, e, s)
     else:
         with ThreadPoolExecutor(max_workers=client.workers) as pool:
-            futures = {pool.submit(extract_batch, b, client): b for b in pending}
+            futures = {pool.submit(extract_batch, b, client, max_tokens): b for b in pending}
             for fut in as_completed(futures):
                 b = futures[fut]
                 try:
@@ -523,6 +659,8 @@ def extract_all(
                         "items": len(b.recs),
                         "edges": 0,
                         "errors": [f"batch_failed: {exc}"],
+                        "pending": [r.id for r in b.recs],
+                        "attempts": 1,
                         "ok": False,
                     }
                 handle(b, e, s)
@@ -534,11 +672,13 @@ def extract_all(
         "recommendations": len(recs),
         "batches": len(batches),
         "resumed_batches": skipped,
+        "retried_batches": retried,
         "processed_batches": len(pending),
         "checkpoint": config.display_path(checkpoint),
         "edges": len(edges),
         "errors": errors,
         "error_count": len(errors),
+        "pending_recommendations": pending_recs,
         "llm_usage": client.usage.as_dict(),
         "seconds": round(time.time() - started, 1),
     }

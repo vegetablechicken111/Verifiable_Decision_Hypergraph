@@ -1,0 +1,15 @@
+{
+  "links_checked": 0,
+  "links_valid": 0,
+  "links_rejected": 0,
+  "rejected_examples": [],
+  "by_rel": {},
+  "by_origin": {},
+  "cycles": [],
+  "cycle_count": 0,
+  "negation_cycles": [],
+  "negation_cycle_count": 0,
+  "contradictory_pairs": [],
+  "contradictory_count": 0,
+  "pass": true
+}

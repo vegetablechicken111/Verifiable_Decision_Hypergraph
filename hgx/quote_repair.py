@@ -23,6 +23,30 @@ from .extract import locate_quote
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
+# 指南里反复出现的缩写展开写法。左边是模型爱写的“标准全称”，右边是原文真正写的缩写。
+# 这属于**确定性回填**：只有引文完整等于左边、且原文里确实出现右边，才替换。
+# 它不能处理语义脑补（例如原文根本没提“急性缺血性卒中”却冒出这个引文），那种必须转人工。
+EXPANSIONS = {
+    "hf with improved ejection fraction": "HFimpEF",
+    "hf with preserved ejection fraction": "HFpEF",
+    "hf with reduced ejection fraction": "HFrEF",
+    "heart failure with improved ejection fraction": "HFimpEF",
+    "heart failure with preserved ejection fraction": "HFpEF",
+    "heart failure with reduced ejection fraction": "HFrEF",
+}
+
+
+def _expansion_window(text: str, quote: str) -> tuple[int, int] | None:
+    """把模型展开的缩写引文回填成原文里的缩写。"""
+    key = re.sub(r"\s+", " ", (quote or "").strip().lower()).rstrip(".")
+    canonical = EXPANSIONS.get(key)
+    if not canonical:
+        return None
+    idx = (text or "").lower().find(canonical.lower())
+    if idx < 0:
+        return None
+    return idx, idx + len(canonical)
+
 
 def _tokens(text: str) -> list[tuple[str, int, int]]:
     """把文本切成小写字母/数字词元，并保留它们在原文中的起止位置。"""
@@ -80,12 +104,23 @@ def _despaced_window(text: str, quote: str, max_chars: int = 260) -> tuple[int, 
     return (start, end) if end - start <= max_chars else None
 
 
-def best_window(text: str, quote: str, max_chars: int = 260) -> tuple[int, int] | None:
+def best_window(text: str, quote: str, max_chars: int = 400) -> tuple[int, int] | None:
     """在 ``text`` 中找最可能对应 ``quote`` 的最短片段。
 
-    先尝试“去掉空格/标点后的连续匹配”，再按词元顺序做模糊匹配；
-    后者允许中间插入原文有的词（例如 ``with ICH`` 与 ``with AF and ICH``）。
+    依次尝试：
+
+    1. 已知缩写全称回填（``HF With Improved Ejection Fraction`` → ``HFimpEF``）；
+    2. 引文带括号缩写、原文只用缩写（``... (AHRE)`` → ``AHRE``）；
+    3. 去掉空格/标点后的连续匹配；
+    4. 词元顺序模糊匹配，允许中间插入原文有的词。
+
+    窗口从 260 放宽到 400，是因为推荐表里常有“检查项目列举”这类长插入语，
+    引文两端相距 300 多字符但语义是连续的一句话。仍然要求覆盖 80% 词元。
     """
+    expansion = _expansion_window(text, quote)
+    if expansion is not None:
+        return expansion
+
     acronym = _acronym_window(text, quote)
     if acronym is not None:
         return acronym

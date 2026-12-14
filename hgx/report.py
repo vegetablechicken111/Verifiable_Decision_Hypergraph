@@ -166,6 +166,50 @@ def build_report(graph_data: dict, invariants: dict, out: Path | None = None) ->
     add(_table([[k, ", ".join(v[:8])] for k, v in flow.items()], ["方向", "共享变量（前 8 个）"]))
     add("")
 
+    # ------------------------------ 2.5 知识融合与全局校验 ------------------------------
+    ctx = meta.get("contextualize") or {}
+    fus = meta.get("fusion") or {}
+    val = meta.get("validation") or {}
+    if ctx or fus or val:
+        add("### 2.5 知识融合与全局一致性校验\n")
+        add(
+            "这一节对应“局部抽取 → 全局上下文补全 → 跨块融合 → 全局校验”的后三步。"
+            "链接描述的是“规则到规则”的关系，和超边的“变量到变量”分开统计。\n"
+        )
+        rows = []
+        if ctx:
+            rows += [
+                ["章节（全局上下文分组）", ctx.get("sections", 0)],
+                ["进入章节的规则", ctx.get("rules", 0)],
+                ["最大章节规则数", ctx.get("largest_section", 0)],
+            ]
+        if fus:
+            rows += [
+                ["规则间链接（去重后）", fus.get("total_links", 0)],
+                ["  确定性链接（图结构推导，不调模型）", fus.get("deterministic_links", 0)],
+                ["  模型链接（章节级抽取，带引文）", fus.get("llm_links", 0)],
+                ["实体对齐：可疑变量对", (fus.get("entity_alignment") or {}).get("suspicious_count", 0)],
+            ]
+        if val:
+            rows += [
+                ["校验：合法链接 / 总数", f"{val.get('links_valid', 0)} / {val.get('links_checked', 0)}"],
+                ["校验：丢弃链接", val.get("links_rejected", 0)],
+                ["校验：链接图环数", val.get("cycle_count", 0)],
+                ["校验：含否定的环（最小不动点风险）", val.get("negation_cycle_count", 0)],
+                ["校验：互相矛盾的关系对", val.get("contradictory_count", 0)],
+                ["总体是否通过", "通过" if val.get("pass") else "未通过"],
+            ]
+        add(_table(rows, ["指标", "数值"]))
+        add("")
+        if fus.get("by_rel"):
+            add(_table([[k, v] for k, v in fus["by_rel"].items()], ["关系类型", "条数"]))
+            add("")
+        add(
+            "> 说明：确定性链接来自“A 的结论变量出现在 B 的前件里”这一图结构，"
+            "零模型成本；模型链接必须同时通过三道闸门（两端规则存在、关系类型合法、"
+            "引文能在原文定位），过不了就丢弃并计入“丢弃链接”。\n"
+        )
+
     # ------------------------------ 3. 四条不变量与反事实审计 ------------------------------
     add("## 3. 四条不变量（确定性检查，无 LLM 参与）\n")
     add(

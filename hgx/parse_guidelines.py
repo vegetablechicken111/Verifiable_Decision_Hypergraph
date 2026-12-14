@@ -105,8 +105,41 @@ def _clean_eq(expr: str) -> str:
 
 
 def _strip_refs(text: str) -> str:
+    """清掉正文里的参考文献编号和开头序号。
+
+    MinerU 对不同指南的脚注标记方式不一样：HF 那本是上标形式 ``^{1,2}``，
+    而 AF/CAD/HTN 是直接把编号粘在正文后面，例如 ``... BP monitoring.9-12``。
+    后一种以前没有被清掉，结果参考文献数字被一起喂给了大模型，属于噪声。
+
+    这里分四步，从最保守到最宽松，尽量避免误伤正文数字：
+
+    1. 原有规则：去掉上标引用 ``^{1,2}`` 和 ``{^1,2}``；
+    2. 句末引用：句号后面只剩一串编号，例如 ``monitoring.9-12``；
+    3. 句中引用：``.9-12 `` 后面紧跟一个新句子（大写字母开头）；
+    4. 开头的推荐序号，例如 ``3. In adults with ...`` 里的 ``3. ``。
+
+    第 2、3 步都用 ``(?<=[A-Za-z\\)\\]])`` 做前置断言，要求句号前面是字母或
+    右括号。这样 ``1.5 mg``、``Table 3.5`` 这类数字小数点不会被误删。
+    """
     text = re.sub(r"\^\{[\d,\-\s]+\}", "", text)
     text = re.sub(r"\{\^[\d,\-\s]+\}", "", text)
+    # 句末：monitoring.9-12  ->  monitoring.
+    text = re.sub(r"(?<=[A-Za-z\)\]])\.\s*\d+(?:\s*[,–-]\s*\d+)*\s*$", ".", text)
+    # 句中：monitoring.9-12 In adults  ->  monitoring. In adults
+    text = re.sub(r"(?<=[A-Za-z\)\]])\.\s*\d+(?:\s*[,–-]\s*\d+)*(?=\s+[A-Z])", ". ", text)
+    # 句号也没有、编号直接粘在字母后：echocardiogram1-4  ->  echocardiogram
+    # 只处理“小写字母 + 数字-数字”这种范围写法，避免误伤 CHA2DS2-VASc、
+    # SBP130 这类真实数值：它们要么数字夹在字母中间，要么没有连字符。
+    text = re.sub(r"(?<=[a-z])\d+\s*[-–]\s*\d+(?=[\s.,;)]|$)", "", text)
+    # 两个小数的尾巴：INR 2.0 to 3.0.1  ->  INR 2.0 to 3.0
+    # 医学正文里不会出现三段小数，最后一段基本是粘上来的引用编号。
+    text = re.sub(r"(?<=\d\.\d)\.\d+\s*$", "", text)
+    # 句号后跟脚注星号再跟编号：BP control.*13,18  ->  BP control.
+    text = re.sub(r"\.\s*[*†‡]+\s*\d+(?:\s*[,–-]\s*\d+)*\s*$", ".", text)
+    # 尾部孤立的脚注星号
+    text = re.sub(r"\.\s*[*†‡]+\s*$", ".", text)
+    # 开头的序号：3. In adults  ->  In adults
+    text = re.sub(r"^\s*\d{1,3}\.\s+", "", text)
     text = re.sub(r"\s*\.\s*$", ".", text)
     return text.strip()
 

@@ -35,7 +35,10 @@ def complete_safe_exits(edges: list[Hyperedge]) -> tuple[list[Hyperedge], list[H
     generated: list[Hyperedge] = []
 
     for e in list(edges):
-        if e.origin not in {"guideline", "fallback"}:
+        # 以前这里只放行 guideline / fallback，导致局部抽取和全局校验产生的
+        # 高风险规则（约占高风险规则的三分之二）从来没被补过出口，
+        # I4 覆盖率因此从 100% 掉到 64%。两路规则同样是抽取来的知识，必须一起兜。
+        if e.origin not in {"guideline", "fallback", "local", "global", "global_audit"}:
             continue
         if e.risk_level != "high" or e.kind not in HIGH_RISK_KINDS:
             continue

@@ -177,14 +177,20 @@ HTN::3.1.1. Accurate Measurement of In-Office BP,3.1.1. Accurate Measurement of 
 HTN::3.1.4. ABPM and HBPM,3.1.4. ABPM and HBPM,HTN
 HTN::3.1.4.1. Cuffless BP Devices,3.1.4.1. Cuffless BP Devices,HTN
 "HTN::3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension","3.2.2. White-Coat Hypertension and Masked Hypertension, and White-Coat Effect and Masked Uncontrolled Hypertension",HTN
+HTN::3.2.3. Secondary Forms of Hypertension,3.2.3. Secondary Forms of Hypertension,HTN
 HTN::3.2.3.1. Primary Aldosteronism,3.2.3.1. Primary Aldosteronism,HTN
 HTN::3.2.3.2. Renal Artery Stenosis,3.2.3.2. Renal Artery Stenosis,HTN
 HTN::3.2.3.3. Obstructive Sleep Apnea,3.2.3.3. Obstructive Sleep Apnea,HTN
 HTN::Physical Activity,Physical Activity,HTN
 HTN::5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,5.2.2. BP Treatment Threshold and the Use of CVD Risk Estimation to Guide Drug Treatment of Hypertension,HTN
+HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,HTN
+HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,HTN
 HTN::5.2.5. Antihypertensive Medication Adherence Strategies,5.2.5. Antihypertensive Medication Adherence Strategies,HTN
 HTN::5.2.7. BP Goal for Patients With Hypertension,5.2.7. BP Goal for Patients With Hypertension,HTN
 HTN::5.3.1. Diabetes,5.3.1. Diabetes,HTN
+HTN::5.3.2. Obesity and Metabolic Syndrome,5.3.2. Obesity and Metabolic Syndrome,HTN
+HTN::5.3.4. Prevention of HF in Adults With Hypertension,5.3.4. Prevention of HF in Adults With Hypertension,HTN
+HTN::5.3.8. Hypertension Treatment in Patients With CKD,5.3.8. Hypertension Treatment in Patients With CKD,HTN
 HTN::5.3.9.1. Acute Intracerebral Hemorrhage,5.3.9.1. Acute Intracerebral Hemorrhage,HTN
 HTN::5.3.9.2. Acute Ischemic Stroke,5.3.9.2. Acute Ischemic Stroke,HTN
 HTN::5.3.9.3. Secondary Stroke Prevention,5.3.9.3. Secondary Stroke Prevention,HTN
@@ -193,15 +199,44 @@ HTN::5.4. Plan of Care for Hypertension,5.4. Plan of Care for Hypertension,HTN
 HTN::5.5. Hypertension and Pregnancy,5.5. Hypertension and Pregnancy,HTN
 HTN::5.6. Resistant Hypertension and Renal Denervation,5.6. Resistant Hypertension and Renal Denervation,HTN
 HTN::6.1. Management of OH,6.1. Management of OH,HTN
+HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,HTN
 HTN::6.4. Patients Scheduled for Surgical Procedures,6.4. Patients Scheduled for Surgical Procedures,HTN
+AF::TOP 10 TAKE-HOME MESSAGES,TOP 10 TAKE-HOME MESSAGES,AF
+AF::ABSTRACT,ABSTRACT,AF
+AF::5.2.6. Diet and Dietary Supplementation,5.2.6. Diet and Dietary Supplementation,AF
+AF::Direct oral anticoagulants,Direct oral anticoagulants,AF
+AF::Recommendation-Supportive Text,Recommendation-Supportive Text,AF
+AF::7.2. Specific Pharmacological Agents for Rate Control,7.2. Specific Pharmacological Agents for Rate Control,AF
+AF::8.4.5. Complications After AF Catheter Ablation,8.4.5. Complications After AF Catheter Ablation,AF
+AF::Sotalol,Sotalol,AF
+AF::8.3.4. Upstream Therapy,8.3.4. Upstream Therapy,AF
+AF::10.3. Management Considerations in Patients With AF and Obesity,10.3. Management Considerations in Patients With AF and Obesity,AF
+AF::American Heart Association,American Heart Association,AF
+CAD::TOP 10 TAKE-HOME MESSAGES FOR CHRONIC CORONARY DISEASE,TOP 10 TAKE-HOME MESSAGES FOR CHRONIC CORONARY DISEASE,CAD
+CAD::Recommendation-Specific Supportive Test,Recommendation-Specific Supportive Test,CAD
+CAD::Social Support,Social Support,CAD
+CAD::6.1.3. HF With Preserved or Reduced Ejection Fraction Synopsis,6.1.3. HF With Preserved or Reduced Ejection Fraction Synopsis,CAD
+CAD::Synopsis,Synopsis,CAD
+CAD::6.2. CCD With Valvular Heart Disease Synopsis,6.2. CCD With Valvular Heart Disease Synopsis,CAD
+CAD::6.1.3. HF With Preserved or Reduced Ejection Fraction,6.1.3. HF With Preserved or Reduced Ejection Fraction,CAD
+CAD::1.4. Scope of the Guideline,1.4. Scope of the Guideline,CAD
+CAD::ABSTRACT,ABSTRACT,CAD
+CAD::2.1. Definition and Classification of ACS,2.1. Definition and Classification of ACS,CAD
+CAD::TABLE 12 Statin Classification,TABLE 12 Statin Classification,CAD
+CAD::2. Ventricular septal rupture,2. Ventricular septal rupture,CAD
+HF::ABSTRACT,ABSTRACT,HF
+HF::2.2. Classification of HF by Left Ventricular Ejection Fraction (LVEF),2.2. Classification of HF by Left Ventricular Ejection Fraction (LVEF),HF
+HF::2.3. Diagnostic Algorithm for Classification of HF According to LVEF,2.3. Diagnostic Algorithm for Classification of HF According to LVEF,HF
+HF::3.2. Cause of HF,3.2. Cause of HF,HF
+HF::Recommendation-Specific Supportive Text,Recommendation-Specific Supportive Text,HF
+HF::Recommendation-Specific Supporting Text,Recommendation-Specific Supporting Text,HF
+HF::Diabetes,Diabetes,HF
+HF::PRESIDENTS AND STAFF,PRESIDENTS AND STAFF,HF
+HTN::TOP TAKE-HOME MESSAGES,TOP TAKE-HOME MESSAGES,HTN
+HTN::(Expert Opinion),(Expert Opinion),HTN
+HTN::Recommendation-Specific Supportive Text,Recommendation-Specific Supportive Text,HTN
+HTN::Synopsis,Synopsis,HTN
 HTN::interface layer,interface layer,HTN
 HF::interface layer,interface layer,HF
 AF::interface layer,interface layer,AF
 CAD::interface layer,interface layer,CAD
-HTN::3.2.3. Secondary Forms of Hypertension,3.2.3. Secondary Forms of Hypertension,HTN
-HTN::5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,5.2.3. Initial Medication Selection for Treatment of Primary Hypertension,HTN
-HTN::5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,5.2.4. Choice of Initial Monotherapy Versus Initial Combination Drug Therapy,HTN
-HTN::5.3.2. Obesity and Metabolic Syndrome,5.3.2. Obesity and Metabolic Syndrome,HTN
-HTN::5.3.4. Prevention of HF in Adults With Hypertension,5.3.4. Prevention of HF in Adults With Hypertension,HTN
-HTN::5.3.8. Hypertension Treatment in Patients With CKD,5.3.8. Hypertension Treatment in Patients With CKD,HTN
-HTN::6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,6.2. Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients,HTN

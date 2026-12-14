@@ -1,147 +1,767 @@
 {
-  "graph_id": "58fed67eeae7f000",
+  "graph_id": "99851675d21c25c0",
   "size": {
-    "hyperedges": 740,
-    "variables": 859,
-    "dependency_arcs": 2769,
-    "tail_atoms": 1841,
-    "mean_tail": 2.488
+    "hyperedges": 1981,
+    "variables": 2151,
+    "dependency_arcs": 26018,
+    "tail_atoms": 4060,
+    "mean_tail": 2.049
   },
   "scc": {
-    "nodes": 740,
-    "arcs": 2769,
-    "components": 697,
-    "non_trivial": 3,
-    "giant_size": 40,
-    "giant_share": 0.0541,
+    "nodes": 1981,
+    "arcs": 26018,
+    "components": 1575,
+    "non_trivial": 5,
+    "giant_size": 401,
+    "giant_share": 0.2024,
     "largest_components": [
-      40,
-      3,
-      3
+      401,
+      4,
+      2,
+      2,
+      2
     ],
-    "in_cycle": 46,
-    "negation_free_in_giant": true
+    "in_cycle": 411,
+    "negation_free_in_giant": false
   },
   "variable_scc": {
-    "variables": 859,
-    "arcs": 1409,
-    "components": 848,
-    "non_trivial": 2,
-    "in_cycle": 13,
-    "giant_size": 10,
-    "giant_share": 0.0116,
+    "variables": 2151,
+    "arcs": 3131,
+    "components": 2100,
+    "non_trivial": 5,
+    "in_cycle": 56,
+    "giant_size": 47,
+    "giant_share": 0.0219,
     "largest": [
-      10,
-      3
+      47,
+      3,
+      2,
+      2,
+      2
     ]
   },
   "I1_evidence_closure": {
-    "rules": 708,
-    "rules_closed": 708,
-    "closure_rate": 1.0,
-    "slots": 2489,
-    "slots_quoted": 2489,
+    "rules": 1949,
+    "rules_closed": 1919,
+    "closure_rate": 0.9846,
+    "slots": 5949,
+    "slots_quoted": 5949,
     "slot_rate": 1.0,
-    "offsets_checked": 2489,
-    "offsets_verified": 2489,
-    "offset_rate": 1.0,
+    "offsets_checked": 5949,
+    "offsets_verified": 5908,
+    "offset_rate": 0.9931,
     "interface_rules": 32,
     "interface_cited": 32,
     "interface_citation_rate": 1.0,
-    "violations": []
+    "violations": [
+      {
+        "rule": "CAD-R050-0",
+        "guideline": "CAD",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "gdmt",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R062-0",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R063-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R064-0",
+        "guideline": "HTN",
+        "slots": 6,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "HTN-R077-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "telehealth_recommended",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00021-4",
+        "guideline": "AF",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "subclinical_af_duration",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "risk_assessment",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "G-0005-900",
+        "guideline": "AF",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "brief_doac_interruption_or_uninterrupted_doac",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00034-3",
+        "guideline": "AF",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "rhythm_control",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00038-9",
+        "guideline": "AF",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "af_duration_lt_48_hours",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "rhythm_control",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00064-4",
+        "guideline": "CAD",
+        "slots": 5,
+        "bad": [
+          {
+            "var": "gdmt",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00078-5",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "has_ccd",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "trans_fat_intake",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00086-4",
+        "guideline": "CAD",
+        "slots": 5,
+        "bad": [
+          {
+            "var": "bmi_kg_m2",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00100-0",
+        "guideline": "CAD",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "lvef",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00106-6",
+        "guideline": "CAD",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "age",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00190-5",
+        "guideline": "HF",
+        "slots": 7,
+        "bad": [
+          {
+            "var": "lvef",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "heart_rate",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00224-9",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00224-10",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00232-1",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "number_of_bp_readings",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "number_of_separate_occasions",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00233-11",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "G-0043-900",
+        "guideline": "HTN",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "lifestyle",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00241-0",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "avg_dbp",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00241-1",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00241-2",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00241-3",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00241-6",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "avg_dbp",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "L-00241-7",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "G-0046-902",
+        "guideline": "HTN",
+        "slots": 2,
+        "bad": [
+          {
+            "var": "gdmt",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-HTN-R062-0",
+        "guideline": "HTN",
+        "slots": 4,
+        "bad": [
+          {
+            "var": "acute_ischemic_stroke_present",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-L-00232-1",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "number_of_bp_readings",
+            "reason": "quote_not_in_source"
+          },
+          {
+            "var": "number_of_separate_occasions",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      },
+      {
+        "rule": "SAFE-L-00233-11",
+        "guideline": "HTN",
+        "slots": 3,
+        "bad": [
+          {
+            "var": "bp_medication",
+            "reason": "quote_not_in_source"
+          }
+        ],
+        "closed": false
+      }
+    ]
   },
   "I2_context_legality": {
-    "total_cross_domain_reads": 71,
-    "patient_fact_exempt": 70,
-    "audited_reads": 1,
-    "interface_bridged": 1,
+    "total_cross_domain_reads": 128,
+    "patient_fact_exempt": 126,
+    "audited_reads": 2,
+    "interface_bridged": 0,
     "explicit_license": 0,
-    "cross_domain_reads": 71,
+    "cross_domain_reads": 128,
     "violations": 0,
     "legality_rate": 1.0,
     "sample_warning": true,
     "examples": []
   },
   "I3_conflict_resolvability": {
-    "candidate_pairs": 261,
-    "resolved": 260,
-    "resolvability_rate": 0.9962,
-    "groups": 16,
+    "candidate_pairs": 2778,
+    "resolved": 2352,
+    "resolvability_rate": 0.8467,
+    "groups": 56,
     "by_variable": {
       "oac_recommended": {
-        "conflicts": 105,
-        "resolved": 105
-      },
-      "monitoring": {
-        "conflicts": 34,
-        "resolved": 34
-      },
-      "antiplatelet_therapy": {
-        "conflicts": 30,
-        "resolved": 30
-      },
-      "rhythm_control": {
-        "conflicts": 23,
-        "resolved": 23
-      },
-      "revascularization": {
-        "conflicts": 20,
-        "resolved": 20
+        "conflicts": 827,
+        "resolved": 742
       },
       "lifestyle": {
-        "conflicts": 12,
-        "resolved": 12
+        "conflicts": 301,
+        "resolved": 248
       },
-      "statin": {
-        "conflicts": 9,
-        "resolved": 9
-      },
-      "risk_assessment": {
-        "conflicts": 8,
-        "resolved": 8
+      "bp_medication": {
+        "conflicts": 215,
+        "resolved": 198
       },
       "gdmt": {
-        "conflicts": 7,
-        "resolved": 7
+        "conflicts": 213,
+        "resolved": 179
+      },
+      "referral": {
+        "conflicts": 212,
+        "resolved": 211
+      },
+      "diagnostic_testing": {
+        "conflicts": 155,
+        "resolved": 127
+      },
+      "monitoring": {
+        "conflicts": 153,
+        "resolved": 134
+      },
+      "revascularization": {
+        "conflicts": 114,
+        "resolved": 93
+      },
+      "population": {
+        "conflicts": 78,
+        "resolved": 0
+      },
+      "antiplatelet_therapy": {
+        "conflicts": 76,
+        "resolved": 68
+      },
+      "rhythm_control": {
+        "conflicts": 68,
+        "resolved": 54
+      },
+      "bp_target": {
+        "conflicts": 66,
+        "resolved": 64
+      },
+      "statin": {
+        "conflicts": 60,
+        "resolved": 52
+      },
+      "diuretic": {
+        "conflicts": 59,
+        "resolved": 49
+      },
+      "risk_assessment": {
+        "conflicts": 36,
+        "resolved": 28
       },
       "oac_class": {
+        "conflicts": 20,
+        "resolved": 15
+      },
+      "beta_blocker": {
+        "conflicts": 18,
+        "resolved": 17
+      },
+      "crt_recommended": {
+        "conflicts": 16,
+        "resolved": 16
+      },
+      "hospitalization": {
+        "conflicts": 16,
+        "resolved": 15
+      },
+      "ppci_recommended": {
+        "conflicts": 6,
+        "resolved": 6
+      },
+      "hf_classification": {
+        "conflicts": 6,
+        "resolved": 3
+      },
+      "hf_stage": {
+        "conflicts": 6,
+        "resolved": 0
+      },
+      "stroke_risk": {
         "conflicts": 5,
         "resolved": 5
       },
-      "stroke_risk": {
-        "conflicts": 2,
+      "icd_recommended": {
+        "conflicts": 4,
+        "resolved": 4
+      },
+      "rate_control": {
+        "conflicts": 3,
         "resolved": 2
-      },
-      "crt_recommended": {
-        "conflicts": 2,
-        "resolved": 2
-      },
-      "pci_performed": {
-        "conflicts": 1,
-        "resolved": 1
-      },
-      "fibrinolytic_therapy": {
-        "conflicts": 1,
-        "resolved": 1
-      },
-      "bp_controlled": {
-        "conflicts": 1,
-        "resolved": 1
-      },
-      "hf_type": {
-        "conflicts": 1,
-        "resolved": 0
       }
     },
     "unresolved_examples": [
       {
-        "var": "hf_type",
-        "a": "LNK-HFAF-01",
-        "b": "LNK-HFAF-02",
-        "a_value": "HFrEF",
-        "b_value": "HFpEF",
+        "var": "monitoring",
+        "a": "L-00018-5",
+        "b": "L-00075-0",
+        "a_value": "annually_or_more_frequently_if_clinical_change",
+        "b_value": "at_least_annually",
         "a_priority": 5,
         "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00018-5",
+        "b": "L-00224-12",
+        "a_value": "annually_or_more_frequently_if_clinical_change",
+        "b_value": "important integrated tool",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00047-0",
+        "b": "L-00111-6",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00075-0",
+        "b": "L-00224-12",
+        "a_value": "at_least_annually",
+        "b_value": "important integrated tool",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00111-4",
+        "b": "L-00111-6",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00111-6",
+        "b": "L-00178-7",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00111-6",
+        "b": "L-00193-6",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00111-6",
+        "b": "L-00239-2",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00111-6",
+        "b": "L-00252-4",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00179-8",
+        "b": "L-00179-11",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
         "disjoint": false,
         "disjoint_reason": "",
         "specificity_resolved": false,
@@ -149,10 +769,408 @@
         "resolved": false,
         "a_guideline": "HF",
         "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00179-11",
+        "b": "L-00234-0",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00179-11",
+        "b": "L-00234-2",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00179-11",
+        "b": "L-00234-4",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00179-11",
+        "b": "L-00234-5",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00179-11",
+        "b": "L-00234-6",
+        "a_value": false,
+        "b_value": true,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00190-2",
+        "b": "L-00208-9",
+        "a_value": [
+          "heart_rate",
+          "blood_pressure",
+          "electrolytes",
+          "renal_function",
+          "symptoms"
+        ],
+        "b_value": "required",
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00190-2",
+        "b": "L-00211-6",
+        "a_value": [
+          "heart_rate",
+          "blood_pressure",
+          "electrolytes",
+          "renal_function",
+          "symptoms"
+        ],
+        "b_value": "recommended",
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00190-2",
+        "b": "L-00252-3",
+        "a_value": [
+          "heart_rate",
+          "blood_pressure",
+          "electrolytes",
+          "renal_function",
+          "symptoms"
+        ],
+        "b_value": "recommended",
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "monitoring",
+        "a": "L-00208-9",
+        "b": "L-00211-6",
+        "a_value": "required",
+        "b_value": "recommended",
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "HF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "CAD-R055-0",
+        "b": "L-00015-2",
+        "a_value": "weight_loss_counseling",
+        "b_value": "moderate-to-vigorous-intensity aerobic exercise, 210 minutes per week",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "CAD-R055-0",
+        "b": "L-00224-7",
+        "a_value": "weight_loss_counseling",
+        "b_value": "strongly recommended",
+        "a_priority": 5,
+        "b_priority": 5,
+        "a_temporality": "none",
+        "b_temporality": "none",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "CAD",
+        "b_guideline": "HTN"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-8",
+        "b": "L-00064-8",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-8",
+        "b": "L-00064-10",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-8",
+        "b": "L-00195-6",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-9",
+        "b": "L-00016-3",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "AF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-9",
+        "b": "L-00064-8",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-9",
+        "b": "L-00064-10",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-9",
+        "b": "L-00195-6",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "HF"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-10",
+        "b": "L-00064-8",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
+      },
+      {
+        "var": "lifestyle",
+        "a": "L-00014-10",
+        "b": "L-00064-10",
+        "a_value": true,
+        "b_value": false,
+        "a_priority": 7,
+        "b_priority": 7,
+        "a_temporality": "ongoing",
+        "b_temporality": "ongoing",
+        "temporality_differs": false,
+        "disjoint": false,
+        "disjoint_reason": "",
+        "specificity_resolved": false,
+        "resolved_by": "unresolved_equal_priority",
+        "resolved": false,
+        "a_guideline": "AF",
+        "b_guideline": "CAD"
       }
     ],
-    "naive_pairs": 273430,
-    "pruning_factor": 1047.6
+    "naive_pairs": 1961190,
+    "pruning_factor": 706.0
   },
   "I3b_conflict_decision": {
     "pairs": 250278,
@@ -170,16 +1188,23 @@
     "examples": []
   },
   "I4_safe_exit": {
-    "high_risk_rules": 122,
-    "covered": 122,
+    "high_risk_rules": 461,
+    "covered": 461,
     "coverage_rate": 1.0,
-    "extracted_covered": 47,
-    "extracted_coverage_rate": 0.3852,
-    "generated_covered": 75,
-    "generated_exits": 48,
-    "exit_rules": 68,
+    "extracted_covered": 148,
+    "extracted_coverage_rate": 0.321,
+    "generated_covered": 313,
+    "generated_exits": 182,
+    "exit_rules": 221,
     "uncovered": [],
     "covered_examples": [
+      {
+        "rule": "AF-R021-0",
+        "guideline": "AF",
+        "exit": "LNK-SAFE-05",
+        "mode": "guards_action",
+        "generated": false
+      },
       {
         "rule": "AF-R023-0",
         "guideline": "AF",
@@ -190,74 +1215,67 @@
       {
         "rule": "AF-R024-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R024-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
         "rule": "AF-R026-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R026-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
         "rule": "AF-R030-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-04",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R030-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
         "rule": "AF-R039-0",
         "guideline": "AF",
-        "exit": "SAFE-AF-R039-0",
+        "exit": "SAFE-AF-R030-0",
         "mode": "tail_subset",
         "generated": true
       },
       {
         "rule": "AF-R040-0",
         "guideline": "AF",
-        "exit": "SAFE-AF-R039-0",
+        "exit": "SAFE-AF-R030-0",
         "mode": "tail_subset",
         "generated": true
       },
       {
         "rule": "AF-R041-0",
         "guideline": "AF",
-        "exit": "SAFE-AF-R041-0",
+        "exit": "SAFE-AF-R030-0",
         "mode": "tail_subset",
         "generated": true
       },
       {
         "rule": "AF-R042-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R030-0",
+        "mode": "tail_subset",
+        "generated": true
       },
       {
-        "rule": "AF-R046-0",
+        "rule": "AF-R044-0",
         "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
-      },
-      {
-        "rule": "AF-R047-0",
-        "guideline": "AF",
-        "exit": "LNK-SAFE-05",
-        "mode": "guards_action",
-        "generated": false
+        "exit": "SAFE-AF-R044-0",
+        "mode": "tail_subset",
+        "generated": true
       }
     ]
   },
   "counterfactual_necessity": {
-    "rules_checked": 708,
-    "atoms_checked": 1781,
-    "necessary": 1496,
-    "redundant": 285,
-    "necessity_rate": 0.84,
+    "rules_checked": 1949,
+    "atoms_checked": 4000,
+    "necessary": 3537,
+    "redundant": 463,
+    "necessity_rate": 0.8842,
     "redundant_examples": [
       {
         "rule": "AF-R002-0",
@@ -272,100 +1290,28 @@
         "survives_via": "AF-R003-0"
       },
       {
-        "rule": "AF-R006-0",
-        "atom": "systemic_thromboembolic_event eq True",
-        "necessary": false,
-        "survives_via": "AF-R108-0"
-      },
-      {
-        "rule": "AF-R006-0",
-        "atom": "known_af_history eq False",
-        "necessary": false,
-        "survives_via": "AF-R108-0"
-      },
-      {
-        "rule": "AF-R006-0",
-        "atom": "maximum_sensitivity_sought eq True",
-        "necessary": false,
-        "survives_via": "AF-R108-0"
-      },
-      {
         "rule": "AF-R008-0",
         "atom": "monitoring eq True",
         "necessary": false,
         "survives_via": "AF-R008-0"
       },
       {
-        "rule": "AF-R011-0",
-        "atom": "lifestyle eq True",
+        "rule": "AF-R018-0",
+        "atom": "bleeding_history eq True",
         "necessary": false,
-        "survives_via": "AF-R011-0"
-      },
-      {
-        "rule": "AF-R012-0",
-        "atom": "rhythm_control eq True",
-        "necessary": false,
-        "survives_via": "AF-R010-0"
-      },
-      {
-        "rule": "AF-R022-0",
-        "atom": "stroke_risk eq True",
-        "necessary": false,
-        "survives_via": "AF-R022-0"
-      },
-      {
-        "rule": "AF-R023-0",
-        "atom": "stroke_risk gte 2",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R017-0"
       },
       {
         "rule": "AF-R024-0",
-        "atom": "rheumatic_mitral_stenosis eq False",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R024-0",
-        "atom": "mechanical_heart_valve eq False",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R024-0",
-        "atom": "oac_candidate eq True",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R025-0",
-        "atom": "stroke_risk gte 1",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R025-0",
-        "atom": "stroke_risk lt 2",
-        "necessary": false,
-        "survives_via": "AF-R023-0"
-      },
-      {
-        "rule": "AF-R025-0",
-        "atom": "cha2ds2_vasc in [1, 2]",
-        "necessary": false,
-        "survives_via": "AF-R090-0"
-      },
-      {
-        "rule": "AF-R029-0",
         "atom": "oac_recommended eq True",
         "necessary": false,
-        "survives_via": "AF-R029-0"
+        "survives_via": "AF-R024-0"
       },
       {
-        "rule": "AF-R034-0",
-        "atom": "contraindication eq True",
+        "rule": "AF-R026-0",
+        "atom": "oac_recommended eq True",
         "necessary": false,
-        "survives_via": "AF-R034-0"
+        "survives_via": "AF-R026-0"
       },
       {
         "rule": "AF-R034-0",
@@ -374,103 +1320,175 @@
         "survives_via": "AF-R034-0"
       },
       {
-        "rule": "AF-R039-0",
+        "rule": "AF-R051-0",
         "atom": "oac_recommended eq True",
         "necessary": false,
-        "survives_via": "AF-R039-0"
+        "survives_via": "AF-R051-0"
       },
       {
-        "rule": "AF-R040-0",
+        "rule": "AF-R053-0",
         "atom": "oac_recommended eq True",
         "necessary": false,
-        "survives_via": "AF-R040-0"
+        "survives_via": "AF-R053-0"
       },
       {
-        "rule": "AF-R042-0",
-        "atom": "oac_recommended eq True",
+        "rule": "AF-R054-0",
+        "atom": "ccd_present eq True",
         "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R054-0"
       },
       {
-        "rule": "AF-R043-0",
+        "rule": "AF-R068-0",
+        "atom": "rvr_present eq True",
+        "necessary": false,
+        "survives_via": "L-00187-1"
+      },
+      {
+        "rule": "AF-R068-0",
+        "atom": "hemodynamically_stable eq True",
+        "necessary": false,
+        "survives_via": "L-00187-1"
+      },
+      {
+        "rule": "AF-R071-0",
+        "atom": "rvr_present eq True",
+        "necessary": false,
+        "survives_via": "AF-R104-0"
+      },
+      {
+        "rule": "AF-R071-0",
+        "atom": "critically_ill_or_decompensated_hf eq True",
+        "necessary": false,
+        "survives_via": "AF-R104-0"
+      },
+      {
+        "rule": "AF-R071-0",
+        "atom": "contraindication eq True",
+        "necessary": false,
+        "survives_via": "AF-R104-0"
+      },
+      {
+        "rule": "AF-R074-0",
         "atom": "monitoring eq True",
         "necessary": false,
-        "survives_via": "AF-R043-0"
+        "survives_via": "AF-R074-0"
       },
       {
-        "rule": "AF-R044-0",
-        "atom": "stroke_risk gt 5",
+        "rule": "AF-R075-0",
+        "atom": "af_present eq True",
         "necessary": false,
-        "survives_via": "AF-R023-0"
+        "survives_via": "HF-R075-0"
       },
       {
-        "rule": "AF-R044-0",
-        "atom": "very_high_risk_condition in ['rheumatic heart disease', 'mechanical heart valve']",
+        "rule": "AF-R076-0",
+        "atom": "lvef lt 40",
         "necessary": false,
-        "survives_via": "AF-R023-0"
+        "survives_via": "AF-R076-0"
       },
       {
-        "rule": "AF-R044-0",
-        "atom": "ich_present eq True",
+        "rule": "AF-R077-0",
+        "atom": "ascvd eq True",
         "necessary": false,
-        "survives_via": "AF-R023-0"
+        "survives_via": "AF-R077-0"
       },
       {
-        "rule": "AF-R045-0",
-        "atom": "ich_present eq True",
+        "rule": "AF-R079-0",
+        "atom": "rate_control eq True",
         "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R079-0"
       },
       {
-        "rule": "AF-R045-0",
-        "atom": "risk_benefit_assessment_done eq True",
+        "rule": "AF-R105-0",
+        "atom": "monitoring eq True",
         "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R105-0"
       },
       {
-        "rule": "AF-R046-0",
-        "atom": "recurrent_ich_risk eq high",
+        "rule": "AF-R110-0",
+        "atom": "rhythm_control eq True",
         "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R110-0"
       },
       {
-        "rule": "AF-R047-0",
-        "atom": "oac_recommended eq True",
+        "rule": "AF-R111-0",
+        "atom": "rhythm_control eq True",
         "necessary": false,
-        "survives_via": "AF-R090-0"
+        "survives_via": "AF-R111-0"
+      },
+      {
+        "rule": "AF-R114-0",
+        "atom": "rhythm_control eq True",
+        "necessary": false,
+        "survives_via": "AF-R114-0"
+      },
+      {
+        "rule": "AF-R132-0",
+        "atom": "lvef lte 40",
+        "necessary": false,
+        "survives_via": "AF-R132-0"
+      },
+      {
+        "rule": "AF-R132-0",
+        "atom": "gdmt eq True",
+        "necessary": false,
+        "survives_via": "AF-R132-0"
+      },
+      {
+        "rule": "AF-R136-0",
+        "atom": "lvef lt 50",
+        "necessary": false,
+        "survives_via": "AF-R136-0"
+      },
+      {
+        "rule": "AF-R136-0",
+        "atom": "rhythm_control eq True",
+        "necessary": false,
+        "survives_via": "AF-R136-0"
+      },
+      {
+        "rule": "AF-R140-0",
+        "atom": "lvef lte 40",
+        "necessary": false,
+        "survives_via": "AF-R140-0"
+      },
+      {
+        "rule": "AF-R141-0",
+        "atom": "lvef lt 40",
+        "necessary": false,
+        "survives_via": "AF-R141-0"
       }
     ],
     "not_reproduced": [
+      "AF-R006-0",
+      "AF-R010-0",
+      "AF-R011-0",
+      "AF-R012-0",
+      "AF-R020-0",
+      "AF-R021-0",
+      "AF-R022-0",
+      "AF-R023-0",
+      "AF-R025-0",
+      "AF-R031-0",
+      "AF-R032-0",
       "AF-R038-0",
-      "AF-R042-0",
+      "AF-R040-0",
       "AF-R047-0",
-      "AF-R095-0",
-      "AF-R100-0",
-      "AF-R102-0",
-      "AF-R110-0",
-      "AF-R111-0",
-      "AF-R117-0",
-      "AF-R120-0",
-      "AF-R121-0",
-      "AF-R139-0",
-      "CAD-R010-0",
-      "CAD-R035-0",
-      "CAD-R071-0",
-      "CAD-R083-0",
-      "CAD-R084-0",
-      "CAD-R097-0",
-      "CAD-R131-0",
-      "CAD-R153-0"
+      "AF-R056-0",
+      "AF-R057-0",
+      "AF-R058-0",
+      "AF-R060-0",
+      "AF-R061-0",
+      "AF-R063-0"
     ]
   },
   "coverage": {
     "recommendations": 660,
     "covered": 660,
     "coverage_rate": 1.0,
-    "extracted_covered": 612,
-    "extraction_coverage_rate": 0.9273,
-    "fallback_covered": 48,
-    "fallback_rate": 0.0727,
+    "extracted_covered": 649,
+    "extraction_coverage_rate": 0.9833,
+    "fallback_covered": 11,
+    "fallback_rate": 0.0167,
     "uncovered": 0,
     "by_guideline": {
       "AF": {
@@ -481,25 +1499,25 @@
         "fallback": 2
       },
       "CAD": {
-        "covered": 220,
+        "covered": 217,
         "total": 224,
         "rate": 1.0,
-        "extracted": 220,
-        "fallback": 4
+        "extracted": 217,
+        "fallback": 7
       },
       "HF": {
-        "covered": 149,
+        "covered": 156,
         "total": 157,
         "rate": 1.0,
-        "extracted": 149,
-        "fallback": 8
+        "extracted": 156,
+        "fallback": 1
       },
       "HTN": {
-        "covered": 67,
+        "covered": 100,
         "total": 101,
         "rate": 1.0,
-        "extracted": 67,
-        "fallback": 34
+        "extracted": 100,
+        "fallback": 1
       }
     }
   },

@@ -29,16 +29,108 @@ OUT_DIR = ROOT / "out"
 RECOMMENDATIONS_JSON = DATA_DIR / "recommendations.json"
 VARIABLES_JSON = DATA_DIR / "variables.json"
 HYPEREDGES_JSON = DATA_DIR / "hyperedges.json"
+# 两路（JSON 块级局部 + Markdown 章节全局）抽取的结果，和表格推荐结果分开存
+DEEP_HYPEREDGES_JSON = DATA_DIR / "hyperedges_deep.json"
+LOCAL_UNITS_JSON = DATA_DIR / "local_units.json"
+GLOBAL_UNITS_JSON = DATA_DIR / "global_units.json"
 GRAPH_JSON = DATA_DIR / "hypergraph.json"
+# 对照实验的两张图：不做语义后处理 / 用 NLP 做同样的后处理
+GRAPH_NOPOST_JSON = DATA_DIR / "hypergraph.nopost.json"
+GRAPH_NLPPOST_JSON = DATA_DIR / "hypergraph.nlppost.json"
+# 确定性后处理的图（对照组之一）
+GRAPH_DET_JSON = DATA_DIR / "hypergraph.det.json"
+
+# --------------------------------------------------------------------------- #
+# 切分方式（按文档树对齐）
+# --------------------------------------------------------------------------- #
+# CHUNK_MODE:
+#   legacy = 按字数合并（今天是这个，行为逐字节不变）
+#   tree   = 先建章节树，只在节/小节边界切（见 hgx/tree.py / hgx/chunk.py）
+CHUNK_MODE = os.getenv("HGX_CHUNK_MODE", "legacy")
+
+# CHUNK_SOURCE（只在 tree 模式下有意义）：
+#   auto     = 同名文档优先用 MinerU JSON（有页码、有块类型），缺失时用 Markdown
+#   json     = 只用 JSON
+#   markdown = 只用 Markdown（验证「只有 md 也能切」这条路径）
+CHUNK_SOURCE = os.getenv("HGX_CHUNK_SOURCE", "auto")
+
+# SECTION_SOURCE:
+#   legacy = section 字段复刻旧行为（落块前最后一个标题），保证 A/B 只差切分
+#   tree   = section 用真实章标题（下游 contextualize/fusion/Neo4j 的分组会变）
+SECTION_SOURCE = os.getenv("HGX_SECTION_SOURCE", "legacy")
+
+# 章尾不足 3 个单元的小组是否并进同一章的上一组（默认关闭，避免影响基线）。
+MERGE_TINY_GROUPS = os.getenv("HGX_MERGE_TINY", "0") == "1"
+
+# 树模式的产物全部用 _tree 后缀，绝不覆盖旧文件。
+LOCAL_UNITS_TREE_JSON = DATA_DIR / "local_units_tree.json"
+GLOBAL_UNITS_TREE_JSON = DATA_DIR / "global_units_tree.json"
+DEEP_HYPEREDGES_TREE_JSON = DATA_DIR / "hyperedges_deep_tree.json"
+GLOBAL_WINDOWS_TREE_JSON = DATA_DIR / "global_windows_tree.json"
+
+
+def apply_chunk_mode(mode: str | None = None) -> str:
+    """把「切分模式」这一个开关同步到所有下游路径。
+
+    这是必须集中处理的一件事：抽取端把 tree 模式的结果写到
+    ``hyperedges_deep_tree.json``，如果 build 端仍读 ``hyperedges_deep.json``，
+    就会出现「抽完了但 build 完全看不到新规则」的断路。
+
+    调用点：
+    * 本模块导入时调一次 → ``HGX_CHUNK_MODE=tree python main.py build`` 也生效；
+    * ``extract --chunk-mode tree`` → 同进程内立刻切换；
+    * ``build --chunk-mode tree`` → 独立进程单独跑 build 时切换；
+    * ``all --chunk-mode tree`` → args 同时传给 extract 和 build。
+    """
+    global CHUNK_MODE, DEEP_HYPEREDGES_JSON
+    chosen = (mode or CHUNK_MODE or "legacy").lower()
+    if chosen not in {"legacy", "tree"}:
+        chosen = "legacy"
+    CHUNK_MODE = chosen
+    DEEP_HYPEREDGES_JSON = (
+        DEEP_HYPEREDGES_TREE_JSON if chosen == "tree"
+        else DATA_DIR / "hyperedges_deep.json"
+    )
+    return chosen
+
+
+apply_chunk_mode()
+
 INVARIANTS_JSON = OUT_DIR / "invariants.json"
+# NLP 三件套（embedding 召回 / rerank 排序 / decision 判定）的磁盘缓存
+NLP_CACHE_DIR = DATA_DIR / "nlp_cache"
+# LLM 裁判评测层（judge_eval.py）：固定锚清单 + 判定结果 + 缓存
+JUDGE_ANCHORS_JSON = DATA_DIR / "eval_anchors.json"
+JUDGE_EVAL_JSON = OUT_DIR / "judge_eval.json"
+JUDGE_EVAL_MD = OUT_DIR / "judge_eval.md"
+JUDGE_TRACE_JSONL = OUT_DIR / "judge_eval_trace.jsonl"
+JUDGE_CACHE_DIR = DATA_DIR / "judge_cache"
 REPORT_MD = OUT_DIR / "report.md"
 NEO4J_DIR = OUT_DIR / "neo4j"
 HTML_PATH = OUT_DIR / "hypergraph.html"
+# Hypergraph-DB 的原生超图文件；变量是顶点、规则是超边
+HGDB_PATH = OUT_DIR / "hypergraph.hgdb"
+# 可视化前端资源（g6 / hypergraph-viz / css）的本地缓存，避免依赖 CDN
+HGDB_ASSET_DIR = OUT_DIR / "hgdb_assets"
 
 DEFAULT_ENV = {
     "local_api_base": "http://127.0.0.1:8888/v1",
     "local_api_key": "",
     "local_api_model": "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL",
+    # NLP 审计层三个服务（Embedding / Rerank / Decision）的默认地址；
+    # 真实值写在 .env 里，这里只是缺省，避免没有 .env 时直接崩。
+    "local_decision_base": "http://127.0.0.1:8888",
+    "local_ollama_base": "http://localhost:11434",
+    "local_ollama_model": "embeddinggemma-2:740m",
+    "siliconflow_api_base": "https://api.siliconflow.cn/v1/rerank",
+    "siliconflow_api_key": "",
+    "siliconflow_model_name": "BAAI/bge-reranker-v2-m3",
+    # 裁判（LLM-as-a-judge）用的对话模型与端点；.env 里只写模型名即可
+    "siliconflow_judge_llm": "XingChenAGI/Xing4.1-Preview",
+    "siliconflow_chat_base": "https://api.siliconflow.cn/v1/chat/completions",
+    # 裁判模型的推理参数（硅基流动顶层字段）：默认关思考，预算 1000 token
+    "judge_enable_thinking": "0",
+    "judge_thinking_budget": "1000",
     # Neo4j 只给无敏感信息的默认值；NEO4J_PASSWORD 必须由环境或 .env 提供。
     "neo4j_uri": "bolt://127.0.0.1:7687",
     "neo4j_user": "neo4j",
