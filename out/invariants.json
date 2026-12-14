@@ -1173,16 +1173,18 @@
     "pruning_factor": 706.0
   },
   "I3b_conflict_decision": {
-    "pairs": 250278,
+    "pairs": 1898326,
     "conflicts": 0,
     "conflict_rate": 0.0,
     "by_reason": {
-      "different_head": 245812,
-      "generic_head": 2404,
-      "same_polarity": 1937,
-      "weak_population_overlap": 59,
-      "disjoint_population": 47,
-      "mutually_exclusive_numeric": 19
+      "different_head": 1863881,
+      "generic_head": 27470,
+      "same_polarity": 5444,
+      "disjoint_population": 649,
+      "non_recommendation_section": 379,
+      "same_source": 343,
+      "weak_population_overlap": 99,
+      "mutually_exclusive_numeric": 61
     },
     "min_population_overlap": 0.5,
     "examples": []
@@ -1522,21 +1524,23 @@
     }
   },
   "I1b_semantic_support": {
-    "rules": 708,
-    "rules_closed": 365,
-    "closure_rate": 0.5155,
+    "rules": 1949,
+    "rules_closed": 432,
+    "closure_rate": 0.2217,
     "atom_status": {
-      "pass": 1975,
-      "reject": 252,
-      "review": 262
+      "pass": 3193,
+      "reject": 1482,
+      "review": 711,
+      "short_quote": 557,
+      "pass_paraphrase": 6
     },
     "atom_basis": {
-      "semantic": 2091,
-      "lexical": 398
+      "semantic": 4938,
+      "lexical": 1011
     },
-    "atoms_scored": 2489,
-    "atoms_with_cui": 251,
-    "cui_rate": 0.1008,
+    "atoms_scored": 5949,
+    "atoms_with_cui": 550,
+    "cui_rate": 0.0925,
     "thresholds": {
       "tau_entail": 0.5,
       "delta_necessity": 0.1
@@ -1547,21 +1551,22 @@
         "rule": "AF-R001-0",
         "guideline": "AF",
         "rejected": [
-          "decision_aids_useful"
+          "decision_aids_recommended"
         ]
       },
       {
         "rule": "AF-R002-0",
         "guideline": "AF",
         "rejected": [
-          "initial_workup_recommended"
+          "basic_clinical_evaluation_recommended"
         ]
       },
       {
         "rule": "AF-R003-0",
         "guideline": "AF",
         "rejected": [
-          "additional_signs_or_symptoms"
+          "af_present",
+          "acs_present"
         ]
       },
       {
@@ -1575,15 +1580,7 @@
         "rule": "AF-R006-0",
         "guideline": "AF",
         "rejected": [
-          "maximum_sensitivity_sought",
-          "af_present"
-        ]
-      },
-      {
-        "rule": "AF-R019-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
+          "maximum_sensitivity_sought"
         ]
       },
       {
@@ -1598,14 +1595,36 @@
         "guideline": "AF",
         "rejected": [
           "rheumatic_mitral_stenosis",
-          "mechanical_heart_valve"
+          "mechanical_valve"
+        ]
+      },
+      {
+        "rule": "AF-R026-0",
+        "guideline": "AF",
+        "rejected": [
+          "oac_recommended",
+          "aspirin_as_oac_alternative"
         ]
       },
       {
         "rule": "AF-R027-0",
         "guideline": "AF",
         "rejected": [
-          "aspirin_monotherapy_benefit"
+          "stroke_risk"
+        ]
+      },
+      {
+        "rule": "AF-R030-0",
+        "guideline": "AF",
+        "rejected": [
+          "nonevidence_based_dose"
+        ]
+      },
+      {
+        "rule": "AF-R032-0",
+        "guideline": "AF",
+        "rejected": [
+          "oac_recommended"
         ]
       },
       {
@@ -1616,26 +1635,25 @@
         ]
       },
       {
+        "rule": "AF-R037-0",
+        "guideline": "AF",
+        "rejected": [
+          "laao_technique"
+        ]
+      },
+      {
         "rule": "AF-R038-0",
         "guideline": "AF",
         "rejected": [
-          "oac_recommended",
-          "oac_recommended"
+          "oac_continued",
+          "laao_without_oac_benefit"
         ]
       },
       {
-        "rule": "AF-R040-0",
+        "rule": "AF-R041-0",
         "guideline": "AF",
         "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R042-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended",
-          "oac_recommended"
+          "oac_class"
         ]
       },
       {
@@ -1649,16 +1667,28 @@
         "rule": "AF-R045-0",
         "guideline": "AF",
         "rejected": [
-          "risk_benefit_assessment_done",
-          "oac_recommended"
+          "delayed_oac_resumption_considered"
         ]
       },
       {
         "rule": "AF-R046-0",
         "guideline": "AF",
         "rejected": [
-          "recurrent_ich_risk",
-          "oac_recommended"
+          "laao_considered"
+        ]
+      },
+      {
+        "rule": "AF-R048-0",
+        "guideline": "AF",
+        "rejected": [
+          "oac_class"
+        ]
+      },
+      {
+        "rule": "AF-R050-0",
+        "guideline": "AF",
+        "rejected": [
+          "hemostasis_achieved"
         ]
       },
       {
@@ -1666,15 +1696,15 @@
         "guideline": "AF",
         "rejected": [
           "oac_recommended",
-          "oac_recommended",
-          "mechanical_valve_or_recent_stroke_tia"
+          "mechanical_valve",
+          "recent_stroke_or_tia"
         ]
       },
       {
-        "rule": "AF-R052-0",
+        "rule": "AF-R053-0",
         "guideline": "AF",
         "rejected": [
-          "doacs_preferred_over_vkas_with_apt"
+          "triple_therapy"
         ]
       },
       {
@@ -1682,6 +1712,14 @@
         "guideline": "AF",
         "rejected": [
           "oac_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R057-0",
+        "guideline": "AF",
+        "rejected": [
+          "egfr",
+          "egfr"
         ]
       },
       {
@@ -1702,8 +1740,8 @@
         "rule": "AF-R060-0",
         "guideline": "AF",
         "rejected": [
-          "ms_moderate_or_greater",
-          "mechanical_heart_valve"
+          "ms_severity",
+          "mechanical_valve"
         ]
       },
       {
@@ -1711,7 +1749,6 @@
         "guideline": "AF",
         "rejected": [
           "afl_present",
-          "af_present",
           "oac_recommended"
         ]
       },
@@ -1719,16 +1756,15 @@
         "rule": "AF-R064-0",
         "guideline": "AF",
         "rejected": [
-          "stroke_risk",
-          "oac_recommended",
-          "af_present"
+          "afl_present",
+          "stroke_risk"
         ]
       },
       {
         "rule": "AF-R065-0",
         "guideline": "AF",
         "rejected": [
-          "annual_stroke_risk",
+          "stroke_risk_annual",
           "oac_recommended"
         ]
       },
@@ -1736,61 +1772,39 @@
         "rule": "AF-R067-0",
         "guideline": "AF",
         "rejected": [
-          "hf_present"
+          "resting_hr_target"
         ]
       },
       {
-        "rule": "AF-R071-0",
+        "rule": "AF-R068-0",
         "guideline": "AF",
         "rejected": [
-          "rate_control"
-        ]
-      },
-      {
-        "rule": "AF-R072-0",
-        "guideline": "AF",
-        "rejected": [
-          "iv_nondhp_ccb_administered"
-        ]
-      },
-      {
-        "rule": "AF-R076-0",
-        "guideline": "AF",
-        "rejected": [
-          "nondihydropyridine_ccb"
-        ]
-      },
-      {
-        "rule": "AF-R077-0",
-        "guideline": "AF",
-        "rejected": [
-          "dronedarone"
+          "lvef"
         ]
       },
       {
         "rule": "AF-R079-0",
         "guideline": "AF",
         "rejected": [
-          "avna_useful"
-        ]
-      },
-      {
-        "rule": "AF-R081-0",
-        "guideline": "AF",
-        "rejected": [
-          "lvef"
+          "ablation_recommended"
         ]
       },
       {
         "rule": "AF-R082-0",
         "guideline": "AF",
         "rejected": [
-          "af_present",
           "lvef"
         ]
       },
       {
         "rule": "AF-R089-0",
+        "guideline": "AF",
+        "rejected": [
+          "oac_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R091-0",
         "guideline": "AF",
         "rejected": [
           "oac_recommended"
@@ -1814,6 +1828,7 @@
         "rule": "AF-R094-0",
         "guideline": "AF",
         "rejected": [
+          "cardiac_surgery",
           "oac_recommended"
         ]
       },
@@ -1821,23 +1836,22 @@
         "rule": "AF-R095-0",
         "guideline": "AF",
         "rejected": [
-          "cha2ds2_vasc",
           "oac_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R100-0",
+        "guideline": "AF",
+        "rejected": [
+          "optimization_strategies_recommended"
         ]
       },
       {
         "rule": "AF-R103-0",
         "guideline": "AF",
         "rejected": [
-          "depressed_lv_function",
-          "lvef"
-        ]
-      },
-      {
-        "rule": "AF-R106-0",
-        "guideline": "AF",
-        "rejected": [
-          "iv_procainamide_considered"
+          "lvef",
+          "ibutilide_recommended"
         ]
       },
       {
@@ -1848,11 +1862,67 @@
         ]
       },
       {
+        "rule": "AF-R114-0",
+        "guideline": "AF",
+        "rejected": [
+          "young_with_few_comorbidities",
+          "ablation_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R115-0",
+        "guideline": "AF",
+        "rejected": [
+          "ablation_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R117-0",
+        "guideline": "AF",
+        "rejected": [
+          "additional_targets_beyond_pvi_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R119-0",
+        "guideline": "AF",
+        "rejected": [
+          "af_present"
+        ]
+      },
+      {
         "rule": "AF-R120-0",
         "guideline": "AF",
         "rejected": [
-          "oac_recommended",
           "oac_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R121-0",
+        "guideline": "AF",
+        "rejected": [
+          "oac_continued_during_ablation"
+        ]
+      },
+      {
+        "rule": "AF-R122-0",
+        "guideline": "AF",
+        "rejected": [
+          "ablation_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R123-0",
+        "guideline": "AF",
+        "rejected": [
+          "ablation_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R127-0",
+        "guideline": "AF",
+        "rejected": [
+          "specialized_atrial_pacing_algorithms"
         ]
       },
       {
@@ -1863,157 +1933,73 @@
         ]
       },
       {
+        "rule": "AF-R137-0",
+        "guideline": "AF",
+        "rejected": [
+          "rate_control",
+          "avna_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R138-0",
+        "guideline": "AF",
+        "rejected": [
+          "lvef"
+        ]
+      },
+      {
         "rule": "AF-R140-0",
         "guideline": "AF",
         "rejected": [
-          "hf_type"
+          "avna_recommended"
         ]
       },
       {
         "rule": "AF-R141-0",
         "guideline": "AF",
         "rejected": [
-          "nondihydropyridine_ccb_administered"
+          "nondihydropyridine_ccb"
         ]
       },
       {
-        "rule": "AF-R143-0",
+        "rule": "AF-R142-0",
         "guideline": "AF",
         "rejected": [
-          "age_at_onset"
+          "dronedarone"
         ]
       },
       {
         "rule": "AF-R144-0",
         "guideline": "AF",
         "rejected": [
-          "obvious_risk_factors_absent"
+          "ascvd"
         ]
       },
       {
-        "rule": "AF-R153-0",
+        "rule": "AF-R150-0",
         "guideline": "AF",
         "rejected": [
-          "age"
-        ]
-      },
-      {
-        "rule": "AF-R154-0",
-        "guideline": "AF",
-        "rejected": [
-          "age"
-        ]
-      },
-      {
-        "rule": "AF-R155-0",
-        "guideline": "AF",
-        "rejected": [
-          "chd_severity"
-        ]
-      },
-      {
-        "rule": "AF-R156-0",
-        "guideline": "AF",
-        "rejected": [
-          "age"
-        ]
-      },
-      {
-        "rule": "AF-R157-0",
-        "guideline": "AF",
-        "rejected": [
-          "age",
-          "chd_severity",
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R167-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R171-0",
-        "guideline": "AF",
-        "rejected": [
-          "cardioversion"
-        ]
-      },
-      {
-        "rule": "AF-R172-0",
-        "guideline": "AF",
-        "rejected": [
-          "structural_heart_disease"
-        ]
-      },
-      {
-        "rule": "AF-R175-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R177-0",
-        "guideline": "AF",
-        "rejected": [
-          "af_present"
-        ]
-      },
-      {
-        "rule": "CAD-R005-0",
-        "guideline": "CAD",
-        "rejected": [
-          "mbfr_addition_useful"
-        ]
-      },
-      {
-        "rule": "CAD-R010-0",
-        "guideline": "CAD",
-        "rejected": [
-          "lv_systolic_dysfunction",
-          "hf_present",
-          "stable_chest_pain_refractory_to_gdmt",
-          "risk_assessment"
-        ]
-      },
-      {
-        "rule": "CAD-R017-0",
-        "guideline": "CAD",
-        "rejected": [
-          "decision_aid_considered"
+          "hemodynamic_instability"
         ]
       }
     ],
     "note": "basis=lexical 的原子只做了词面判断，不计入语义支持率"
   },
   "I5_semantic_necessity": {
-    "rules": 708,
-    "atoms_checked": 1764,
-    "necessary": 855,
-    "necessity_rate": 0.4847,
+    "rules": 1115,
+    "atoms_checked": 2421,
+    "necessary": 864,
+    "necessity_rate": 0.3569,
     "delta_threshold": 0.1,
     "redundant_examples": [
       {
-        "rule": "AF-R002-0",
-        "atoms": 2,
-        "necessary": 0,
-        "redundant": [
-          "diagnostic_testing",
-          "af_present"
-        ]
-      },
-      {
         "rule": "AF-R003-0",
-        "atoms": 4,
+        "atoms": 3,
         "necessary": 0,
         "redundant": [
+          "af_present",
           "diagnostic_testing",
-          "additional_signs_or_symptoms",
-          "acs_present",
-          "af_present"
+          "acs_present"
         ]
       },
       {
@@ -2029,8 +2015,8 @@
         "atoms": 2,
         "necessary": 0,
         "redundant": [
-          "intracardiac_rhythm_device",
-          "af_present"
+          "af_present",
+          "intracardiac_device_present"
         ]
       },
       {
@@ -2038,7 +2024,7 @@
         "atoms": 4,
         "necessary": 0,
         "redundant": [
-          "systemic_thromboembolic_event",
+          "thromboembolic_event",
           "known_af_history",
           "maximum_sensitivity_sought",
           "af_present"
@@ -2089,10 +2075,9 @@
       {
         "rule": "AF-R012-0",
         "atoms": 2,
-        "necessary": 0,
+        "necessary": 1,
         "redundant": [
-          "af_present",
-          "rhythm_control"
+          "af_present"
         ]
       },
       {
@@ -2112,22 +2097,6 @@
         ]
       },
       {
-        "rule": "AF-R016-0",
-        "atoms": 1,
-        "necessary": 0,
-        "redundant": [
-          "af_present"
-        ]
-      },
-      {
-        "rule": "AF-R017-0",
-        "atoms": 1,
-        "necessary": 0,
-        "redundant": [
-          "af_present"
-        ]
-      },
-      {
         "rule": "AF-R018-0",
         "atoms": 2,
         "necessary": 1,
@@ -2137,18 +2106,18 @@
       },
       {
         "rule": "AF-R019-0",
-        "atoms": 4,
-        "necessary": 2,
+        "atoms": 2,
+        "necessary": 1,
         "redundant": [
-          "af_present",
-          "oac_recommended"
+          "af_present"
         ]
       },
       {
         "rule": "AF-R020-0",
-        "atoms": 1,
+        "atoms": 2,
         "necessary": 0,
         "redundant": [
+          "af_present",
           "stroke_risk"
         ]
       },
@@ -2163,10 +2132,36 @@
       {
         "rule": "AF-R022-0",
         "atoms": 2,
-        "necessary": 0,
+        "necessary": 1,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R024-0",
+        "atoms": 4,
+        "necessary": 1,
         "redundant": [
           "af_present",
-          "stroke_risk"
+          "mechanical_valve",
+          "oac_recommended"
+        ]
+      },
+      {
+        "rule": "AF-R025-0",
+        "atoms": 2,
+        "necessary": 1,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R026-0",
+        "atoms": 3,
+        "necessary": 1,
+        "redundant": [
+          "af_present",
+          "oac_recommended"
         ]
       }
     ],

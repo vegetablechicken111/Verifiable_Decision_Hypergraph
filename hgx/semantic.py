@@ -368,6 +368,22 @@ def resolve_coref_heuristic(section_text: str) -> list[dict]:
 # --------------------------------------------------------------------------------------
 
 
+def _premise_for_atom(rule: dict, atom: dict, cfg: SemanticConfig) -> str:
+    """取原子对应的原文窗口：引文前后各 250 字符。
+
+    新版抽取把整段推荐文字放进 ``text``（平均 3,400 字符）。整段当前提有两个问题：
+    推理慢约 6 倍，而且大段无关内容会稀释判断。用引文附近的窗口既快又准。
+    """
+    text = (rule.get("text") or "").strip()
+    if not text:
+        return _premise_for(rule, cfg)
+    qs = atom.get("quote_start", -1)
+    qe = atom.get("quote_end", -1)
+    if isinstance(qs, int) and isinstance(qe, int) and 0 <= qs < qe <= len(text):
+        return text[max(0, qs - 250) : min(len(text), qe + 250)]
+    return text[: cfg.premise_chars]
+
+
 def _premise_for(rule: dict, cfg: SemanticConfig) -> str:
     """取规则对应的原文。
 
@@ -432,11 +448,10 @@ def mention_to_cui(mention: str, umls: dict) -> str | None:
 
 
 def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig, umls: dict | None = None) -> list[dict]:
-    """逐 atom 打分：偏移 + 概念 + 蕴含。"""
-    premise = _premise_for(rule, cfg)
+    """逐 atom 打分：偏移 + 概念 + 蕴含。每个原子用自己引文附近的原文窗口。"""
     atoms = list(rule.get("tail") or []) + [rule.get("head") or {}]
     atoms = [a for a in atoms if a]
-    pairs = [(premise, verbalize_atom(a)) for a in atoms]
+    pairs = [(_premise_for_atom(rule, a, cfg), verbalize_atom(a)) for a in atoms]
     scores = nli.score(pairs)
     out = []
     for a, s in zip(atoms, scores):
@@ -530,6 +545,15 @@ def _population_overlap(rule_a: dict, rule_b: dict) -> tuple[set, float]:
     return compatible, len(compatible) / max(1, len(union))
 
 
+_NON_REC_SECTIONS = ("future research", "appendix", "references", "take-home",
+                      "author relationships", "reviewer relationships", "abbreviation")
+
+
+def _is_non_recommendation(rule: dict) -> bool:
+    head = (rule.get("text") or "")[:200].lower()
+    return any(k in head for k in _NON_REC_SECTIONS)
+
+
 def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | None = None) -> dict:
     """冲突判定：先对齐决策对象，再看人群是否重叠，NLI 只用于人群短语。
 
@@ -556,6 +580,10 @@ def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | N
 
     # 同一段原文被抽成两条规则（常见于附录/综述段落），头变量相反只是抽取重复，
     # 不是指南之间的矛盾。
+    if _is_non_recommendation(rule_a) or _is_non_recommendation(rule_b):
+        out["reason"] = "non_recommendation_section"
+        return out
+
     text_a = (rule_a.get("text") or "").strip()
     text_b = (rule_b.get("text") or "").strip()
     if text_a and text_a == text_b:
