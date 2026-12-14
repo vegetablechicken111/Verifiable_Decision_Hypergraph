@@ -658,7 +658,7 @@ def apply_status(payload: dict, cfg: SemanticConfig | None = None) -> dict:
             st = atom_status(a, cfg)
             a["status"] = st
             a["basis"] = "lexical" if a.get("var") in LEXICAL_ONLY_VARS else "semantic"
-            counts[st] += 1
+            counts[st] = counts.get(st, 0) + 1
             basis[a["basis"]] += 1
             statuses.append(st)
         if "reject" in statuses:
