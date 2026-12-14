@@ -146,20 +146,20 @@
 
 | 指标 | 数值 | 比例 | 口径 |
 |---|---|---|---|
-| I1b 语义支持 | 432/1949 | 22.2% | 规则内每个原子都需通过（pass / pass_paraphrase） |
-| 原子状态 | pass 3193 / review 711 / reject 1482 |  | 共 5949 个原子 |
+| I1b 语义支持 | 776/1949 | 39.8% | 规则内每个原子都需通过（pass / pass_paraphrase） |
+| 原子状态 | pass 4071 / review 360 / reject 955 |  | 共 5949 个原子 |
 | 判断依据 | semantic 4938 / lexical 1011 |  | lexical 只判引文是否在原文里，不计入语义支持 |
-> 对比：字符级证据闭包 **98.5%**，语义支持 **22.2%**。
-> 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.5, 'delta_necessity': 0.1}。
+> 对比：字符级证据闭包 **98.5%**，语义支持 **39.8%**。
+> 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.25, 'delta_necessity': 0.1}。
 
 **语义 reject 规则样例**
 
-- AF-R001-0: decision_aids_recommended
-- AF-R002-0: basic_clinical_evaluation_recommended
-- AF-R003-0: af_present, acs_present
 - AF-R004-0: af_present
-- AF-R006-0: maximum_sensitivity_sought
 - AF-R020-0: risk_assessment
+- AF-R024-0: rheumatic_mitral_stenosis, mechanical_valve
+- AF-R026-0: oac_recommended, aspirin_as_oac_alternative
+- AF-R027-0: stroke_risk
+- AF-R030-0: nonevidence_based_dose
 
 ### 3.3 语义必要性（I5：遮原文片段）
 

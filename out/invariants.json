@@ -1525,12 +1525,12 @@
   },
   "I1b_semantic_support": {
     "rules": 1949,
-    "rules_closed": 432,
-    "closure_rate": 0.2217,
+    "rules_closed": 776,
+    "closure_rate": 0.3982,
     "atom_status": {
-      "pass": 3193,
-      "reject": 1482,
-      "review": 711,
+      "pass": 4071,
+      "review": 360,
+      "reject": 955,
       "short_quote": 557,
       "pass_paraphrase": 6
     },
@@ -1542,45 +1542,16 @@
     "atoms_with_cui": 550,
     "cui_rate": 0.0925,
     "thresholds": {
-      "tau_entail": 0.5,
+      "tau_entail": 0.25,
       "delta_necessity": 0.1
     },
     "nli_model": "C:\\zhuangji\\GRM\\12月工作\\work\\models\\nli-MiniLM2-L6-H768",
     "rejected_rules": [
       {
-        "rule": "AF-R001-0",
-        "guideline": "AF",
-        "rejected": [
-          "decision_aids_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R002-0",
-        "guideline": "AF",
-        "rejected": [
-          "basic_clinical_evaluation_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R003-0",
-        "guideline": "AF",
-        "rejected": [
-          "af_present",
-          "acs_present"
-        ]
-      },
-      {
         "rule": "AF-R004-0",
         "guideline": "AF",
         "rejected": [
           "af_present"
-        ]
-      },
-      {
-        "rule": "AF-R006-0",
-        "guideline": "AF",
-        "rejected": [
-          "maximum_sensitivity_sought"
         ]
       },
       {
@@ -1621,24 +1592,10 @@
         ]
       },
       {
-        "rule": "AF-R032-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
         "rule": "AF-R035-0",
         "guideline": "AF",
         "rejected": [
           "bleeding_risk"
-        ]
-      },
-      {
-        "rule": "AF-R037-0",
-        "guideline": "AF",
-        "rejected": [
-          "laao_technique"
         ]
       },
       {
@@ -1650,13 +1607,6 @@
         ]
       },
       {
-        "rule": "AF-R041-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_class"
-        ]
-      },
-      {
         "rule": "AF-R044-0",
         "guideline": "AF",
         "rejected": [
@@ -1664,31 +1614,10 @@
         ]
       },
       {
-        "rule": "AF-R045-0",
-        "guideline": "AF",
-        "rejected": [
-          "delayed_oac_resumption_considered"
-        ]
-      },
-      {
         "rule": "AF-R046-0",
         "guideline": "AF",
         "rejected": [
           "laao_considered"
-        ]
-      },
-      {
-        "rule": "AF-R048-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_class"
-        ]
-      },
-      {
-        "rule": "AF-R050-0",
-        "guideline": "AF",
-        "rejected": [
-          "hemostasis_achieved"
         ]
       },
       {
@@ -1723,13 +1652,6 @@
         ]
       },
       {
-        "rule": "AF-R058-0",
-        "guideline": "AF",
-        "rejected": [
-          "egfr"
-        ]
-      },
-      {
         "rule": "AF-R059-0",
         "guideline": "AF",
         "rejected": [
@@ -1745,18 +1667,9 @@
         ]
       },
       {
-        "rule": "AF-R063-0",
-        "guideline": "AF",
-        "rejected": [
-          "afl_present",
-          "oac_recommended"
-        ]
-      },
-      {
         "rule": "AF-R064-0",
         "guideline": "AF",
         "rejected": [
-          "afl_present",
           "stroke_risk"
         ]
       },
@@ -1764,22 +1677,7 @@
         "rule": "AF-R065-0",
         "guideline": "AF",
         "rejected": [
-          "stroke_risk_annual",
           "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R067-0",
-        "guideline": "AF",
-        "rejected": [
-          "resting_hr_target"
-        ]
-      },
-      {
-        "rule": "AF-R068-0",
-        "guideline": "AF",
-        "rejected": [
-          "lvef"
         ]
       },
       {
@@ -1797,28 +1695,7 @@
         ]
       },
       {
-        "rule": "AF-R089-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R091-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
         "rule": "AF-R092-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R093-0",
         "guideline": "AF",
         "rejected": [
           "oac_recommended"
@@ -1850,30 +1727,7 @@
         "rule": "AF-R103-0",
         "guideline": "AF",
         "rejected": [
-          "lvef",
-          "ibutilide_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R113-0",
-        "guideline": "AF",
-        "rejected": [
-          "af_present"
-        ]
-      },
-      {
-        "rule": "AF-R114-0",
-        "guideline": "AF",
-        "rejected": [
-          "young_with_few_comorbidities",
-          "ablation_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R115-0",
-        "guideline": "AF",
-        "rejected": [
-          "ablation_recommended"
+          "lvef"
         ]
       },
       {
@@ -1881,27 +1735,6 @@
         "guideline": "AF",
         "rejected": [
           "additional_targets_beyond_pvi_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R119-0",
-        "guideline": "AF",
-        "rejected": [
-          "af_present"
-        ]
-      },
-      {
-        "rule": "AF-R120-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R121-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_continued_during_ablation"
         ]
       },
       {
@@ -1923,13 +1756,6 @@
         "guideline": "AF",
         "rejected": [
           "specialized_atrial_pacing_algorithms"
-        ]
-      },
-      {
-        "rule": "AF-R129-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
         ]
       },
       {
@@ -1980,6 +1806,184 @@
         "guideline": "AF",
         "rejected": [
           "hemodynamic_instability"
+        ]
+      },
+      {
+        "rule": "AF-R155-0",
+        "guideline": "AF",
+        "rejected": [
+          "achd_severity"
+        ]
+      },
+      {
+        "rule": "AF-R167-0",
+        "guideline": "AF",
+        "rejected": [
+          "oac_recommended"
+        ]
+      },
+      {
+        "rule": "CAD-R005-0",
+        "guideline": "CAD",
+        "rejected": [
+          "mbfr_addition_useful"
+        ]
+      },
+      {
+        "rule": "CAD-R010-0",
+        "guideline": "CAD",
+        "rejected": [
+          "lvsd_or_hf_present",
+          "refractory_chest_pain",
+          "noninvasive_suggestive_lm_disease",
+          "risk_assessment"
+        ]
+      },
+      {
+        "rule": "CAD-R023-0",
+        "guideline": "CAD",
+        "rejected": [
+          "trans_fat_intake"
+        ]
+      },
+      {
+        "rule": "CAD-R030-0",
+        "guideline": "CAD",
+        "rejected": [
+          "varenicline_preferred"
+        ]
+      },
+      {
+        "rule": "CAD-R032-0",
+        "guideline": "CAD",
+        "rejected": [
+          "secondhand_smoke_exposure"
+        ]
+      },
+      {
+        "rule": "CAD-R038-0",
+        "guideline": "CAD",
+        "rejected": [
+          "pde5i_with_nitrates_concomitant"
+        ]
+      },
+      {
+        "rule": "CAD-R043-0",
+        "guideline": "CAD",
+        "rejected": [
+          "pcsk9_inhibitor_recommended"
+        ]
+      },
+      {
+        "rule": "CAD-R048-0",
+        "guideline": "CAD",
+        "rejected": [
+          "sbp"
+        ]
+      },
+      {
+        "rule": "CAD-R052-0",
+        "guideline": "CAD",
+        "rejected": [
+          "lvef"
+        ]
+      },
+      {
+        "rule": "CAD-R065-0",
+        "guideline": "CAD",
+        "rejected": [
+          "oac_recommended"
+        ]
+      },
+      {
+        "rule": "CAD-R069-0",
+        "guideline": "CAD",
+        "rejected": [
+          "vorapaxar_recommended"
+        ]
+      },
+      {
+        "rule": "CAD-R071-0",
+        "guideline": "CAD",
+        "rejected": [
+          "pci_dapt_indication",
+          "dapt"
+        ]
+      },
+      {
+        "rule": "CAD-R072-0",
+        "guideline": "CAD",
+        "rejected": [
+          "vorapaxar"
+        ]
+      },
+      {
+        "rule": "CAD-R074-0",
+        "guideline": "CAD",
+        "rejected": [
+          "chronic_nsaids"
+        ]
+      },
+      {
+        "rule": "CAD-R076-0",
+        "guideline": "CAD",
+        "rejected": [
+          "thrombotic_risk",
+          "bleeding_risk"
+        ]
+      },
+      {
+        "rule": "CAD-R078-0",
+        "guideline": "CAD",
+        "rejected": [
+          "acs_present"
+        ]
+      },
+      {
+        "rule": "CAD-R079-0",
+        "guideline": "CAD",
+        "rejected": [
+          "oac_recommended",
+          "dapt"
+        ]
+      },
+      {
+        "rule": "CAD-R083-0",
+        "guideline": "CAD",
+        "rejected": [
+          "lvef",
+          "arrhythmia"
+        ]
+      },
+      {
+        "rule": "CAD-R084-0",
+        "guideline": "CAD",
+        "rejected": [
+          "mi_history",
+          "lvef",
+          "beta_blocker"
+        ]
+      },
+      {
+        "rule": "CAD-R086-0",
+        "guideline": "CAD",
+        "rejected": [
+          "ckd"
+        ]
+      },
+      {
+        "rule": "CAD-R095-0",
+        "guideline": "CAD",
+        "rejected": [
+          "lvef",
+          "ivabradine_recommended"
+        ]
+      },
+      {
+        "rule": "CAD-R098-0",
+        "guideline": "CAD",
+        "rejected": [
+          "lvef"
         ]
       }
     ],
