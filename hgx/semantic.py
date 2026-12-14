@@ -449,6 +449,7 @@ def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig, uml
             "neutral": s["neutral"],
             "contradiction": s["contradiction"],
             "cui": _cui_for(a, umls),
+            "quote_words": len((a.get("quote") or "").split()),
         })
     return out
 
@@ -632,6 +633,10 @@ def atom_status(atom_score: dict, cfg: SemanticConfig) -> str:
         return "pass" if atom_score.get("offset_hit") else "review"
     if atom_score.get("contradiction", 0.0) >= 0.9:
         return "reject"
+    # 引文不足 3 个词（很多是 "Contraindications" 这类小标题）无法构成可判定的证据，
+    # 判 reject 是错的，应该交给人工。
+    if 0 < atom_score.get("quote_words", 99) < 3:
+        return "short_quote"
     e = atom_score.get("entail", 0.0)
     if atom_score.get("offset_hit") and e >= cfg.tau_entail:
         return "pass"
