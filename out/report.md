@@ -146,7 +146,7 @@
 | 指标 | 数值 | 比例 | 口径 |
 |---|---|---|---|
 | I3b 真冲突 | 0 | 0.0000% | 候选对 250278，要求人群交集 ≥ 0.5 |
-| 判定分布 | different_head 245812, generic_head 2359, same_polarity 1975, weak_population_overlap 64 |  | same_polarity 占绝大多数说明结构检测是召回导向 |
+| 判定分布 | different_head 245812, generic_head 2404, same_polarity 1937, weak_population_overlap 59 |  | same_polarity 占绝大多数说明结构检测是召回导向 |
 
 > **I2 样本警告**：真正进入合法性审计的跨域派生读取不足 10 条，100% 不能当作强证据，只能说明当前图中未发现违规。
 

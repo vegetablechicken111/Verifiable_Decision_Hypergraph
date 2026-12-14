@@ -14,8 +14,8 @@ from hgx import semantic, verify  # noqa: E402
 from hgx.schema import Atom, Hyperedge  # noqa: E402
 
 
-def make_edge(rid="T-1", head_var="oac_recommended", head_val=True, tails=None):
-    text = "In adults with AF and CKD, anticoagulation is recommended."
+def make_edge(rid="T-1", head_var="oac_recommended", head_val=True, tails=None, text=None):
+    text = text or "In adults with AF and CKD, anticoagulation is recommended."
     tails = tails or [{"var": "af_present", "value": True}, {"var": "ckd", "value": True}]
     return Hyperedge.from_dict({
         "id": rid,
@@ -113,9 +113,11 @@ class TestVerifyIntegration(unittest.TestCase):
 
     def test_decision_conflict_detected(self):
         a = make_edge("A", head_var="oac_recommended", head_val=True,
-                      tails=[{"var": "af_present", "value": True}, {"var": "ckd", "value": True}])
+                      tails=[{"var": "af_present", "value": True}, {"var": "ckd", "value": True}],
+                      text="In adults with AF and CKD, anticoagulation is recommended.")
         b = make_edge("B", head_var="oac_recommended", head_val=False,
-                      tails=[{"var": "af_present", "value": True}, {"var": "ckd", "value": True}])
+                      tails=[{"var": "af_present", "value": True}, {"var": "ckd", "value": True}],
+                      text="In adults with AF and CKD, anticoagulation is not recommended because of bleeding.")
         res = verify.check_conflicts_decision([a, b])
         self.assertEqual(res["pairs"], 1)
         self.assertEqual(res["conflicts"], 1)

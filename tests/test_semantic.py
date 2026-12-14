@@ -120,12 +120,38 @@ class TestConflict(unittest.TestCase):
     def test_numeric_disjoint_flagged(self):
         cfg = semantic.SemanticConfig()
         nli = semantic.FakeNli(cfg)
-        a = make_rule("A", tail=[{"var": "egfr", "op": "gte", "value": 30}])
-        b = make_rule("B", tail=[{"var": "egfr", "op": "lt", "value": 30}])
+        a = make_rule("A", tail=[{"var": "egfr", "op": "gte", "value": 30}],
+                      text="In patients with CKD and eGFR >= 30, dose reduction is not needed.")
+        b = make_rule("B", tail=[{"var": "egfr", "op": "lt", "value": 30}],
+                      text="In patients with CKD and eGFR < 30, the dose should be reduced.")
         res = semantic.score_conflict(a, b, nli, cfg)
         self.assertEqual(res["numeric"], "disjoint")
         self.assertEqual(res["reason"], "mutually_exclusive_numeric")
         self.assertFalse(res["conflict"])  # 数值互斥 = 不可能同时触发，不是冲突
+
+
+
+    def test_same_source_not_conflict(self):
+        """同一段原文抽成两条相反规则 = 抽取重复，不是指南冲突。"""
+        cfg = semantic.SemanticConfig()
+        a = make_rule("A", tail=[{"var": "hypertension", "op": "eq", "value": True}])
+        b = make_rule("B", tail=[{"var": "hypertension", "op": "eq", "value": True}])
+        b["head"] = {"var": a["head"]["var"], "op": "eq", "value": not a["head"]["value"]}
+        res = semantic.score_conflict(a, b, None, cfg)
+        self.assertEqual(res["reason"], "same_source")
+        self.assertFalse(res["conflict"])
+
+    def test_population_requires_compatible_values(self):
+        """共享变量名但取值相反（LBBB True vs False）不算同一人群。"""
+        cfg = semantic.SemanticConfig()
+        a = make_rule("A", tail=[{"var": "lbbb", "op": "eq", "value": True}],
+                      text="In patients with LBBB, CRT is recommended.")
+        b = make_rule("B", tail=[{"var": "lbbb", "op": "eq", "value": False}],
+                      text="In patients without LBBB, CRT is not recommended.")
+        b["head"] = {"var": a["head"]["var"], "op": "eq", "value": not a["head"]["value"]}
+        res = semantic.score_conflict(a, b, None, cfg)
+        self.assertFalse(res["conflict"])
+        self.assertEqual(res["shared"], [])
 
 
 class TestBuildScores(unittest.TestCase):

@@ -498,6 +498,37 @@ def _numeric_head_relation(rule_a: dict, rule_b: dict) -> str:
     return "unknown"
 
 
+def _values_compatible(a: dict, b: dict) -> bool:
+    """两个同名前件的取值是否可能同时成立。
+
+    ``lbbb=True`` 与 ``lbbb=False`` 不可能同时成立；``nyha_class=I`` 与 ``III`` 也是。
+    数值型交给 numeric_relation 判区间。
+    """
+    va, vb = a.get("value"), b.get("value")
+    if va is None or vb is None:
+        return True  # 缺取值时保守认为可能兼容
+    if isinstance(va, bool) or isinstance(vb, bool):
+        return va == vb
+    if va == vb:
+        return True
+    rel = numeric_relation(a, b)
+    if rel in ("same", "overlap"):
+        return True
+    if rel == "disjoint":
+        return False
+    # 非数值且不相等：视为不同人群（如 I vs III）
+    return False
+
+
+def _population_overlap(rule_a: dict, rule_b: dict) -> tuple[set, float]:
+    """前件交集——只算「取值兼容」的那些变量。"""
+    ta = {a.get("var"): a for a in rule_a.get("tail") or [] if a.get("var")}
+    tb = {a.get("var"): a for a in rule_b.get("tail") or [] if a.get("var")}
+    compatible = {v for v in ta.keys() & tb.keys() if _values_compatible(ta[v], tb[v])}
+    union = set(ta) | set(tb)
+    return compatible, len(compatible) / max(1, len(union))
+
+
 def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | None = None) -> dict:
     """冲突判定：先对齐决策对象，再看人群是否重叠，NLI 只用于人群短语。
 
@@ -522,9 +553,15 @@ def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | N
         out["reason"] = "generic_head"
         return out
 
-    inter = sa["tails"] & sb["tails"]
-    union = sa["tails"] | sb["tails"]
-    overlap = len(inter) / max(1, len(union))
+    # 同一段原文被抽成两条规则（常见于附录/综述段落），头变量相反只是抽取重复，
+    # 不是指南之间的矛盾。
+    text_a = (rule_a.get("text") or "").strip()
+    text_b = (rule_b.get("text") or "").strip()
+    if text_a and text_a == text_b:
+        out["reason"] = "same_source"
+        return out
+
+    inter, overlap = _population_overlap(rule_a, rule_b)
     out["overlap"] = round(overlap, 4)
     out["shared"] = sorted(inter)
 
@@ -570,7 +607,7 @@ def score_conflict(rule_a: dict, rule_b: dict, nli=None, cfg: SemanticConfig | N
 GENERIC_HEAD_VARS = {
     "lifestyle", "monitoring", "rhythm_control", "revascularization", "diagnostic_testing",
     "referral", "risk_assessment", "hospitalization", "procedure", "condition", "action",
-    "antiplatelet_therapy", "statin",
+    "antiplatelet_therapy", "statin", "gdmt",
 }
 
 # 这些变量是抽象的决策名词，无法构成可判定的自然语言假设（"gdmt is present" 无法验证），
