@@ -42,12 +42,12 @@ kg/
 
 ## 2. 配置
 
-两边在**切块、温度、思考开关、实体类型**四项上严格一致；生成模型与 embedding 因配额限制不同。
+两边在**切块、温度、思考开关、实体类型、向量模型**五项上严格一致；生成模型因配额限制不同。
 
 | 配置项 | LightRAG | GraphRAG |
 |---|---|---|
 | 生成模型 | `nvidia/nemotron-3.5-lightning-30b-a3b` | `XingChenAGI/Xing4.1-Preview` |
-| 向量模型 | `nvidia/nemotron-3.5-embed-8b`（4096 维） | `BAAI/bge-m3`（1024 维） |
+| 向量模型 | `BAAI/bge-m3`（1024 维，2026-12-16 统一） | `BAAI/bge-m3`（1024 维） |
 | 切块 | 1200 tokens / 重叠 100 | 1200 tokens / 重叠 100（`o200k_base`） |
 | 温度 | 0 | 0 |
 | 思考 | 关闭（`reasoning_effort=none`） | 关闭（`enable_thinking=false`） |
