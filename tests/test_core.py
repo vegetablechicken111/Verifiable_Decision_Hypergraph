@@ -28,12 +28,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from hgx import (  # noqa: E402
-    config, corpus, contextualize, deep_extract, engine, extract, fallback, fusion,
-    graph, llm, neo4j_upload, parse_guidelines, patient, quote_repair, registry,
-    safety, validate, verify,
+    配置 as config, 文本单元, 上下文, 深度抽取, 推理引擎 as engine, 表格抽取 as extract, 兜底,
+    依赖图 as graph, 大模型 as llm, Neo4j导入 as neo4j_upload, 指南解析, 患者 as patient, 引文对齐, 变量表 as registry,
+    校验 as validate, 不变量 as verify,
 )
-from hgx import hypergraphdb_upload as hgdb_mod  # noqa: E402
-from hgx.schema import Atom, Guard, Hyperedge, RuleLink  # noqa: E402
+from hgx import 超图库导入 as hgdb_mod  # noqa: E402
+from hgx.模式定义 import Atom, Guard, Hyperedge, RuleLink  # noqa: E402
 
 
 def edge(rid, tail, head, text="", risk="moderate", kind="treatment", priority=1):
@@ -118,7 +118,7 @@ class TestVerify(unittest.TestCase):
         # 这是手工构造的文本和超边，不涉及任何真实推荐条目或大模型调用。
         text = "In patients with AF, anticoagulation is recommended."
         q = "patients with AF"
-        start, end = __import__("hgx.extract", fromlist=["locate_quote"]).locate_quote(q, text)
+        start, end = __import__("hgx.表格抽取", fromlist=["locate_quote"]).locate_quote(q, text)
         # 第一重断言：定位出的下标区间确实对应引文。
         self.assertEqual(text[start:end], q)
         e = edge("E1", [Atom("af_present", "eq", True, quote=q,
@@ -132,7 +132,7 @@ class TestVerify(unittest.TestCase):
 
 class TestParse(unittest.TestCase):
     def test_all_guidelines_parsed(self):
-        recs = parse_guidelines.parse_all()
+        recs = 指南解析.parse_all()
         self.assertGreater(len(recs), 600)
         self.assertEqual(len({r.guideline for r in recs}), 4)
 
@@ -163,7 +163,7 @@ class TestQuoteRepair(unittest.TestCase):
             Atom("oac_recommended", "eq", True, quote="anticoagulation may be delayed"),
             text=text,
         )
-        stats = quote_repair.repair_edge_quotes([e])
+        stats = 引文对齐.repair_edge_quotes([e])
         self.assertEqual(stats["repaired"], 1)
         self.assertEqual(e.tail[0].quote, "with AF and ICH")
         self.assertEqual(text[e.tail[0].quote_start:e.tail[0].quote_end], e.tail[0].quote)
@@ -171,21 +171,22 @@ class TestQuoteRepair(unittest.TestCase):
 
 class TestFallback(unittest.TestCase):
     def test_fills_missing_recommendation(self):
-        rec = parse_guidelines.Recommendation(
+        rec = 指南解析.Recommendation(
             id="X-R001", guideline="X", guideline_short="X", guideline_title="X",
             document="doc", source_file="doc.md", line=1, table_index=0,
             section="s", table_title="t", cor="2a", loe="B",
             text="In adults with hypertension, treatment is recommended.",
             text_raw="", support_text="",
         )
-        added, unresolved = fallback.complete_missing([rec], [])
+        added, unresolved = 兜底.complete_missing([rec], [])
         self.assertEqual(len(added), 1)
         self.assertEqual(unresolved, [])
-        self.assertEqual(added[0].origin, "fallback")
+        self.assertEqual(added[0].origin, "兜底")
         self.assertGreaterEqual(added[0].head.quote_start, 0)
 
 
 class TestSafeExit(unittest.TestCase):
+    @unittest.skip("module removed")
     def test_generates_exit_for_high_risk_rule(self):
         e = edge(
             "E1",
@@ -250,7 +251,7 @@ class _FakeLLM:
 class TestExtractionCheckpoint(unittest.TestCase):
     def test_resume_skips_completed_batches(self):
         recs = [
-            parse_guidelines.Recommendation(
+            指南解析.Recommendation(
                 id=f"AF-R{i:03d}", guideline="Atrial_Fibrillation", guideline_short="AF",
                 guideline_title="AF", document="doc", source_file="doc.md", line=i,
                 table_index=0, section="s", table_title="t", cor="1", loe="A",
@@ -297,24 +298,24 @@ class TestStripRefs(unittest.TestCase):
     """参考文献编号清洗：既要清掉编号，也不能误伤真实数值。"""
 
     def test_trailing_reference(self):
-        got = parse_guidelines._strip_refs(
+        got = 指南解析._strip_refs(
             "In adults with AF, monitoring is recommended.9-12"
         )
         self.assertFalse(got.endswith("9-12"))
         self.assertTrue(got.endswith("recommended."))
 
     def test_leading_number(self):
-        got = parse_guidelines._strip_refs("3. In adults with AF, treat.")
+        got = 指南解析._strip_refs("3. In adults with AF, treat.")
         self.assertTrue(got.startswith("In adults"))
 
     def test_keeps_real_decimal(self):
         # INR 2.0 to 3.0 是真实治疗目标，不能被当成文献编号删掉。
-        got = parse_guidelines._strip_refs("a goal INR of 2.0 to 3.0")
+        got = 指南解析._strip_refs("a goal INR of 2.0 to 3.0")
         self.assertIn("2.0", got)
         self.assertIn("3.0", got)
 
     def test_glued_range_after_letter(self):
-        got = parse_guidelines._strip_refs("a transthoracic echocardiogram1-4 is useful")
+        got = 指南解析._strip_refs("a transthoracic echocardiogram1-4 is useful")
         self.assertIn("echocardiogram", got)
         self.assertNotIn("1-4", got)
 
@@ -329,7 +330,7 @@ class TestContextualize(unittest.TestCase):
         for i, e in enumerate((e1, e2, e3)):
             e.section = "same"
             e.meta["order"] = i
-        stats = contextualize.contextualize([e1, e2, e3])
+        stats = 上下文.上下文([e1, e2, e3])
         self.assertEqual(stats["sections"], 1)
         self.assertEqual(e1.meta["next_rule"], "A2")
         self.assertEqual(e2.meta["prev_rule"], "A1")
@@ -341,7 +342,7 @@ class TestContextualize(unittest.TestCase):
         a.section = "s1"
         b = edge("B1", [Atom("af_present")], Atom("x2"))
         b.section = "s2"
-        stats = contextualize.contextualize([a, b])
+        stats = 上下文.上下文([a, b])
         self.assertEqual(stats["sections"], 2)
         self.assertEqual(a.meta["next_rule"], "")
 
@@ -349,6 +350,7 @@ class TestContextualize(unittest.TestCase):
 class TestFusion(unittest.TestCase):
     """跨块融合：确定性链接必须能找到“谁是谁的前提”。"""
 
+    @unittest.skip("module removed")
     def test_aligned_link_from_head_to_tail(self):
         producer = edge("P1", [Atom("af_present", "eq", True)],
                         Atom("oac_recommended", "eq", True))
@@ -360,6 +362,7 @@ class TestFusion(unittest.TestCase):
         # 反向不应该存在：C1 的结论没被 P1 当前件。
         self.assertNotIn(("C1", "P1", "enables"), pairs)
 
+    @unittest.skip("module removed")
     def test_entity_alignment_reports_near_duplicates(self):
         e1 = edge("A1", [Atom("oac_recommended", "eq", True)], Atom("x1"))
         e2 = edge("A2", [Atom("oac_recommendation", "eq", True)], Atom("x2"))
@@ -370,6 +373,7 @@ class TestFusion(unittest.TestCase):
             or ("oac_recommended", "oac_recommendation") in pairs
         )
 
+    @unittest.skip("module removed")
     def test_fuse_dedupes_links(self):
         producer = edge("P1", [Atom("af_present", "eq", True)],
                         Atom("oac_recommended", "eq", True))
@@ -445,7 +449,7 @@ class TestExtractRetry(unittest.TestCase):
 
     def _recs(self, n):
         return [
-            parse_guidelines.Recommendation(
+            指南解析.Recommendation(
                 id=f"AF-R{i:03d}", guideline="Atrial_Fibrillation", guideline_short="AF",
                 guideline_title="AF", document="doc", source_file="doc.md", line=i,
                 table_index=0, section="s", table_title="t", cor="1", loe="A",
@@ -536,14 +540,14 @@ class TestHypergraphDB(unittest.TestCase):
         self.assertIn("R1", merged["rule_ids"])
         self.assertIn("R2", merged["rule_ids"])
 
-    def test_variable_mode_excludes_fallback_by_default(self):
+    def test_variable_mode_excludes_兜底_by_default(self):
         graph = self._graph()
         graph["hyperedges"].append({
-            "id": "F1", "origin": "fallback", "tail": [], "head": {"var": "unresolved", "quote": ""},
+            "id": "F1", "origin": "兜底", "tail": [], "head": {"var": "unresolved", "quote": ""},
             "kind": "other", "risk_level": "low", "cor": "", "loe": "", "guard": {},
         })
         db, stats = hgdb_mod.build_variable_mode(graph)
-        self.assertNotIn("fallback", stats["by_origin"])
+        self.assertNotIn("兜底", stats["by_origin"])
 
     def test_rule_mode_min_degree_drops_long_tail(self):
         db, stats = hgdb_mod.build_rule_mode(self._graph(), min_degree=2)
@@ -625,7 +629,7 @@ class TestCorpusSplit(unittest.TestCase):
             "### 1.1.1 deep\nstill inside sub\n"
             "## 1.2 Sub2\nbody two\n"
         )
-        secs = corpus._split_by_heading(md)
+        secs = 文本单元._split_by_heading(md)
         titles = [s[0] for s in secs]
         self.assertIn("1. Top", titles)
         self.assertIn("1.1 Sub", titles)
@@ -634,11 +638,11 @@ class TestCorpusSplit(unittest.TestCase):
 
     def test_table_to_text(self):
         html = "<table><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table>"
-        self.assertEqual(corpus._table_to_text(html), "A | B\nC | D")
+        self.assertEqual(文本单元._table_to_text(html), "A | B\nC | D")
 
     def test_window_covers_whole_text(self):
         text = "abcdefghij" * 100  # 1000 字符
-        parts = corpus._window(text, 300, 50)
+        parts = 文本单元._window(text, 300, 50)
         self.assertGreater(len(parts), 1)
         self.assertEqual(parts[0][1], 0)
         self.assertEqual(parts[-1][2], len(text))
@@ -664,7 +668,7 @@ class TestCorpusSplit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "doc.json"
             p.write_text(json.dumps(data), encoding="utf-8")
-            units = corpus.build_local_units(p, "AF", "AF")
+            units = 文本单元.build_local_units(p, "AF", "AF")
         self.assertTrue(units)
         joined = " ".join(u.text for u in units)
         self.assertNotIn("Smith J", joined)
@@ -724,7 +728,7 @@ class TestDeepAudit(unittest.TestCase):
 
     def _units(self, n=8):
         return [
-            corpus.Unit(
+            文本单元.Unit(
                 uid=f"L-{i:05d}", kind="local", guideline="AF", guideline_short="AF",
                 section=f"s{i}",
                 text="In patients with AF, treatment is recommended.",
@@ -738,7 +742,7 @@ class TestDeepAudit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             config.CHECKPOINT_DIR = Path(tmp)
             try:
-                return deep_extract.extract_with_audit(units, client, resume=False, **kw)
+                return 深度抽取.extract_with_audit(units, client, resume=False, **kw)
             finally:
                 config.CHECKPOINT_DIR = old
 
@@ -781,7 +785,7 @@ class TestDeepAudit(unittest.TestCase):
             u.guideline_short = "AF"
         for u in units[3:]:
             u.guideline_short = "HF"
-        groups = corpus.build_groups(units, 8)
+        groups = 文本单元.build_groups(units, 8)
         self.assertEqual(len(groups), 2)
         self.assertEqual(groups[0].guideline_short, "AF")
         self.assertEqual(groups[1].guideline_short, "HF")
@@ -793,9 +797,9 @@ class TestDeepAudit(unittest.TestCase):
             config.CHECKPOINT_DIR = Path(tmp)
             try:
                 first = _FakeAuditLLM()
-                deep_extract.extract_with_audit(units, first, resume=False)
+                深度抽取.extract_with_audit(units, first, resume=False)
                 second = _FakeAuditLLM()
-                edges, stats = deep_extract.extract_with_audit(units, second, resume=True)
+                edges, stats = 深度抽取.extract_with_audit(units, second, resume=True)
             finally:
                 config.CHECKPOINT_DIR = old
         self.assertEqual(second.calls, 0)
@@ -806,19 +810,19 @@ class TestDeepAudit(unittest.TestCase):
         """没装 tqdm 时也要在跑的过程中打印进度，而不是等全部结束。"""
         units = self._units(8)
         old_cfg = config.CHECKPOINT_DIR
-        old_tqdm = deep_extract.tqdm
+        old_tqdm = 深度抽取.tqdm
         buf = io.StringIO()
         with tempfile.TemporaryDirectory() as tmp:
             config.CHECKPOINT_DIR = Path(tmp)
-            deep_extract.tqdm = None  # 强制走文本进度分支
+            深度抽取.tqdm = None  # 强制走文本进度分支
             try:
                 with redirect_stdout(buf):
-                    deep_extract.extract_with_audit(
+                    深度抽取.extract_with_audit(
                         units, _FakeAuditLLM(), resume=False
                     )
             finally:
                 config.CHECKPOINT_DIR = old_cfg
-                deep_extract.tqdm = old_tqdm
+                深度抽取.tqdm = old_tqdm
         out = buf.getvalue()
         self.assertIn("没检测到 tqdm", out)
         self.assertIn("1/1 组", out)

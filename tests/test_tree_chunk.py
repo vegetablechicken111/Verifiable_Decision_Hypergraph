@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""按章节树切分（tree 模式）的回归测试。
+"""按章节树切分（章节树 模式）的回归测试。
 
 这些测试全部在内存里跑：不调用大模型、不写产物、不连 Neo4j。
 覆盖五件事：
@@ -26,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from hgx import chunk, config, corpus, deep_extract, tree  # noqa: E402
-from hgx.schema import Atom, Hyperedge  # noqa: E402
+from hgx import 章节切分, 配置 as config, 文本单元, 深度抽取, 章节树  # noqa: E402
+from hgx.模式定义 import Atom, Hyperedge  # noqa: E402
 
 
 def _json_doc(page_blocks: list[list[dict]]) -> dict:
@@ -58,18 +58,18 @@ class TestNumbering(unittest.TestCase):
             "10.11. Hyperthyroidism": "10.11",
         }
         for text, expected in cases.items():
-            self.assertEqual(tree._numbered(text), expected, text)
+            self.assertEqual(章节树._numbered(text), expected, text)
 
     def test_rejects_year_and_numbers(self):
         for text in ("2023 ACC/AHA/ACCP/HRS Guideline", "24 h", "12 345", "Synopsis"):
-            self.assertIsNone(tree._numbered(text), text)
+            self.assertIsNone(章节树._numbered(text), text)
 
     def test_boilerplate_vs_major(self):
-        self.assertTrue(tree._is_boilerplate("Recommendation-Specific Supportive Text"))
-        self.assertTrue(tree._is_boilerplate("Synopsis"))
+        self.assertTrue(章节树._is_boilerplate("Recommendation-Specific Supportive Text"))
+        self.assertTrue(章节树._is_boilerplate("Synopsis"))
         # Top 10 / Abstract 是真正的整节，不能当样板标签
-        self.assertFalse(tree._is_boilerplate("TOP 10 TAKE-HOME MESSAGES"))
-        self.assertFalse(tree._is_boilerplate("ABSTRACT"))
+        self.assertFalse(章节树._is_boilerplate("TOP 10 TAKE-HOME MESSAGES"))
+        self.assertFalse(章节树._is_boilerplate("ABSTRACT"))
 
 
 class TestTreeFromJson(unittest.TestCase):
@@ -103,7 +103,7 @@ class TestTreeFromJson(unittest.TestCase):
     def test_chapters_and_hierarchy(self):
         path = self._build()
         try:
-            t = tree.from_doc(path, "AF", "AF")
+            t = 章节树.from_doc(path, "AF", "AF")
         finally:
             path.unlink(missing_ok=True)
         chapters = [c.num for c in t.chapters()]
@@ -119,7 +119,7 @@ class TestTreeFromJson(unittest.TestCase):
     def test_table_skipped_and_blocks_attributed(self):
         path = self._build()
         try:
-            t = tree.from_doc(path, "AF", "AF")
+            t = 章节树.from_doc(path, "AF", "AF")
         finally:
             path.unlink(missing_ok=True)
         self.assertEqual(t.meta["skipped_tables"], 1)
@@ -130,7 +130,7 @@ class TestTreeFromJson(unittest.TestCase):
     def test_text_of_wraps_titles(self):
         path = self._build()
         try:
-            t = tree.from_doc(path, "AF", "AF")
+            t = 章节树.from_doc(path, "AF", "AF")
         finally:
             path.unlink(missing_ok=True)
         text = t.text_of(sorted(t.block_text)[:2])
@@ -138,7 +138,7 @@ class TestTreeFromJson(unittest.TestCase):
 
 
 class TestTreeFromMarkdown(unittest.TestCase):
-    def test_markdown_tree_and_tables(self):
+    def test_markdown_章节树_and_tables(self):
         md = (
             "# 2023 Example Guideline\n"
             "\n"
@@ -162,7 +162,7 @@ class TestTreeFromMarkdown(unittest.TestCase):
         tmp.close()
         path = Path(tmp.name)
         try:
-            t = tree.from_markdown(path, "AF", "AF")
+            t = 章节树.from_markdown(path, "AF", "AF")
         finally:
             path.unlink(missing_ok=True)
 
@@ -177,7 +177,7 @@ class TestTreeFromMarkdown(unittest.TestCase):
 
 
 class TestChunkLocal(unittest.TestCase):
-    def _tree(self) -> tree.DocTree:
+    def _章节树(self) -> 章节树.DocTree:
         blocks = []
         for ch in (1, 2):
             blocks.append(_title(f"{ch}. CHAPTER {ch}"))
@@ -192,24 +192,24 @@ class TestChunkLocal(unittest.TestCase):
         tmp.close()
         p = Path(tmp.name)
         try:
-            return tree.from_doc(p, "AF", "AF")
+            return 章节树.from_doc(p, "AF", "AF")
         finally:
             p.unlink(missing_ok=True)
 
-    def test_chunks_are_contiguous_and_cover_all_blocks(self):
-        t = self._tree()
-        chunks = chunk.chunk_local(t, lo=400, hi=2000)
-        self.assertTrue(chunks)
-        stats = chunk.check_local(t, chunks)
-        self.assertEqual(stats["non_contiguous_chunks"], 0)
+    def test_章节切分s_are_contiguous_and_cover_all_blocks(self):
+        t = self._章节树()
+        章节切分s = 章节切分.章节切分_local(t, lo=400, hi=2000)
+        self.assertTrue(章节切分s)
+        stats = 章节切分.check_local(t, 章节切分s)
+        self.assertEqual(stats["non_contiguous_章节切分s"], 0)
         self.assertEqual(stats["duplicated_blocks"], 0)
         self.assertEqual(stats["missing_blocks"], 0)
 
-    def test_chunk_does_not_cross_parent(self):
+    def test_章节切分_does_not_cross_parent(self):
         """一个局部块只能来自同一个节点子树：块的 section_path 必须是同一条链。"""
-        t = self._tree()
-        chunks = chunk.chunk_local(t, lo=300, hi=1200)
-        for c in chunks:
+        t = self._章节树()
+        章节切分s = 章节切分.章节切分_local(t, lo=300, hi=1200)
+        for c in 章节切分s:
             node = t.block_node[c.block_idx[0]]
             for i in c.block_idx[1:]:
                 other = t.block_node[i]
@@ -220,16 +220,16 @@ class TestChunkLocal(unittest.TestCase):
                     (a, b),
                 )
 
-    def test_bigger_floor_makes_fewer_chunks(self):
-        t = self._tree()
-        small = chunk.chunk_local(t, lo=300, hi=1200)
-        large = chunk.chunk_local(t, lo=3000, hi=6000)
+    def test_bigger_floor_makes_fewer_章节切分s(self):
+        t = self._章节树()
+        small = 章节切分.章节切分_local(t, lo=300, hi=1200)
+        large = 章节切分.章节切分_local(t, lo=3000, hi=6000)
         self.assertLess(len(large), len(small))
 
 
 class TestGroupsByChapter(unittest.TestCase):
     def _unit(self, uid, book, chapter):
-        return corpus.Unit(
+        return 文本单元.Unit(
             uid=uid, kind="local", guideline=book, guideline_short=book,
             section="s", text="In patients with AF, treatment is recommended.",
             page=1, meta={"chapter": chapter},
@@ -243,7 +243,7 @@ class TestGroupsByChapter(unittest.TestCase):
         """
         units = [self._unit("L-00001", "AF", "A"), self._unit("L-00002", "AF", "A")]
         units += [self._unit(f"L-{i:05d}", "AF", "B") for i in range(3, 9)]
-        groups = corpus.build_groups(units, size=3)
+        groups = 文本单元.build_groups(units, size=3)
         a_groups = [
             g for g in groups
             if any(u.meta["chapter"] == "A" for u in g.local_units)
@@ -256,7 +256,7 @@ class TestGroupsByChapter(unittest.TestCase):
         units = [self._unit(f"L-{i:05d}", "AF", "A") for i in range(1, 5)]
         units += [self._unit(f"L-{i:05d}", "AF", "B") for i in range(5, 11)]
         units += [self._unit(f"L-{i:05d}", "HF", "C") for i in range(11, 14)]
-        groups = corpus.build_groups(units, size=3)
+        groups = 文本单元.build_groups(units, size=3)
         for g in groups:
             self.assertEqual(
                 len({u.guideline_short for u in g.local_units}), 1,
@@ -271,19 +271,19 @@ class TestGroupsByChapter(unittest.TestCase):
             self.assertEqual(len(first_seen), len(set(first_seen)), order)
 
     def test_falls_back_to_book_when_no_chapter(self):
-        units = [corpus.Unit(
+        units = [文本单元.Unit(
             uid=f"L-{i:05d}", kind="local", guideline="AF", guideline_short="AF",
             section="s", text="rule text", page=1,
         ) for i in range(1, 10)]
-        groups = corpus.build_groups(units, size=8)
+        groups = 文本单元.build_groups(units, size=8)
         self.assertEqual(len(groups), 2)   # 旧行为：全书 9 个 → 8 + 1
 
     def test_char_cap_splits_early(self):
-        units = [corpus.Unit(
+        units = [文本单元.Unit(
             uid=f"L-{i:05d}", kind="local", guideline="AF", guideline_short="AF",
             section="s", text="x" * 1000, page=1,
         ) for i in range(1, 6)]
-        groups = corpus.build_groups(units, size=8, max_chars=2500)
+        groups = 文本单元.build_groups(units, size=8, max_chars=2500)
         # 每块 1000 字符、上限 2500：只能 2+2+1 段，任何一段都不能超上限。
         self.assertEqual(len(groups), 3)
         for g in groups:
@@ -298,9 +298,9 @@ class TestSourcePairing(unittest.TestCase):
             mp = folder / "MinerU_markdown_2023Atrial_Fibrillation_2072297612720832512.md"
             jp.write_text("{}", encoding="utf-8")
             mp.write_text("", encoding="utf-8")
-            picked = corpus._pick_source_doc(folder, "auto")
+            picked = 文本单元._pick_source_doc(folder, "auto")
             self.assertEqual([p.name for p, _ in picked], [jp.name])
-            picked_md = corpus._pick_source_doc(folder, "markdown")
+            picked_md = 文本单元._pick_source_doc(folder, "markdown")
             self.assertEqual([p.name for p, _ in picked_md], [mp.name])
 
     def test_unpaired_markdown_is_still_picked(self):
@@ -308,35 +308,35 @@ class TestSourcePairing(unittest.TestCase):
             folder = Path(tmp)
             mp = folder / "MinerU_markdown_2024_Only_Markdown_2072297612720832512.md"
             mp.write_text("", encoding="utf-8")
-            picked = corpus._pick_source_doc(folder, "auto")
+            picked = 文本单元._pick_source_doc(folder, "auto")
             self.assertEqual(len(picked), 1)
             self.assertEqual(picked[0][1], "markdown")
 
 
 class TestPipelineWiring(unittest.TestCase):
-    """防止再出现「抽完 tree，build 却读旧文件」的断路。"""
+    """防止再出现「抽完 章节树，build 却读旧文件」的断路。"""
 
-    def test_chunk_mode_switches_build_source(self):
+    def test_章节切分_mode_switches_build_source(self):
         previous = (config.CHUNK_MODE, config.DEEP_HYPEREDGES_JSON)
         try:
-            mode = config.apply_chunk_mode("tree")
-            self.assertEqual(mode, "tree")
+            mode = config.apply_章节切分_mode("章节树")
+            self.assertEqual(mode, "章节树")
             self.assertEqual(config.DEEP_HYPEREDGES_JSON, config.DEEP_HYPEREDGES_TREE_JSON)
 
-            mode = config.apply_chunk_mode("legacy")
+            mode = config.apply_章节切分_mode("legacy")
             self.assertEqual(mode, "legacy")
             self.assertEqual(config.DEEP_HYPEREDGES_JSON.name, "hyperedges_deep.json")
         finally:
             config.CHUNK_MODE, config.DEEP_HYPEREDGES_JSON = previous
 
-    def test_build_cli_exposes_chunk_mode(self):
+    def test_build_cli_exposes_章节切分_mode(self):
         import subprocess
         out = subprocess.run(
             [sys.executable, "main.py", "build", "--help"],
             cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
         )
         self.assertEqual(out.returncode, 0, out.stderr)
-        self.assertIn("--chunk-mode", out.stdout)
+        self.assertIn("--章节切分-mode", out.stdout)
 
 
 class TestIncompleteAudit(unittest.TestCase):
@@ -347,7 +347,7 @@ class TestIncompleteAudit(unittest.TestCase):
             "=== BLOCK L-00001 [page 3] ===\n"
             "In patients with AF and eGFR < 30, the dose should be reduced."
         )
-        return corpus.UnitGroup(
+        return 文本单元.UnitGroup(
             gid="G-0001", guideline="AF", guideline_short="AF", section="6.3",
             local_units=[], text=text,
             meta={"chapter": "6", "block_count": 1, "char_count": len(text)},
@@ -370,7 +370,7 @@ class TestIncompleteAudit(unittest.TestCase):
             "add": [{"var": "egfr", "op": "lt", "value": 30, "quote": "eGFR < 30"}],
             "block": "L-00001",
         }]}
-        kept, stats = deep_extract._merge_audit([edge], audit, group)
+        kept, stats = 深度抽取._merge_audit([edge], audit, group)
         self.assertEqual(len(kept), 1)
         self.assertEqual(len(kept[0].tail), 2)
         self.assertEqual(stats["incomplete_added"], 1)
@@ -389,7 +389,7 @@ class TestIncompleteAudit(unittest.TestCase):
             "add": [{"var": "egfr", "op": "lt", "value": 30, "quote": "eGFR < 30"}],
             "block": "L-00001",
         }]}
-        _kept, stats = deep_extract._merge_audit([edge], audit, group)
+        _kept, stats = 深度抽取._merge_audit([edge], audit, group)
         self.assertEqual(stats["incomplete_added"], 0)
         self.assertEqual(len(edge.tail), 1)
 
@@ -401,7 +401,7 @@ class TestIncompleteAudit(unittest.TestCase):
             "add": [{"var": "age", "op": "gte", "value": 75, "quote": "age >= 75"}],
             "block": "L-00001",
         }]}
-        _kept, stats = deep_extract._merge_audit([edge], audit, group)
+        _kept, stats = 深度抽取._merge_audit([edge], audit, group)
         self.assertEqual(stats["incomplete_added"], 0)
         self.assertEqual(stats["incomplete_rejected"], 1)
         self.assertEqual(len(edge.tail), 1)
@@ -414,14 +414,14 @@ class TestIncompleteAudit(unittest.TestCase):
             "add": [{"var": "af_present", "op": "eq", "value": True, "quote": "AF"}],
             "block": "L-00001",
         }]}
-        _kept, stats = deep_extract._merge_audit([edge], audit, group)
+        _kept, stats = 深度抽取._merge_audit([edge], audit, group)
         self.assertEqual(stats["incomplete_skipped_existing"], 1)
         self.assertEqual(len(edge.tail), 1)
 
     def test_page_lookup_from_window_text(self):
         group = self._group()
-        self.assertEqual(deep_extract._page_of_block(group, "L-00001"), 3)
-        self.assertEqual(deep_extract._page_of_block(group, "L-99999"), -1)
+        self.assertEqual(深度抽取._page_of_block(group, "L-00001"), 3)
+        self.assertEqual(深度抽取._page_of_block(group, "L-99999"), -1)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "section_count": 241,
-  "rule_count": 1830,
+  "rule_count": 1816,
   "sections": [
     {
       "section": "AF::10.1. Management of Early Onset AF, Including Genetic Testing",
@@ -245,9 +245,10 @@
       "rules": [
         "AF-R031-0",
         "AF-R032-0",
-        "AF-R033-0"
+        "AF-R033-0",
+        "NLP-SAFE-AF-R033-0"
       ],
-      "size": 3
+      "size": 4
     },
     {
       "section": "AF::6.5.1. Percutaneous Approaches to Occlude the LAA",
@@ -422,9 +423,10 @@
         "AF-R098-0",
         "AF-R099-0",
         "AF-R100-0",
-        "AF-R101-0"
+        "AF-R101-0",
+        "NLP-SAFE-AF-R096-0-S"
       ],
-      "size": 6
+      "size": 7
     },
     {
       "section": "AF::8.2.3. Pharmacological Cardioversion",
@@ -442,9 +444,10 @@
       "rules": [
         "AF-R107-0",
         "AF-R108-0",
-        "AF-R109-0"
+        "AF-R109-0",
+        "NLP-SAFE-AF-R107-0-S"
       ],
-      "size": 3
+      "size": 4
     },
     {
       "section": "AF::8.3.4. Upstream Therapy",
@@ -737,11 +740,9 @@
         "L-00058-1",
         "L-00058-2",
         "L-00058-4",
-        "L-00058-5",
-        "NLP-SAFE-L-00047-0",
-        "NLP-SAFE-L-00047-1"
+        "L-00058-5"
       ],
-      "size": 176
+      "size": 174
     },
     {
       "section": "AF::Recommendation-Supportive Text",
@@ -802,10 +803,9 @@
         "LNK-SAFE-01",
         "LNK-SAFE-04",
         "LNK-SAFE-05",
-        "LNK-SAFE-09",
-        "NLP-SAFE-LNK-RENAL-02"
+        "LNK-SAFE-09"
       ],
-      "size": 14
+      "size": 13
     },
     {
       "section": "CAD::1.4. Scope of the Guideline",
@@ -865,10 +865,9 @@
     {
       "section": "CAD::11.1.1. Antiplatelet Therapy in Patients on Anticoagulation Postdischarge",
       "rules": [
-        "CAD-R221-0",
-        "NLP-SAFE-CAD-R221-0"
+        "CAD-R221-0"
       ],
-      "size": 2
+      "size": 1
     },
     {
       "section": "CAD::11.2. Reassessment of Lipid Levels Postdischarge",
@@ -1113,9 +1112,10 @@
         "CAD-R055-0",
         "CAD-R056-0",
         "CAD-R057-0",
-        "CAD-R058-fallback"
+        "CAD-R058-fallback",
+        "NLP-SAFE-CAD-R057-0"
       ],
-      "size": 5
+      "size": 6
     },
     {
       "section": "CAD::4.3.1. Antiplatelet Therapy and Oral Anticoagulants",
@@ -1317,9 +1317,10 @@
         "CAD-R182-0",
         "CAD-R183-0",
         "CAD-R184-0",
-        "CAD-R185-0"
+        "CAD-R185-0",
+        "NLP-SAFE-CAD-R182-0"
       ],
-      "size": 4
+      "size": 5
     },
     {
       "section": "CAD::6.1. Rationale and Timing for a Routine Invasive or Selective Invasive Approach",
@@ -1527,11 +1528,9 @@
         "L-00073-0",
         "L-00073-1",
         "L-00073-3",
-        "L-00073-4",
-        "NLP-SAFE-L-00073-0",
-        "NLP-SAFE-L-00073-4"
+        "L-00073-4"
       ],
-      "size": 6
+      "size": 4
     },
     {
       "section": "CAD::Recommendation-Specific Supportive Text",
@@ -1829,20 +1828,9 @@
         "L-00160-5",
         "L-00160-6",
         "L-00160-7",
-        "L-00160-8",
-        "NLP-SAFE-L-00136-0",
-        "NLP-SAFE-L-00136-6",
-        "NLP-SAFE-L-00136-2",
-        "NLP-SAFE-L-00136-7",
-        "NLP-SAFE-L-00138-0",
-        "NLP-SAFE-L-00138-6",
-        "NLP-SAFE-L-00138-7",
-        "NLP-SAFE-L-00138-9",
-        "NLP-SAFE-L-00138-1",
-        "NLP-SAFE-L-00138-3",
-        "NLP-SAFE-L-00138-4"
+        "L-00160-8"
       ],
-      "size": 305
+      "size": 294
     },
     {
       "section": "CAD::Social Support",
@@ -1879,9 +1867,10 @@
         "L-00147-8",
         "L-00156-0",
         "L-00156-1",
-        "L-00156-2"
+        "L-00156-2",
+        "NLP-SAFE-L-00156-0"
       ],
-      "size": 24
+      "size": 25
     },
     {
       "section": "CAD::TABLE 12 Statin Classification",
@@ -2118,9 +2107,10 @@
         "HF-R040-0",
         "HF-R041-0",
         "HF-R042-0",
-        "HF-R043-0"
+        "HF-R043-0",
+        "NLP-SAFE-HF-R042-0-S"
       ],
-      "size": 8
+      "size": 9
     },
     {
       "section": "HF::7.1.1. Self-Care Support in HF",
@@ -2328,9 +2318,10 @@
     {
       "section": "HF::8.1. Specialty Referral for Advanced HF",
       "rules": [
-        "HF-R108-0"
+        "HF-R108-0",
+        "NLP-SAFE-HF-R108-0"
       ],
-      "size": 1
+      "size": 2
     },
     {
       "section": "HF::8.2. Nonpharmacological Management: Advanced HF",
@@ -2722,17 +2713,9 @@
         "L-00218-6",
         "L-00218-7",
         "NLP-SAFE-L-00193-0",
-        "NLP-SAFE-L-00193-5",
-        "NLP-SAFE-L-00193-9",
-        "NLP-SAFE-L-00193-1",
-        "NLP-SAFE-L-00193-2",
-        "NLP-SAFE-L-00193-4",
-        "NLP-SAFE-L-00201-1",
-        "NLP-SAFE-L-00214-0",
-        "NLP-SAFE-L-00214-3",
-        "NLP-SAFE-L-00214-2"
+        "NLP-SAFE-L-00214-0"
       ],
-      "size": 274
+      "size": 266
     },
     {
       "section": "HF::interface layer",
@@ -2828,9 +2811,10 @@
       "rules": [
         "HTN-R022-0",
         "HTN-R023-0",
-        "HTN-R024-0"
+        "HTN-R024-0",
+        "NLP-SAFE-HTN-R023-0"
       ],
-      "size": 3
+      "size": 4
     },
     {
       "section": "HTN::3.2.3.3. Obstructive Sleep Apnea",
@@ -2980,9 +2964,10 @@
         "HTN-R079-0",
         "HTN-R080-0",
         "HTN-R081-0",
-        "HTN-R082-0"
+        "HTN-R082-0",
+        "NLP-SAFE-HTN-R080-0-S"
       ],
-      "size": 5
+      "size": 6
     },
     {
       "section": "HTN::5.6. Resistant Hypertension and Renal Denervation",
@@ -3011,9 +2996,10 @@
         "HTN-R092-0",
         "HTN-R093-0",
         "HTN-R094-0",
-        "HTN-R095-0"
+        "HTN-R095-0",
+        "NLP-SAFE-HTN-R092-0"
       ],
-      "size": 4
+      "size": 5
     },
     {
       "section": "HTN::6.4. Patients Scheduled for Surgical Procedures",
