@@ -96,18 +96,24 @@ async def embed_func(texts: list[str], **kwargs) -> np.ndarray:
             return [d["embedding"] for d in data["data"]]
         except Exception:  # noqa: BLE001 - split and retry
             if len(chunk) == 1:
-                shorter = [chunk[0][:1500]]
-                data = await asyncio.to_thread(
-                    _post, "/embeddings", _embed_body(shorter), 300, 5
-                )
-                return [d["embedding"] for d in data["data"]]
+                # 422 多半是单条太长：逐步截短；空串也换成占位文本
+                for limit in (2000, 800, 300):
+                    shorter = [(chunk[0] or "unknown")[:limit]]
+                    try:
+                        data = await asyncio.to_thread(
+                            _post, "/embeddings", _embed_body(shorter), 300, 3
+                        )
+                        return [d["embedding"] for d in data["data"]]
+                    except Exception:
+                        continue
+                raise
             mid = max(1, len(chunk) // 2)
             return await do_batch(chunk[:mid]) + await do_batch(chunk[mid:])
 
     out: list[list[float]] = []
-    batch = 4
+    batch = int(os.environ.get("LR_EMBED_BATCH", "4"))
     for i in range(0, len(texts), batch):
-        chunk = [t[:4000] for t in texts[i : i + batch]]
+        chunk = [(t or "unknown")[:2000] for t in texts[i : i + batch]]
         out.extend(await do_batch(chunk))
     return np.array(out, dtype=np.float32)
 
