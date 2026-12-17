@@ -146,10 +146,10 @@
 
 | 指标 | 数值 | 比例 | 口径 |
 |---|---|---|---|
-| I1b 语义支持 | 918/1949 | 47.1% | 规则内每个原子都需通过（pass / pass_paraphrase） |
-| 原子状态 | pass 4372 / review 278 / reject 734 |  | 共 5949 个原子 |
+| I1b 语义支持 | 1146/1949 | 58.8% | 规则内每个原子都需通过（pass / pass_paraphrase） |
+| 原子状态 | pass 4825 / review 382 / reject 734 |  | 共 5949 个原子 |
 | 判断依据 | semantic 4938 / lexical 1011 |  | lexical 只判引文是否在原文里，不计入语义支持 |
-> 对比：字符级证据闭包 **98.5%**，语义支持 **47.1%**。
+> 对比：字符级证据闭包 **98.5%**，语义支持 **58.8%**。
 > 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.16, 'delta_necessity': 0.1}。
 
 **语义 reject 规则样例**

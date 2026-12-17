@@ -107,11 +107,12 @@ SemanticConfig()                                                              # 
 |---|---|
 | pass | 偏移命中 且 entail ≥ τ |
 | pass_paraphrase | 偏移未命中，但 entail ≥ τ 且有概念链接 |
-| short_quote | 引文不足 3 个词，无法判定，进人工队列 |
+| (短引文) | 1–2 个词的引文（AF / HFrEF / LVEF, 41%-49%）按**上下文窗口的蕴含分**判：达标 pass，不达标 review；不再单列 short_quote |
 | review | entail ≥ 0.6·τ，进人工队列 |
 | reject | entail 太低，或 contradiction ≥ 0.9 |
 
-在章节级新图（1,981 条规则 / 6,041 个原子）上的分布：**pass 4,372 / pass_paraphrase 38 / review 298 / reject 737 / short_quote 596**。
+在章节级新图（1,981 条规则 / 6,041 个原子）上的分布：**pass 4,825 / pass_paraphrase 67 / review 412 / reject 737**。
+（短引文 <3 词共 677 条：pass 496 / pass_paraphrase 29 / review 129 / reject 23；把短引文按窗口蕴含分判定后，I1b 47.1% → **58.8%**。）
 
 不改阈值重跑状态（不重新推理）：
 

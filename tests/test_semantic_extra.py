@@ -160,3 +160,16 @@ class TestCuiCandidates(unittest.TestCase):
         umls = {"left ventricular ejection fraction": {"cui": "C0428772"}}
         abbr = {"lvef": "left ventricular ejection fraction"}
         self.assertEqual(semantic._cui_for({"var": "lvef", "quote": ""}, umls, abbr), "C0428772")
+
+class TestShortQuoteStatus(unittest.TestCase):
+    def test_short_quote_high_entail_passes(self):
+        cfg = semantic.SemanticConfig()
+        st = semantic.atom_status({"var": "hf_type", "offset_hit": True, "entail": 0.8,
+                                   "quote_words": 1}, cfg)
+        self.assertEqual(st, "pass")
+
+    def test_short_quote_low_entail_reviews(self):
+        cfg = semantic.SemanticConfig()
+        st = semantic.atom_status({"var": "hf_type", "offset_hit": True, "entail": 0.02,
+                                   "quote_words": 1}, cfg)
+        self.assertEqual(st, "review")

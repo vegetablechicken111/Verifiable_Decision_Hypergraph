@@ -1525,18 +1525,22 @@
   },
   "I1b_semantic_support": {
     "rules": 1949,
-    "rules_closed": 918,
-    "closure_rate": 0.471,
+    "rules_closed": 1146,
+    "closure_rate": 0.588,
     "atom_status": {
-      "pass": 4372,
+      "pass": 4825,
       "reject": 734,
-      "short_quote": 557,
-      "review": 278,
+      "review": 382,
       "pass_paraphrase": 8
     },
     "atom_basis": {
       "semantic": 4938,
       "lexical": 1011
+    },
+    "quote_short_status": {
+      "review": 104,
+      "pass": 496,
+      "reject": 23
     },
     "atoms_scored": 5949,
     "atoms_with_cui": 2309,

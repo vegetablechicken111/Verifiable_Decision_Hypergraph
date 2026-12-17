@@ -100,6 +100,7 @@ def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None
     if not semantic or "rules" not in semantic:
         return None
     per_rule, status_counts, basis_counts = [], {}, {}
+    short_status = {}
     with_cui = 0
     closed = 0
     for e in edges:
@@ -114,6 +115,10 @@ def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None
             status_counts[s] = status_counts.get(s, 0) + 1
         for b in bases:
             basis_counts[b] = basis_counts.get(b, 0) + 1
+        for a in rec.get("anchor", []):
+            if a.get("quote_short"):
+                st = a.get("status")
+                short_status[st] = short_status.get(st, 0) + 1
         with_cui += sum(1 for a in rec.get("anchor", []) if a.get("cui"))
         ok = all(s in ("pass", "pass_paraphrase") for s in statuses) and bool(statuses)
         if ok:
@@ -131,6 +136,7 @@ def check_semantic(edges: list[Hyperedge], semantic: dict | None) -> dict | None
         "closure_rate": round(closed / max(1, len([1 for e in edges if e.origin != "interface" and e.id in semantic["rules"]])), 4),
         "atom_status": status_counts,
         "atom_basis": basis_counts,
+        "quote_short_status": short_status,
         "atoms_scored": scored,
         "atoms_with_cui": with_cui,
         "cui_rate": round(with_cui / max(1, scored), 4),

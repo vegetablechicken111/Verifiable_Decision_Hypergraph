@@ -713,10 +713,15 @@ def atom_status(atom_score: dict, cfg: SemanticConfig) -> str:
         return "pass" if atom_score.get("offset_hit") else "review"
     if atom_score.get("contradiction", 0.0) >= 0.9:
         return "reject"
-    # 引文不足 3 个词（很多是 "Contraindications" 这类小标题）无法构成可判定的证据，
-    # 判 reject 是错的，应该交给人工。
+    # 引文只有 1–2 个词（AF / HFrEF / LVEF, 41%-49%）时不能按长度直接卡死：
+    # 蕴含分是对「引文前后 ±250 字符的窗口」算的，用上游语境判断更合理。
+    # 达标 → pass；不达标 → review（不判 reject，因为引文短，证据不足以否证）。
     if 0 < atom_score.get("quote_words", 99) < 3:
-        return "short_quote"
+        if atom_score.get("offset_hit") and atom_score.get("entail", 0.0) >= cfg.tau_entail:
+            return "pass"
+        if not atom_score.get("offset_hit") and atom_score.get("entail", 0.0) >= cfg.tau_entail and atom_score.get("concept"):
+            return "pass_paraphrase"
+        return "review"
     e = atom_score.get("entail", 0.0)
     if atom_score.get("offset_hit") and e >= cfg.tau_entail:
         return "pass"
@@ -737,6 +742,7 @@ def apply_status(payload: dict, cfg: SemanticConfig | None = None) -> dict:
         for a in rule.get("anchor", []):
             st = atom_status(a, cfg)
             a["status"] = st
+            a["quote_short"] = bool(0 < a.get("quote_words", 99) < 3)
             a["basis"] = "lexical" if a.get("var") in LEXICAL_ONLY_VARS else "semantic"
             counts[st] = counts.get(st, 0) + 1
             basis[a["basis"]] += 1
