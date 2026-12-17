@@ -72,32 +72,35 @@ python -m hgx.calibrate --scores out/semantic_scores.json --labels labels.csv --
 
 ---
 
-## 3.1 阈值与状态（章节级新图 a62f5b6，120 条标注校准）
+## 3.1 阈值与状态（章节级新图 a62f5b6，人工复核 120 条校准）
 
-在章节级新图（1,981 条超边）上重新标注 120 条（支持 93 / 部分 17 / 不支持 10），5 折校准后：
+在章节级新图（1,981 条超边）上标注 120 条（**人工复核**：支持 88 / 部分 20 / 不支持 12），5 折校准后：
 
 | 量 | 值 |
 |---|---|
-| AUC（支持 vs 其余） | **0.746** |
-| ECE（原始分） | **0.275** |
-| ECE（等渗，out-of-fold） | 0.099（120 条上等渗比原始分好） |
-| 工作点·balanced（漏检=误报） | **0.25**（P=0.8667 / R=0.8387） |
-| 工作点·safety（误报 3 倍代价） | **0.26**（P=0.8736 / R=0.8172） |
+| AUC（支持 vs 其余，人工标签） | **0.617** |
+| ECE（原始分） | **0.281** |
+| ECE（等渗，out-of-fold） | 0.147 |
+| 工作点·balanced（漏检=误报） | **0.16**（P=0.7872 / R=0.8409） |
+| 工作点·safety（误报 3 倍代价） | **0.32**（P=0.8125 / R=0.7386） |
 
-> 旧图（740 条）曾用 150 条标注校准得到 0.50。图从「推荐表格提取」改为「章节提取」后原文变
-> 长、原始分被压低，同一模型的最优阈值从 0.50 掉到 0.25。**阈值必须随图和标注重校，不能跨图套用。**
+> 标注说明：120 条由 1 名标注员独立复核；与 AI 预标注一致 99/120（82.5%）、κ(human vs AI)=0.562，
+> 推翻/修改 21 条。**只有一名标注员，还不能报 human-human κ**（需要第二人独立标注）。
+
+> 阈值随图与标注重校：旧图（推荐表格提取、150 条 AI 预标注）得到 0.50；**本图人工标签得到 0.16**。
+> 图从章节提取后原文变长、原始分被压低，不同标注集之间阈值差异也很大。
 
 `out/calibration.json` 存了完整的等渗曲线、工作点与 ECE，可直接复查。
 
 ```python
 SemanticConfig.from_calibration("out/calibration.json")                       # balanced
 SemanticConfig.from_calibration("out/calibration.json", operating_point="safety")  # safety
-SemanticConfig()                                                              # 默认 0.25（= 当前 balanced）
+SemanticConfig()                                                              # 默认 0.16（= 当前 balanced）
 ```
 
 选哪个取决于"漏掉一条不支持的规则"和"多送一条去人工复核"哪个更贵。论文里报数时必须写明用的是哪个口径。
 
-`SemanticConfig.tau_entail` 默认值为 **0.25**，与当前产物一致；换图后需重标并重校。
+`SemanticConfig.tau_entail` 默认值为 **0.16**，与当前产物一致；换图后需重标并重校。
 每个原子落一个状态：
 
 | 状态 | 条件 |
@@ -108,7 +111,7 @@ SemanticConfig()                                                              # 
 | review | entail ≥ 0.6·τ，进人工队列 |
 | reject | entail 太低，或 contradiction ≥ 0.9 |
 
-在章节级新图（1,981 条规则 / 6,041 个原子）上的分布：**pass 4,071 / pass_paraphrase 36 / review 378 / reject 960 / short_quote 596**。
+在章节级新图（1,981 条规则 / 6,041 个原子）上的分布：**pass 4,372 / pass_paraphrase 38 / review 298 / reject 737 / short_quote 596**。
 
 不改阈值重跑状态（不重新推理）：
 

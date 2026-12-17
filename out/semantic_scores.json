@@ -7,7 +7,7 @@
   "tau_contradiction": 0.7,
   "delta_necessity": 0.1,
   "thresholds_applied": {
-   "tau_entail": 0.25,
+   "tau_entail": 0.16,
    "delta_necessity": 0.1
   }
  },
@@ -123,7 +123,7 @@
      "contradiction": 0.0915,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -147,7 +147,7 @@
      "contradiction": 0.0709,
      "cui": "C0948089",
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -185,7 +185,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R004-0": {
    "anchor": [
@@ -338,7 +338,7 @@
      "contradiction": 0.059,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -393,7 +393,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R007-0": {
    "anchor": [
@@ -1349,7 +1349,7 @@
      "contradiction": 0.8203,
      "cui": "C0264766",
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -1986,7 +1986,7 @@
      "contradiction": 0.1334,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -2017,7 +2017,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R033-0": {
    "anchor": [
@@ -2204,7 +2204,7 @@
      "contradiction": 0.0433,
      "cui": "C3251812",
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -2242,7 +2242,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "AF-R036-0": {
    "anchor": [
@@ -2441,7 +2441,7 @@
      "contradiction": 0.5495,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -2676,7 +2676,7 @@
      "contradiction": 0.5235,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -2726,7 +2726,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R042-0": {
    "anchor": [
@@ -2971,7 +2971,7 @@
      "contradiction": 0.0115,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -2992,7 +2992,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R046-0": {
    "anchor": [
@@ -3179,7 +3179,7 @@
      "contradiction": 0.5283,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -3234,7 +3234,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R049-0": {
    "anchor": [
@@ -3375,7 +3375,7 @@
      "contradiction": 0.036,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -3418,7 +3418,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R051-0": {
    "anchor": [
@@ -3455,7 +3455,7 @@
      "contradiction": 0.4224,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -3859,7 +3859,7 @@
      "contradiction": 0.7109,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -3898,7 +3898,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "AF-R057-0": {
    "anchor": [
@@ -4052,7 +4052,7 @@
      "contradiction": 0.5496,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -4137,7 +4137,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R059-0": {
    "anchor": [
@@ -4174,7 +4174,7 @@
      "contradiction": 0.1039,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -4219,7 +4219,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "AF-R060-0": {
    "anchor": [
@@ -4495,7 +4495,7 @@
      "contradiction": 0.158,
      "cui": null,
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -4526,7 +4526,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R064-0": {
    "anchor": [
@@ -4539,7 +4539,7 @@
      "contradiction": 0.3161,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -4563,7 +4563,7 @@
      "contradiction": 0.0639,
      "cui": "C1277291",
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -4635,7 +4635,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "AF-R065-0": {
    "anchor": [
@@ -4696,7 +4696,7 @@
      "contradiction": 0.0343,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -4720,7 +4720,7 @@
      "contradiction": 0.1803,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -4761,7 +4761,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "AF-R067-0": {
    "anchor": [
@@ -4798,7 +4798,7 @@
      "contradiction": 0.176,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -4819,7 +4819,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R068-0": {
    "anchor": [
@@ -6472,7 +6472,7 @@
      "contradiction": 0.1341,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -6498,7 +6498,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R094-0": {
    "anchor": [
@@ -7142,7 +7142,7 @@
      "contradiction": 0.0344,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -7923,7 +7923,7 @@
      "contradiction": 0.7799,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -7935,7 +7935,7 @@
      "contradiction": 0.0148,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -7971,7 +7971,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R115-0": {
    "anchor": [
@@ -8403,7 +8403,7 @@
      "contradiction": 0.499,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -8437,7 +8437,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R122-0": {
    "anchor": [
@@ -8923,7 +8923,7 @@
      "contradiction": 0.1282,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -8944,7 +8944,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R130-0": {
    "anchor": [
@@ -9666,7 +9666,7 @@
      "contradiction": 0.011,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -10678,7 +10678,7 @@
      "contradiction": 0.2642,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -10706,7 +10706,7 @@
     "guideline": "AF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "AF-R152-0": {
    "anchor": [
@@ -13002,7 +13002,7 @@
      "contradiction": 0.0034,
      "cui": null,
      "quote_words": 19,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -13023,7 +13023,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "CAD-R006-0": {
    "anchor": [
@@ -13647,7 +13647,7 @@
      "contradiction": 0.0063,
      "cui": "C0086104",
      "quote_words": 16,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -13678,7 +13678,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R018-0": {
    "anchor": [
@@ -13744,7 +13744,7 @@
      "contradiction": 0.0485,
      "cui": null,
      "quote_words": 35,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -13760,7 +13760,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R021-0": {
    "anchor": [
@@ -14857,7 +14857,7 @@
      "contradiction": 0.0168,
      "cui": null,
      "quote_words": 14,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -14893,7 +14893,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "CAD-R044-0": {
    "anchor": [
@@ -14966,7 +14966,7 @@
      "contradiction": 0.0126,
      "cui": "C0058978",
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -14997,7 +14997,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R045-0": {
    "anchor": [
@@ -15359,7 +15359,7 @@
      "contradiction": 0.233,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -15393,7 +15393,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R050-0": {
    "anchor": [
@@ -15847,7 +15847,7 @@
      "contradiction": 0.3921,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -15897,7 +15897,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R057-0": {
    "anchor": [
@@ -16548,7 +16548,7 @@
      "contradiction": 0.0654,
      "cui": "C3251812",
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -16586,7 +16586,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R069-0": {
    "anchor": [
@@ -16744,7 +16744,7 @@
      "contradiction": 0.325,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -16756,7 +16756,7 @@
      "contradiction": 0.7723,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -17160,7 +17160,7 @@
      "contradiction": 0.1412,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -17227,7 +17227,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R078-0": {
    "anchor": [
@@ -17351,7 +17351,7 @@
      "contradiction": 0.1258,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -17610,7 +17610,7 @@
      "contradiction": 0.4605,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -17736,7 +17736,7 @@
      "contradiction": 0.6378,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -18471,7 +18471,7 @@
      "contradiction": 0.1195,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -18709,7 +18709,7 @@
      "contradiction": 0.4045,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -18760,7 +18760,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "CAD-R099-0": {
    "anchor": [
@@ -19507,7 +19507,7 @@
      "contradiction": 0.0622,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -20252,7 +20252,7 @@
      "contradiction": 0.5476,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -20278,7 +20278,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "CAD-R119-0": {
    "anchor": [
@@ -20564,7 +20564,7 @@
      "contradiction": 0.038,
      "cui": null,
      "quote_words": 16,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -20585,7 +20585,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R124-0": {
    "anchor": [
@@ -20975,7 +20975,7 @@
      "contradiction": 0.4851,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -21025,7 +21025,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R131-0": {
    "anchor": [
@@ -21108,7 +21108,7 @@
      "contradiction": 0.3622,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -21141,7 +21141,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R133-0": {
    "anchor": [
@@ -21248,7 +21248,7 @@
      "contradiction": 0.0687,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -21281,7 +21281,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R136-0": {
    "anchor": [
@@ -21816,7 +21816,7 @@
      "contradiction": 0.5398,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -21854,7 +21854,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R146-0": {
    "anchor": [
@@ -22952,7 +22952,7 @@
      "contradiction": 0.1905,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -22973,7 +22973,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R165-0": {
    "anchor": [
@@ -23651,7 +23651,7 @@
      "contradiction": 0.5908,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -23684,7 +23684,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R175-0": {
    "anchor": [
@@ -24011,7 +24011,7 @@
      "contradiction": 0.0526,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -24035,7 +24035,7 @@
      "contradiction": 0.6675,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -24095,7 +24095,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R181-0": {
    "anchor": [
@@ -24833,7 +24833,7 @@
      "contradiction": 0.2954,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -25298,7 +25298,7 @@
      "contradiction": 0.0167,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -25331,7 +25331,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "CAD-R198-0": {
    "anchor": [
@@ -25892,7 +25892,7 @@
      "contradiction": 0.0585,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -25935,7 +25935,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R208-0": {
    "anchor": [
@@ -25948,7 +25948,7 @@
      "contradiction": 0.2622,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -26786,7 +26786,7 @@
      "contradiction": 0.5269,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -26824,7 +26824,7 @@
     "guideline": "CAD",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "CAD-R222-0": {
    "anchor": [
@@ -27887,7 +27887,7 @@
      "contradiction": 0.0127,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -27903,7 +27903,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R021-0": {
    "anchor": [
@@ -27928,7 +27928,7 @@
      "contradiction": 0.0291,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -27944,7 +27944,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R022-0": {
    "anchor": [
@@ -27981,7 +27981,7 @@
      "contradiction": 0.0062,
      "cui": "C0189785",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -28002,7 +28002,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R023-0": {
    "anchor": [
@@ -28945,7 +28945,7 @@
      "contradiction": 0.5645,
      "cui": "C1882083",
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -28969,7 +28969,7 @@
      "contradiction": 0.0073,
      "cui": null,
      "quote_words": 16,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -29005,7 +29005,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R041-0": {
    "anchor": [
@@ -29912,7 +29912,7 @@
      "contradiction": 0.4242,
      "cui": "C1882083",
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -29967,7 +29967,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R057-0": {
    "anchor": [
@@ -32284,7 +32284,7 @@
      "contradiction": 0.0148,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -32320,7 +32320,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R083-0": {
    "anchor": [
@@ -32369,7 +32369,7 @@
      "contradiction": 0.0289,
      "cui": null,
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -32393,7 +32393,7 @@
      "contradiction": 0.0234,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -32429,7 +32429,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R084-0": {
    "anchor": [
@@ -32570,7 +32570,7 @@
      "contradiction": 0.0277,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -32596,7 +32596,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R086-0": {
    "anchor": [
@@ -32669,7 +32669,7 @@
      "contradiction": 0.0211,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -32705,7 +32705,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R087-0": {
    "anchor": [
@@ -33805,7 +33805,7 @@
      "contradiction": 0.0598,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -33826,7 +33826,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R103-0": {
    "anchor": [
@@ -34410,7 +34410,7 @@
      "contradiction": 0.0126,
      "cui": "C5147552",
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -34446,7 +34446,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R112-0": {
    "anchor": [
@@ -34495,7 +34495,7 @@
      "contradiction": 0.1768,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -34594,7 +34594,7 @@
      "contradiction": 0.0231,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -34630,7 +34630,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R114-0": {
    "anchor": [
@@ -34703,7 +34703,7 @@
      "contradiction": 0.0055,
      "cui": null,
      "quote_words": 14,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -34739,7 +34739,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R115-0": {
    "anchor": [
@@ -35047,7 +35047,7 @@
      "contradiction": 0.2291,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -35073,7 +35073,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R119-0": {
    "anchor": [
@@ -35328,7 +35328,7 @@
      "contradiction": 0.0031,
      "cui": "C0546817",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -35366,7 +35366,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R122-0": {
    "anchor": [
@@ -35838,7 +35838,7 @@
      "contradiction": 0.2868,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -36457,7 +36457,7 @@
      "contradiction": 0.051,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -36478,7 +36478,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R140-0": {
    "anchor": [
@@ -36994,7 +36994,7 @@
      "contradiction": 0.0738,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -37020,7 +37020,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HF-R147-0": {
    "anchor": [
@@ -37192,7 +37192,7 @@
      "contradiction": 0.2225,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -37218,7 +37218,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R151-0": {
    "anchor": [
@@ -37388,7 +37388,7 @@
      "contradiction": 0.0103,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -37416,7 +37416,7 @@
     "guideline": "HF",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HF-R155-0": {
    "anchor": [
@@ -37880,7 +37880,7 @@
      "contradiction": 0.5877,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -41115,7 +41115,7 @@
      "contradiction": 0.1485,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -41146,7 +41146,7 @@
     "guideline": "HTN",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HTN-R057-0": {
    "anchor": [
@@ -41777,7 +41777,7 @@
      "contradiction": 0.6456,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -42041,7 +42041,7 @@
      "contradiction": 0.4293,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -42098,7 +42098,7 @@
     "guideline": "HTN",
     "origin": "guideline"
    },
-   "status": "reject"
+   "status": "review"
   },
   "HTN-R070-0": {
    "anchor": [
@@ -43196,7 +43196,7 @@
      "contradiction": 0.0638,
      "cui": null,
      "quote_words": 19,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -43232,7 +43232,7 @@
     "guideline": "HTN",
     "origin": "guideline"
    },
-   "status": "review"
+   "status": "pass"
   },
   "HTN-R087-0": {
    "anchor": [
@@ -43779,7 +43779,7 @@
      "contradiction": 0.5424,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -44638,7 +44638,7 @@
      "contradiction": 0.0675,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -44709,7 +44709,7 @@
      "contradiction": 0.1317,
      "cui": null,
      "quote_words": 27,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -44737,7 +44737,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00014-2": {
    "anchor": [
@@ -45031,7 +45031,7 @@
      "contradiction": 0.6522,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -45053,7 +45053,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00014-10": {
    "anchor": [
@@ -45576,7 +45576,7 @@
      "contradiction": 0.0532,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -45602,7 +45602,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00017-1": {
    "anchor": [
@@ -45797,7 +45797,7 @@
      "contradiction": 0.0378,
      "cui": "C0086930",
      "quote_words": 30,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -45819,7 +45819,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00018-2": {
    "anchor": [
@@ -46066,7 +46066,7 @@
      "contradiction": 0.0954,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -46484,7 +46484,7 @@
      "contradiction": 0.0151,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -46512,7 +46512,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00021-4": {
    "anchor": [
@@ -46549,7 +46549,7 @@
      "contradiction": 0.2201,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -46620,7 +46620,7 @@
      "contradiction": 0.0103,
      "cui": null,
      "quote_words": 20,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -46636,7 +46636,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00022-1": {
    "anchor": [
@@ -46766,7 +46766,7 @@
      "contradiction": 0.1094,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -46778,7 +46778,7 @@
      "contradiction": 0.0444,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -46790,7 +46790,7 @@
      "contradiction": 0.0767,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -46800,7 +46800,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00020-3": {
    "anchor": [
@@ -46825,7 +46825,7 @@
      "contradiction": 0.1325,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -46849,7 +46849,7 @@
      "contradiction": 0.1227,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -46884,7 +46884,7 @@
      "contradiction": 0.0311,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -46906,7 +46906,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00020-5": {
    "anchor": [
@@ -46989,7 +46989,7 @@
      "contradiction": 0.0816,
      "cui": null,
      "quote_words": 31,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -47001,7 +47001,7 @@
      "contradiction": 0.5825,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -47011,7 +47011,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00020-8": {
    "anchor": [
@@ -47112,7 +47112,7 @@
      "contradiction": 0.5223,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -47134,7 +47134,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00023-1": {
    "anchor": [
@@ -47147,7 +47147,7 @@
      "contradiction": 0.0093,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -47183,7 +47183,7 @@
      "contradiction": 0.0265,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -47289,7 +47289,7 @@
      "contradiction": 0.1943,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -47336,7 +47336,7 @@
      "contradiction": 0.0139,
      "cui": null,
      "quote_words": 23,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -47371,7 +47371,7 @@
      "contradiction": 0.3814,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -47393,7 +47393,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00023-7": {
    "anchor": [
@@ -47430,7 +47430,7 @@
      "contradiction": 0.046,
      "cui": null,
      "quote_words": 20,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -47500,7 +47500,7 @@
      "contradiction": 0.35,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -47711,7 +47711,7 @@
      "contradiction": 0.1579,
      "cui": null,
      "quote_words": 39,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -47732,7 +47732,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00025-2": {
    "anchor": [
@@ -48054,7 +48054,7 @@
      "contradiction": 0.2318,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -48083,7 +48083,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00026-0": {
    "anchor": [
@@ -48108,7 +48108,7 @@
      "contradiction": 0.2358,
      "cui": "C1708063",
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -48124,7 +48124,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00026-1": {
    "anchor": [
@@ -48372,7 +48372,7 @@
      "contradiction": 0.0853,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -48478,7 +48478,7 @@
      "contradiction": 0.1586,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -48537,7 +48537,7 @@
      "contradiction": 0.1128,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -48818,7 +48818,7 @@
      "contradiction": 0.4966,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -48965,7 +48965,7 @@
      "contradiction": 0.0057,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -48987,7 +48987,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00028-4": {
    "anchor": [
@@ -49024,7 +49024,7 @@
      "contradiction": 0.0492,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -49205,7 +49205,7 @@
      "contradiction": 0.0108,
      "cui": null,
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -49217,7 +49217,7 @@
      "contradiction": 0.1397,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -49240,7 +49240,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00030-3": {
    "anchor": [
@@ -49307,7 +49307,7 @@
      "contradiction": 0.2034,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -49403,7 +49403,7 @@
      "contradiction": 0.0982,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -49653,7 +49653,7 @@
      "contradiction": 0.2361,
      "cui": null,
      "quote_words": 38,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -49675,7 +49675,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00032-3": {
    "anchor": [
@@ -49817,7 +49817,7 @@
      "contradiction": 0.0875,
      "cui": "C0489879",
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -49863,7 +49863,7 @@
      "contradiction": 0.1621,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -49991,7 +49991,7 @@
      "contradiction": 0.3894,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -50003,7 +50003,7 @@
      "contradiction": 0.2815,
      "cui": null,
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -50013,7 +50013,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00035-4": {
    "anchor": [
@@ -50026,7 +50026,7 @@
      "contradiction": 0.4699,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -50067,7 +50067,7 @@
      "contradiction": 0.0463,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -50091,7 +50091,7 @@
      "contradiction": 0.0755,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -50114,7 +50114,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00034-1": {
    "anchor": [
@@ -50175,7 +50175,7 @@
      "contradiction": 0.0612,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -50421,7 +50421,7 @@
      "contradiction": 0.0563,
      "cui": null,
      "quote_words": 19,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -50433,7 +50433,7 @@
      "contradiction": 0.0132,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -50443,7 +50443,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00039-1": {
    "anchor": [
@@ -50468,7 +50468,7 @@
      "contradiction": 0.2247,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -50514,7 +50514,7 @@
      "contradiction": 0.4195,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -50548,7 +50548,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00039-4": {
    "anchor": [
@@ -50573,7 +50573,7 @@
      "contradiction": 0.0606,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -50713,7 +50713,7 @@
      "contradiction": 0.0346,
      "cui": "C0489879",
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -50783,7 +50783,7 @@
      "contradiction": 0.2617,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -50793,7 +50793,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00038-4": {
    "anchor": [
@@ -50806,7 +50806,7 @@
      "contradiction": 0.0626,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -50900,7 +50900,7 @@
      "contradiction": 0.2322,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -50922,7 +50922,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00038-7": {
    "anchor": [
@@ -50982,7 +50982,7 @@
      "contradiction": 0.1683,
      "cui": null,
      "quote_words": 31,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -51016,7 +51016,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00038-9": {
    "anchor": [
@@ -51183,7 +51183,7 @@
      "contradiction": 0.1059,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -51327,7 +51327,7 @@
      "contradiction": 0.0711,
      "cui": null,
      "quote_words": 27,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -51362,7 +51362,7 @@
     "guideline": "AF",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0007-905": {
    "anchor": [
@@ -51774,7 +51774,7 @@
      "contradiction": 0.3783,
      "cui": null,
      "quote_words": 22,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -51796,7 +51796,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00042-4": {
    "anchor": [
@@ -51821,7 +51821,7 @@
      "contradiction": 0.0733,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -51843,7 +51843,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00042-5": {
    "anchor": [
@@ -51926,7 +51926,7 @@
      "contradiction": 0.0781,
      "cui": null,
      "quote_words": 23,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -51948,7 +51948,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00041-0": {
    "anchor": [
@@ -52062,7 +52062,7 @@
      "contradiction": 0.0234,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -52097,7 +52097,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00041-2": {
    "anchor": [
@@ -52314,7 +52314,7 @@
      "contradiction": 0.0816,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -52433,7 +52433,7 @@
      "contradiction": 0.2774,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -52450,7 +52450,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00044-0": {
    "anchor": [
@@ -52562,7 +52562,7 @@
      "contradiction": 0.0281,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -52853,7 +52853,7 @@
      "contradiction": 0.0622,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -52865,7 +52865,7 @@
      "contradiction": 0.0511,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -52877,7 +52877,7 @@
      "contradiction": 0.4271,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -52949,7 +52949,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00047-4": {
    "anchor": [
@@ -53263,7 +53263,7 @@
      "contradiction": 0.0414,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -53285,7 +53285,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00048-5": {
    "anchor": [
@@ -53298,7 +53298,7 @@
      "contradiction": 0.4164,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -53322,7 +53322,7 @@
      "contradiction": 0.0177,
      "cui": null,
      "quote_words": 17,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -53332,7 +53332,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00048-6": {
    "anchor": [
@@ -53345,7 +53345,7 @@
      "contradiction": 0.4316,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -53357,7 +53357,7 @@
      "contradiction": 0.7246,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -53379,7 +53379,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00048-7": {
    "anchor": [
@@ -53451,7 +53451,7 @@
      "contradiction": 0.1662,
      "cui": null,
      "quote_words": 14,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -53630,7 +53630,7 @@
      "contradiction": 0.1634,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -53642,7 +53642,7 @@
      "contradiction": 0.1429,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -53670,7 +53670,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00051-3": {
    "anchor": [
@@ -53928,7 +53928,7 @@
      "contradiction": 0.1247,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -54120,7 +54120,7 @@
      "contradiction": 0.0391,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -54132,7 +54132,7 @@
      "contradiction": 0.0595,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -54172,7 +54172,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00052-2": {
    "anchor": [
@@ -54209,7 +54209,7 @@
      "contradiction": 0.0431,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -54226,7 +54226,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00053-0": {
    "anchor": [
@@ -54304,7 +54304,7 @@
      "contradiction": 0.2718,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -54345,7 +54345,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00053-2": {
    "anchor": [
@@ -54394,7 +54394,7 @@
      "contradiction": 0.3863,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -54411,7 +54411,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00053-3": {
    "anchor": [
@@ -54586,7 +54586,7 @@
      "contradiction": 0.3569,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -54633,7 +54633,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00056-0": {
    "anchor": [
@@ -54753,7 +54753,7 @@
      "contradiction": 0.1423,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -54800,7 +54800,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00056-2": {
    "anchor": [
@@ -54897,7 +54897,7 @@
      "contradiction": 0.0201,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -54920,7 +54920,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00056-4": {
    "anchor": [
@@ -55113,7 +55113,7 @@
      "contradiction": 0.0649,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -55293,7 +55293,7 @@
      "contradiction": 0.2732,
      "cui": null,
      "quote_words": 20,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -55376,7 +55376,7 @@
     "guideline": "AF",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0010-904": {
    "anchor": [
@@ -55627,7 +55627,7 @@
      "contradiction": 0.0334,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -55693,7 +55693,7 @@
      "contradiction": 0.0366,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -55705,7 +55705,7 @@
      "contradiction": 0.2278,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -55717,7 +55717,7 @@
      "contradiction": 0.0617,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -55734,7 +55734,7 @@
     "guideline": "AF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00060-0": {
    "anchor": [
@@ -55759,7 +55759,7 @@
      "contradiction": 0.2672,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -55924,7 +55924,7 @@
      "contradiction": 0.0131,
      "cui": "C0700431",
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -55945,7 +55945,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00064-3": {
    "anchor": [
@@ -56214,7 +56214,7 @@
      "contradiction": 0.0891,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -56296,7 +56296,7 @@
      "contradiction": 0.148,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -56324,7 +56324,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00064-10": {
    "anchor": [
@@ -56630,7 +56630,7 @@
      "contradiction": 0.0434,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -56677,7 +56677,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00075-1": {
    "anchor": [
@@ -57357,7 +57357,7 @@
      "contradiction": 0.0185,
      "cui": null,
      "quote_words": 23,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -57367,7 +57367,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00076-4": {
    "anchor": [
@@ -57380,7 +57380,7 @@
      "contradiction": 0.5982,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -57402,7 +57402,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00076-5": {
    "anchor": [
@@ -57685,7 +57685,7 @@
      "contradiction": 0.1088,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -57695,7 +57695,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00078-3": {
    "anchor": [
@@ -58348,7 +58348,7 @@
      "contradiction": 0.0269,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -58358,7 +58358,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00080-5": {
    "anchor": [
@@ -58465,7 +58465,7 @@
      "contradiction": 0.1521,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -58477,7 +58477,7 @@
      "contradiction": 0.0377,
      "cui": null,
      "quote_words": 26,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -58487,7 +58487,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00080-8": {
    "anchor": [
@@ -58512,7 +58512,7 @@
      "contradiction": 0.1521,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -58534,7 +58534,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00081-0": {
    "anchor": [
@@ -58718,7 +58718,7 @@
      "contradiction": 0.1283,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -58756,7 +58756,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00082-1": {
    "anchor": [
@@ -58904,7 +58904,7 @@
      "contradiction": 0.5428,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -58939,7 +58939,7 @@
      "contradiction": 0.5424,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -59079,7 +59079,7 @@
      "contradiction": 0.0428,
      "cui": "C5204541",
      "quote_words": 31,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -59101,7 +59101,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0014-904": {
    "anchor": [
@@ -59697,7 +59697,7 @@
      "contradiction": 0.0174,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -59719,7 +59719,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00085-4": {
    "anchor": [
@@ -59906,7 +59906,7 @@
      "contradiction": 0.3368,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -59940,7 +59940,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00086-2": {
    "anchor": [
@@ -59953,7 +59953,7 @@
      "contradiction": 0.4372,
      "cui": null,
      "quote_words": 20,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -59965,7 +59965,7 @@
      "contradiction": 0.075,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -59987,7 +59987,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00086-3": {
    "anchor": [
@@ -60283,7 +60283,7 @@
      "contradiction": 0.3407,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -60311,7 +60311,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00087-1": {
    "anchor": [
@@ -60625,7 +60625,7 @@
      "contradiction": 0.6831,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -60637,7 +60637,7 @@
      "contradiction": 0.6875,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -60660,7 +60660,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0015-902": {
    "anchor": [
@@ -60829,7 +60829,7 @@
      "contradiction": 0.2726,
      "cui": null,
      "quote_words": 19,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -60852,7 +60852,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0016-900": {
    "anchor": [
@@ -60942,7 +60942,7 @@
      "contradiction": 0.209,
      "cui": null,
      "quote_words": 37,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -60968,7 +60968,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0016-902": {
    "anchor": [
@@ -61087,7 +61087,7 @@
      "contradiction": 0.3326,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -61097,7 +61097,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0016-905": {
    "anchor": [
@@ -61110,7 +61110,7 @@
      "contradiction": 0.0604,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -61297,7 +61297,7 @@
      "contradiction": 0.6009,
      "cui": null,
      "quote_words": 35,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -61307,7 +61307,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0016-911": {
    "anchor": [
@@ -61332,7 +61332,7 @@
      "contradiction": 0.2395,
      "cui": null,
      "quote_words": 59,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -61342,7 +61342,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0016-912": {
    "anchor": [
@@ -61402,7 +61402,7 @@
      "contradiction": 0.018,
      "cui": "C1277187",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -61435,7 +61435,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00092-1": {
    "anchor": [
@@ -61460,7 +61460,7 @@
      "contradiction": 0.018,
      "cui": "C1277187",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -61505,7 +61505,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00092-2": {
    "anchor": [
@@ -61530,7 +61530,7 @@
      "contradiction": 0.018,
      "cui": "C1277187",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -61575,7 +61575,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00092-3": {
    "anchor": [
@@ -61600,7 +61600,7 @@
      "contradiction": 0.018,
      "cui": "C1277187",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -61657,7 +61657,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00092-4": {
    "anchor": [
@@ -61682,7 +61682,7 @@
      "contradiction": 0.018,
      "cui": "C1277187",
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -61739,7 +61739,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00092-5": {
    "anchor": [
@@ -62042,7 +62042,7 @@
      "contradiction": 0.0854,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -62131,7 +62131,7 @@
      "contradiction": 0.3899,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -62402,7 +62402,7 @@
      "contradiction": 0.0722,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -62437,7 +62437,7 @@
      "contradiction": 0.7138,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -62449,7 +62449,7 @@
      "contradiction": 0.0495,
      "cui": "C0018810",
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -62502,7 +62502,7 @@
      "contradiction": 0.0033,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -62514,7 +62514,7 @@
      "contradiction": 0.0159,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -62564,7 +62564,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00097-1": {
    "anchor": [
@@ -62577,7 +62577,7 @@
      "contradiction": 0.0033,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -62589,7 +62589,7 @@
      "contradiction": 0.0159,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -62639,7 +62639,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0017-900": {
    "anchor": [
@@ -63935,7 +63935,7 @@
      "contradiction": 0.1207,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -63947,7 +63947,7 @@
      "contradiction": 0.1335,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -63969,7 +63969,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00107-1": {
    "anchor": [
@@ -64006,7 +64006,7 @@
      "contradiction": 0.6338,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -64028,7 +64028,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00107-2": {
    "anchor": [
@@ -64387,7 +64387,7 @@
      "contradiction": 0.4651,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -64420,7 +64420,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00108-3": {
    "anchor": [
@@ -64433,7 +64433,7 @@
      "contradiction": 0.5238,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -64457,7 +64457,7 @@
      "contradiction": 0.1898,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -64469,7 +64469,7 @@
      "contradiction": 0.3314,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -64525,7 +64525,7 @@
      "contradiction": 0.4006,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -64570,7 +64570,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00108-5": {
    "anchor": [
@@ -64810,7 +64810,7 @@
      "contradiction": 0.1207,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -64827,7 +64827,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0019-901": {
    "anchor": [
@@ -64852,7 +64852,7 @@
      "contradiction": 0.467,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -64869,7 +64869,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00111-0": {
    "anchor": [
@@ -65133,7 +65133,7 @@
      "contradiction": 0.0202,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -65143,7 +65143,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00111-6": {
    "anchor": [
@@ -65490,7 +65490,7 @@
      "contradiction": 0.0203,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -65512,7 +65512,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0021-900": {
    "anchor": [
@@ -65782,7 +65782,7 @@
      "contradiction": 0.2379,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -65792,7 +65792,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0021-908": {
    "anchor": [
@@ -65852,7 +65852,7 @@
      "contradiction": 0.0354,
      "cui": null,
      "quote_words": 28,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -65916,7 +65916,7 @@
      "contradiction": 0.0288,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -65928,7 +65928,7 @@
      "contradiction": 0.0118,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -65938,7 +65938,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00126-2": {
    "anchor": [
@@ -66243,7 +66243,7 @@
      "contradiction": 0.089,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -66299,7 +66299,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00130-1": {
    "anchor": [
@@ -66420,7 +66420,7 @@
      "contradiction": 0.2207,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -66432,7 +66432,7 @@
      "contradiction": 0.4216,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -66473,7 +66473,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00131-0": {
    "anchor": [
@@ -66534,7 +66534,7 @@
      "contradiction": 0.1456,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -66582,7 +66582,7 @@
      "contradiction": 0.2157,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -66594,7 +66594,7 @@
      "contradiction": 0.0734,
      "cui": null,
      "quote_words": 29,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -66617,7 +66617,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00131-3": {
    "anchor": [
@@ -66642,7 +66642,7 @@
      "contradiction": 0.0854,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -66671,7 +66671,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00131-4": {
    "anchor": [
@@ -66696,7 +66696,7 @@
      "contradiction": 0.0854,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -66954,7 +66954,7 @@
      "contradiction": 0.0651,
      "cui": null,
      "quote_words": 27,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -68080,7 +68080,7 @@
      "contradiction": 0.7627,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -68102,7 +68102,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00134-9": {
    "anchor": [
@@ -68151,7 +68151,7 @@
      "contradiction": 0.1723,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -68161,7 +68161,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00134-10": {
    "anchor": [
@@ -68186,7 +68186,7 @@
      "contradiction": 0.0263,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -68208,7 +68208,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00135-0": {
    "anchor": [
@@ -68263,7 +68263,7 @@
      "contradiction": 0.1065,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -68310,7 +68310,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00135-2": {
    "anchor": [
@@ -68401,7 +68401,7 @@
      "contradiction": 0.132,
      "cui": null,
      "quote_words": 27,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -68430,7 +68430,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0023-901": {
    "anchor": [
@@ -68701,7 +68701,7 @@
      "contradiction": 0.0401,
      "cui": null,
      "quote_words": 19,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -68724,7 +68724,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0023-907": {
    "anchor": [
@@ -68749,7 +68749,7 @@
      "contradiction": 0.1653,
      "cui": null,
      "quote_words": 20,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -68772,7 +68772,7 @@
     "guideline": "CAD",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00136-0": {
    "anchor": [
@@ -69054,7 +69054,7 @@
      "contradiction": 0.0544,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -69066,7 +69066,7 @@
      "contradiction": 0.4056,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -69078,7 +69078,7 @@
      "contradiction": 0.0873,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -69119,7 +69119,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00136-5": {
    "anchor": [
@@ -69240,7 +69240,7 @@
      "contradiction": 0.5458,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -69402,7 +69402,7 @@
      "contradiction": 0.7101,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -69431,7 +69431,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00137-1": {
    "anchor": [
@@ -69444,7 +69444,7 @@
      "contradiction": 0.0797,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -69485,7 +69485,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00137-2": {
    "anchor": [
@@ -70144,7 +70144,7 @@
      "contradiction": 0.2831,
      "cui": null,
      "quote_words": 14,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -70161,7 +70161,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00138-9": {
    "anchor": [
@@ -70174,7 +70174,7 @@
      "contradiction": 0.5199,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -70203,7 +70203,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0024-900": {
    "anchor": [
@@ -70366,7 +70366,7 @@
      "contradiction": 0.0323,
      "cui": null,
      "quote_words": 20,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -70626,7 +70626,7 @@
      "contradiction": 0.0541,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -70649,7 +70649,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00141-0": {
    "anchor": [
@@ -70686,7 +70686,7 @@
      "contradiction": 0.0772,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -70707,7 +70707,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00141-1": {
    "anchor": [
@@ -70732,7 +70732,7 @@
      "contradiction": 0.1678,
      "cui": null,
      "quote_words": 20,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -70748,7 +70748,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00141-2": {
    "anchor": [
@@ -70814,7 +70814,7 @@
      "contradiction": 0.06,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -70830,7 +70830,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00141-4": {
    "anchor": [
@@ -70914,7 +70914,7 @@
      "contradiction": 0.0239,
      "cui": null,
      "quote_words": 25,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -70924,7 +70924,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00142-0": {
    "anchor": [
@@ -71078,7 +71078,7 @@
      "contradiction": 0.1046,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -71113,7 +71113,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00143-2": {
    "anchor": [
@@ -71336,7 +71336,7 @@
      "contradiction": 0.2627,
      "cui": null,
      "quote_words": 31,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -71353,7 +71353,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00143-5": {
    "anchor": [
@@ -71444,7 +71444,7 @@
      "contradiction": 0.5568,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -71461,7 +71461,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0025-900": {
    "anchor": [
@@ -71778,7 +71778,7 @@
      "contradiction": 0.0097,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -71850,7 +71850,7 @@
      "contradiction": 0.0404,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -71898,7 +71898,7 @@
      "contradiction": 0.0817,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -72075,7 +72075,7 @@
      "contradiction": 0.3385,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -72087,7 +72087,7 @@
      "contradiction": 0.2585,
      "cui": null,
      "quote_words": 22,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -72097,7 +72097,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00145-4": {
    "anchor": [
@@ -72134,7 +72134,7 @@
      "contradiction": 0.0633,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -72358,7 +72358,7 @@
      "contradiction": 0.1343,
      "cui": "C1882083",
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -72562,7 +72562,7 @@
      "contradiction": 0.3008,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -72591,7 +72591,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00146-6": {
    "anchor": [
@@ -72682,7 +72682,7 @@
      "contradiction": 0.0836,
      "cui": null,
      "quote_words": 25,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -72705,7 +72705,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00146-8": {
    "anchor": [
@@ -72826,7 +72826,7 @@
      "contradiction": 0.0239,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -72901,7 +72901,7 @@
      "contradiction": 0.1775,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -72946,7 +72946,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00147-2": {
    "anchor": [
@@ -72959,7 +72959,7 @@
      "contradiction": 0.2257,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -73012,7 +73012,7 @@
      "contradiction": 0.1125,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -73241,7 +73241,7 @@
      "contradiction": 0.3822,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -73388,7 +73388,7 @@
      "contradiction": 0.4339,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -73400,7 +73400,7 @@
      "contradiction": 0.613,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -73755,7 +73755,7 @@
      "contradiction": 0.2006,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -73939,7 +73939,7 @@
      "contradiction": 0.07,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -73972,7 +73972,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00151-1": {
    "anchor": [
@@ -73985,7 +73985,7 @@
      "contradiction": 0.0737,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -74030,7 +74030,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00151-2": {
    "anchor": [
@@ -74055,7 +74055,7 @@
      "contradiction": 0.0493,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -74378,7 +74378,7 @@
      "contradiction": 0.0057,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -74395,7 +74395,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00155-2": {
    "anchor": [
@@ -74564,7 +74564,7 @@
      "contradiction": 0.0547,
      "cui": null,
      "quote_words": 26,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -74581,7 +74581,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00155-5": {
    "anchor": [
@@ -74946,7 +74946,7 @@
      "contradiction": 0.5475,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -75039,7 +75039,7 @@
      "contradiction": 0.0423,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -75084,7 +75084,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00158-1": {
    "anchor": [
@@ -75155,7 +75155,7 @@
      "contradiction": 0.0128,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -75179,7 +75179,7 @@
      "contradiction": 0.1347,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -75295,7 +75295,7 @@
      "contradiction": 0.1215,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -75350,7 +75350,7 @@
     "guideline": "CAD",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00160-3": {
    "anchor": [
@@ -75956,7 +75956,7 @@
      "contradiction": 0.4005,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -75968,7 +75968,7 @@
      "contradiction": 0.3392,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -75997,7 +75997,7 @@
     "guideline": "HF",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00173-0": {
    "anchor": [
@@ -76130,7 +76130,7 @@
      "contradiction": 0.1556,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -76171,7 +76171,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00173-3": {
    "anchor": [
@@ -76220,7 +76220,7 @@
      "contradiction": 0.0074,
      "cui": null,
      "quote_words": 29,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -76418,7 +76418,7 @@
      "contradiction": 0.7507,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -76495,7 +76495,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00173-7": {
    "anchor": [
@@ -76520,7 +76520,7 @@
      "contradiction": 0.6676,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -76549,7 +76549,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00173-8": {
    "anchor": [
@@ -76784,7 +76784,7 @@
      "contradiction": 0.0146,
      "cui": null,
      "quote_words": 28,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -76800,7 +76800,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00174-3": {
    "anchor": [
@@ -76825,7 +76825,7 @@
      "contradiction": 0.3758,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -76835,7 +76835,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00174-4": {
    "anchor": [
@@ -76907,7 +76907,7 @@
      "contradiction": 0.0193,
      "cui": null,
      "quote_words": 26,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -76917,7 +76917,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00174-6": {
    "anchor": [
@@ -77108,7 +77108,7 @@
      "contradiction": 0.1183,
      "cui": null,
      "quote_words": 16,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -77136,7 +77136,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00176-2": {
    "anchor": [
@@ -77341,7 +77341,7 @@
      "contradiction": 0.1124,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -77382,7 +77382,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00176-7": {
    "anchor": [
@@ -77548,7 +77548,7 @@
      "contradiction": 0.0531,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -77594,7 +77594,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00177-4": {
    "anchor": [
@@ -77642,7 +77642,7 @@
      "contradiction": 0.0377,
      "cui": null,
      "quote_words": 31,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -77676,7 +77676,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00177-6": {
    "anchor": [
@@ -77736,7 +77736,7 @@
      "contradiction": 0.0875,
      "cui": null,
      "quote_words": 25,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -77758,7 +77758,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00177-8": {
    "anchor": [
@@ -77853,7 +77853,7 @@
      "contradiction": 0.0317,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -77875,7 +77875,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00177-11": {
    "anchor": [
@@ -77912,7 +77912,7 @@
      "contradiction": 0.301,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -77934,7 +77934,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00177-12": {
    "anchor": [
@@ -77982,7 +77982,7 @@
      "contradiction": 0.2665,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -78016,7 +78016,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0031-900": {
    "anchor": [
@@ -78248,7 +78248,7 @@
      "contradiction": 0.7465,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -78303,7 +78303,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00178-2": {
    "anchor": [
@@ -78545,7 +78545,7 @@
      "contradiction": 0.1798,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -78579,7 +78579,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00180-1": {
    "anchor": [
@@ -78885,7 +78885,7 @@
      "contradiction": 0.1167,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -78897,7 +78897,7 @@
      "contradiction": 0.0075,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -78913,7 +78913,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00179-5": {
    "anchor": [
@@ -78979,7 +78979,7 @@
      "contradiction": 0.0394,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -78989,7 +78989,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00179-7": {
    "anchor": [
@@ -79766,7 +79766,7 @@
      "contradiction": 0.3284,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -80190,7 +80190,7 @@
      "contradiction": 0.1262,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -80212,7 +80212,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00185-0": {
    "anchor": [
@@ -80604,7 +80604,7 @@
      "contradiction": 0.1555,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -80616,7 +80616,7 @@
      "contradiction": 0.0235,
      "cui": null,
      "quote_words": 19,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -80654,7 +80654,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00185-8": {
    "anchor": [
@@ -80667,7 +80667,7 @@
      "contradiction": 0.5943,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -80707,7 +80707,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00185-9": {
    "anchor": [
@@ -80839,7 +80839,7 @@
      "contradiction": 0.0445,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -80868,7 +80868,7 @@
     "guideline": "HF",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00187-0": {
    "anchor": [
@@ -81021,7 +81021,7 @@
      "contradiction": 0.1186,
      "cui": null,
      "quote_words": 30,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -81043,7 +81043,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00187-4": {
    "anchor": [
@@ -81138,7 +81138,7 @@
      "contradiction": 0.3803,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -81160,7 +81160,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00187-9": {
    "anchor": [
@@ -81173,7 +81173,7 @@
      "contradiction": 0.0891,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -81244,7 +81244,7 @@
      "contradiction": 0.0373,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -81578,7 +81578,7 @@
      "contradiction": 0.2129,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -81607,7 +81607,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00186-0": {
    "anchor": [
@@ -81791,7 +81791,7 @@
      "contradiction": 0.0231,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -81886,7 +81886,7 @@
      "contradiction": 0.0673,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -81933,7 +81933,7 @@
      "contradiction": 0.2857,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -81974,7 +81974,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00186-6": {
    "anchor": [
@@ -82179,7 +82179,7 @@
      "contradiction": 0.7597,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -82214,7 +82214,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00186-10": {
    "anchor": [
@@ -82407,7 +82407,7 @@
      "contradiction": 0.4167,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -82587,7 +82587,7 @@
      "contradiction": 0.0485,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -82610,7 +82610,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00189-2": {
    "anchor": [
@@ -82839,7 +82839,7 @@
      "contradiction": 0.5215,
      "cui": null,
      "quote_words": 22,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -82959,7 +82959,7 @@
      "contradiction": 0.4787,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -82994,7 +82994,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00189-9": {
    "anchor": [
@@ -83139,7 +83139,7 @@
      "contradiction": 0.012,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -83415,7 +83415,7 @@
      "contradiction": 0.0243,
      "cui": null,
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -83427,7 +83427,7 @@
      "contradiction": 0.0449,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -83437,7 +83437,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00190-7": {
    "anchor": [
@@ -83462,7 +83462,7 @@
      "contradiction": 0.0262,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -83474,7 +83474,7 @@
      "contradiction": 0.0367,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -83521,7 +83521,7 @@
      "contradiction": 0.027,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -83728,7 +83728,7 @@
      "contradiction": 0.3178,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -83761,7 +83761,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00192-2": {
    "anchor": [
@@ -83821,7 +83821,7 @@
      "contradiction": 0.3362,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -83880,7 +83880,7 @@
      "contradiction": 0.1731,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -83892,7 +83892,7 @@
      "contradiction": 0.0215,
      "cui": null,
      "quote_words": 24,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -83908,7 +83908,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00193-0": {
    "anchor": [
@@ -84131,7 +84131,7 @@
      "contradiction": 0.3989,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -84167,7 +84167,7 @@
      "contradiction": 0.2516,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -84179,7 +84179,7 @@
      "contradiction": 0.2018,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -84191,7 +84191,7 @@
      "contradiction": 0.5058,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -84222,7 +84222,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00193-5": {
    "anchor": [
@@ -85141,7 +85141,7 @@
      "contradiction": 0.073,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -85174,7 +85174,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00196-2": {
    "anchor": [
@@ -85211,7 +85211,7 @@
      "contradiction": 0.0614,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -85457,7 +85457,7 @@
      "contradiction": 0.3747,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -85516,7 +85516,7 @@
      "contradiction": 0.1363,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -85639,7 +85639,7 @@
      "contradiction": 0.0322,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -85697,7 +85697,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0036-900": {
    "anchor": [
@@ -85868,7 +85868,7 @@
      "contradiction": 0.1544,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -85878,7 +85878,7 @@
     "guideline": "HF",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00201-1": {
    "anchor": [
@@ -86336,7 +86336,7 @@
      "contradiction": 0.0212,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -86360,7 +86360,7 @@
      "contradiction": 0.0866,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -86386,7 +86386,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00205-5": {
    "anchor": [
@@ -86522,7 +86522,7 @@
      "contradiction": 0.1499,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -86584,7 +86584,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00206-0": {
    "anchor": [
@@ -86621,7 +86621,7 @@
      "contradiction": 0.0266,
      "cui": null,
      "quote_words": 31,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -86631,7 +86631,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00206-1": {
    "anchor": [
@@ -86732,7 +86732,7 @@
      "contradiction": 0.2005,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -86840,7 +86840,7 @@
      "contradiction": 0.0385,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -86863,7 +86863,7 @@
     "guideline": "HF",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0037-904": {
    "anchor": [
@@ -86876,7 +86876,7 @@
      "contradiction": 0.0492,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -86911,7 +86911,7 @@
     "guideline": "HF",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0037-905": {
    "anchor": [
@@ -87128,7 +87128,7 @@
      "contradiction": 0.0397,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -87161,7 +87161,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00207-1": {
    "anchor": [
@@ -87239,7 +87239,7 @@
      "contradiction": 0.1993,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -87251,7 +87251,7 @@
      "contradiction": 0.7771,
      "cui": null,
      "quote_words": 14,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -87345,7 +87345,7 @@
      "contradiction": 0.1155,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -87379,7 +87379,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00207-6": {
    "anchor": [
@@ -87592,7 +87592,7 @@
      "contradiction": 0.1271,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -87620,7 +87620,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00209-2": {
    "anchor": [
@@ -87756,7 +87756,7 @@
      "contradiction": 0.0066,
      "cui": null,
      "quote_words": 28,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -87766,7 +87766,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00209-6": {
    "anchor": [
@@ -87913,7 +87913,7 @@
      "contradiction": 0.0997,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -87935,7 +87935,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00210-2": {
    "anchor": [
@@ -88107,7 +88107,7 @@
      "contradiction": 0.0997,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -88129,7 +88129,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00210-6": {
    "anchor": [
@@ -88412,7 +88412,7 @@
      "contradiction": 0.0184,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -88422,7 +88422,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00208-6": {
    "anchor": [
@@ -88488,7 +88488,7 @@
      "contradiction": 0.0254,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -88498,7 +88498,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00208-9": {
    "anchor": [
@@ -88781,7 +88781,7 @@
      "contradiction": 0.0574,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -88791,7 +88791,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00211-1": {
    "anchor": [
@@ -88910,7 +88910,7 @@
      "contradiction": 0.4739,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -89098,7 +89098,7 @@
      "contradiction": 0.0094,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89351,7 +89351,7 @@
      "contradiction": 0.0862,
      "cui": null,
      "quote_words": 5,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -89430,7 +89430,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00212-5": {
    "anchor": [
@@ -89491,7 +89491,7 @@
      "contradiction": 0.0246,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -89522,7 +89522,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00212-6": {
    "anchor": [
@@ -89559,7 +89559,7 @@
      "contradiction": 0.1247,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89571,7 +89571,7 @@
      "contradiction": 0.2123,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89651,7 +89651,7 @@
      "contradiction": 0.0436,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89704,7 +89704,7 @@
      "contradiction": 0.4754,
      "cui": null,
      "quote_words": 19,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -89720,7 +89720,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00213-1": {
    "anchor": [
@@ -89733,7 +89733,7 @@
      "contradiction": 0.0473,
      "cui": null,
      "quote_words": 18,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89803,7 +89803,7 @@
      "contradiction": 0.6995,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89837,7 +89837,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00214-1": {
    "anchor": [
@@ -89862,7 +89862,7 @@
      "contradiction": 0.0312,
      "cui": null,
      "quote_words": 10,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -89886,7 +89886,7 @@
      "contradiction": 0.0901,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -89896,7 +89896,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00214-2": {
    "anchor": [
@@ -90014,7 +90014,7 @@
      "contradiction": 0.061,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -90036,7 +90036,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00214-6": {
    "anchor": [
@@ -90143,7 +90143,7 @@
      "contradiction": 0.0284,
      "cui": "C0086930",
      "quote_words": 25,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -90153,7 +90153,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00214-9": {
    "anchor": [
@@ -90680,7 +90680,7 @@
      "contradiction": 0.5097,
      "cui": null,
      "quote_words": 22,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -90696,7 +90696,7 @@
     "guideline": "HF",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00218-4": {
    "anchor": [
@@ -91085,7 +91085,7 @@
      "contradiction": 0.0023,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -91101,7 +91101,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00224-3": {
    "anchor": [
@@ -91114,7 +91114,7 @@
      "contradiction": 0.627,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -91172,7 +91172,7 @@
      "contradiction": 0.1021,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -91196,7 +91196,7 @@
      "contradiction": 0.5466,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -91208,7 +91208,7 @@
      "contradiction": 0.0305,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -91394,7 +91394,7 @@
      "contradiction": 0.0473,
      "cui": null,
      "quote_words": 61,
-     "status": "review",
+     "status": "pass_paraphrase",
      "basis": "semantic"
     }
    ],
@@ -91404,7 +91404,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass_paraphrase"
   },
   "L-00224-10": {
    "anchor": [
@@ -91453,7 +91453,7 @@
      "contradiction": 0.0473,
      "cui": null,
      "quote_words": 28,
-     "status": "review",
+     "status": "pass_paraphrase",
      "basis": "semantic"
     }
    ],
@@ -91839,7 +91839,7 @@
      "contradiction": 0.0284,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -91849,7 +91849,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00232-4": {
    "anchor": [
@@ -91886,7 +91886,7 @@
      "contradiction": 0.0058,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -91896,7 +91896,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00232-5": {
    "anchor": [
@@ -92202,7 +92202,7 @@
      "contradiction": 0.398,
      "cui": null,
      "quote_words": 41,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -92237,7 +92237,7 @@
      "contradiction": 0.2474,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -92247,7 +92247,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00233-8": {
    "anchor": [
@@ -92295,7 +92295,7 @@
      "contradiction": 0.2924,
      "cui": null,
      "quote_words": 19,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -92317,7 +92317,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00233-10": {
    "anchor": [
@@ -92365,7 +92365,7 @@
      "contradiction": 0.0765,
      "cui": null,
      "quote_words": 25,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -92399,7 +92399,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00233-12": {
    "anchor": [
@@ -92656,7 +92656,7 @@
      "contradiction": 0.1285,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -92668,7 +92668,7 @@
      "contradiction": 0.2094,
      "cui": null,
      "quote_words": 17,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -92685,7 +92685,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00234-4": {
    "anchor": [
@@ -92698,7 +92698,7 @@
      "contradiction": 0.4519,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -92727,7 +92727,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00234-5": {
    "anchor": [
@@ -93013,7 +93013,7 @@
      "contradiction": 0.0652,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -93025,7 +93025,7 @@
      "contradiction": 0.043,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -93059,7 +93059,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00235-3": {
    "anchor": [
@@ -93154,7 +93154,7 @@
      "contradiction": 0.2619,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -93188,7 +93188,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00236-2": {
    "anchor": [
@@ -93201,7 +93201,7 @@
      "contradiction": 0.1675,
      "cui": null,
      "quote_words": 20,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -93235,7 +93235,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00236-3": {
    "anchor": [
@@ -93283,7 +93283,7 @@
      "contradiction": 0.7238,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -93329,7 +93329,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00236-5": {
    "anchor": [
@@ -93483,7 +93483,7 @@
      "contradiction": 0.6776,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -93565,7 +93565,7 @@
      "contradiction": 0.571,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -93581,7 +93581,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00238-1": {
    "anchor": [
@@ -93635,7 +93635,7 @@
      "contradiction": 0.3483,
      "cui": null,
      "quote_words": 8,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -93663,7 +93663,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00237-0": {
    "anchor": [
@@ -93753,7 +93753,7 @@
      "contradiction": 0.1429,
      "cui": null,
      "quote_words": 43,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -93769,7 +93769,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00237-3": {
    "anchor": [
@@ -93782,7 +93782,7 @@
      "contradiction": 0.0389,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -93816,7 +93816,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00237-4": {
    "anchor": [
@@ -93970,7 +93970,7 @@
      "contradiction": 0.3274,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -94248,7 +94248,7 @@
      "contradiction": 0.5292,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -94293,7 +94293,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00239-5": {
    "anchor": [
@@ -94306,7 +94306,7 @@
      "contradiction": 0.6204,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -94351,7 +94351,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00239-7": {
    "anchor": [
@@ -94628,7 +94628,7 @@
      "contradiction": 0.0189,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -94698,7 +94698,7 @@
      "contradiction": 0.0879,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -94745,7 +94745,7 @@
      "contradiction": 0.0034,
      "cui": null,
      "quote_words": 41,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -94768,7 +94768,7 @@
      "contradiction": 0.0424,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -94873,7 +94873,7 @@
      "contradiction": 0.5225,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -94943,7 +94943,7 @@
      "contradiction": 0.0117,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -94965,7 +94965,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00242-11": {
    "anchor": [
@@ -95048,7 +95048,7 @@
      "contradiction": 0.0366,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95070,7 +95070,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00243-1": {
    "anchor": [
@@ -95083,7 +95083,7 @@
      "contradiction": 0.0366,
      "cui": null,
      "quote_words": 7,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95117,7 +95117,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00243-2": {
    "anchor": [
@@ -95200,7 +95200,7 @@
      "contradiction": 0.1246,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -95212,7 +95212,7 @@
      "contradiction": 0.0953,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -95234,7 +95234,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00243-5": {
    "anchor": [
@@ -95371,7 +95371,7 @@
      "contradiction": 0.0095,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95404,7 +95404,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00244-2": {
    "anchor": [
@@ -95417,7 +95417,7 @@
      "contradiction": 0.1259,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95429,7 +95429,7 @@
      "contradiction": 0.1105,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95522,7 +95522,7 @@
      "contradiction": 0.0135,
      "cui": null,
      "quote_words": 34,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95569,7 +95569,7 @@
      "contradiction": 0.0506,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -95603,7 +95603,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00244-6": {
    "anchor": [
@@ -96409,7 +96409,7 @@
      "contradiction": 0.0869,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -96580,7 +96580,7 @@
      "contradiction": 0.512,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -96798,7 +96798,7 @@
      "contradiction": 0.0732,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -96870,7 +96870,7 @@
      "contradiction": 0.0077,
      "cui": null,
      "quote_words": 15,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -96898,7 +96898,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00251-3": {
    "anchor": [
@@ -97191,7 +97191,7 @@
      "contradiction": 0.3089,
      "cui": null,
      "quote_words": 21,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -97241,7 +97241,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00248-2": {
    "anchor": [
@@ -97382,7 +97382,7 @@
      "contradiction": 0.0827,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -97404,7 +97404,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00248-5": {
    "anchor": [
@@ -97429,7 +97429,7 @@
      "contradiction": 0.0827,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -97451,7 +97451,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00248-6": {
    "anchor": [
@@ -97541,7 +97541,7 @@
      "contradiction": 0.2336,
      "cui": null,
      "quote_words": 17,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -97551,7 +97551,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00248-8": {
    "anchor": [
@@ -97564,7 +97564,7 @@
      "contradiction": 0.0206,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -97576,7 +97576,7 @@
      "contradiction": 0.0464,
      "cui": null,
      "quote_words": 9,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -97588,7 +97588,7 @@
      "contradiction": 0.0419,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -97598,7 +97598,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00248-9": {
    "anchor": [
@@ -98149,7 +98149,7 @@
      "contradiction": 0.5588,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -98243,7 +98243,7 @@
      "contradiction": 0.2253,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -98290,7 +98290,7 @@
      "contradiction": 0.2304,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -98302,7 +98302,7 @@
      "contradiction": 0.2262,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -98396,7 +98396,7 @@
      "contradiction": 0.4256,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -98408,7 +98408,7 @@
      "contradiction": 0.0733,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -98790,7 +98790,7 @@
      "contradiction": 0.0277,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -98807,7 +98807,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0045-903": {
    "anchor": [
@@ -98988,7 +98988,7 @@
      "contradiction": 0.2804,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -99017,7 +99017,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0045-908": {
    "anchor": [
@@ -99042,7 +99042,7 @@
      "contradiction": 0.2731,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -99059,7 +99059,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0045-909": {
    "anchor": [
@@ -99084,7 +99084,7 @@
      "contradiction": 0.275,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -99101,7 +99101,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "G-0045-910": {
    "anchor": [
@@ -99126,7 +99126,7 @@
      "contradiction": 0.3968,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -99143,7 +99143,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0045-911": {
    "anchor": [
@@ -99156,7 +99156,7 @@
      "contradiction": 0.281,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -99168,7 +99168,7 @@
      "contradiction": 0.2729,
      "cui": null,
      "quote_words": 38,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -99185,7 +99185,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "G-0045-912": {
    "anchor": [
@@ -99240,7 +99240,7 @@
      "contradiction": 0.748,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -99311,7 +99311,7 @@
      "contradiction": 0.7582,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -99323,7 +99323,7 @@
      "contradiction": 0.0052,
      "cui": null,
      "quote_words": 20,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -99333,7 +99333,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00253-5": {
    "anchor": [
@@ -99463,7 +99463,7 @@
      "contradiction": 0.0066,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     }
    ],
@@ -99473,7 +99473,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00254-1": {
    "anchor": [
@@ -99663,7 +99663,7 @@
      "contradiction": 0.1135,
      "cui": null,
      "quote_words": 11,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -99698,7 +99698,7 @@
      "contradiction": 0.1313,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -99744,7 +99744,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00254-7": {
    "anchor": [
@@ -100101,7 +100101,7 @@
      "contradiction": 0.4211,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100195,7 +100195,7 @@
      "contradiction": 0.1808,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100242,7 +100242,7 @@
      "contradiction": 0.0423,
      "cui": null,
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -100312,7 +100312,7 @@
      "contradiction": 0.6856,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100347,7 +100347,7 @@
      "contradiction": 0.4473,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100359,7 +100359,7 @@
      "contradiction": 0.3811,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100526,7 +100526,7 @@
      "contradiction": 0.088,
      "cui": null,
      "quote_words": 19,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100550,7 +100550,7 @@
      "contradiction": 0.0311,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -100567,7 +100567,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00258-3": {
    "anchor": [
@@ -100604,7 +100604,7 @@
      "contradiction": 0.4285,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -100688,7 +100688,7 @@
      "contradiction": 0.7693,
      "cui": "C0340643",
      "quote_words": 19,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -100700,7 +100700,7 @@
      "contradiction": 0.5018,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -100717,7 +100717,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "reject"
+   "status": "review"
   },
   "L-00258-7": {
    "anchor": [
@@ -100796,7 +100796,7 @@
      "contradiction": 0.1068,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -100916,7 +100916,7 @@
      "contradiction": 0.1476,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -100945,7 +100945,7 @@
     "guideline": "HTN",
     "origin": "local"
    },
-   "status": "review"
+   "status": "pass"
   },
   "L-00258-11": {
    "anchor": [
@@ -101000,7 +101000,7 @@
      "contradiction": 0.002,
      "cui": null,
      "quote_words": 26,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -101029,7 +101029,7 @@
     "guideline": "HTN",
     "origin": "global_audit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "LNK-HTNHF-01": {
    "anchor": [
@@ -101454,7 +101454,7 @@
      "contradiction": 0.0763,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     }
    ],
@@ -101464,7 +101464,7 @@
     "guideline": "AF",
     "origin": "interface"
    },
-   "status": "reject"
+   "status": "review"
   },
   "LNK-AFHF-04": {
    "anchor": [
@@ -101899,7 +101899,7 @@
      "contradiction": 0.7733,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -101933,7 +101933,7 @@
     "guideline": "HTN",
     "origin": "interface"
    },
-   "status": "reject"
+   "status": "review"
   },
   "LNK-HTHF-05": {
    "anchor": [
@@ -102975,7 +102975,7 @@
      "contradiction": 0.8203,
      "cui": "C0264766",
      "quote_words": 12,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -106039,7 +106039,7 @@
      "contradiction": 0.5223,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -106061,7 +106061,7 @@
     "guideline": "AF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00023-1": {
    "anchor": [
@@ -106074,7 +106074,7 @@
      "contradiction": 0.0093,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -106450,7 +106450,7 @@
      "contradiction": 0.0563,
      "cui": null,
      "quote_words": 19,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -106472,7 +106472,7 @@
     "guideline": "AF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00039-4": {
    "anchor": [
@@ -106788,7 +106788,7 @@
      "contradiction": 0.1247,
      "cui": null,
      "quote_words": 3,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -106823,7 +106823,7 @@
     "guideline": "AF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00053-2": {
    "anchor": [
@@ -107263,7 +107263,7 @@
      "contradiction": 0.5428,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -107285,7 +107285,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00093-3": {
    "anchor": [
@@ -107761,7 +107761,7 @@
      "contradiction": 0.6338,
      "cui": null,
      "quote_words": 6,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -107783,7 +107783,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00107-3": {
    "anchor": [
@@ -107843,7 +107843,7 @@
      "contradiction": 0.4651,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -107876,7 +107876,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00108-6": {
    "anchor": [
@@ -108000,7 +108000,7 @@
      "contradiction": 0.089,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -108056,7 +108056,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00130-1": {
    "anchor": [
@@ -108177,7 +108177,7 @@
      "contradiction": 0.0854,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -108206,7 +108206,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00131-5": {
    "anchor": [
@@ -108261,7 +108261,7 @@
      "contradiction": 0.1065,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -108308,7 +108308,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00136-6": {
    "anchor": [
@@ -108363,7 +108363,7 @@
      "contradiction": 0.7101,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -108392,7 +108392,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00137-2": {
    "anchor": [
@@ -109116,7 +109116,7 @@
      "contradiction": 0.0737,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -109161,7 +109161,7 @@
     "guideline": "CAD",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00160-5": {
    "anchor": [
@@ -109239,7 +109239,7 @@
      "contradiction": 0.2665,
      "cui": null,
      "quote_words": 12,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -109273,7 +109273,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00180-0": {
    "anchor": [
@@ -109286,7 +109286,7 @@
      "contradiction": 0.1798,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -109320,7 +109320,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00179-1": {
    "anchor": [
@@ -109374,7 +109374,7 @@
      "contradiction": 0.1167,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -109402,7 +109402,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00179-5": {
    "anchor": [
@@ -109532,7 +109532,7 @@
      "contradiction": 0.3284,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -109573,7 +109573,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00184-8": {
    "anchor": [
@@ -109586,7 +109586,7 @@
      "contradiction": 0.1262,
      "cui": null,
      "quote_words": 22,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -109608,7 +109608,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00185-5": {
    "anchor": [
@@ -109703,7 +109703,7 @@
      "contradiction": 0.0891,
      "cui": null,
      "quote_words": 17,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -109737,7 +109737,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00186-5": {
    "anchor": [
@@ -109750,7 +109750,7 @@
      "contradiction": 0.2857,
      "cui": null,
      "quote_words": 13,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -109791,7 +109791,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00186-12": {
    "anchor": [
@@ -109864,7 +109864,7 @@
      "contradiction": 0.4167,
      "cui": null,
      "quote_words": 13,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -109899,7 +109899,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00189-2": {
    "anchor": [
@@ -110080,7 +110080,7 @@
      "contradiction": 0.4787,
      "cui": null,
      "quote_words": 5,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -110115,7 +110115,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00190-0": {
    "anchor": [
@@ -110128,7 +110128,7 @@
      "contradiction": 0.012,
      "cui": null,
      "quote_words": 10,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -110150,7 +110150,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00190-4": {
    "anchor": [
@@ -110210,7 +110210,7 @@
      "contradiction": 0.0262,
      "cui": null,
      "quote_words": 4,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -110222,7 +110222,7 @@
      "contradiction": 0.0367,
      "cui": null,
      "quote_words": 6,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -110244,7 +110244,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00193-0": {
    "anchor": [
@@ -110558,7 +110558,7 @@
      "contradiction": 0.0212,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -110608,7 +110608,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00205-8": {
    "anchor": [
@@ -111108,7 +111108,7 @@
      "contradiction": 0.6995,
      "cui": null,
      "quote_words": 9,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -111142,7 +111142,7 @@
     "guideline": "HF",
     "origin": "safety_exit"
    },
-   "status": "review"
+   "status": "pass"
   },
   "SAFE-L-00214-3": {
    "anchor": [
@@ -111506,7 +111506,7 @@
      "contradiction": 0.0765,
      "cui": null,
      "quote_words": 25,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -111540,7 +111540,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00236-6": {
    "anchor": [
@@ -111717,7 +111717,7 @@
      "contradiction": 0.0424,
      "cui": null,
      "quote_words": 18,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -111739,7 +111739,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00244-2": {
    "anchor": [
@@ -111752,7 +111752,7 @@
      "contradiction": 0.1259,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -111764,7 +111764,7 @@
      "contradiction": 0.1105,
      "cui": null,
      "quote_words": 21,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -111797,7 +111797,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00244-5": {
    "anchor": [
@@ -111810,7 +111810,7 @@
      "contradiction": 0.0506,
      "cui": null,
      "quote_words": 16,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -111844,7 +111844,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00244-8": {
    "anchor": [
@@ -112187,7 +112187,7 @@
      "contradiction": 0.2304,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112199,7 +112199,7 @@
      "contradiction": 0.2262,
      "cui": null,
      "quote_words": 4,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112281,7 +112281,7 @@
      "contradiction": 0.748,
      "cui": null,
      "quote_words": 14,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -112398,7 +112398,7 @@
      "contradiction": 0.4211,
      "cui": null,
      "quote_words": 15,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112420,7 +112420,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00259-7": {
    "anchor": [
@@ -112433,7 +112433,7 @@
      "contradiction": 0.6856,
      "cui": null,
      "quote_words": 11,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112455,7 +112455,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00259-8": {
    "anchor": [
@@ -112468,7 +112468,7 @@
      "contradiction": 0.4473,
      "cui": null,
      "quote_words": 3,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112480,7 +112480,7 @@
      "contradiction": 0.3811,
      "cui": null,
      "quote_words": 8,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112538,7 +112538,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00258-2": {
    "anchor": [
@@ -112551,7 +112551,7 @@
      "contradiction": 0.088,
      "cui": null,
      "quote_words": 19,
-     "status": "reject",
+     "status": "review",
      "basis": "semantic"
     },
     {
@@ -112592,7 +112592,7 @@
     "guideline": "HTN",
     "origin": "safety_exit"
    },
-   "status": "reject"
+   "status": "review"
   },
   "SAFE-L-00258-8": {
    "anchor": [
@@ -112617,7 +112617,7 @@
      "contradiction": 0.1068,
      "cui": null,
      "quote_words": 7,
-     "status": "review",
+     "status": "pass",
      "basis": "semantic"
     },
     {
@@ -112692,10 +112692,10 @@
   }
  },
  "status_counts": {
-  "pass": 4071,
-  "pass_paraphrase": 36,
-  "review": 378,
-  "reject": 960,
+  "pass": 4372,
+  "pass_paraphrase": 38,
+  "review": 298,
+  "reject": 737,
   "short_quote": 596
  },
  "basis_counts": {

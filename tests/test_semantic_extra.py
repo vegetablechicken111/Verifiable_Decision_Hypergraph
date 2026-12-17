@@ -42,7 +42,7 @@ class TestStatusMachine(unittest.TestCase):
         self.assertEqual(st, "pass")
 
     def test_low_entail_rejects(self):
-        st = semantic.atom_status({"var": "af_present", "offset_hit": True, "entail": 0.1}, self.cfg)
+        st = semantic.atom_status({"var": "af_present", "offset_hit": True, "entail": 0.02}, self.cfg)
         self.assertEqual(st, "reject")
 
     def test_paraphrase_needs_concept(self):

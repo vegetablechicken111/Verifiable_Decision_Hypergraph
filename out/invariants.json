@@ -1525,14 +1525,14 @@
   },
   "I1b_semantic_support": {
     "rules": 1949,
-    "rules_closed": 776,
-    "closure_rate": 0.3982,
+    "rules_closed": 918,
+    "closure_rate": 0.471,
     "atom_status": {
-      "pass": 4071,
-      "review": 360,
-      "reject": 955,
+      "pass": 4372,
+      "reject": 734,
       "short_quote": 557,
-      "pass_paraphrase": 6
+      "review": 278,
+      "pass_paraphrase": 8
     },
     "atom_basis": {
       "semantic": 4938,
@@ -1542,7 +1542,7 @@
     "atoms_with_cui": 550,
     "cui_rate": 0.0925,
     "thresholds": {
-      "tau_entail": 0.25,
+      "tau_entail": 0.16,
       "delta_necessity": 0.1
     },
     "nli_model": "C:\\zhuangji\\GRM\\12月工作\\work\\models\\nli-MiniLM2-L6-H768",
@@ -1565,7 +1565,6 @@
         "rule": "AF-R024-0",
         "guideline": "AF",
         "rejected": [
-          "rheumatic_mitral_stenosis",
           "mechanical_valve"
         ]
       },
@@ -1592,17 +1591,9 @@
         ]
       },
       {
-        "rule": "AF-R035-0",
-        "guideline": "AF",
-        "rejected": [
-          "bleeding_risk"
-        ]
-      },
-      {
         "rule": "AF-R038-0",
         "guideline": "AF",
         "rejected": [
-          "oac_continued",
           "laao_without_oac_benefit"
         ]
       },
@@ -1624,7 +1615,6 @@
         "rule": "AF-R051-0",
         "guideline": "AF",
         "rejected": [
-          "oac_recommended",
           "mechanical_valve",
           "recent_stroke_or_tia"
         ]
@@ -1637,13 +1627,6 @@
         ]
       },
       {
-        "rule": "AF-R056-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
-        ]
-      },
-      {
         "rule": "AF-R057-0",
         "guideline": "AF",
         "rejected": [
@@ -1652,32 +1635,11 @@
         ]
       },
       {
-        "rule": "AF-R059-0",
-        "guideline": "AF",
-        "rejected": [
-          "ms_severity"
-        ]
-      },
-      {
         "rule": "AF-R060-0",
         "guideline": "AF",
         "rejected": [
           "ms_severity",
           "mechanical_valve"
-        ]
-      },
-      {
-        "rule": "AF-R064-0",
-        "guideline": "AF",
-        "rejected": [
-          "stroke_risk"
-        ]
-      },
-      {
-        "rule": "AF-R065-0",
-        "guideline": "AF",
-        "rejected": [
-          "oac_recommended"
         ]
       },
       {
@@ -1762,8 +1724,7 @@
         "rule": "AF-R137-0",
         "guideline": "AF",
         "rejected": [
-          "rate_control",
-          "avna_recommended"
+          "rate_control"
         ]
       },
       {
@@ -1823,13 +1784,6 @@
         ]
       },
       {
-        "rule": "CAD-R005-0",
-        "guideline": "CAD",
-        "rejected": [
-          "mbfr_addition_useful"
-        ]
-      },
-      {
         "rule": "CAD-R010-0",
         "guideline": "CAD",
         "rejected": [
@@ -1868,13 +1822,6 @@
         ]
       },
       {
-        "rule": "CAD-R043-0",
-        "guideline": "CAD",
-        "rejected": [
-          "pcsk9_inhibitor_recommended"
-        ]
-      },
-      {
         "rule": "CAD-R048-0",
         "guideline": "CAD",
         "rejected": [
@@ -1906,7 +1853,6 @@
         "rule": "CAD-R071-0",
         "guideline": "CAD",
         "rejected": [
-          "pci_dapt_indication",
           "dapt"
         ]
       },
@@ -1959,7 +1905,6 @@
         "rule": "CAD-R084-0",
         "guideline": "CAD",
         "rejected": [
-          "mi_history",
           "lvef",
           "beta_blocker"
         ]
@@ -1975,15 +1920,63 @@
         "rule": "CAD-R095-0",
         "guideline": "CAD",
         "rejected": [
-          "lvef",
-          "ivabradine_recommended"
+          "lvef"
         ]
       },
       {
-        "rule": "CAD-R098-0",
+        "rule": "CAD-R106-0",
         "guideline": "CAD",
         "rejected": [
-          "lvef"
+          "lad_involvement"
+        ]
+      },
+      {
+        "rule": "CAD-R107-0",
+        "guideline": "CAD",
+        "rejected": [
+          "syntax_score"
+        ]
+      },
+      {
+        "rule": "CAD-R117-0",
+        "guideline": "CAD",
+        "rejected": [
+          "renin_angiotensin_system_drugs_pregnancy"
+        ]
+      },
+      {
+        "rule": "CAD-R144-0",
+        "guideline": "CAD",
+        "rejected": [
+          "ppci_recommended"
+        ]
+      },
+      {
+        "rule": "CAD-R163-0",
+        "guideline": "CAD",
+        "rejected": [
+          "fondaparinux_for_pci"
+        ]
+      },
+      {
+        "rule": "CAD-R183-0",
+        "guideline": "CAD",
+        "rejected": [
+          "ppci_delay_minutes"
+        ]
+      },
+      {
+        "rule": "CAD-R185-0",
+        "guideline": "CAD",
+        "rejected": [
+          "posterior_stemi_suspected"
+        ]
+      },
+      {
+        "rule": "CAD-R189-0",
+        "guideline": "CAD",
+        "rejected": [
+          "aspiration_thrombectomy_routine"
         ]
       }
     ],

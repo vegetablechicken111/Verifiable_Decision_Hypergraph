@@ -36,7 +36,7 @@ class SemanticConfig:
     batch_size: int = 16
     max_length: int = 512
     # 默认阈值，未校准前只是占位；校准后由 calibrate.py 覆盖
-    tau_entail: float = 0.25  # 章节级图 a62f5b6 上 120 条标注校准的 balanced 工作点（P0.87/R0.84）；换图需重标重校
+    tau_entail: float = 0.16  # 新图 a62f5b6、人工复核 120 条校准的 balanced 工作点（P0.79/R0.84）
     tau_contradiction: float = 0.70
     tau_link: float = 0.80
     delta_necessity: float = 0.10  # 仅旧图 50 条必要性标注（45:5），偏弱，等新图标完再校
