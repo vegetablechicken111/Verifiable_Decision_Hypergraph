@@ -132,3 +132,15 @@ class TestVerifyIntegration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestDefaultsMatchCalibration(unittest.TestCase):
+    def test_default_threshold_matches_calibration(self):
+        cal = ROOT / 'out' / 'calibration.json'
+        if not cal.exists():
+            self.skipTest('out/calibration.json not present')
+        data = json.loads(cal.read_text(encoding='utf-8'))
+        thr = data['tasks']['entail']['threshold_on_raw_balanced']['threshold']
+        self.assertAlmostEqual(semantic.SemanticConfig().tau_entail, thr, places=3)
+
+    def test_nli_model_default_is_minilm(self):
+        self.assertIn('MiniLM', semantic.SemanticConfig().nli_model)

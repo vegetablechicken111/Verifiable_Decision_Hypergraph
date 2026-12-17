@@ -31,15 +31,15 @@ from pathlib import Path
 
 @dataclass
 class SemanticConfig:
-    nli_model: str = "cross-encoder/nli-deberta-v3-base"
+    nli_model: str = "cross-encoder/nli-MiniLM2-L6-H768"
     device: str = "cpu"
     batch_size: int = 16
     max_length: int = 512
     # 默认阈值，未校准前只是占位；校准后由 calibrate.py 覆盖
-    tau_entail: float = 0.50  # 150 条标注上校准：raw 0.50 ≈ P0.83/R0.81；等渗后工作点 0.61
+    tau_entail: float = 0.25  # 章节级图 a62f5b6 上 120 条标注校准的 balanced 工作点（P0.87/R0.84）；换图需重标重校
     tau_contradiction: float = 0.70
     tau_link: float = 0.80
-    delta_necessity: float = 0.10  # 必要性样本弱（45:5），先用偏保守的低阈值
+    delta_necessity: float = 0.10  # 仅旧图 50 条必要性标注（45:5），偏弱，等新图标完再校
     min_population_overlap: float = 0.5  # 冲突要求人群前件交集达到该比例，避免"共享一个 af_present"就算同一群人
 
 
@@ -47,8 +47,8 @@ class SemanticConfig:
     def from_calibration(cls, path: str | Path, operating_point: str = "balanced", **kwargs) -> "SemanticConfig":
         """从 calibration.json 读阈值。
 
-        ``operating_point``：``balanced``（漏检与误报同价，F1 最优）或 ``safety``
-        （误报更贵，阈值更高，宁可多送人工复核）。
+        ``operating_point``：``balanced``（漏检与误报同价，错误总数最小）或 ``safety``
+        （误报更贵，阈值更高，宁可多送人工复核）。阈值随图与标注变化，换图必须重校。
         """
         cfg = cls(**kwargs)
         p = Path(path)

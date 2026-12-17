@@ -72,78 +72,72 @@ python -m hgx.calibrate --scores out/semantic_scores.json --labels labels.csv --
 
 ---
 
-## 3.1 阈值与状态（2026-12-09 校准）
+## 3.1 阈值与状态（章节级新图 a62f5b6，120 条标注校准）
 
-在 150 条标注上做 5 折校准后的结论：
+在章节级新图（1,981 条超边）上重新标注 120 条（支持 93 / 部分 17 / 不支持 10），5 折校准后：
 
 | 量 | 值 |
 |---|---|
-| AUC（支持 vs 其余） | 0.774 |
-| AUC（支持 vs 不支持） | 0.874 |
-| ECE（原始分） | **0.099** |
-| ECE（等渗，out-of-fold） | 0.143（**比原始分更差，说明 150 条样本不足以拟合等渗**） |
-| 工作点·最小错误（漏检=误报） | **0.29**（P=0.7937 / R=0.9434） |
-| 工作点·代码默认 | **0.50**（P≈0.81 / R≈0.82，介于两者之间） |
-| 工作点·安全优先（误报 3 倍代价） | **0.75**（P=0.9032 / R=0.5283） |
+| AUC（支持 vs 其余） | **0.746** |
+| ECE（原始分） | **0.275** |
+| ECE（等渗，out-of-fold） | 0.099（120 条上等渗比原始分好） |
+| 工作点·balanced（漏检=误报） | **0.25**（P=0.8667 / R=0.8387） |
+| 工作点·safety（误报 3 倍代价） | **0.26**（P=0.8736 / R=0.8172） |
 
-`out/calibration.json` 存了完整的等渗曲线、三个工作点与 ECE，可直接复查。
+> 旧图（740 条）曾用 150 条标注校准得到 0.50。图从「推荐表格提取」改为「章节提取」后原文变
+> 长、原始分被压低，同一模型的最优阈值从 0.50 掉到 0.25。**阈值必须随图和标注重校，不能跨图套用。**
 
-三个工作点都可以从文件切：
+`out/calibration.json` 存了完整的等渗曲线、工作点与 ECE，可直接复查。
 
 ```python
-SemanticConfig.from_calibration("out/calibration.json")                       # 最小错误
-SemanticConfig.from_calibration("out/calibration.json", operating_point="safety")  # 安全优先
-SemanticConfig()                                                              # 默认 0.50
+SemanticConfig.from_calibration("out/calibration.json")                       # balanced
+SemanticConfig.from_calibration("out/calibration.json", operating_point="safety")  # safety
+SemanticConfig()                                                              # 默认 0.25（= 当前 balanced）
 ```
 
-选哪个取决于"漏掉一条不支持的规则"和"多送一条去人工复核"哪个更贵。
-论文里报数时必须写明用的是哪个口径。
+选哪个取决于"漏掉一条不支持的规则"和"多送一条去人工复核"哪个更贵。论文里报数时必须写明用的是哪个口径。
 
-
-SemanticConfig.tau_entail 已从 0.75 改为 **0.50**。原来的 0.75 在标注集上只有 0.44 召回。
-
+`SemanticConfig.tau_entail` 默认值为 **0.25**，与当前产物一致；换图后需重标并重校。
 每个原子落一个状态：
 
 | 状态 | 条件 |
 |---|---|
 | pass | 偏移命中 且 entail ≥ τ |
 | pass_paraphrase | 偏移未命中，但 entail ≥ τ 且有概念链接 |
-| 
-eview | entail ≥ 0.6·τ，进人工队列 |
-| 
-eject | entail 太低，或 contradiction ≥ 0.9 |
+| short_quote | 引文不足 3 个词，无法判定，进人工队列 |
+| review | entail ≥ 0.6·τ，进人工队列 |
+| reject | entail 太低，或 contradiction ≥ 0.9 |
 
-在旧版 740 条规则上的分布：**pass 1686 / pass_paraphrase 6 / review 327 / reject 562**（共 2,581 个原子）。
+在章节级新图（1,981 条规则 / 6,041 个原子）上的分布：**pass 4,071 / pass_paraphrase 36 / review 378 / reject 960 / short_quote 596**。
 
 不改阈值重跑状态（不重新推理）：
 
-`powershell
+```powershell
 python -m hgx.semantic --rethreshold out/semantic_scores.json --out out/semantic_scores.json
-`
+```
 
 
 ---
 
 ## 3.2 接入 verify.py（I1b）
 
-erify() 现在会在存在 out/semantic_scores.json 时自动追加一段 I1b_semantic_support：
+
+verify() 现在会在存在 out/semantic_scores.json 时自动追加一段 I1b_semantic_support：
 
 | 字段 | 含义 |
 |---|---|
-| 
-ules_closed / closure_rate | 所有原子都通过（pass / pass_paraphrase）的规则数 |
-| tom_status | 各状态计数 |
-| tom_basis | semantic / lexical 各多少 |
-| 
-ejected_rules | 含 reject 原子的规则（前 60 条） |
+| `rules_closed` / `closure_rate` | 所有原子都通过（pass / pass_paraphrase）的规则数 |
+| `atom_status` | 各状态计数 |
+| `atom_basis` | semantic / lexical 各多少 |
+| `rejected_rules` | 含 reject 原子的规则（前 60 条） |
 
 summary_line() 也会带上 I1b。
 
 **旧版图（740 条规则）上的结果：**
 
-`
+```
 I1 100.0% (708/708)  ...  I1b 51.5% (365/708)
-`
+```
 
 字符级证据闭包 100%，语义支持只有 51.5%。差距说明：**引文能按字符搜到，不等于它支持这条规则**——
 这正是论文 §4.6 里 A2 假设被违反的量化形式。
@@ -194,7 +188,7 @@ I1 100.0% (708/708)  ...  I1b 51.5% (365/708)
 | out/report.md → §3.1 | 报告里的语义小节 |
 
 实体链接已接项目自带的 
-egistry 别名表（438 行归一逻辑），UMLS 后端与神经共指模型
+registry 别名表（438 行归一逻辑），UMLS 后端与神经共指模型
 仍是 TODO——两者都需要额外下载 0.5–1.5 GB 模型，且不影响当前结论。
 
 
