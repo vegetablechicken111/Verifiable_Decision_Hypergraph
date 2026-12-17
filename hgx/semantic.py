@@ -39,7 +39,7 @@ class SemanticConfig:
     tau_entail: float = 0.16  # 新图 a62f5b6、人工复核 120 条校准的 balanced 工作点（P0.79/R0.84）
     tau_contradiction: float = 0.70
     tau_link: float = 0.80
-    delta_necessity: float = 0.10  # 仅旧图 50 条必要性标注（45:5），偏弱，等新图标完再校
+    delta_necessity: float = 0.18  # 新图 100 条人工标注校准的必要性阈值（P0.93/R0.54，偏保守）
     min_population_overlap: float = 0.5  # 冲突要求人群前件交集达到该比例，避免"共享一个 af_present"就算同一群人
 
 
@@ -60,6 +60,9 @@ class SemanticConfig:
         thr = (entail.get(key) or entail.get("threshold_on_raw", {})).get("threshold")
         if thr is not None:
             cfg.tau_entail = float(thr)
+        nec = data.get("tasks", {}).get("necessity", {}).get("threshold_on_delta", {}).get("threshold")
+        if nec is not None:
+            cfg.delta_necessity = float(nec)
         return cfg
     premise_chars: int = 1600
 

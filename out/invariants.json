@@ -1547,7 +1547,7 @@
     "cui_rate": 0.3881,
     "thresholds": {
       "tau_entail": 0.16,
-      "delta_necessity": 0.1
+      "delta_necessity": 0.18
     },
     "nli_model": "C:\\zhuangji\\GRM\\12月工作\\work\\models\\nli-MiniLM2-L6-H768",
     "rejected_rules": [
@@ -1989,10 +1989,18 @@
   "I5_semantic_necessity": {
     "rules": 1115,
     "atoms_checked": 2421,
-    "necessary": 864,
-    "necessity_rate": 0.3569,
-    "delta_threshold": 0.1,
+    "necessary": 658,
+    "necessity_rate": 0.2718,
+    "delta_threshold": 0.18,
     "redundant_examples": [
+      {
+        "rule": "AF-R002-0",
+        "atoms": 2,
+        "necessary": 1,
+        "redundant": [
+          "diagnostic_testing"
+        ]
+      },
       {
         "rule": "AF-R003-0",
         "atoms": 3,
@@ -2076,9 +2084,10 @@
       {
         "rule": "AF-R012-0",
         "atoms": 2,
-        "necessary": 1,
+        "necessary": 0,
         "redundant": [
-          "af_present"
+          "af_present",
+          "rhythm_control"
         ]
       },
       {
@@ -2091,6 +2100,14 @@
       },
       {
         "rule": "AF-R015-0",
+        "atoms": 1,
+        "necessary": 0,
+        "redundant": [
+          "af_present"
+        ]
+      },
+      {
+        "rule": "AF-R016-0",
         "atoms": 1,
         "necessary": 0,
         "redundant": [
@@ -2141,27 +2158,11 @@
       {
         "rule": "AF-R024-0",
         "atoms": 4,
-        "necessary": 1,
+        "necessary": 0,
         "redundant": [
           "af_present",
+          "rheumatic_mitral_stenosis",
           "mechanical_valve",
-          "oac_recommended"
-        ]
-      },
-      {
-        "rule": "AF-R025-0",
-        "atoms": 2,
-        "necessary": 1,
-        "redundant": [
-          "af_present"
-        ]
-      },
-      {
-        "rule": "AF-R026-0",
-        "atoms": 3,
-        "necessary": 1,
-        "redundant": [
-          "af_present",
           "oac_recommended"
         ]
       }

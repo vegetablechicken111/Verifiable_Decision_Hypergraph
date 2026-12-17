@@ -89,6 +89,19 @@
      1.0
     ]
    ]
+  },
+  "necessity": {
+   "n": 100,
+   "positives": 71,
+   "auc_note": "样本严重不平衡（正例占绝大多数），阈值只作参考",
+   "threshold_on_delta": {
+    "threshold": 0.18,
+    "cost": 42.0,
+    "precision": 0.9268,
+    "recall": 0.5352,
+    "flagged": 41,
+    "n": 100
+   }
   }
  }
 }

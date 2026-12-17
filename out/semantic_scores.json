@@ -8,7 +8,7 @@
   "delta_necessity": 0.1,
   "thresholds_applied": {
    "tau_entail": 0.16,
-   "delta_necessity": 0.1
+   "delta_necessity": 0.18
   }
  },
  "calls": 10468,

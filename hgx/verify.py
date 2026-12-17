@@ -239,14 +239,19 @@ def check_conflicts(edges: list[Hyperedge], conflicts: list[dict]) -> dict:
     }
 
 
-def check_semantic_necessity(edges: list, semantic: dict | None, delta: float = 0.10) -> dict | None:
+def check_semantic_necessity(edges: list, semantic: dict | None, delta: float | None = None) -> dict | None:
     """I5：用「遮掉原文片段后蕴含下降多少」判条件是否必要。
 
     与 check_minimality（遮变量、重跑符号引擎）互补：
     符号版回答"删掉这个变量结论还成立吗"，语义版回答"删掉这段原文依据还成立吗"。
+    ``delta`` 缺省时从语义分文件的 config 里读（由 calibrate 校准的阈值）。
     """
     if not semantic or "rules" not in semantic:
         return None
+    if delta is None:
+        cfgd = semantic.get("config") or {}
+        delta = float((cfgd.get("thresholds_applied") or {}).get("delta_necessity")
+                      or cfgd.get("delta_necessity") or 0.18)
     checked = necessary = 0
     per_rule = []
     for e in edges:

@@ -150,7 +150,7 @@
 | 原子状态 | pass 4825 / review 382 / reject 734 |  | 共 5949 个原子 |
 | 判断依据 | semantic 4938 / lexical 1011 |  | lexical 只判引文是否在原文里，不计入语义支持 |
 > 对比：字符级证据闭包 **98.5%**，语义支持 **58.8%**。
-> 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.16, 'delta_necessity': 0.1}。
+> 模型 C:\zhuangji\GRM\12月工作\work\models\nli-MiniLM2-L6-H768，阈值 {'tau_entail': 0.16, 'delta_necessity': 0.18}。
 
 **语义 reject 规则样例**
 
@@ -165,7 +165,7 @@
 
 | 指标 | 数值 | 比例 | 口径 |
 |---|---|---|---|
-| I5 必要原子 | 864/2421 | 35.7% | 遮掉原文 span 后蕴含下降 ≥ 0.1 |
+| I5 必要原子 | 658/2421 | 27.2% | 遮掉原文 span 后蕴含下降 ≥ 0.18 |
 > 与 I1b 的区别：I1b 问"原文是否支持这个原子"，I5 问"删掉这段原文依据后还成立吗"。
 
 
