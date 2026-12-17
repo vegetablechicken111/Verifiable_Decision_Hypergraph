@@ -144,3 +144,19 @@ class TestDefaultsMatchCalibration(unittest.TestCase):
 
     def test_nli_model_default_is_minilm(self):
         self.assertIn('MiniLM', semantic.SemanticConfig().nli_model)
+
+class TestCuiCandidates(unittest.TestCase):
+    def test_abbreviation_expansion_preferred_over_raw(self):
+        umls = {"ccd": {"cui": "WRONG"}, "chronic coronary disease": {"cui": "RIGHT"}}
+        abbr = {"ccd": "chronic coronary disease"}
+        atom = {"var": "ccd_present", "quote": "patients with CCD"}
+        self.assertEqual(semantic._cui_for(atom, umls, abbr), "RIGHT")
+
+    def test_stopword_not_linked(self):
+        umls = {"setting": {"cui": "X"}}
+        self.assertIsNone(semantic._cui_for({"var": "setting", "quote": ""}, umls, {}))
+
+    def test_suffix_stripped_and_expanded(self):
+        umls = {"left ventricular ejection fraction": {"cui": "C0428772"}}
+        abbr = {"lvef": "left ventricular ejection fraction"}
+        self.assertEqual(semantic._cui_for({"var": "lvef", "quote": ""}, umls, abbr), "C0428772")

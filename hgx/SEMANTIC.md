@@ -308,12 +308,22 @@ embedding 相似度只产出"建议清单"（`out/concept_merges.json`），不�
 进程进入交换后无法完成，已中止。**这是内存限制，不是网络或依赖问题**——
 换一台 32 GB 以上的机器，`tools/umls_ann_link.py` 可直接跑。
 
-在拿到足够内存之前，UMLS 只做严格整串匹配（10.1% 覆盖，精度可靠）。
+### 2026-12-17：不用 ANN 把覆盖率从 9.3% 提到 38.8%
 
-结论：**宁可覆盖率低，也不要假链接**。11.5% 的原子拿到了 CUI，抽样检查正确；
-覆盖面低是因为 VDH 的变量名是 `af_present`、`hf_type` 这类速记，本身不是 UMLS 别名。
-要提升覆盖率只能上真正的实体链接器（ANN 索引），代价是内存与时间。
+旧匹配只查「整串原名」，而变量名是 `af_present`、`lvef`、`hypertension` 这类速记，
+九成原子拿不到 CUI。做了四处改动（都不需要 ANN 索引）：
 
+| 改动 | 说明 |
+|---|---|
+| 缩写展开 | `tools/build_umls_abbr.py` 从指南正文的 "全称 (缩写)" 抽 216 条缩写表并手工补常见项（AF→atrial fibrillation、LVEF→left ventricular ejection fraction…）。缩写**只查展开后的全称**——不能查缩写本身：UMLS 里 CCD=颅骨锁骨发育不全、HF=胎儿水肿 |
+| 允许单词别名 | 重建 `out/umls_links.json`（933 条别名），之前只保留多词短语，`hypertension`/`diabetes` 全漏 |
+| 停用词 | 泛词（setting / condition / plan / timing / procedure / community…）不查，避免指向无关概念 |
+| 仍然不做 | 任意 n-gram 窗口匹配（试过，会出 `referral`→NYHA Class II 这种假链接） |
+
+结果：**596 → 2375** 个原子拿到 CUI；`verify` 的 `cui_rate` **9.3% → 38.8%**（2309/5949）。
+抽 25 条人工看，大部分合理（hypertension→C0020538、af_present→C0004238、lvef→C0428772），
+少数泛词仍会指向通用概念（hospitalization→Hospitalization、contraindication→Contraindication）。
+CUI 只用于报告口径与 `pass_paraphrase` 判定的辅助，不影响 I1b 的 pass/reject 状态。
 
 ## 3.9 I5：语义必要性（遮原文片段）
 

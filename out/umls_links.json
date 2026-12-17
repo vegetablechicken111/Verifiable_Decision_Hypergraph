@@ -4312,5 +4312,2313 @@
   "types": [
    "T033"
   ]
+ },
+ "adult": {
+  "cui": "C0001675",
+  "name": "Adult",
+  "types": [
+   "T100"
+  ]
+ },
+ "adults": {
+  "cui": "C0001675",
+  "name": "Adult",
+  "types": [
+   "T100"
+  ]
+ },
+ "side effects": {
+  "cui": "C0001688",
+  "name": "aspects of adverse effects",
+  "types": [
+   "T169"
+  ]
+ },
+ "age": {
+  "cui": "C0001779",
+  "name": "Age",
+  "types": [
+   "T032"
+  ]
+ },
+ "albuminuria": {
+  "cui": "C0001925",
+  "name": "Albuminuria",
+  "types": [
+   "T033"
+  ]
+ },
+ "acs": {
+  "cui": "C0002455",
+  "name": "American Cancer Society",
+  "types": [
+   "T094"
+  ]
+ },
+ "anemia": {
+  "cui": "C0002871",
+  "name": "Anemia",
+  "types": [
+   "T047"
+  ]
+ },
+ "angina": {
+  "cui": "C0002962",
+  "name": "Angina Pectoris",
+  "types": [
+   "T184"
+  ]
+ },
+ "unstable angina": {
+  "cui": "C0002965",
+  "name": "Angina, Unstable",
+  "types": [
+   "T047"
+  ]
+ },
+ "anticoagulation": {
+  "cui": "C0003281",
+  "name": "Anticoagulation Therapy",
+  "types": [
+   "T061"
+  ]
+ },
+ "anti hypertensive": {
+  "cui": "C0003364",
+  "name": "Antihypertensive Agents",
+  "types": [
+   "T121"
+  ]
+ },
+ "anticancer agents": {
+  "cui": "C0003392",
+  "name": "Antineoplastic Agents",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "aortic disease": {
+  "cui": "C0003493",
+  "name": "Aortic Diseases",
+  "types": [
+   "T047"
+  ]
+ },
+ "aortic stenosis": {
+  "cui": "C0003507",
+  "name": "Aortic Valve Stenosis",
+  "types": [
+   "T047"
+  ]
+ },
+ "arrhythmia": {
+  "cui": "C0003811",
+  "name": "Cardiac Arrhythmia",
+  "types": [
+   "T047"
+  ]
+ },
+ "arrhythmias": {
+  "cui": "C0003811",
+  "name": "Cardiac Arrhythmia",
+  "types": [
+   "T047"
+  ]
+ },
+ "art": {
+  "cui": "C0003826",
+  "name": "Arts",
+  "types": [
+   "T090"
+  ]
+ },
+ "aspirin": {
+  "cui": "C0004057",
+  "name": "aspirin",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "atenolol": {
+  "cui": "C0004147",
+  "name": "atenolol",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "ascvd": {
+  "cui": "C0004153",
+  "name": "Atherosclerosis",
+  "types": [
+   "T047"
+  ]
+ },
+ "af": {
+  "cui": "C0004238",
+  "name": "Atrial Fibrillation",
+  "types": [
+   "T047"
+  ]
+ },
+ "atrial flutter": {
+  "cui": "C0004239",
+  "name": "Atrial Flutter",
+  "types": [
+   "T046"
+  ]
+ },
+ "autoimmune disease": {
+  "cui": "C0004364",
+  "name": "Autoimmune Diseases",
+  "types": [
+   "T047"
+  ]
+ },
+ "asv": {
+  "cui": "C0004429",
+  "name": "Avian Sarcoma Viruses",
+  "types": [
+   "T005"
+  ]
+ },
+ "body mass index": {
+  "cui": "C0005893",
+  "name": "Body mass index procedure",
+  "types": [
+   "T060"
+  ]
+ },
+ "bmi": {
+  "cui": "C0005893",
+  "name": "Body mass index procedure",
+  "types": [
+   "T060"
+  ]
+ },
+ "breastfeeding": {
+  "cui": "C0006147",
+  "name": "Breast Feeding",
+  "types": [
+   "T040"
+  ]
+ },
+ "cancer": {
+  "cui": "C0006826",
+  "name": "Malignant Neoplasms",
+  "types": [
+   "T191"
+  ]
+ },
+ "pericardial tamponade": {
+  "cui": "C0007177",
+  "name": "Cardiac Tamponade",
+  "types": [
+   "T047"
+  ]
+ },
+ "cvd": {
+  "cui": "C0007222",
+  "name": "Cardiovascular Diseases",
+  "types": [
+   "T047"
+  ]
+ },
+ "hemoglobin": {
+  "cui": "C0008721",
+  "name": "chrysarobin",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "ccd": {
+  "cui": "C0008928",
+  "name": "Cleidocranial Dysplasia",
+  "types": [
+   "T047"
+  ]
+ },
+ "clinic visit": {
+  "cui": "C0008952",
+  "name": "Clinic Visits",
+  "types": [
+   "T058"
+  ]
+ },
+ "sex": {
+  "cui": "C0009253",
+  "name": "Coitus",
+  "types": [
+   "T040"
+  ]
+ },
+ "colchicine": {
+  "cui": "C0009262",
+  "name": "colchicine",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "comatose": {
+  "cui": "C0009421",
+  "name": "Comatose",
+  "types": [
+   "T047"
+  ]
+ },
+ "coma": {
+  "cui": "C0009421",
+  "name": "Comatose",
+  "types": [
+   "T047"
+  ]
+ },
+ "community": {
+  "cui": "C0009462",
+  "name": "Community",
+  "types": [
+   "T096"
+  ]
+ },
+ "comorbidity": {
+  "cui": "C0009488",
+  "name": "Comorbidity",
+  "types": [
+   "T033"
+  ]
+ },
+ "coronary artery bypass graft": {
+  "cui": "C0010055",
+  "name": "Coronary Artery Bypass Surgery",
+  "types": [
+   "T061"
+  ]
+ },
+ "cabg": {
+  "cui": "C0010055",
+  "name": "Coronary Artery Bypass Surgery",
+  "types": [
+   "T061"
+  ]
+ },
+ "csa": {
+  "cui": "C0010592",
+  "name": "cyclosporine",
+  "types": [
+   "T116",
+   "T121"
+  ]
+ },
+ "depression": {
+  "cui": "C0011570",
+  "name": "Mental Depression",
+  "types": [
+   "T048"
+  ]
+ },
+ "diabetes": {
+  "cui": "C0011847",
+  "name": "Diabetes",
+  "types": [
+   "T047"
+  ]
+ },
+ "t2d": {
+  "cui": "C0011860",
+  "name": "Diabetes Mellitus, Non-Insulin-Dependent",
+  "types": [
+   "T047"
+  ]
+ },
+ "dialysis": {
+  "cui": "C0011945",
+  "name": "Physical Dialysis",
+  "types": [
+   "T070"
+  ]
+ },
+ "digoxin": {
+  "cui": "C0012265",
+  "name": "digoxin",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "disease": {
+  "cui": "C0012634",
+  "name": "Disease",
+  "types": [
+   "T047"
+  ]
+ },
+ "diuretic": {
+  "cui": "C0012798",
+  "name": "Diuretics",
+  "types": [
+   "T121"
+  ]
+ },
+ "pharmacological treatment": {
+  "cui": "C0013216",
+  "name": "Pharmacotherapy",
+  "types": [
+   "T061"
+  ]
+ },
+ "medication": {
+  "cui": "C0013227",
+  "name": "Pharmaceutical Preparations",
+  "types": [
+   "T121"
+  ]
+ },
+ "drug": {
+  "cui": "C0013227",
+  "name": "Pharmaceutical Preparations",
+  "types": [
+   "T121"
+  ]
+ },
+ "dyspnea": {
+  "cui": "C0013404",
+  "name": "Dyspnea",
+  "types": [
+   "T184"
+  ]
+ },
+ "edema": {
+  "cui": "C0013604",
+  "name": "Edema",
+  "types": [
+   "T046"
+  ]
+ },
+ "cardioversion": {
+  "cui": "C0013778",
+  "name": "Electric Countershock",
+  "types": [
+   "T061"
+  ]
+ },
+ "ethnicity": {
+  "cui": "C0015031",
+  "name": "Ethnicity",
+  "types": [
+   "T098"
+  ]
+ },
+ "etiology": {
+  "cui": "C0015127",
+  "name": "Etiology aspects",
+  "types": [
+   "T169"
+  ]
+ },
+ "cause": {
+  "cui": "C0015127",
+  "name": "Etiology aspects",
+  "types": [
+   "T169"
+  ]
+ },
+ "ferritin": {
+  "cui": "C0015879",
+  "name": "Ferritin",
+  "types": [
+   "T116",
+   "T121",
+   "T123"
+  ]
+ },
+ "fibrinolytic agent": {
+  "cui": "C0016018",
+  "name": "Fibrinolytic Agents",
+  "types": [
+   "T121"
+  ]
+ },
+ "heart transplant": {
+  "cui": "C0018823",
+  "name": "Heart Transplantation",
+  "types": [
+   "T061"
+  ]
+ },
+ "valvular heart disease": {
+  "cui": "C0018824",
+  "name": "Heart valve disease",
+  "types": [
+   "T047"
+  ]
+ },
+ "hemodynamic": {
+  "cui": "C0019010",
+  "name": "Hemodynamics",
+  "types": [
+   "T042"
+  ]
+ },
+ "bleeding": {
+  "cui": "C0019080",
+  "name": "Hemorrhage",
+  "types": [
+   "T046"
+  ]
+ },
+ "ich": {
+  "cui": "C0019191",
+  "name": "Infectious Canine Hepatitis",
+  "types": [
+   "T047"
+  ]
+ },
+ "hiv": {
+  "cui": "C0019682",
+  "name": "HIV",
+  "types": [
+   "T005"
+  ]
+ },
+ "hospitalization": {
+  "cui": "C0019993",
+  "name": "Hospitalization",
+  "types": [
+   "T058"
+  ]
+ },
+ "ph": {
+  "cui": "C0020283",
+  "name": "Hydrogen-Ion Concentration",
+  "types": [
+   "T081"
+  ]
+ },
+ "hf": {
+  "cui": "C0020305",
+  "name": "Hydrops Fetalis",
+  "types": [
+   "T047"
+  ]
+ },
+ "hypertension": {
+  "cui": "C0020538",
+  "name": "Hypertensive disease",
+  "types": [
+   "T047"
+  ]
+ },
+ "hyperthyroidism": {
+  "cui": "C0020550",
+  "name": "Hyperthyroidism",
+  "types": [
+   "T047"
+  ]
+ },
+ "hyponatremia": {
+  "cui": "C0020625",
+  "name": "Hyponatremia",
+  "types": [
+   "T047"
+  ]
+ },
+ "systemic hypotension": {
+  "cui": "C0020649",
+  "name": "Hypotension",
+  "types": [
+   "T033"
+  ]
+ },
+ "orthostatic hypotension": {
+  "cui": "C0020651",
+  "name": "Hypotension, Orthostatic",
+  "types": [
+   "T047"
+  ]
+ },
+ "icd": {
+  "cui": "C0020725",
+  "name": "Type II Mucolipidosis",
+  "types": [
+   "T047"
+  ]
+ },
+ "end stage renal failure": {
+  "cui": "C0022661",
+  "name": "Kidney Failure, Chronic",
+  "types": [
+   "T047"
+  ]
+ },
+ "laboratory tests": {
+  "cui": "C0022885",
+  "name": "Laboratory Procedures",
+  "types": [
+   "T059"
+  ]
+ },
+ "lbbb": {
+  "cui": "C0023211",
+  "name": "Left Bundle-Branch Block",
+  "types": [
+   "T047"
+  ]
+ },
+ "life expectancy": {
+  "cui": "C0023671",
+  "name": "Life Expectancy",
+  "types": [
+   "T102"
+  ]
+ },
+ "lifestyle": {
+  "cui": "C0023676",
+  "name": "Life Style",
+  "types": [
+   "T054"
+  ]
+ },
+ "ldl": {
+  "cui": "C0023823",
+  "name": "Low-Density Lipoproteins",
+  "types": [
+   "T109",
+   "T123"
+  ]
+ },
+ "liver disease": {
+  "cui": "C0023895",
+  "name": "Liver diseases",
+  "types": [
+   "T047"
+  ]
+ },
+ "copd": {
+  "cui": "C0024117",
+  "name": "Chronic Obstructive Airway Disease",
+  "types": [
+   "T047"
+  ]
+ },
+ "device": {
+  "cui": "C0025080",
+  "name": "Medical Devices",
+  "types": [
+   "T074"
+  ]
+ },
+ "mi": {
+  "cui": "C0025939",
+  "name": "Michigan (geographic location)",
+  "types": [
+   "T083"
+  ]
+ },
+ "myocardial infarction": {
+  "cui": "C0027051",
+  "name": "Myocardial Infarction",
+  "types": [
+   "T047"
+  ]
+ },
+ "ami": {
+  "cui": "C0027051",
+  "name": "Myocardial Infarction",
+  "types": [
+   "T047"
+  ]
+ },
+ "nitroprusside": {
+  "cui": "C0028193",
+  "name": "nitroprusside",
+  "types": [
+   "T121",
+   "T197"
+  ]
+ },
+ "obesity": {
+  "cui": "C0028754",
+  "name": "Obesity",
+  "types": [
+   "T047"
+  ]
+ },
+ "pacemaker": {
+  "cui": "C0030163",
+  "name": "Artificial cardiac pacemaker",
+  "types": [
+   "T074"
+  ]
+ },
+ "patients": {
+  "cui": "C0030705",
+  "name": "Patients",
+  "types": [
+   "T101"
+  ]
+ },
+ "physical exam": {
+  "cui": "C0031809",
+  "name": "Physical Examination",
+  "types": [
+   "T058"
+  ]
+ },
+ "population": {
+  "cui": "C0032659",
+  "name": "geographic population",
+  "types": [
+   "T081"
+  ]
+ },
+ "potassium": {
+  "cui": "C0032821",
+  "name": "potassium",
+  "types": [
+   "T121",
+   "T123",
+   "T196"
+  ]
+ },
+ "pregnancy": {
+  "cui": "C0032961",
+  "name": "Pregnancy",
+  "types": [
+   "T040"
+  ]
+ },
+ "trimester": {
+  "cui": "C0032982",
+  "name": "Pregnancy Trimesters",
+  "types": [
+   "T079"
+  ]
+ },
+ "pac": {
+  "cui": "C0033036",
+  "name": "Atrial Premature Complexes",
+  "types": [
+   "T047"
+  ]
+ },
+ "protease inhibitor": {
+  "cui": "C0033607",
+  "name": "Protease Inhibitors",
+  "types": [
+   "T121"
+  ]
+ },
+ "pulmonary edema": {
+  "cui": "C0034063",
+  "name": "Pulmonary Edema",
+  "types": [
+   "T046"
+  ]
+ },
+ "egfr": {
+  "cui": "C0034802",
+  "name": "Epidermal Growth Factor Receptor",
+  "types": [
+   "T116",
+   "T126",
+   "T192"
+  ]
+ },
+ "reference standard": {
+  "cui": "C0034925",
+  "name": "Reference Standards",
+  "types": [
+   "T081"
+  ]
+ },
+ "referral": {
+  "cui": "C0034927",
+  "name": "Patient referral",
+  "types": [
+   "T058"
+  ]
+ },
+ "renal failure": {
+  "cui": "C0035078",
+  "name": "Kidney Failure",
+  "types": [
+   "T047"
+  ]
+ },
+ "risk factor": {
+  "cui": "C0035648",
+  "name": "risk factors",
+  "types": [
+   "T033"
+  ]
+ },
+ "role": {
+  "cui": "C0035820",
+  "name": "Social Role",
+  "types": [
+   "T054"
+  ]
+ },
+ "sepsis": {
+  "cui": "C0036690",
+  "name": "Septicemia",
+  "types": [
+   "T047"
+  ]
+ },
+ "shock": {
+  "cui": "C0036974",
+  "name": "Shock",
+  "types": [
+   "T046"
+  ]
+ },
+ "sotalol": {
+  "cui": "C0037707",
+  "name": "sotalol",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "stroke": {
+  "cui": "C0038454",
+  "name": "Cerebrovascular accident",
+  "types": [
+   "T047"
+  ]
+ },
+ "sympathomimetic drugs": {
+  "cui": "C0039052",
+  "name": "Sympathomimetics",
+  "types": [
+   "T121"
+  ]
+ },
+ "target population": {
+  "cui": "C0039309",
+  "name": "Target Population",
+  "types": [
+   "T098"
+  ]
+ },
+ "treatment": {
+  "cui": "C0039798",
+  "name": "therapeutic aspects",
+  "types": [
+   "T169"
+  ]
+ },
+ "therapy": {
+  "cui": "C0039798",
+  "name": "therapeutic aspects",
+  "types": [
+   "T169"
+  ]
+ },
+ "thromboembolic disease": {
+  "cui": "C0040038",
+  "name": "Thromboembolism",
+  "types": [
+   "T046"
+  ]
+ },
+ "fibrinolytic": {
+  "cui": "C0040044",
+  "name": "Thrombolytic Therapy",
+  "types": [
+   "T061"
+  ]
+ },
+ "deficiency anemia": {
+  "cui": "C0041782",
+  "name": "Deficiency anemias",
+  "types": [
+   "T047"
+  ]
+ },
+ "vaccination": {
+  "cui": "C0042196",
+  "name": "Vaccination",
+  "types": [
+   "T061"
+  ]
+ },
+ "vasoconstriction": {
+  "cui": "C0042396",
+  "name": "Vascular constriction (function)",
+  "types": [
+   "T042"
+  ]
+ },
+ "vitamin k": {
+  "cui": "C0042878",
+  "name": "vitamin K",
+  "types": [
+   "T109",
+   "T121",
+   "T127"
+  ]
+ },
+ "warfarin": {
+  "cui": "C0043031",
+  "name": "warfarin",
+  "types": [
+   "T109",
+   "T121",
+   "T131"
+  ]
+ },
+ "women": {
+  "cui": "C0043210",
+  "name": "Woman",
+  "types": [
+   "T098"
+  ]
+ },
+ "pasp": {
+  "cui": "C0048701",
+  "name": "4-S-(propionic acid)sulfidocyclophosphamide",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "bisoprolol": {
+  "cui": "C0053799",
+  "name": "bisoprolol",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "brain natriuretic peptide": {
+  "cui": "C0054015",
+  "name": "nesiritide",
+  "types": [
+   "T116",
+   "T121",
+   "T125"
+  ]
+ },
+ "bnp": {
+  "cui": "C0054015",
+  "name": "nesiritide",
+  "types": [
+   "T116",
+   "T121",
+   "T125"
+  ]
+ },
+ "carvedilol": {
+  "cui": "C0054836",
+  "name": "carvedilol",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "cav": {
+  "cui": "C0054889",
+  "name": "cyclophosphamide/doxorubicin/vincristine protocol",
+  "types": [
+   "T061"
+  ]
+ },
+ "cpet": {
+  "cui": "C0055954",
+  "name": "Clostridium perfringens epsilon-toxin",
+  "types": [
+   "T116",
+   "T123",
+   "T131"
+  ]
+ },
+ "ranolazine": {
+  "cui": "C0073633",
+  "name": "ranolazine",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "iv iron": {
+  "cui": "C0082568",
+  "name": "ferryl iron",
+  "types": [
+   "T196"
+  ]
+ },
+ "ibutilide": {
+  "cui": "C0082966",
+  "name": "ibutilide",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "outcome assessment": {
+  "cui": "C0085565",
+  "name": "Outcome Assessment, Health Care",
+  "types": [
+   "T057"
+  ]
+ },
+ "atrial arrhythmia": {
+  "cui": "C0085611",
+  "name": "Atrial arrhythmia",
+  "types": [
+   "T046"
+  ]
+ },
+ "sbp": {
+  "cui": "C0085805",
+  "name": "Androgen Binding Protein",
+  "types": [
+   "T116",
+   "T123"
+  ]
+ },
+ "postpartum period": {
+  "cui": "C0086839",
+  "name": "Postpartum Period",
+  "types": [
+   "T079"
+  ]
+ },
+ "dofetilide": {
+  "cui": "C0114771",
+  "name": "dofetilide",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "chronic pain": {
+  "cui": "C0150055",
+  "name": "Chronic pain",
+  "types": [
+   "T184"
+  ]
+ },
+ "monitoring": {
+  "cui": "C0150369",
+  "name": "Preventive monitoring",
+  "types": [
+   "T058"
+  ]
+ },
+ "history and physical exam": {
+  "cui": "C0150618",
+  "name": "History and physical examination",
+  "types": [
+   "T033"
+  ]
+ },
+ "intracranial hemorrhage": {
+  "cui": "C0151699",
+  "name": "Intracranial Hemorrhage",
+  "types": [
+   "T046"
+  ]
+ },
+ "acute myocardial infarction": {
+  "cui": "C0155626",
+  "name": "Acute myocardial infarction",
+  "types": [
+   "T047"
+  ]
+ },
+ "acute mi": {
+  "cui": "C0155626",
+  "name": "Acute myocardial infarction",
+  "types": [
+   "T047"
+  ]
+ },
+ "iron deficiency anemia": {
+  "cui": "C0162316",
+  "name": "Iron deficiency anemia",
+  "types": [
+   "T047"
+  ]
+ },
+ "icds": {
+  "cui": "C0162589",
+  "name": "Implantable defibrillator",
+  "types": [
+   "T074"
+  ]
+ },
+ "telehealth": {
+  "cui": "C0162648",
+  "name": "Telemedicine",
+  "types": [
+   "T058"
+  ]
+ },
+ "bivalirudin": {
+  "cui": "C0168273",
+  "name": "bivalirudin",
+  "types": [
+   "T116",
+   "T121"
+  ]
+ },
+ "health assessment": {
+  "cui": "C0175637",
+  "name": "Health evaluation",
+  "types": [
+   "T058"
+  ]
+ },
+ "dose": {
+  "cui": "C0178602",
+  "name": "Dosage",
+  "types": [
+   "T081"
+  ]
+ },
+ "left ventricular assist device": {
+  "cui": "C0181598",
+  "name": "Left ventricular assist device",
+  "types": [
+   "T074"
+  ]
+ },
+ "pad": {
+  "cui": "C0182158",
+  "name": "Pads",
+  "types": [
+   "T074"
+  ]
+ },
+ "procedure": {
+  "cui": "C0184661",
+  "name": "Interventional procedure",
+  "types": [
+   "T061"
+  ]
+ },
+ "admission": {
+  "cui": "C0184666",
+  "name": "Hospital admission",
+  "types": [
+   "T058"
+  ]
+ },
+ "admitted": {
+  "cui": "C0184666",
+  "name": "Hospital admission",
+  "types": [
+   "T058"
+  ]
+ },
+ "prevention measures": {
+  "cui": "C0199176",
+  "name": "Prophylactic treatment",
+  "types": [
+   "T061"
+  ]
+ },
+ "cpap": {
+  "cui": "C0199451",
+  "name": "Continuous Positive Airway Pressure",
+  "types": [
+   "T061"
+  ]
+ },
+ "ica": {
+  "cui": "C0201519",
+  "name": "Antibody to islet cells of pancreas measurement",
+  "types": [
+   "T059"
+  ]
+ },
+ "cr": {
+  "cui": "C0201975",
+  "name": "Creatinine measurement",
+  "types": [
+   "T059"
+  ]
+ },
+ "serum creatinine": {
+  "cui": "C0201976",
+  "name": "Creatinine measurement, serum (procedure)",
+  "types": [
+   "T059"
+  ]
+ },
+ "combination": {
+  "cui": "C0205195",
+  "name": "Combined",
+  "types": [
+   "T080"
+  ]
+ },
+ "clinical": {
+  "cui": "C0205210",
+  "name": "Clinical",
+  "types": [
+   "T080"
+  ]
+ },
+ "functional": {
+  "cui": "C0205245",
+  "name": "Functional",
+  "types": [
+   "T169"
+  ]
+ },
+ "phase": {
+  "cui": "C0205390",
+  "name": "Phase",
+  "types": [
+   "T079"
+  ]
+ },
+ "stage": {
+  "cui": "C0205390",
+  "name": "Phase",
+  "types": [
+   "T079"
+  ]
+ },
+ "enoxaparin": {
+  "cui": "C0206460",
+  "name": "enoxaparin",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "symptomatic": {
+  "cui": "C0231220",
+  "name": "Symptomatic",
+  "types": [
+   "T169"
+  ]
+ },
+ "asymptomatic": {
+  "cui": "C0231221",
+  "name": "Asymptomatic (finding)",
+  "types": [
+   "T033"
+  ]
+ },
+ "postmenopausal": {
+  "cui": "C0232970",
+  "name": "Postmenopausal state",
+  "types": [
+   "T033"
+  ]
+ },
+ "awake": {
+  "cui": "C0234422",
+  "name": "Awake (finding)",
+  "types": [
+   "T033"
+  ]
+ },
+ "athlete": {
+  "cui": "C0238703",
+  "name": "Athletes",
+  "types": [
+   "T097"
+  ]
+ },
+ "medication use": {
+  "cui": "C0240320",
+  "name": "medication use",
+  "types": [
+   "T033"
+  ]
+ },
+ "opioid use": {
+  "cui": "C0240602",
+  "name": "opioid use",
+  "types": [
+   "T048"
+  ]
+ },
+ "dmard": {
+  "cui": "C0242708",
+  "name": "Antirheumatic Drugs, Disease-Modifying",
+  "types": [
+   "T121"
+  ]
+ },
+ "patient selection": {
+  "cui": "C0242802",
+  "name": "Patient Selection",
+  "types": [
+   "T062"
+  ]
+ },
+ "body": {
+  "cui": "C0242821",
+  "name": "Human body",
+  "types": [
+   "T016"
+  ]
+ },
+ "ventricular septal rupture": {
+  "cui": "C0242875",
+  "name": "Ventricular Septal Rupture",
+  "types": [
+   "T047"
+  ]
+ },
+ "mra": {
+  "cui": "C0243032",
+  "name": "Magnetic Resonance Angiography",
+  "types": [
+   "T060"
+  ]
+ },
+ "ivabradine": {
+  "cui": "C0257190",
+  "name": "ivabradine",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "acute heart failure": {
+  "cui": "C0264714",
+  "name": "Acute heart failure",
+  "types": [
+   "T047"
+  ]
+ },
+ "al amyloidosis": {
+  "cui": "C0268381",
+  "name": "Primary amyloidosis",
+  "types": [
+   "T191"
+  ]
+ },
+ "plan": {
+  "cui": "C0270724",
+  "name": "Infantile Neuroaxonal Dystrophy",
+  "types": [
+   "T047"
+  ]
+ },
+ "permanent pacemaker": {
+  "cui": "C0281945",
+  "name": "permanent pacemaker",
+  "types": [
+   "T074"
+  ]
+ },
+ "thiazolidinedione": {
+  "cui": "C0289779",
+  "name": "2,4-thiazolidinedione",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "central obesity": {
+  "cui": "C0311277",
+  "name": "Obesity, Abdominal",
+  "types": [
+   "T033"
+  ]
+ },
+ "untreated": {
+  "cui": "C0332155",
+  "name": "Did not receive therapy or drug for",
+  "types": [
+   "T033"
+  ]
+ },
+ "per week": {
+  "cui": "C0332174",
+  "name": "Weekly",
+  "types": [
+   "T079"
+  ]
+ },
+ "bb": {
+  "cui": "C0332297",
+  "name": "Bounded by",
+  "types": [
+   "T082"
+  ]
+ },
+ "cognitive impairment": {
+  "cui": "C0338656",
+  "name": "Impaired cognition",
+  "types": [
+   "T048"
+  ]
+ },
+ "anxiety depression": {
+  "cui": "C0338908",
+  "name": "Mixed anxiety and depressive disorder",
+  "types": [
+   "T048"
+  ]
+ },
+ "supportive therapy": {
+  "cui": "C0344211",
+  "name": "Supportive care",
+  "types": [
+   "T058"
+  ]
+ },
+ "condition": {
+  "cui": "C0348080",
+  "name": "Condition",
+  "types": [
+   "T080"
+  ]
+ },
+ "statin": {
+  "cui": "C0360714",
+  "name": "Hydroxymethylglutaryl-CoA Reductase Inhibitors",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "inr": {
+  "cui": "C0368980",
+  "name": "Coagulation tissue factor induced.INR",
+  "types": [
+   "T201"
+  ]
+ },
+ "indication": {
+  "cui": "C0392360",
+  "name": "Indication of (contextual qualifier)",
+  "types": [
+   "T078"
+  ]
+ },
+ "frailty": {
+  "cui": "C0424594",
+  "name": "Frailty",
+  "types": [
+   "T033"
+  ]
+ },
+ "left ventricular ejection fraction": {
+  "cui": "C0428772",
+  "name": "Left ventricular ejection fraction",
+  "types": [
+   "T201"
+  ]
+ },
+ "diastolic blood pressure": {
+  "cui": "C0428883",
+  "name": "Diastolic blood pressure",
+  "types": [
+   "T201"
+  ]
+ },
+ "bradycardia": {
+  "cui": "C0428977",
+  "name": "Bradycardia",
+  "types": [
+   "T033"
+  ]
+ },
+ "crt": {
+  "cui": "C0436307",
+  "name": "Chemoradiotherapy",
+  "types": [
+   "T061"
+  ]
+ },
+ "per day": {
+  "cui": "C0439505",
+  "name": "per day",
+  "types": [
+   "T079"
+  ]
+ },
+ "synchronization": {
+  "cui": "C0439580",
+  "name": "Synchronous",
+  "types": [
+   "T079"
+  ]
+ },
+ "ambulatory": {
+  "cui": "C0439841",
+  "name": "Ambulatory - qualifier value",
+  "types": [
+   "T169"
+  ]
+ },
+ "relationship": {
+  "cui": "C0439849",
+  "name": "Relationships",
+  "types": [
+   "T080"
+  ]
+ },
+ "action": {
+  "cui": "C0441472",
+  "name": "Clinical action",
+  "types": [
+   "T169"
+  ]
+ },
+ "normal saline": {
+  "cui": "C0445115",
+  "name": "Normal saline",
+  "types": [
+   "T121",
+   "T197"
+  ]
+ },
+ "timing": {
+  "cui": "C0449243",
+  "name": "Timing",
+  "types": [
+   "T079"
+  ]
+ },
+ "clinical course": {
+  "cui": "C0449259",
+  "name": "Clinical course",
+  "types": [
+   "T079"
+  ]
+ },
+ "detection method": {
+  "cui": "C0449335",
+  "name": "Method of detection",
+  "types": [
+   "T170"
+  ]
+ },
+ "route": {
+  "cui": "C0449444",
+  "name": "Route",
+  "types": [
+   "T082"
+  ]
+ },
+ "presentation": {
+  "cui": "C0449450",
+  "name": "Presentation",
+  "types": [
+   "T078"
+  ]
+ },
+ "device type": {
+  "cui": "C0449497",
+  "name": "Type of device",
+  "types": [
+   "T080"
+  ]
+ },
+ "procedure type": {
+  "cui": "C0455713",
+  "name": "Procedure type",
+  "types": [
+   "T185"
+  ]
+ },
+ "disease type": {
+  "cui": "C0457464",
+  "name": "Types of diseases",
+  "types": [
+   "T170"
+  ]
+ },
+ "carbohydrate intake": {
+  "cui": "C0489461",
+  "name": "Carbohydrate intake",
+  "types": [
+   "T081"
+  ]
+ },
+ "cuff size": {
+  "cui": "C0489480",
+  "name": "cuff size",
+  "types": [
+   "T081"
+  ]
+ },
+ "fat intake": {
+  "cui": "C0489488",
+  "name": "fat intake",
+  "types": [
+   "T081"
+  ]
+ },
+ "salt intake": {
+  "cui": "C0489767",
+  "name": "salt intake",
+  "types": [
+   "T032"
+  ]
+ },
+ "control rates": {
+  "cui": "C0489879",
+  "name": "rate control",
+  "types": [
+   "T169"
+  ]
+ },
+ "increased bp": {
+  "cui": "C0497247",
+  "name": "Increase in blood pressure",
+  "types": [
+   "T033"
+  ]
+ },
+ "body mass": {
+  "cui": "C0518010",
+  "name": "body mass",
+  "types": [
+   "T033"
+  ]
+ },
+ "osa": {
+  "cui": "C0520679",
+  "name": "Sleep Apnea, Obstructive",
+  "types": [
+   "T047"
+  ]
+ },
+ "st segment elevation": {
+  "cui": "C0520886",
+  "name": "ST segment elevation (finding)",
+  "types": [
+   "T033"
+  ]
+ },
+ "disease severity": {
+  "cui": "C0521117",
+  "name": "Severity of illness",
+  "types": [
+   "T080"
+  ]
+ },
+ "laparoscopic adrenalectomy": {
+  "cui": "C0521267",
+  "name": "Laparoscopic adrenalectomy (procedure)",
+  "types": [
+   "T061"
+  ]
+ },
+ "contraindication": {
+  "cui": "C0522473",
+  "name": "Contraindication",
+  "types": [
+   "T080"
+  ]
+ },
+ "troponin measurement": {
+  "cui": "C0523952",
+  "name": "Troponin measurement",
+  "types": [
+   "T059"
+  ]
+ },
+ "dbp": {
+  "cui": "C0536221",
+  "name": "HSD17B4 protein, human",
+  "types": [
+   "T116",
+   "T126"
+  ]
+ },
+ "setting": {
+  "cui": "C0542559",
+  "name": "contextual factors",
+  "types": [
+   "T041"
+  ]
+ },
+ "volume overload": {
+  "cui": "C0546817",
+  "name": "Fluid overload",
+  "types": [
+   "T046"
+  ]
+ },
+ "ablation": {
+  "cui": "C0547070",
+  "name": "Ablation",
+  "types": [
+   "T061"
+  ]
+ },
+ "pregnant": {
+  "cui": "C0549206",
+  "name": "Patient currently pregnant",
+  "types": [
+   "T033"
+  ]
+ },
+ "saturated fat intake": {
+  "cui": "C0556120",
+  "name": "Saturated fat intake",
+  "types": [
+   "T033"
+  ]
+ },
+ "binge drinking": {
+  "cui": "C0556346",
+  "name": "Binge Drinking",
+  "types": [
+   "T055"
+  ]
+ },
+ "preexcitation": {
+  "cui": "C0559106",
+  "name": "Ventricular preexcitation",
+  "types": [
+   "T047"
+  ]
+ },
+ "hypertension pregnancy": {
+  "cui": "C0565599",
+  "name": "Maternal hypertension",
+  "types": [
+   "T047"
+  ]
+ },
+ "hypertension treatment": {
+  "cui": "C0578998",
+  "name": "On treatment for hypertension",
+  "types": [
+   "T058"
+  ]
+ },
+ "revascularisation": {
+  "cui": "C0581603",
+  "name": "Revascularization - action",
+  "types": [
+   "T061"
+  ]
+ },
+ "revascularization": {
+  "cui": "C0581603",
+  "name": "Revascularization - action",
+  "types": [
+   "T061"
+  ]
+ },
+ "access site": {
+  "cui": "C0589360",
+  "name": "Site of access",
+  "types": [
+   "T082"
+  ]
+ },
+ "tobacco cessation": {
+  "cui": "C0600549",
+  "name": "Tobacco Use Cessation",
+  "types": [
+   "T055"
+  ]
+ },
+ "dapt": {
+  "cui": "C0634829",
+  "name": "1,2-dilinolenoyl-3-(4-aminobutyryl)propane-1,2,3-triol",
+  "types": [
+   "T109"
+  ]
+ },
+ "strategy": {
+  "cui": "C0679199",
+  "name": "Strategy",
+  "types": [
+   "T041"
+  ]
+ },
+ "terminal disease": {
+  "cui": "C0679247",
+  "name": "Terminal illness",
+  "types": [
+   "T047"
+  ]
+ },
+ "prevention strategy": {
+  "cui": "C0679716",
+  "name": "prevention strategy",
+  "types": [
+   "T170"
+  ]
+ },
+ "treatment model": {
+  "cui": "C0679845",
+  "name": "treatment model",
+  "types": [
+   "T170"
+  ]
+ },
+ "activity level": {
+  "cui": "C0683317",
+  "name": "activity level",
+  "types": [
+   "T033"
+  ]
+ },
+ "disease stage": {
+  "cui": "C0699749",
+  "name": "disease stage",
+  "types": [
+   "T201"
+  ]
+ },
+ "hospitalized": {
+  "cui": "C0701159",
+  "name": "Patient in hospital (finding)",
+  "types": [
+   "T033"
+  ]
+ },
+ "symptomatic aortic stenosis": {
+  "cui": "C0741183",
+  "name": "aortic stenosis symptomatic",
+  "types": [
+   "T047"
+  ]
+ },
+ "current medication": {
+  "cui": "C0746467",
+  "name": "Current Medication",
+  "types": [
+   "T033"
+  ]
+ },
+ "dronedarone": {
+  "cui": "C0766326",
+  "name": "dronedarone",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "administer medication": {
+  "cui": "C0806914",
+  "name": "Medication administered",
+  "types": [
+   "T058"
+  ]
+ },
+ "esa": {
+  "cui": "C0812305",
+  "name": "EPCAM gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "treatment setting": {
+  "cui": "C0815184",
+  "name": "treatment setting",
+  "types": [
+   "T073",
+   "T093"
+  ]
+ },
+ "artery disease": {
+  "cui": "C0852949",
+  "name": "Arteriopathic disease",
+  "types": [
+   "T047"
+  ]
+ },
+ "ppi": {
+  "cui": "C0871125",
+  "name": "prepulse inhibition activity",
+  "types": [
+   "T039"
+  ]
+ },
+ "rhythm": {
+  "cui": "C0871269",
+  "name": "Rhythm",
+  "types": [
+   "T033"
+  ]
+ },
+ "bp systolic": {
+  "cui": "C0871470",
+  "name": "Systolic Pressure",
+  "types": [
+   "T201"
+  ]
+ },
+ "adverse event": {
+  "cui": "C0877248",
+  "name": "Adverse event",
+  "types": [
+   "T046"
+  ]
+ },
+ "cardiomyopathy": {
+  "cui": "C0878544",
+  "name": "Cardiomyopathies",
+  "types": [
+   "T047"
+  ]
+ },
+ "fondaparinux": {
+  "cui": "C1098510",
+  "name": "fondaparinux",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "other medications": {
+  "cui": "C1114750",
+  "name": "Other medications:Finding:Point in time:^Patient:Nominal",
+  "types": [
+   "T201"
+  ]
+ },
+ "vaccine administered": {
+  "cui": "C1116447",
+  "name": "Vaccine administered",
+  "types": [
+   "T033"
+  ]
+ },
+ "physiologic testing": {
+  "cui": "C1134627",
+  "name": "Physiologic Testing",
+  "types": [
+   "T059"
+  ]
+ },
+ "ezetimibe": {
+  "cui": "C1142985",
+  "name": "ezetimibe",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "clinical evaluation": {
+  "cui": "C1261322",
+  "name": "Evaluation procedure",
+  "types": [
+   "T058"
+  ]
+ },
+ "arb": {
+  "cui": "C1264693",
+  "name": "Arbitrary (property) (qualifier value)",
+  "types": [
+   "T080"
+  ]
+ },
+ "ace inhibitor induced angioedema": {
+  "cui": "C1268945",
+  "name": "ACE inhibitor-aggravated angioedema",
+  "types": [
+   "T037"
+  ]
+ },
+ "in progress": {
+  "cui": "C1272688",
+  "name": "status - In progress",
+  "types": [
+   "T169"
+  ]
+ },
+ "history of myocardial infarction": {
+  "cui": "C1275835",
+  "name": "History of myocardial infarction",
+  "types": [
+   "T033"
+  ]
+ },
+ "transferrin saturation": {
+  "cui": "C1277709",
+  "name": "Transferrin saturation measurement",
+  "types": [
+   "T059"
+  ]
+ },
+ "purpose": {
+  "cui": "C1285529",
+  "name": "Purpose",
+  "types": [
+   "T169"
+  ]
+ },
+ "race": {
+  "cui": "C1315098",
+  "name": "Race:Type:Point in time:^Patient:Nominal",
+  "types": [
+   "T201"
+  ]
+ },
+ "pde5 inhibitor": {
+  "cui": "C1318700",
+  "name": "Phosphodiesterase 5 inhibitor",
+  "types": [
+   "T121"
+  ]
+ },
+ "symptom severity": {
+  "cui": "C1319166",
+  "name": "Symptom severity (finding)",
+  "types": [
+   "T033"
+  ]
+ },
+ "diabetes type": {
+  "cui": "C1320657",
+  "name": "Diabetes type",
+  "types": [
+   "T033"
+  ]
+ },
+ "planned procedure": {
+  "cui": "C1320712",
+  "name": "Planned procedure",
+  "types": [
+   "T058"
+  ]
+ },
+ "scad": {
+  "cui": "C1412108",
+  "name": "ACADS gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "ffr": {
+  "cui": "C1412871",
+  "name": "VPS51 gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "ctrc": {
+  "cui": "C1413808",
+  "name": "CTRC gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "mvd": {
+  "cui": "C1417507",
+  "name": "MVD gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "rvr": {
+  "cui": "C1417822",
+  "name": "NR1D2 gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "pci": {
+  "cui": "C1418370",
+  "name": "SERPINA5 gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "spc": {
+  "cui": "C1425074",
+  "name": "UCN3 gene",
+  "types": [
+   "T028"
+  ]
+ },
+ "2 days": {
+  "cui": "C1442455",
+  "name": "2 Days",
+  "types": [
+   "T079"
+  ]
+ },
+ "symptom": {
+  "cui": "C1457887",
+  "name": "Symptoms",
+  "types": [
+   "T184"
+  ]
+ },
+ "line placement": {
+  "cui": "C1519955",
+  "name": "Vascular Access Device Placement",
+  "types": [
+   "T061"
+  ]
+ },
+ "medication synchronization": {
+  "cui": "C1532179",
+  "name": "Synchronization of repeat medication",
+  "types": [
+   "T061"
+  ]
+ },
+ "percutaneous coronary intervention": {
+  "cui": "C1532338",
+  "name": "Percutaneous Coronary Intervention",
+  "types": [
+   "T061"
+  ]
+ },
+ "mmol l": {
+  "cui": "C1532563",
+  "name": "Millimole per Liter",
+  "types": [
+   "T081"
+  ]
+ },
+ "stemi": {
+  "cui": "C1536220",
+  "name": "ST segment elevation myocardial infarction",
+  "types": [
+   "T047"
+  ]
+ },
+ "venous sampling": {
+  "cui": "C1541308",
+  "name": "Venous Sampling",
+  "types": [
+   "T060"
+  ]
+ },
+ "program participation": {
+  "cui": "C1545449",
+  "name": "Program participation",
+  "types": [
+   "T170"
+  ]
+ },
+ "ckd": {
+  "cui": "C1561643",
+  "name": "Chronic Kidney Diseases",
+  "types": [
+   "T047"
+  ]
+ },
+ "impaired renal function": {
+  "cui": "C1565489",
+  "name": "Renal Insufficiency",
+  "types": [
+   "T047"
+  ]
+ },
+ "hydralazine isosorbide dinitrate": {
+  "cui": "C1628973",
+  "name": "hydralazine / isosorbide dinitrate",
+  "types": [
+   "T121"
+  ]
+ },
+ "peripheral artery disease": {
+  "cui": "C1704436",
+  "name": "Peripheral Arterial Diseases",
+  "types": [
+   "T047"
+  ]
+ },
+ "fiber intake": {
+  "cui": "C1821272",
+  "name": "Fiber intake",
+  "types": [
+   "T033"
+  ]
+ },
+ "race or ethnicity": {
+  "cui": "C1830368",
+  "name": "Race or ethnicity:Type:Point in time:^Patient:Nominal",
+  "types": [
+   "T201"
+  ]
+ },
+ "before treatment": {
+  "cui": "C1882440",
+  "name": "Pre-Therapy",
+  "types": [
+   "T079"
+  ]
+ },
+ "spo2": {
+  "cui": "C2317096",
+  "name": "Saturation of Peripheral Oxygen",
+  "types": [
+   "T201"
+  ]
+ },
+ "normal heart": {
+  "cui": "C2349205",
+  "name": "On examination - heart normal (finding)",
+  "types": [
+   "T033"
+  ]
+ },
+ "health literacy": {
+  "cui": "C2362527",
+  "name": "Health Literacy",
+  "types": [
+   "T041"
+  ]
+ },
+ "cardiac biomarkers": {
+  "cui": "C2735101",
+  "name": "Cardiac biomarkers:Complex:-:^Patient:Set",
+  "types": [
+   "T201"
+  ]
+ },
+ "tafamidis": {
+  "cui": "C2745274",
+  "name": "tafamidis",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "risk level": {
+  "cui": "C2923839",
+  "name": "Risk level",
+  "types": [
+   "T033"
+  ]
+ },
+ "permanent pacemaker insertion": {
+  "cui": "C2924511",
+  "name": "Permanent pacemaker insertion",
+  "types": [
+   "T061"
+  ]
+ },
+ "vorapaxar": {
+  "cui": "C2974521",
+  "name": "vorapaxar",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "current smoker": {
+  "cui": "C3173209",
+  "name": "Current smoker:Finding:Point in time:^Patient:Ordinal",
+  "types": [
+   "T201"
+  ]
+ },
+ "clinical setting": {
+  "cui": "C3176918",
+  "name": "Clinical setting",
+  "types": [
+   "T082"
+  ]
+ },
+ "valvular disease": {
+  "cui": "C3258293",
+  "name": "Valvular disease",
+  "types": [
+   "T047"
+  ]
+ },
+ "complication type": {
+  "cui": "C3260314",
+  "name": "Type of complication:Type:Pt:^Patient:Nom",
+  "types": [
+   "T201"
+  ]
+ },
+ "transcatheter aortic valve implantation": {
+  "cui": "C3509486",
+  "name": "Transcatheter Aortic Valve Replacement",
+  "types": [
+   "T061"
+  ]
+ },
+ "estimated glomerular filtration rate": {
+  "cui": "C3811844",
+  "name": "Estimated Glomerular Filtration Rate",
+  "types": [
+   "T059"
+  ]
+ },
+ "hs ctnt": {
+  "cui": "C3827339",
+  "name": "High Sensitivity Troponin T Assay",
+  "types": [
+   "T059"
+  ]
+ },
+ "cyp3a4 inhibitor": {
+  "cui": "C3830624",
+  "name": "CYP3A4 Inhibitor",
+  "types": [
+   "T104"
+  ]
+ },
+ "at discharge": {
+  "cui": "C3871203",
+  "name": "At discharge",
+  "types": [
+   "T079"
+  ]
+ },
+ "30 days": {
+  "cui": "C4028326",
+  "name": "30 days",
+  "types": [
+   "T079"
+  ]
+ },
+ "neprilysin inhibitor": {
+  "cui": "C4051513",
+  "name": "Neprilysin Inhibitor [EPC]",
+  "types": [
+   "T121"
+  ]
+ },
+ "pcsk9 inhibitor": {
+  "cui": "C4051515",
+  "name": "PCSK9 Inhibitor [EPC]",
+  "types": [
+   "T121"
+  ]
+ },
+ "vericiguat": {
+  "cui": "C4078709",
+  "name": "vericiguat",
+  "types": [
+   "T109",
+   "T121"
+  ]
+ },
+ "percutaneous coronary intervention performed": {
+  "cui": "C4255352",
+  "name": "Percutaneous coronary intervention performed",
+  "types": [
+   "T033"
+  ]
+ },
+ "monotherapy": {
+  "cui": "C4763675",
+  "name": "Single Agent Therapy",
+  "types": [
+   "T061"
+  ]
+ },
+ "plan components": {
+  "cui": "C5141502",
+  "name": "Plan components",
+  "types": [
+   "T170"
+  ]
  }
 }

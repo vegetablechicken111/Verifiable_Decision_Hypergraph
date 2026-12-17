@@ -396,14 +396,65 @@ def _premise_for(rule: dict, cfg: SemanticConfig) -> str:
     return ((rule.get("support_text") or "")[: cfg.premise_chars]) or text
 
 
-def _cui_for(atom: dict, umls: dict | None) -> str | None:
+CUI_STOP_WORDS = {
+    "setting", "condition", "presentation", "monitoring", "referral", "lifestyle", "management",
+    "risk", "patient", "patients", "treatment", "therapy", "state", "status", "time", "type",
+    "sex", "relationship", "combination", "current", "result", "value", "effect", "benefit",
+    "use", "change", "score", "level", "group", "rate", "dose", "plan", "cause", "timing",
+    "community", "procedure", "history", "risk factor", "care", "support", "assessment",
+}
+
+
+def load_abbr_map(path: str | Path | None = None) -> dict:
+    """读取离线缩写表（tools/build_umls_abbr.py 生成）：缩写 -> 全称。"""
+    q = Path(path) if path else (Path("out") / "umls_abbr.json")
+    if not q.exists():
+        return {}
+    try:
+        return json.loads(q.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _cui_candidates(var: str, abbr: dict) -> list[str]:
+    """变量名 -> 候选概念短语。
+
+    规则：
+    * 去掉 _present / _recommended 等后缀；
+    * 缩写（af / hf / lvef…）**只查展开后的全称**，不查缩写本身
+      （UMLS 里 CCD=颅骨锁骨发育不全、HF=胎儿水肿，直接查缩写会得到错误概念）；
+    * 单个泛词（setting / condition / plan…）不查，避免指向无关概念。
+    """
+    v = (var or "").lower()
+    for suf in SUFFIXES:
+        if v.endswith(suf):
+            v = v[: -len(suf)]
+    toks = [t for t in v.split("_") if t]
+    if not toks:
+        return []
+    if len(toks) == 1:
+        t = toks[0]
+        if t in abbr:
+            phrase = abbr[t]
+        elif t in CUI_STOP_WORDS:
+            return []
+        else:
+            phrase = t
+        return [] if phrase in CUI_STOP_WORDS else [phrase]
+    expanded = [abbr.get(t, t) for t in toks]
+    phrase = " ".join(expanded) if expanded != toks else " ".join(toks)
+    return [] if phrase in CUI_STOP_WORDS else [phrase]
+
+
+def _cui_for(atom: dict, umls: dict | None, abbr: dict | None = None) -> str | None:
     if not umls:
         return None
-    for field in ("var", "quote"):
-        cui = mention_to_cui(atom.get(field, "") or "", umls)
-        if cui:
-            return cui
-    return None
+    for phrase in _cui_candidates(atom.get("var", "") or "", abbr or {}):
+        key = _norm_mention(phrase)
+        if key in umls:
+            return umls[key]["cui"]
+    # 旧的引文整串匹配：短引文经常就是概念名（如 "atrial fibrillation"）
+    return mention_to_cui(atom.get("quote", "") or "", umls)
 
 
 def load_umls_map(path: str | Path | None = None) -> dict:
@@ -447,7 +498,8 @@ def mention_to_cui(mention: str, umls: dict) -> str | None:
     return None
 
 
-def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig, umls: dict | None = None) -> list[dict]:
+def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig, umls: dict | None = None,
+                 abbr: dict | None = None) -> list[dict]:
     """逐 atom 打分：偏移 + 概念 + 蕴含。每个原子用自己引文附近的原文窗口。"""
     atoms = list(rule.get("tail") or []) + [rule.get("head") or {}]
     atoms = [a for a in atoms if a]
@@ -463,7 +515,7 @@ def score_anchor(rule: dict, nli, linker: SimpleLinker, cfg: SemanticConfig, uml
             "entail": s["entail"],
             "neutral": s["neutral"],
             "contradiction": s["contradiction"],
-            "cui": _cui_for(a, umls),
+            "cui": _cui_for(a, umls, abbr),
             "quote_words": len((a.get("quote") or "").split()),
         })
     return out
@@ -751,10 +803,12 @@ def build_scores(
     limit: int | None = None,
     coref_path: str | Path | None = None,
     umls_path: str | Path | None = None,
+    umls_abbr_path: str | Path | None = None,
 ) -> dict:
     cfg = cfg or SemanticConfig()
     graph = json.loads(Path(graph_path).read_text(encoding="utf-8"))
     umls = load_umls_map(umls_path)
+    abbr = load_abbr_map(umls_abbr_path)
     edges = graph.get("hyperedges") or []
     if limit:
         edges = edges[:limit]
@@ -766,7 +820,7 @@ def build_scores(
     for e in edges:
         rid = e.get("id")
         results[rid] = {
-            "anchor": score_anchor(e, nli, linker, cfg, umls),
+            "anchor": score_anchor(e, nli, linker, cfg, umls, abbr),
             "necessity": score_necessity(e, nli, cfg),
             "coref": resolve_coref(e.get("support_text") or e.get("text") or "", coref_cache),
             "meta": {"guideline": e.get("guideline"), "origin": e.get("origin")},
