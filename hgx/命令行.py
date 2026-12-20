@@ -742,6 +742,26 @@ def main(argv: list[str] | None = None) -> int:
         from . import 编辑评判 as eval_edits
 
         return eval_edits.main(raw[1:])
+    if raw[:1] in (["vdh-low"], ["推理低参与"]):
+        from .推理模块 import 推理低参与 as vdh_low
+
+        return vdh_low.main(raw[1:])
+    if raw[:1] in (["疑难评测"], ["hard-eval"]):
+        from .推理模块 import 疑难评测 as hard_eval
+
+        return hard_eval.main(raw[1:])
+    if raw[:1] in (["向量库"], ["vector-db"]):
+        from .推理模块 import 向量库 as vector_db
+
+        return vector_db._main(raw[1:])
+    if raw[:1] in (["基准推理"], ["bench-infer"]):
+        from .基准评测 import 推理入口 as bench_infer
+
+        return bench_infer.main(raw[1:])
+    if raw[:1] in (["基准评测"], ["bench-eval"]):
+        from .基准评测 import 评测入口 as bench_eval
+
+        return bench_eval.main(raw[1:])
 
     p = argparse.ArgumentParser(
         prog="hypergraph",
