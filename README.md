@@ -1,351 +1,545 @@
-﻿# 超图规则推理专家系统（Verifiable Decision Hypergraph, VDH）
-> 说明：NLP 后处理层与 `--fuse-llm` 已移除。当前流程是「Tree 切分 → 抽取 → 确定性组装 → 校验/导出」，模块名已中文化。
+﻿# 超图规则推理专家系统（VDH）
 
-把 `parsed_guidelines/` 里的 5 份 AHA/ACC 心血管指南（约 360 万字符）经本地 LLM 编译成**有向超图规则库**：表格推荐走一路，JSON 块级正文和 Markdown 章节正文各走一路、两路并行，覆盖整本指南而不只是表格；再做确定性不变量检查、三值逻辑推理、增量撤回，并导出 Neo4j 与离线 HTML 可视化。
+> 这是按**当前代码和命令行**重写的 README。旧 README 里很多描述属于早期版本，只保留在 `报告-NLP后处理与评估.md`、`和GPT对话*.md` 等历史文档里，不要再把那些命令当成现在的入口。
 
-## 0. 一句话说明设计
+这个项目把 5 份 AHA/ACC 心血管指南（房颤、高血压、心衰、慢性冠心病、急性冠脉综合征）编译成可验证的规则知识，并做两类对比评测：
 
-一条指南推荐的本质是一个 **n 元合取规则**：
+1. **图谱构建质量评测**：`judge-eval`，看各系统“表示出来的知识”是否可追溯、是否有上下文许可、冲突能否消解、有没有安全出口。
+2. **推理性能评测**：`基准推理` + `基准评测`，看各系统回答疑难临床问题时是否正确、可执行、有审计链。
 
-```
-{房颤, CHA₂DS₂-VASc ≥ 2}  →  口服抗凝推荐
-```
+现在参与对比的系统有：
 
-普通有向图必须把它拆成若干两两边，联合语义丢失；本系统用**一条超边**保存完整前件集 `T_e`、结论 `h_e`、守卫 `g_e` 和逐槽位证据锚定 `Φ_e`：
+| 系统 id | 含义 |
+|---|---|
+| `vdh` / `agent` / `agent_base` | 我们的 VDH-Low 及两个 Agent 消融版本 |
+| `cpgprompt` | CPGPrompt 决策树遍历 |
+| `nice2asp` | NICE2ASP：facts + ASP 规则 + clingo |
+| `graphrag_local` | GraphRAG local 检索上下文 |
+| `lightrag_local` | LightRAG local 检索上下文 |
+| `hypergraphrag` | HyperGraphRAG 官方 hybrid 检索上下文 |
+| `naive_rag` | Naive RAG：BGE-M3 向量召回 + BGE Reranker 重排 |
 
-```
-e = (T_e, h_e, g_e, Φ_e)
-```
-
-导师 VeriDG 稿的四条不变量（证据闭包、上下文合法性、冲突可消解、安全退出）现在落成了**可在任意系统上计算的违规集指标**：结构层由确定性代码给出基线，语义层由 embedding/rerank/decision 三件套补证据、许可、裁决与出口。设计说明与通俗讲解见根目录 `报告-NLP后处理与评估.md`。
+其中 judge-eval 使用 `agent` / `agent_base` 两个 VDH 变体，基准推理使用统一的 `vdh`。
 
 ---
 
-## 1. 环境
+## 1. 环境准备
 
-- Python 3.12+；本项目直接在已装好依赖的 base 虚拟环境里运行，命令统一用 `python`
-- 依赖：`requests`（本地大模型 HTTP）、`neo4j`（自动上传）、`tqdm`（进度条）、
-  `hypergraph-db`（原生超图存储与可视化）
-- 安装：先激活 base 虚拟环境，再执行
-  `python -m pip install requests neo4j tqdm hypergraph-db`
-- `.env` 已在项目根目录（注意：`.env` 可能含密钥，必须确保已加入 `.gitignore`，不要提交）：
+Python 版本建议 3.12+。先安装 `pyproject.toml` 里声明的基础依赖：
+
+```powershell
+python -m pip install -e .
+```
+
+`pyproject.toml` 目前只声明了 `requests / neo4j / tqdm / hypergraph-db`。如果环境里还没有 LangChain 相关依赖，额外安装：
+
+```powershell
+python -m pip install langchain langchain-core langchain-text-splitters networkx tiktoken numpy
+```
+
+其中 `langchain` 用于 Naive RAG 的切块和 `InMemoryVectorStore`，`networkx` 用于 graphml 读取与可视化，`tiktoken` 用于切块 token 计数。
+
+密钥和端点都放项目根目录 `.env`。**不要把 `.env` 提交到 git**。下面只列字段名，不列真实值。
+
+### VDH / 本地模型
 
 ```dotenv
 local_api_base=http://127.0.0.1:8888/v1
 local_api_key=...
-local_api_model=unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL
-reasoning_effort=minimal
+local_api_model=...
+reasoning_effort=low
 
-# Neo4j 自动上传；密码不要写进代码
-NEO4J_URI=bolt://127.0.0.1:7687
-NEO4J_USER=neo4j
+decision_provider=ollama
+ollama_decision_model=d3:9b
+local_ollama_base=http://localhost:11434
+```
+
+### 远程 Unsloth（可和本地组成双端点池）
+
+```dotenv
+remote_api_base=http://127.0.0.1:18888/v1
+remote_api_key=...
+remote_model_name=...
+remote_reasoning_effort=low
+
+local_llm_workers=4
+remote_llm_workers=0
+```
+
+`local_llm_workers=0` 会关闭本地端点；`remote_llm_workers=0` 会关闭远程端点。显式使用 `dual` 时，如果某一端为 0，代码会至少给它 1 路，避免“假双端”。
+
+### SiliconFlow：BGE-M3 embedding 和 BGE Reranker
+
+```dotenv
+siliconflow_api_base=https://api.siliconflow.cn/v1/rerank
+siliconflow_api_key=...
+siliconflow_model_name=BAAI/bge-reranker-v2-m3
+siliconflow_embedding_name=BAAI/bge-m3
+```
+
+BGE-M3 的官方限制是 RPM 2000 / TPM 500000。项目默认把本地限流设在 1200 RPM / 420000 TPM，留安全余量，避免 429 退避。
+
+### 讯飞 MaaS：基准推理生成模型
+
+```dotenv
+XUNFEI_LLM_API_URL=...
+XUNFEI_LLM_API_KEY=...
+XUNFEI_LLM_MODEL=spark-x2.6
+```
+
+基准推理里**非 VDH 系统**默认用这个模型。VDH 的 Head/Tail 由 `--vdh-provider` 单独控制，当前 CLI 默认值是 `unsloth`；如果要复现“所有系统统一 Spark X2.6”的主表口径，请显式传 `--vdh-provider xunfei`，或把 `.env` 的 `vdh_low_llm_provider` 改成 `xunfei`。HyperGraphRAG 建图脚本当前默认也读取 `spark-x2.6`；早期产物可能由 `spark-x2.6-4b` 生成，以各工作区里的 `构建摘要.json` 为准。
+
+### Neo4j
+
+```dotenv
 NEO4J_PASSWORD=...
-NEO4J_DATABASE=neo4j
 ```
 
-`reasoning_effort` 支持 `none/minimal/low/medium/high/max/xhigh`。实测 `minimal` 把单次调用从约 57s 降到约 28s，JSON 输出仍完整。
+`export` 默认只写本地文件，不会写 Neo4j；只有 `export --upload` 或 `upload` 才写库。
 
 ---
 
-## 2. 快速开始
+## 2. 项目目录怎么理解
 
-在 PyCharm 里直接 Run `main.py`，或命令行。先激活 base 虚拟环境，下面所有命令都用 `python` 执行即可：
-
-```powershell
-python main.py doctor    # 检查本地 LLM 与指南文件
-python main.py parse     # Markdown -> 660 条结构化推荐
-python main.py extract --source all --chunk-mode tree   # 推荐 -> 超边（按章节树切块）
-python main.py build --chunk-mode tree                  # 组装超图 + 确定性后处理
-python main.py build --postprocess none                  # 对照：不做任何语义后处理
-python main.py edit-eval                                 # 逐条评判后处理编辑
-python main.py verify    # 四条不变量 + 反事实必要性
-python main.py export    # Neo4j CSV + HTML + Markdown 报告（只写本地）
-python main.py upload    # 把 out/neo4j/*.csv 自动导入 Neo4j
-python main.py run       # 在示例患者上做正向链推理
-python main.py patient-template  # 生成患者事实 JSON 模板
-python main.py status    # 看产物是否齐全
-python main.py all --chunk-mode tree   # 全流程；加 --upload 会顺带上传
+```text
+parsed_guidelines/          五份指南的 MinerU markdown/json 原始产物
+data/                       推荐记录、锚清单、VDH 抽取结果、缓存、断点
+kg/                         图谱类基线产物
+  lightrag/                 LightRAG 旧产物
+  graphrag/                 GraphRAG 旧产物
+  hypergraphrag/<book>/     HyperGraphRAG 工作区
+  naiverag/<book>/          Naive RAG 向量库
+out/                        所有评测输出
+  judge_eval.json/md        judge-eval 结果
+  judge_report.md           judge-eval 完整报告
+  基准200/                  200 题推理与评测
+  基准1000/                 1000 题推理与评测
+  HyperGraphRAG可视化/       HyperGraphRAG 的 HyperGraphDB 可视化产物
+hgx/                        核心 Python 包
+  hgx/基准评测/             基准推理与基准评测实现
+  hgx/裁判评测.py           图谱构建质量 judge-eval
+  hgx/可视化.py             VDH 超图可视化
+  hgx/超图库导入.py         Hypergraph-DB 原生超图导入/可视化
 ```
 
-常用参数与用法：
+根目录下几个常用脚本：
 
-```powershell
-python main.py --help                                             # 查看完整命令和示例
-python main.py extract --book AF --chunk-mode tree                 # 只抽第一本书：房颤指南
-python main.py extract --book Atrial_Fibrillation --chunk-mode tree
-python main.py extract --workers 4 --limit 10 --chunk-mode tree    # 先跑前 10 组，确认流程没问题
-python main.py extract --reasoning-effort low --chunk-mode tree    # 覆盖 .env 中的推理强度
-python main.py extract --source deep --chunk-mode tree             # 按树切块 + 全局校验，抽完即自查
-python main.py extract --source all --chunk-mode tree              # 表格 + 树切块/审计，覆盖整本指南
-python main.py extract --rebuild-units --chunk-mode tree           # 强制重建章节树切片
-python main.py extract --no-cache --chunk-mode tree                # 禁用缓存，强制重新请求模型
-python main.py extract --no-resume --chunk-mode tree               # 忽略断点，48 组全部重过新闸门
-python main.py extract --retry-errors --chunk-mode tree            # 只重跑仍有问题的批次
-python main.py extract --mock --chunk-mode tree                    # 只读缓存；缓存未命中会直接报错
-python main.py build --postprocess none --out data/hypergraph.nopost.json   # 对照组
-python main.py edit-eval --n 40 --workers 4                                  # 编辑级评判（带 95%CI）
-python main.py judge-eval plan                                               # 只看锚覆盖率，不调模型
-python main.py judge-eval run --workers 4                                    # 三图对照（无后处理/确定性/NLP）
-python -m hgx.invariant_eval                                                 # 四不变量违规集口径
-python main.py run --explain oac_recommended     # 解释“是否推荐口服抗凝”这个结论
-python main.py run --patient data/patient.json   # 用自己的患者事实 JSON
-python main.py verify --minimality-limit 100     # 反事实审计只查前 100 条
-python main.py export --upload                   # 生成后自动上传 Neo4j
-python main.py upload --dry-run                  # 只测连接和待写入数量
-python main.py upload --clear-neo4j              # 先删本项目 6 类节点再重导
-python main.py hgdb --draw                       # 导入 Hypergraph-DB（原生超边）并可视化
-python -m unittest discover -s tests             # 运行单元测试（不写 Neo4j）
+```text
+构建HyperGraphRAG.py        建 HyperGraphRAG 五本工作区
+构建NaiveRAG.py             建 Naive RAG 五本向量库
+可视化HyperGraphRAG.py      把 HyperGraphRAG graphml 转成 HyperGraphDB 并可视化
+产物备份.py                 备份当前产物并对比指标
 ```
-
-**抽取一本书的推荐流程：**
-
-```powershell
-python main.py parse                                   # 先把 4 本书都解析成推荐（很快）
-python main.py extract --book AF --chunk-mode tree     # 只抽房颤这一本，带 tqdm 进度和断点
-```
-
-- `--book` 支持简称 `AF/HF/HTN/CAD`，也支持目录名 `Atrial_Fibrillation`。
-- 完整抽完一本书后，结果会合并回 `data/hyperedges.json`，保留其他指南的已抽结果。
-- 带 `--limit` 的调试抽取会写到 `data/hyperedges_<书>_limit<N>.json`，不覆盖正式文件。
-- 抽取中断后，再运行**完全相同的命令**即可续跑；断点在 `data/checkpoints/`。
-- 断点身份包含模型、提示词版本、书、`batch_size` 和 `limit`；换模型或改批次大小会自动使用新断点文件。
-- 大模型回答缓存仍在 `data/cache/`，和断点是两套东西；断点不会删除或修改缓存。
-
-**关于“断点续传”要准确区分两件事：**
-
-- 有：大模型回答级磁盘缓存，位置在 `data/cache/`。缓存键包含模型名、提示词版本、消息内容和 `max_tokens/temperature`；当前代码**没有把 `reasoning_effort` 纳入缓存键**，所以只改推理强度不会让旧缓存失效。
-- 有：批次级断点续传，位置在 `data/checkpoints/`。每完成一个批次就原子写入一次，中断后跳过已完成批次，只补未完成批次。
-
-**抽取出错会自己救：**
-
-早期版本一批 8 条只请求一次，JSON 解析失败就整批放弃，8 条推荐一起掉进 fallback。现在批次内部有三级降级：
-
-```
-整批 8 条请求  ──失败──▶  拆成两半各请求  ──还失败──▶  逐条请求  ──仍失败──▶  记为 pending
-```
-
-只有“模型确实没给这条规则”才记为 pending，这些批次可以用 `--retry-errors` 单独重跑，不影响其他批次。
-
-**产物备份（每次迭代都要做）：**
-
-```powershell
-python 产物备份.py --label baseline          # 归档到 产物备份/<时间戳>_baseline/
-python 产物备份.py --list                    # 看已有备份
-python 产物备份.py --diff baseline latest    # 对比两次备份的指标涨跌
-```
-
-它会自动抽取关键指标（超边数、覆盖率、I1/I3/I4、SCC 等）写进 `manifest.json`，所以不用手工记数字。默认是**复制**，不会清空当前目录；要真正移动才加 `--move`（会二次确认）。连缓存一起备份用 `--with-cache`，连断点一起备份用 `--with-checkpoints`。
 
 ---
 
-## 3. 数据流
+## 3. 最常用命令速查
 
-```
-parsed_guidelines/*/  （同一份 PDF 的两种 MinerU 产物）
-  ├─ MinerU_*.json        块级结构：preproc_blocks / para_blocks，带页码和 bbox
-  └─ MinerU_markdown_*.md 线性文本：章节标题 + 正文 + HTML 表格
-
-        │  tree.py + chunk.py         按章节树切块（264 个局部块，只在节边界切）
-        ▼
-data/local_units_tree.json         带 chapter / section_path / 页码 / 块编号
-
-        │  corpus.build_groups()      按章分组，每窗口 ≤8 块且 ≤4.8 万字符（48 组）
-        ▼
-        │  deep_extract.py            串行流水线，48 组
-        │   ┌─ 组内 8 个局部块并行抽取 ──► origin="local"
-        │   └─ 组后 1 次全局审计 ────────► 删错 / 去重 / 补漏 / 补前件（origin="global_audit"）
-        ▼
-data/hyperedges_deep_tree.json     局部规则 + 审计补漏 + 完整溯源
-
-        │  parse_guidelines.py        表格路（独立于上面）
-        ▼
-data/recommendations.json          660 条 {COR, LOE, 正文, 章节, 行号}
-        │  extract.py                每 8 条一批，带章节/COR/LOE，整批→二分→单条
-        ▼
-data/hyperedges.json               表格路超边（origin="guideline"）
-
-        │  build.py  合并两路来源
-        ├─ contextualize.py          ┐ 全局上下文补全（Global Contextualization）
-        ├─ fusion.py                 ┐ 跨块融合（Cross-chunk Integration / Entity Resolution）
-        ├─ validate.py               ┐ 全局一致性校验（Global Validation）
-        ├─ linkage.py                  人工跨指南接口层
-        ├─ safety.py                   高风险规则安全出口（含局部/审计规则）
-        └─ graph.py                    依赖图 + SCC + 变量层 SCC
-        ▼
-data/hypergraph.json               最终图
-        │
-        ├─ verify.py  → out/invariants.json / out/validation.json
-        ├─ engine.py  → 推理 / 撤回 / why-not
-        ├─ export_neo4j.py → out/neo4j/*.csv + import.cypher
-        ├─ viz.py     → out/hypergraph.html
-        └─ report.py  → out/report.md
-```
-
-### 3.0 局部抽取 + 全局校验（不是两路并行）
-
-早期版本是“局部一路、全局一路，两路并行各抽各的”。问题很明显：两路都在抽规则，抽出来的东西互相重复（实测 4109 条去重后只剩 1106 条，去重率 73%），全局路抽的规则还没有局部路的页码溯源。
-
-现在改成**串行流水线**：
-
-```
-第 1 组：8 个局部单元并行抽 ──► 1 次全局审计 ──► 落断点
-第 2 组：8 个局部单元并行抽 ──► 1 次全局审计 ──► 落断点
-...
-```
-
-三种来源的 `origin` 标记：
-
-| 来源 | 输入 | 粒度 | origin | 说明 |
-|---|---|---|---|---|
-| 表格路 | 推荐表格的一行 | 一条推荐 | `guideline` | 保留原有 COR/LOE |
-| **局部抽取** | JSON 的一个块组 | 约 3000 字符 | `local` | 带页码/块号，前件更完整 |
-| **全局审计** | 8 个局部拼成的窗口 | 约 2.7 万字符 | `global_audit` | 只做删错/去重/补漏，不重抽 |
-
-**全局审计干什么**：把整组原文 + 8 个块的候选规则一起交给模型，让它回答三件事：
-
-- `missing`：原文里有、但候选规则漏掉的（必须带原文引文，找不到引文就拒收）
-- `wrong`：候选规则的结论/前件/引文与原文矛盾（直接删除）
-- `duplicates`：表达同一条规则的若干 id（保留第一个，其余删除）
-
-这样全局环节和局部环节是**互补**关系，不是竞争关系。
-
-**分块策略**：
-
-- 局部单元：先按标题编号建章节树，只在**节/小节边界**切块（字数只做 4800–12000 的上下界兜底）；跳过图片、图表、参考文献块，以及推荐强度对照表的标题行。实测 **264** 个局部块，p50 约 5,600 字符。
-- 全局窗口：按章分组，每窗口 **≤8 个局部块且 ≤4.8 万字符**，实测 **48** 组，字符 p50 约 2.8 万。窗口内每块前面带 `=== BLOCK L-00001 [page 12] ===` 标记，审计时能准确说出漏在哪一块。
-- 切分参数记录在单元文件里，改了粒度或模式（`legacy`/`tree`）会自动重建。
-
-实测规模：局部 **264** 个块 → **48** 组；全量干净重跑约 25 分钟（缓存命中时更快）。
-
-**为什么不是两路并行**：并行时两路产出会大量重叠，合并只能靠去重，等于白花钱；串行时全局环节专门做校验，省掉了重复抽取，还多了“删错/补漏”的能力。
-
-四阶段流程：
-
-| 阶段 | 模块 | 解决什么问题 | 是否调用模型 |
-|---|---|---|---|
-| ① 局部抽取 + 全局校验 | `deep_extract.py` | 覆盖整本指南，且抽完立刻自查 | 是（组内并行） |
-| ② 全局上下文补全 | `contextualize.py` | 规则放回章节，记录章内位置 | 否（纯确定性） |
-| ④ 全局一致性校验 | `validate.py` | 孤立端点、无引文关系、含否定的环 | 否（纯确定性） |
-
-### 3.0.1 质量修复（路线 C）
-
-第一轮全量跑完后暴露的问题和对应修复：
-
-| 问题 | 原因 | 修复 |
-|---|---|---|
-| I4 从 100% 掉到 64% | `safety.py` 只给 `guideline`/`fallback` 补出口，跳过了局部规则 | 出口生成覆盖 `local`/`global`/`global_audit`；实测补出口 43 → 142 条，I4 回到 100% |
-| I3 从 95.6% 掉到 71.9% | 局部规则没有 COR，优先级全是默认 3，消解路径失效 | `_infer_cor()` 按措辞推断等级（`should not`→3 类有害、`is recommended`→1 类、`is reasonable`→2a、`might be`→2b），并在 `meta.cor_inferred` 标记为推断值 |
-| 规则过于泛化（平均前件 1.54） | prompt 没有强调写全条件 | 局部 prompt 要求 tail 写全人群/阈值/合并症，纯背景段落返回 `[]` |
-| CSV 1841 条、Neo4j 只有 1763 条 | 单元编号跨文档重复（每本书都从 `L-00001` 开始），超边撞 ID 被 `MERGE` 合并 | `build_all()` 全局重新编号；`dedupe()` 遇 ID 冲突自动加后缀；`save()` 写盘前去重 |
-
-### 3.0.2 与对照基线的输入口径对齐
-
-两个对照基线（`D:\CPGPrompt`、`D:\NICE2ASP`）早期读的是
-`data/recommendations.json`，也就是**只有推荐表格里的 660 条推荐句**，
-约占全书 16.5% 的字符。而本项目已经从整本指南正文抽取。
-两边输入范围不同，横向对比会失真。
-
-修正做法：本项目额外导出 `data/global_windows_tree.json`（48 个窗口，
-按章节树分组、每窗口最多 8 个局部块且不超过 4.8 万字符），两个基线改为读这份文件：
-
-| 项目 | 改动前 | 改动后 |
-|---|---|---|
-| CPGPrompt | 204 个片段（每 12 条推荐一组） | **48 个树窗口**（p50 约 2.8 万字符） |
-| NICE2ASP | 207 个单元（每 8 条推荐一组） | **48 个树窗口** |
-
-改动文件：
-
-- 本项目：`hgx/corpus.py` 新增 `save_windows()` / `load_windows()`；
-  `hgx/cli.py` 在 `extract --source deep` 时自动导出。
-- CPGPrompt：`cardiovascular_data.py` 的 `iter_chunks()` 改读窗口，
-  新增 `load_windows()` / `format_window()`。
-- NICE2ASP：`nice_data.py` 的 `iter_units()` 改读窗口，
-  新增 `load_windows()` / `format_window()`；`main.py` 日志同步。
-
-> 重新生成窗口：`python main.py extract --source deep --chunk-mode tree --rebuild-units`。
-> 改了窗口内容后，两个基线的断点键会变（含内容哈希），旧断点不会误用。
-
-产物：
-
-- `data/local_units_tree.json` / `data/global_units_tree.json`：按章节树切出的两路结果
-- `data/global_windows_tree.json`：48 个审计窗口，供两个基线对齐输入
-- `data/hyperedges_deep_tree.json`：树模式抽取结果 + 章节任务描述
-- `data/context_index.json`：章节 → 规则索引
-- `data/global_links.json`：规则间关系
-- `data/nlp_cache/`：embedding 向量、rerank 结果与 decision 判定的内容寻址缓存
-- `out/validation.json`：一致性校验报告
-- `out/edits.deterministic.jsonl` / `out/edits.nlp.jsonl`：后处理编辑账本
-- `out/edit_eval.md`：编辑级评判（精确率 / 有害率 / 95%CI）
-- `out/judge_eval.md`：三图对照（固定锚清单 + LLM 裁判），只作回归检查
+### 3.1 环境与自检
 
 ```powershell
-python main.py extract --source all --chunk-mode tree       # 表格 + 按树切块的局部/全局
-python main.py extract --source deep --chunk-mode tree      # 只跑按树切块的两路
-python main.py build --chunk-mode tree                      # 默认只做确定性融合，零模型成本
+python main.py doctor                  # 检查路径、依赖和接口配置
+python main.py status                  # 看各阶段产物是否齐全
+python -m unittest discover -s tests   # 单元测试
 ```
 
-### 3.1 解析层
-
-AHA 指南把每条推荐放在一个 HTML 表里：
-
-```html
-<table><tr><td colspan="3">Recommendations for ...</td></tr>
-<tr><td>COR</td><td>LOE</td><td>RECOMMENDATIONS</td></tr>
-<tr><td>1</td><td>A</td><td>1. Patients with AF ... should ...</td></tr></table>
-```
-
-`parse_guidelines.py` 直接解析这些表，保留字符偏移；证据引文必须能按偏移回查到原文。
-
-### 3.2 抽取层
-
-给本地模型两条 few-shot 和一个受控变量表，让它为每条推荐输出固定 JSON：
-
-```json
-{
-  "kind": "treatment",
-  "tail": [
-    {"var":"af_present","op":"eq","value":true,"negated":false,"quote":"patients with AF"},
-    {"var":"cha2ds2_vasc","op":"gte","value":2,"negated":false,"quote":"CHA2DS2-VASc >=2"}
-  ],
-  "head": {"var":"oac_recommended","op":"eq","value":true,"quote":"anticoagulation is recommended"},
-  "guard": {"priority":1,"temporality":"none","exception":""},
-  "risk_level":"high"
-}
-```
-
-后处理全是确定性的：变量归一（`registry.py`，如 `af`/`afib`/`atrial_fibrillation` → `af_present`）、正则回补被漏掉的修饰条件（`enrich.py`，116 个原子）、**决策本体归一**（`ontology.py`，把 185 个模型自造的 head 折叠到 23 个共享决策变量上，否则 497/543 个 head 只出现一次、规则之间几乎没有依赖）。校验失败的条目会记录，不会静默丢掉。
-
-#### 3.2.1 按文档树切分（`--chunk-mode tree`，主用方式）
-
-旧切法只看长度：攒够 3000 字符就落一个块。后果是块边界落在论证中间，且
-`section` 被最近的小标题覆盖成 `Synopsis`（实测 AF 的 111 个块里只有 12 个的
-`section` 是真编号标题），审计窗口 56% 跨章。因此**常规抽取和 build 一律带
-`--chunk-mode tree`**；`legacy` 只作为回归基线保留。
-
-`--chunk-mode tree` 先按标题编号建章节树（`hgx/tree.py`），再只在**节/小节边界**
-切块（`hgx/chunk.py`），字数只做上下界兜底：
+基准推理也有自己的 doctor：
 
 ```powershell
-python main.py audit-chunking --chunk-mode tree          # 先零成本自检：结构/窗口/引文回归
-python main.py extract --source deep --chunk-mode tree   # 按树切块抽取，产物写 *_tree.json
-python main.py build --chunk-mode tree                   # 自动读 *_tree.json，不需改配置
-python main.py verify                                   # 四条不变量 + 反事实必要性
-python main.py export                                   # Neo4j CSV + HTML + 报告
+python main.py 基准推理 --doctor        # 只检查路径/依赖，不调 API
+python main.py 基准推理 --doctor-live   # 额外真实 ping 讯飞与 Unsloth Judge
 ```
 
-- 输入源支持 MinerU JSON 和 Markdown：`--chunk-source auto|json|markdown`，
-  `auto` 优先 JSON（有页码、块类型），落单的 Markdown 也会被切；
-- 所有新信息只写进 `meta`（`chapter` / `section_path` / `chunk_source`），
-  `build.py` 不读这些字段，后处理逻辑完全不变；
-- 产物文件名带 `_tree` 后缀，旧文件不被覆盖。但 **`build` 会自动跟着切**：
-  `--chunk-mode tree` 抽完后，直接 `python main.py build --chunk-mode tree`
-  就会读 `hyperedges_deep_tree.json`，不必手改配置；`build` 会把实际读到的文件名写进
-  `meta.deep_source`。如果 tree 文件不存在会直接报错，不会静默按 0 条继续；
-- `legacy` 模式只作回归基线，与旧版**逐字节一致**；指纹里带 `mode`，两种模式不会误用对方的切片；
-- 审计多了一类结论：`incomplete`（结论对、但漏了某个前件）。补进来的原子必须能
-  在**这条规则自己的原文**里找到引文，否则丢弃；
-- 审计补漏规则的结论引文如果不在窗口原文里，会先用模糊窗口修正措辞，修不了就整条拒绝；
-  模型没填 `block` 时会按引文反查具体块，`source_block` / `source_page` 不再为空；
-- 换切法或改了闸门之后，用 `--no-resume` 做一次干净重跑：模型回答仍走缓存，
-  但 48 个组会全部重新过闸门。否则旧断点会把修复前的原子带回来。
+### 3.2 VDH 自己的构建流程
 
+```powershell
+python main.py parse                                        # Markdown -> 推荐记录
+python main.py extract --source all --章节切分-mode 章节树   # 表格 + 局部抽取 + 全局审计
+python main.py build --章节切分-mode 章节树                  # 组装超图、补全、融合、校验
+python main.py verify                                       # 四不变量 + 反事实检查
+python main.py export                                       # 只生成本地导出文件
+python main.py run --patient data/patient.json              # 对患者事实做推理
+python main.py hgdb --draw                                  # 用 Hypergraph-DB 看 VDH 原生超图
+```
+
+如果你只是想看某个命令支持什么参数：
+
+```powershell
+python main.py --help
+python main.py extract --help
+python main.py build --help
+python main.py judge-eval --help
+python main.py 基准推理 --help
+python main.py 基准评测 --help
+```
+
+---
+
+## 4. 图谱构建质量评测：`judge-eval`
+
+这个评测回答的问题是：**每个系统表示出的知识，质量怎么样？**
+
+它使用固定锚清单 `data/eval_anchors.json`，比较：
+
+- I1：证据闭包 / 可追溯性
+- I2：上下文许可 / 跨节读取是否合法
+- I3：冲突覆盖率与正确消解率
+- I4：安全出口完备率
+
+默认包含 7 个系统：
+
+```powershell
+python main.py judge-eval run `
+  --systems agent agent_base cpgprompt nice2asp graphrag lightrag hypergraphrag `
+  --judge-provider dual `
+  --no-cache `
+  --workers 8
+```
+
+### judge-eval 常用参数
+
+| 参数 | 默认值 | 说明 |
+|---|---:|---|
+| `--systems` | 全部 7 个 | 要比的系统 |
+| `--tasks` | `m1t m2x m3 m4` | 评测维度 |
+| `--workers` | 8 | 裁判并发 |
+| `--smoke N` | 无 | 小样本试跑，结果写 `out/_smoke.*` |
+| `--judge-provider` | auto | `auto/local/remote/dual/siliconflow` |
+| `--no-cache` | 关 | 禁用 judge 磁盘缓存，强制重判 |
+| `--max-calls` | 无 | 限制真实裁判调用次数，省钱/省时 |
+
+### judge 双端点池
+
+`--judge-provider dual` 会把裁判请求同时打到 local 和 remote 两个 Unsloth 端点：
+
+- 每个端点独立并发上限：`local_llm_workers` / `remote_llm_workers`
+- 某个端点失败自动切另一个
+- 结果 meta 里记录 `judge_endpoint` 和 `judge_endpoint_usage`
+
+小样本验证：
+
+```powershell
+python main.py judge-eval run `
+  --judge-provider dual `
+  --no-cache `
+  --smoke 2 `
+  --out out/_smoke_dual.json
+```
+
+只重画报告、不重新调模型：
+
+```powershell
+python main.py judge-eval report
+```
+
+---
+
+## 5. 推理性能评测：`基准推理` + `基准评测`
+
+这个评测回答的问题是：**面对具体临床疑难问题，各系统回答得对不对、能不能执行、有没有安全出口和审计链？**
+
+两步走：
+
+```text
+基准推理：生成每个系统的回答 JSONL
+基准评测：用 LLM Judge 给回答打分，产出报告
+```
+
+### 5.1 先建好需要的索引
+
+GraphRAG / LightRAG 的旧索引在 `KG_LightRAG_GraphRAG_完整包_2026-12-16/`，项目会按 `公共.py` 里的路径读取。
+
+HyperGraphRAG 需要先建图：
+
+```powershell
+python 构建HyperGraphRAG.py --books all
+```
+
+Naive RAG 需要先建向量库：
+
+```powershell
+python 构建NaiveRAG.py --books all
+```
+
+### 5.2 跑推理
+
+200 题，一次跑全部 7 个系统：
+
+```powershell
+python main.py 基准推理 `
+  --input data/疑难评测pilot_200题.json `
+  --systems all `
+  --vdh-provider xunfei `
+  --workers 4 `
+  --out-dir out/基准200
+```
+
+分开跑更稳，支持断点续跑：
+
+```powershell
+python main.py 基准推理 --systems vdh --workers 4 --out-dir out/基准200
+python main.py 基准推理 --systems cpgprompt --workers 4 --out-dir out/基准200
+python main.py 基准推理 --systems nice2asp --workers 4 --out-dir out/基准200
+python main.py 基准推理 --systems graphrag_local --workers 4 --out-dir out/基准200
+python main.py 基准推理 --systems lightrag_local --workers 4 --out-dir out/基准200
+python main.py 基准推理 --systems hypergraphrag --workers 4 --out-dir out/基准200
+python main.py 基准推理 --systems naive_rag --workers 4 --out-dir out/基准200
+```
+
+1000 题 Medium：
+
+```powershell
+python main.py 基准推理 `
+  --systems all `
+  --workers 4 `
+  --input data/疑难评测pilot_1000题.json `
+  --out-dir out/基准1000
+```
+
+### 5.3 常用推理参数
+
+| 参数 | 默认值 | 说明 |
+|---|---:|---|
+| `--input` | `data/疑难评测pilot_200题.json` | 题库 |
+| `--out-dir` | `out/基准200` | 预测输出目录 |
+| `--systems` | all | 系统列表，逗号分隔 |
+| `--workers` | 4 | 每个系统并发题数，上限 20 |
+| `--limit / --ids` | 无 | 冒烟用，只跑前 N 题或指定题号 |
+| `--fresh` | 关 | 忽略已有 JSONL，重跑全部 |
+| `--no-cache` | 关 | 禁用缓存并自动启用 `--fresh` |
+| `--retry-errors` | 关 | 断点续跑时重跑已有 error 的题 |
+| `--xunfei-max-tokens` | 8192 | 讯飞单次生成上限 |
+| `--reasoning-effort / --reasoning-budget` | low / 4000 | 讯飞推理强度 |
+| `--max-context-chars` | 24000 | RAG 上下文最大字符 |
+| `--hypergraphrag-top-k` | 60 | HyperGraphRAG hybrid top_k |
+| `--naiverag-recall-top-k` | 32 | Naive RAG 向量召回数 |
+| `--naiverag-rerank-top-k` | 8 | Naive RAG 重排后保留 chunk 数 |
+| `--vdh-provider` | unsloth | VDH Head/Tail 的 provider |
+
+### 5.5 跑评测并生成报告
+
+200 题：
+
+```powershell
+python main.py 基准评测 `
+  --input data/疑难评测pilot_200题.json `
+  --pred-dir out/基准200 `
+  --judge llm `
+  --judge-provider dual `
+  --judge-workers 8 `
+  --out out/基准200/评测报告.json `
+  --markdown out/基准200/评测报告.md
+```
+
+`基准评测` 的 Judge 现在是 `UnslothJudge`，支持：
+
+```text
+--judge-provider auto|local|remote|dual
+```
+
+`dual` 会把裁判请求同时打到 local 和 remote 两个 Unsloth 端点，按
+`local_llm_workers` / `remote_llm_workers` 限并发，失败自动切换；
+调用分布写入 `评测报告.json -> meta.judge.endpoint_calls`。
+
+1000 题：
+
+```powershell
+python main.py 基准评测 `
+  --input data/疑难评测pilot_1000题.json `
+  --pred-dir out/基准1000 `
+  --judge llm `
+  --judge-provider dual `
+  --judge-workers 8 `
+  --out out/基准1000/评测报告.json `
+  --markdown out/基准1000/评测报告.md
+```
+
+输出：
+
+```text
+out/基准200/推理_<system>.jsonl
+out/基准200/评测报告.json
+out/基准200/评测报告.md
+out/基准200/运行元信息.json
+```
+
+---
+
+## 6. HyperGraphRAG 建图和可视化
+
+### 6.1 建图
+
+```powershell
+python 构建HyperGraphRAG.py --books all
+```
+
+常用参数：
+
+| 参数 | 默认值 | 说明 |
+|---|---:|---|
+| `--books` | all | `af,htn,hf,cad1,cad2` 或 all |
+| `--workers` | 20 | LLM 抽取并发，讯飞上限 20 |
+| `--embedding-async` | 16 | embedding 并发 |
+| `--embedding-batch-num` | 8 | 每次 embedding 文本数 |
+| `--embedding-tpm` | 420000 | 本地 embedding TPM 上限 |
+| `--embedding-rpm` | 1200 | 本地 embedding RPM 上限 |
+| `--chunk-size / --chunk-overlap` | 1200 / 100 | 与 RAG 基线对齐 |
+| `--gleaning` | 0 | 额外抽取轮数，官方默认 2 |
+| `--reasoning-effort / --reasoning-budget` | none / 0 | 建图时关闭思考 |
+| `--no-cache` | 关 | 禁用 LLM 缓存，并等价 `--fresh` 从头重建 |
+| `--limit-chars` | 0 | 冒烟用，只取每本前 N 字符 |
+
+注意：
+
+- `--no-cache` 现在会删除已有 `<book>` 工作区再重建，不是只关 LLM 缓存。
+- `spark-x2.6` 开着思考时可能把 token 烧在 reasoning 上导致 `content` 为空，所以建图默认关闭思考。
+- HyperGraphRAG 官方没有 reranker，项目也没有给它额外加 reranker。
+
+冒烟：
+
+```powershell
+python 构建HyperGraphRAG.py --books htn --limit-chars 2500 --fresh --no-cache
+```
+
+### 6.2 可视化
+
+HyperGraphRAG 的 graphml 是二部图，脚本会把它转成真正的超图：实体是顶点，hyperedge 邻接的实体集合是一条超边。
+
+```powershell
+python 可视化HyperGraphRAG.py --book htn --draw --port 8087
+```
+
+常用参数：
+
+```powershell
+python 可视化HyperGraphRAG.py --book all `
+  --max-entities 2000 `
+  --max-hyperedges 800 `
+  --draw --port 8087 --no-browser
+```
+
+默认输出：
+
+```text
+out/HyperGraphRAG可视化/<book>.hgdb
+out/HyperGraphRAG可视化/<book>_可视化统计.json
+```
+
+---
+
+## 7. Naive RAG 建库
+
+```powershell
+python 构建NaiveRAG.py --books all
+```
+
+它会做：
+
+```text
+MinerU markdown
+  -> LangChain RecursiveCharacterTextSplitter（1200 tokens / overlap 100）
+  -> BGE-M3 embedding
+  -> InMemoryVectorStore
+  -> kg/naiverag/<book>/vector_store.json
+```
+
+推理时再由 `NaiveRAG适配.py` 完成：
+
+```text
+BGE-M3 向量召回 top_k
+  -> BGE-Reranker-v2-m3 重排 top_n
+  -> 统一 Spark X2.6 回答器
+```
+
+常用参数：
+
+```powershell
+python 构建NaiveRAG.py --books all --chunk-size 1200 --chunk-overlap 100
+python 构建NaiveRAG.py --books htn --limit-chars 20000 --fresh
+```
+
+---
+
+## 8. 备份和对比
+
+每次大改动前建议备份：
+
+```powershell
+python 产物备份.py --label baseline
+python 产物备份.py --list
+python 产物备份.py --diff baseline latest
+```
+
+默认只复制，不动当前产物；`--move` 才会清空现场，而且会二次确认。
+
+---
+
+## 9. 结果文件放在哪里
+
+| 文件 | 含义 |
+|---|---|
+| `data/recommendations.json` | 660 条推荐记录 |
+| `data/eval_anchors.json` | judge-eval 固定锚 |
+| `data/hyperedges_deep_章节树.json` | VDH 局部抽取 + 全局审计结果 |
+| `data/hypergraph.json` | VDH 最终图 |
+| `out/judge_eval.json` | judge-eval 原始判定 |
+| `out/judge_eval.md` | judge-eval 主表 |
+| `out/judge_report.md` | judge-eval 完整解释 |
+| `out/基准200/推理_<system>.jsonl` | 某系统 200 题预测 |
+| `out/基准200/评测报告.md` | 推理性能报告 |
+| `kg/hypergraphrag/<book>/` | HyperGraphRAG 工作区 |
+| `kg/naiverag/<book>/vector_store.json` | Naive RAG 向量库 |
+
+---
+
+## 10. 遇到问题时
+
+### “All docs are already in the storage”
+
+这是 HyperGraphRAG 自己的断点缓存。想真正重跑：
+
+```powershell
+python 构建HyperGraphRAG.py --books all --no-cache
+```
+
+### embedding 很慢
+
+先看是不是 429 退避。当前默认已经按 420000 TPM / 1200 RPM 限流；不要盲目把 `--embedding-async` 拉到很大。要看实时进度：
+
+```powershell
+Get-Content out\HyperGraphRAG_构建日志.txt -Tail 10
+```
+
+### judge-eval 看不到本地调用
+
+用 `--judge-provider dual` 或 `--judge-provider local`，并在结果 meta 里看：
+
+```text
+judge_endpoint
+judge_endpoint_usage
+```
+
+### 基准评测想用双端点
+
+```powershell
+python main.py 基准评测 --pred-dir out/基准200 --judge-provider dual --judge-workers 8
+```
+
+这是 Judge 的双端点（local + remote），与生成模型无关；生成侧固定走讯飞 Spark X2.6。
+
+### 单元测试
+
+```powershell
+python -m unittest discover -s tests
+```
+
+---
+
+## 11. 进一步阅读
+
+- `hgx/基准评测/说明.md`：基准推理/基准评测的完整口径、每个系统的实现细节
+- `hgx/基准评测/Prompt汇编.md`：所有 LLM Prompt
+- `kg/README.md`：GraphRAG / LightRAG / HyperGraphRAG / Naive RAG 索引说明
+- `操作流程.md`：当前推荐的实际执行顺序
+- `报告-NLP后处理与评估.md`：VDH 设计思路和历史结果
+- `论文初稿.md`：论文表述与实验说明

@@ -6,8 +6,9 @@
 * **Embedding（本地 Ollama）**：只负责「召回」。把要找的范围从几千个句子缩到几十个。
 * **Rerank（SiliconFlow）**：只负责「候选内排序」。它给的是相关性分数，不是概率，
   所以不能拿它的分数当「支持/不支持」的判定。
-* **Decision（本地 TypeSafe / System One）**：只负责「极性判定」。输入状态 + 固定选项，
-  输出每个选项的概率。没有它就不做语义判定，而不是拿相似度凑一个数。
+* **Decision（默认本机 Ollama System One，d3:9b；可选 TypeSafe / System One）**：
+  只负责「极性判定」。输入状态 + 固定选项，输出每个选项的概率。
+  没有它就不做语义判定，而不是拿相似度凑一个数。
 
 三个客户端都遵守同一条工程约束：**磁盘缓存 + 失败重试 + 可单独探测**。
 审计是只读的，跑一次可能几千次调用；没有缓存会重复烧钱，失败一次也不该让整轮崩掉。
@@ -85,7 +86,10 @@ class NlpSettings:
     # 本地 sentence-transformers CrossEncoder（GPU），不经过任何 API
     local_rerank_model: str = r"D:\zerank-2-reranker"
     local_rerank_device: str = "cuda:0"
-    decision_base: str = "http://127.0.0.1:8888"
+    # 决策模型 provider：ollama（默认，本机 d3:9b）| unsloth（TypeSafe）| remote（远程 TypeSafe）
+    decision_provider: str = "ollama"
+    decision_base: str = "http://localhost:11434"
+    decision_model: str = "d3:9b"
     decision_key: str = ""
     timeout: float = 120.0
     retries: int = 3
@@ -110,6 +114,31 @@ class NlpSettings:
             rerank_url = env.get("siliconflow_api_base") or "https://api.siliconflow.cn/v1/rerank"
             rerank_key = env.get("siliconflow_api_key") or ""
             rerank_model = env.get("siliconflow_model_name") or "BAAI/bge-reranker-v2-m3"
+        decision_provider = (env.get("decision_provider") or "ollama").strip().lower()
+        if decision_provider == "remote":
+            decision_base = (
+                env.get("remote_decision_base")
+                or env.get("local_decision_base")
+                or "http://127.0.0.1:8888"
+            )
+            decision_key = (
+                env.get("remote_decision_key")
+                or env.get("remote_api_key")
+                or env.get("local_api_key")
+                or ""
+            )
+            decision_model = ""
+        elif decision_provider in {"unsloth", "local", "typesafe", "type_safe"}:
+            decision_provider = "unsloth"
+            decision_base = env.get("local_decision_base") or "http://127.0.0.1:8888"
+            decision_key = env.get("local_api_key") or ""
+            decision_model = ""
+        else:
+            # 默认走本机 Ollama 的 System One 接口（/v1/systemone）
+            decision_provider = "ollama"
+            decision_base = env.get("local_ollama_base") or "http://localhost:11434"
+            decision_key = ""
+            decision_model = env.get("ollama_decision_model") or "d3:9b"
         return cls(
             rerank_provider=provider,
             ollama_base=env.get("local_ollama_base") or "http://localhost:11434",
@@ -117,8 +146,10 @@ class NlpSettings:
             rerank_url=rerank_url,
             rerank_key=rerank_key,
             rerank_model=rerank_model,
-            decision_base=env.get("local_decision_base") or "http://127.0.0.1:8888",
-            decision_key=env.get("local_api_key") or "",
+            decision_provider=decision_provider,
+            decision_base=decision_base,
+            decision_model=decision_model,
+            decision_key=decision_key,
             timeout=float(env.get("nlp_timeout") or 120),
         )
 
@@ -347,9 +378,17 @@ class RerankClient:
 
 
 class DecisionClient:
-    """TypeSafe / System One 决策模型。
+    """决策模型客户端，默认使用本机 Ollama System One（d3:9b）。
 
-    ``Choice`` 返回选项概率分布；这是本层唯一可以拿来设阈值的东西。
+    支持的 provider（由 ``decision_provider`` 控制）：
+
+    * ``ollama``（默认）：调用 ``local_ollama_base`` 的 ``/v1/systemone``，
+      模型名读 ``ollama_decision_model``（默认 ``d3:9b``）；
+    * ``unsloth`` / ``local`` / ``typesafe``：兼容原 TypeSafe / System One
+      服务，地址读 ``local_decision_base``；
+    * ``remote``：调用远程 TypeSafe 服务，地址读 ``remote_decision_base``。
+
+    ``choose`` 返回选项概率分布；这是本层唯一可以拿来设阈值的东西。
     没有可用模型时抛 ``NlpServiceError``，由上层决定是跳过还是中止。
     """
 
@@ -361,18 +400,33 @@ class DecisionClient:
         self._client = None
         self._reporter = None
 
+    def _provider(self) -> str:
+        p = (self.s.decision_provider or "ollama").strip().lower()
+        if p == "remote":
+            return "remote"
+        if p in {"unsloth", "local", "typesafe", "type_safe"}:
+            return "unsloth"
+        return "ollama"
+
     def _event(self, payload: dict) -> None:
         if self._reporter is not None:
-            self._reporter({"service": "decision", **payload})
+            self._reporter({
+                "service": "decision",
+                "provider": self._provider(),
+                "model": self.s.decision_model,
+                **payload,
+            })
 
     def _ensure(self):
+        """TypeSafe 客户端（仅非 Ollama provider 会调用）。"""
         if self._client is not None:
             return self._client
         try:
             from typesafe_sdk import TypeSafeClient
         except ImportError as exc:  # pragma: no cover - 依赖缺失时给出明确提示
             raise NlpServiceError(
-                "未安装 typesafe_sdk，无法调用决策模型；pip install typesafe-sdk"
+                "未安装 typesafe_sdk，无法调用非 Ollama 决策模型；"
+                "pip install typesafe-sdk，或把 decision_provider 设为 ollama"
             ) from exc
         self._client = TypeSafeClient(
             base_url=self.s.decision_base,
@@ -389,6 +443,76 @@ class DecisionClient:
                 pass
             self._client = None
 
+    def _ollama_systemone(self, state: str, question: dict) -> dict:
+        """调用 Ollama 原生 System One 接口，返回整份 JSON 响应。"""
+        url = self.s.decision_base.rstrip("/") + "/v1/systemone"
+        payload = {
+            "model": self.s.decision_model or "d3:9b",
+            "state": state,
+            "questions": {"judgement": question},
+            "keep_alive": "1h",
+        }
+        # 与 EmbeddingClient 一样绕过系统代理：Windows 上 HTTP_PROXY 会把
+        # 127.0.0.1:11434 劫持到代理端口，表现为连接被重置或超时。
+        session = requests.Session()
+        session.trust_env = False
+        try:
+            r = session.post(url, json=payload, timeout=self.s.timeout)
+            r.raise_for_status()
+            data = r.json()
+        finally:
+            session.close()
+        if isinstance(data, dict) and data.get("error"):
+            raise NlpServiceError(f"Ollama 决策模型报错：{data['error']}")
+        if not isinstance(data, dict) or not isinstance(data.get("answers"), dict):
+            raise NlpServiceError(f"Ollama 决策模型返回异常：{str(data)[:300]}")
+        return data
+
+    @staticmethod
+    def _ollama_answer(data: dict) -> dict:
+        ans = (data.get("answers") or {}).get("judgement")
+        if not isinstance(ans, dict):
+            raise NlpServiceError(f"Ollama 决策模型缺少 judgement 结果：{str(data)[:300]}")
+        return ans
+
+    def _call_choice(self, state: str, text: str, options: dict[str, str]) -> dict:
+        if self._provider() == "ollama":
+            data = self._ollama_systemone(state, {
+                "type": "choice",
+                "instructions": text,
+                "criteria": options,
+            })
+            ans = self._ollama_answer(data)
+            label = str(ans.get("choice") or "")
+            if not label:
+                raise NlpServiceError("Ollama 决策模型没有返回 choice")
+            return {
+                "label": label,
+                "confidence": float(ans.get("confidence") or 0.0),
+                "probabilities": dict(ans.get("probabilities") or {}),
+                "model": str(data.get("model") or self.s.decision_model),
+            }
+
+        client = self._ensure()
+        from typesafe_sdk import Choice
+
+        resp = client.system_one(
+            state=state,
+            questions={
+                "judgement": Choice(
+                    instructions=text,
+                    criteria=options,
+                )
+            },
+        )
+        ans = resp.answers["judgement"]
+        return {
+            "label": ans.choice,
+            "confidence": float(ans.confidence),
+            "probabilities": dict(ans.probabilities),
+            "model": getattr(resp, "model", ""),
+        }
+
     def choose(
         self,
         state: str,
@@ -398,8 +522,10 @@ class DecisionClient:
         instructions: str = "",
         cache_key_extra: str = "",
     ) -> dict:
+        provider = self._provider()
+        model = self.s.decision_model if provider == "ollama" else ""
         key = sha(
-            "decide", self.s.decision_base, state, question,
+            "decide", provider, model, self.s.decision_base, state, question,
             json.dumps(options, ensure_ascii=False, sort_keys=True),
             instructions, cache_key_extra,
         )
@@ -413,29 +539,11 @@ class DecisionClient:
             })
             return hit
 
-        client = self._ensure()
-        from typesafe_sdk import Choice
-
+        text = f"{question}\n{instructions}".strip() if instructions else question
         last: Exception | None = None
         for attempt in range(self.s.retries):
             try:
-                text = f"{question}\n{instructions}".strip() if instructions else question
-                resp = client.system_one(
-                    state=state,
-                    questions={
-                        "judgement": Choice(
-                            instructions=text,
-                            criteria=options,
-                        )
-                    },
-                )
-                ans = resp.answers["judgement"]
-                result = {
-                    "label": ans.choice,
-                    "confidence": float(ans.confidence),
-                    "probabilities": dict(ans.probabilities),
-                    "model": getattr(resp, "model", ""),
-                }
+                result = self._call_choice(state, text, options)
                 self.cache.put(key, result)
                 self.calls += 1
                 self._event({
@@ -449,68 +557,127 @@ class DecisionClient:
                 time.sleep(self.s.retry_sleep * (attempt + 1) * 2)
         raise NlpServiceError(f"决策模型调用失败：{last}")
 
+    def _call_score(self, state: str, rubric: list[str], text: str) -> dict:
+        if self._provider() == "ollama":
+            data = self._ollama_systemone(state, {
+                "type": "score",
+                "instructions": text,
+                "criteria": rubric,
+            })
+            ans = self._ollama_answer(data)
+            if "score" not in ans:
+                raise NlpServiceError(f"Ollama 决策模型打分结果缺少 score：{str(ans)[:300]}")
+            return {
+                "score": float(ans.get("score") or 0.0),
+                "confidence": float(ans.get("confidence") or 0.0),
+                "probabilities": dict(ans.get("probabilities") or {}),
+                "model": str(data.get("model") or self.s.decision_model),
+            }
+
+        client = self._ensure()
+        from typesafe_sdk import Score
+
+        resp = client.system_one(
+            state=state,
+            questions={
+                "judgement": Score(
+                    instructions=text,
+                    criteria=rubric,
+                )
+            },
+        )
+        ans = resp.answers["judgement"]
+        return {
+            "score": float(ans.score),
+            "confidence": float(ans.confidence),
+            "probabilities": dict(ans.probabilities),
+            "model": getattr(resp, "model", ""),
+        }
+
     def score(self, state: str, rubric: list[str], *, instructions: str = "") -> dict:
-        key = sha("score", self.s.decision_base, state, json.dumps(rubric, ensure_ascii=False))
+        provider = self._provider()
+        model = self.s.decision_model if provider == "ollama" else ""
+        text = instructions or "Rate the state."
+        key = sha(
+            "score", provider, model, self.s.decision_base, state,
+            json.dumps(rubric, ensure_ascii=False), text,
+        )
         hit = self.cache.get(key)
         if isinstance(hit, dict) and "score" in hit:
             self.cached += 1
             return hit
-        client = self._ensure()
-        from typesafe_sdk import Score
 
         last: Exception | None = None
         for attempt in range(self.s.retries):
             try:
-                resp = client.system_one(
-                    state=state,
-                    questions={
-                        "judgement": Score(
-                            instructions=instructions or "Rate the state.",
-                            criteria=rubric,
-                        )
-                    },
-                )
-                ans = resp.answers["judgement"]
-                result = {
-                    "score": float(ans.score),
-                    "confidence": float(ans.confidence),
-                    "probabilities": dict(ans.probabilities),
-                    "model": getattr(resp, "model", ""),
-                }
+                result = self._call_score(state, rubric, text)
                 self.cache.put(key, result)
                 self.calls += 1
+                self._event({
+                    "stage": "score", "cached": False,
+                    "state": state[:1200], "rubric": rubric, "result": result,
+                })
                 return result
             except Exception as exc:  # noqa: BLE001
                 last = exc
                 time.sleep(self.s.retry_sleep * (attempt + 1) * 2)
         raise NlpServiceError(f"决策模型打分失败：{last}")
 
+    def _call_noul(self, state: str, statement: str, text: str) -> dict:
+        if self._provider() == "ollama":
+            data = self._ollama_systemone(state, {
+                "type": "noul",
+                "instructions": text,
+            })
+            ans = self._ollama_answer(data)
+            if "noul" not in ans:
+                raise NlpServiceError(f"Ollama 决策模型 Noul 结果缺少 noul：{str(ans)[:300]}")
+            return {
+                "noul": float(ans.get("noul") or 0.0),
+                "model": str(data.get("model") or self.s.decision_model),
+            }
+
+        client = self._ensure()
+        from typesafe_sdk import Noul
+
+        resp = client.system_one(
+            state=state,
+            questions={
+                "judgement": Noul(
+                    instructions=text,
+                    criteria={"statement": statement},
+                )
+            },
+        )
+        ans = resp.answers["judgement"]
+        return {"noul": float(ans.noul), "model": getattr(resp, "model", "")}
+
     def noul(self, state: str, statement: str, *, instructions: str = "") -> float:
-        key = sha("noul", self.s.decision_base, state, statement)
+        provider = self._provider()
+        model = self.s.decision_model if provider == "ollama" else ""
+        text = instructions or statement
+        if instructions and statement and statement not in instructions:
+            text = f"{instructions}\n{statement}"
+        key = sha(
+            "noul", provider, model, self.s.decision_base, state, statement, text,
+        )
         hit = self.cache.get(key)
         if isinstance(hit, dict) and "noul" in hit:
             self.cached += 1
             return float(hit["noul"])
-        client = self._ensure()
-        from typesafe_sdk import Noul
 
         last: Exception | None = None
         for attempt in range(self.s.retries):
             try:
-                resp = client.system_one(
-                    state=state,
-                    questions={
-                        "judgement": Noul(
-                            instructions=instructions or statement,
-                            criteria={"statement": statement},
-                        )
-                    },
-                )
-                ans = resp.answers["judgement"]
-                result = {"noul": float(ans.noul), "model": getattr(resp, "model", "")}
+                result = self._call_noul(state, statement, text)
                 self.cache.put(key, result)
                 self.calls += 1
-                return float(ans.noul)
+                self._event({
+                    "stage": "noul", "cached": False,
+                    "state": state[:1200], "statement": statement,
+                    "result": result,
+                })
+                return float(result["noul"])
             except Exception as exc:  # noqa: BLE001
                 last = exc
                 time.sleep(self.s.retry_sleep * (attempt + 1) * 2)

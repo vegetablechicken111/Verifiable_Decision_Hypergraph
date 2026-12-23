@@ -15,6 +15,7 @@ Neo4j 地址/账号从环境变量或 ``.env`` 读取；密码没有默认值，
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -121,6 +122,8 @@ DEFAULT_ENV = {
     "local_api_model": "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL",
     # NLP 审计层三个服务（Embedding / Rerank / Decision）的默认地址；
     # 真实值写在 .env 里，这里只是缺省，避免没有 .env 时直接崩。
+    "decision_provider": "ollama",
+    "ollama_decision_model": "d3:9b",
     "local_decision_base": "http://127.0.0.1:8888",
     "local_ollama_base": "http://localhost:11434",
     "local_ollama_model": "embeddinggemma-2:740m",
@@ -161,7 +164,12 @@ def load_env(path: Path | None = None, override: bool = False) -> dict[str, str]
                 continue
             key, val = line.split("=", 1)
             key = key.strip()
-            val = val.strip().strip('"').strip("'")
+            val = val.strip()
+            if len(val) >= 2 and val[0] in ('"', "'") and val[-1] == val[0]:
+                val = val[1:-1].strip()
+            else:
+                # 支持行尾注释：KEY=value # comment；不加空格的 # 仍视为值的一部分
+                val = re.split(r"\s+#", val, maxsplit=1)[0].strip()
             if key:
                 values[key] = val
                 if override or key not in os.environ:

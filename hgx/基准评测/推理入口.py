@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""200 道合成疑难题：五系统统一推理入口（每个系统独立 tqdm 进度条、JSONL 断点续跑）。"""
+"""疑难评测题：多系统统一推理入口（每个系统独立 tqdm 进度条、JSONL 断点续跑）。"""
 from __future__ import annotations
 
 import argparse
@@ -14,8 +14,9 @@ from tqdm import tqdm
 
 from .. import 配置 as config
 from .公共 import (
-    BENCH_OUT_DIR, DATA_PATH, KG_GRAPHRAG, KG_LIGHTRAG, NICE_ROOT, CPG_ROOT,
-    SYSTEMS, load_questions, parse_system_list, read_jsonl_last, save_json,
+    BENCH_OUT_DIR, DATA_PATH, KG_GRAPHRAG, KG_HYPERGRAPHRAG, KG_LIGHTRAG,
+    KG_NAIVERAG, NICE_ROOT, CPG_ROOT, SYSTEMS, load_questions, parse_system_list,
+    read_jsonl_last, save_json,
 )
 from .模型 import XunfeiClient, XunfeiSettings, UnslothJudge
 
@@ -39,6 +40,8 @@ def _doctor(args: argparse.Namespace) -> int:
         "nice_prompt": NICE_ROOT / "input_files" / "prompt_files" / "K2P" / "extract_facts.txt",
         "graphrag": KG_GRAPHRAG,
         "lightrag": KG_LIGHTRAG,
+        "hypergraphrag": KG_HYPERGRAPHRAG,
+        "naiverag": KG_NAIVERAG,
     }
     for k, p in paths.items():
         checks["paths"][k] = {"exists": Path(p).exists(), "path": str(p), "is_dir": Path(p).is_dir()}
@@ -72,7 +75,7 @@ def _doctor(args: argparse.Namespace) -> int:
     return 0
 
 
-def _build_adapter(system: str, args: argparse.Namespace, client: XunfeiClient | None,
+def _build_adapter(system: str, args: argparse.Namespace, client: Any | None,
                    on_result) -> Any:
     common = {
         "workers": args.workers,
@@ -131,17 +134,67 @@ def _build_adapter(system: str, args: argparse.Namespace, client: XunfeiClient |
             rerank_tpm=args.lightrag_rerank_tpm,
             keyword_mode=args.lightrag_keyword_mode,
         )
+    if system == "hypergraphrag":
+        from .HyperGraphRAG适配 import HyperGraphRAG适配器
+        return HyperGraphRAG适配器(
+            workers=args.workers, client=client, on_result=on_result,
+            max_context_chars=args.max_context_chars,
+            llm_max_tokens=args.xunfei_max_tokens,
+            answer_max_tokens=args.answer_max_tokens,
+            top_k=args.hypergraphrag_top_k,
+        )
+    if system == "naive_rag":
+        from .NaiveRAG适配 import NaiveRAG适配器
+        return NaiveRAG适配器(
+            workers=args.workers, client=client, on_result=on_result,
+            max_context_chars=args.max_context_chars,
+            nr_root=Path(args.naiverag_root) if args.naiverag_root else None,
+            answer_max_tokens=args.answer_max_tokens,
+            recall_top_k=args.naiverag_recall_top_k,
+            rerank_top_k=args.naiverag_rerank_top_k,
+            rerank_candidates=args.naiverag_rerank_candidates,
+            rerank_doc_chars=args.naiverag_rerank_doc_chars,
+            rerank_model=args.naiverag_rerank_model,
+            rerank_min_score=args.naiverag_min_rerank_score,
+            rerank_tpm=args.naiverag_rerank_tpm,
+        )
+    if system == "ablation_keyword_symbolic":
+        from ..消融实验.关键词符号 import KeywordSymbolicBaseline
+        return KeywordSymbolicBaseline(
+            workers=args.workers, on_result=on_result,
+            top_k=args.ablation_top_k,
+        )
+    if system == "ablation_decision_only":
+        from ..消融实验.Decision推理 import DecisionOnlyBaseline
+        return DecisionOnlyBaseline(
+            workers=args.workers, on_result=on_result,
+            top_k=args.ablation_top_k,
+            candidate_options=args.ablation_decision_options,
+            use_cache=not args.no_cache,
+        )
+    if system == "ablation_retrieval_rerank":
+        from ..消融实验.检索重排 import RetrievalRerankBaseline
+        return RetrievalRerankBaseline(
+            workers=args.workers, client=client, on_result=on_result,
+            max_context_chars=args.max_context_chars,
+            answer_max_tokens=args.answer_max_tokens,
+            top_k=args.ablation_top_k,
+            use_cache=not args.no_cache,
+        )
     raise ValueError(f"未知系统：{system}")
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="python main.py 基准推理",
-        description="200 道合成疑难 QA：VDH/CPGPrompt/NICE2ASP/GraphRAG-local/LightRAG-local 统一推理",
+        description="合成疑难 QA：VDH/CPGPrompt/NICE2ASP/GraphRAG-local/LightRAG-local/HyperGraphRAG/NaiveRAG 统一推理",
     )
     ap.add_argument("--input", default=str(DATA_PATH), help="题库 JSON，默认 data/疑难评测pilot_200题.json")
     ap.add_argument("--out-dir", default=str(BENCH_OUT_DIR), help="输出目录，默认 out/基准200")
-    ap.add_argument("--systems", default="all", help="all 或逗号分隔：vdh,cpgprompt,nice2asp,graphrag_local,lightrag_local")
+    ap.add_argument("--systems", default="all",
+                    help="all 或逗号分隔：vdh,cpgprompt,nice2asp,graphrag_local,lightrag_local,"
+                         "hypergraphrag,naive_rag；消融需显式指定 ablation_keyword_symbolic,"
+                         "ablation_decision_only,ablation_retrieval_rerank")
     ap.add_argument("--workers", type=int, default=4, help="每个系统的并发题目数（默认 4；讯飞平台上限 20，不可超过）")
     ap.add_argument("--limit", type=int, default=None, help="只跑前 N 题（冒烟测试）")
     ap.add_argument("--ids", default=None, help="只跑指定题号，如 HQ-001,HQ-050")
@@ -150,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-cache", action="store_true",
                     help="完全重跑：禁用 LLM/NLP 缓存，并自动忽略已有 JSONL（持久向量库仍作为索引读取）")
     ap.add_argument("--xunfei-max-tokens", type=int, default=8192, help="讯飞 spark max_tokens，默认 8192")
-    ap.add_argument("--reasoning-effort", default="low", help="讯飞思考强度，默认 low")
+    ap.add_argument("--reasoning-effort", default="none", help="讯飞思考强度，默认 low")
     ap.add_argument("--reasoning-budget", type=int, default=4000, help="讯飞 reasoning_budget，默认 4000")
     ap.add_argument("--max-context-chars", type=int, default=24000, help="GraphRAG/LightRAG 上下文最大字符数，默认 24000")
     ap.add_argument("--answer-max-tokens", type=int, default=8192, help="统一回答器 max_tokens，默认 8192")
@@ -186,8 +239,30 @@ def main(argv: list[str] | None = None) -> int:
                     help="本地 rerank TPM 滑动窗口上限，默认 420000（官网 L0 为 500000，留安全余量）")
     ap.add_argument("--lightrag-keyword-mode", choices=["local", "llm"], default="local",
                     help="LightRAG 查询关键词：local=本地术语映射（跳过每题的 LLM 关键词抽取，默认，快约一倍）；llm=LightRAG 官方 LLM 抽关键词（慢）")
+    ap.add_argument("--hypergraphrag-top-k", type=int, default=60,
+                    help="HyperGraphRAG hybrid 检索 top_k，默认 60（官方默认）")
+    ap.add_argument("--naiverag-root", default=str(KG_NAIVERAG),
+                    help="Naive RAG 向量库根目录，默认 kg/naiverag")
+    ap.add_argument("--naiverag-recall-top-k", type=int, default=32,
+                    help="Naive RAG 每本指南 BGE-M3 向量召回数，默认 32")
+    ap.add_argument("--naiverag-rerank-top-k", type=int, default=8,
+                    help="Naive RAG BGE Reranker 重排后保留 chunk 数，默认 8")
+    ap.add_argument("--naiverag-rerank-candidates", type=int, default=32,
+                    help="Naive RAG 送入 Reranker 的候选 chunk 总数，默认 32")
+    ap.add_argument("--naiverag-rerank-doc-chars", type=int, default=1200,
+                    help="Naive RAG 每个候选送入 Reranker 的字符上限，默认 1200")
+    ap.add_argument("--naiverag-rerank-model", default=None,
+                    help="Naive RAG Reranker 模型，默认读 .env siliconflow_model_name")
+    ap.add_argument("--naiverag-min-rerank-score", type=float, default=0.0,
+                    help="Naive RAG Reranker 最低分数阈值，默认 0.0")
+    ap.add_argument("--naiverag-rerank-tpm", type=int, default=420_000,
+                    help="Naive RAG Reranker 本地 TPM 上限，默认 420000")
+    ap.add_argument("--ablation-top-k", type=int, default=12,
+                    help="消融 Baseline 的检索 top_k，默认 12（与 VDH 保持一致）")
+    ap.add_argument("--ablation-decision-options", type=int, default=6,
+                    help="消融2（纯 Decision）送给 Decision model 的候选规则数，默认 6")
     ap.add_argument("--vdh-max-decision-calls", type=int, default=2, help="VDH Beam 本地 Decision 补证预算，默认 2")
-    ap.add_argument("--vdh-provider", choices=["xunfei", "unsloth", "nvidia", "local"], default="unsloth",
+    ap.add_argument("--vdh-provider", choices=["xunfei", "unsloth", "nvidia", "local"], default="xunfei",
                     help="VDH Head/Tail LLM provider；默认 xunfei（.env spark-x2.6，控制变量用）")
     ap.add_argument("--vdh-top-k", type=int, default=12, help="VDH 规则检索 top-k，默认 12")
     ap.add_argument("--vdh-evidence-packet-k", type=int, default=8,
@@ -258,10 +333,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         if not todo:
             continue
-        # 为当前系统创建讯飞客户端（VDH 不使用讯飞）
-        xunfei: XunfeiClient | None = None
-        if system != "vdh":
-            xunfei = XunfeiClient(
+        # 为当前系统创建生成客户端（VDH 与纯符号/Decision 消融不需要生成 LLM）
+        client: XunfeiClient | None = None
+        if system not in {"vdh", "ablation_keyword_symbolic", "ablation_decision_only"}:
+            client = XunfeiClient(
                 settings=XunfeiSettings.from_env(),
                 use_cache=not args.no_cache,
                 max_tokens=args.xunfei_max_tokens,
@@ -295,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
             "started_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         }
         try:
-            adapter = _build_adapter(system, args, xunfei, on_result)
+            adapter = _build_adapter(system, args, client, on_result)
             adapter.run(todo)
         except Exception as exc:  # noqa: BLE001
             print(f"[{system}] 运行异常：{type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
@@ -312,8 +387,8 @@ def main(argv: list[str] | None = None) -> int:
                     pass
             sys_meta["elapsed_seconds"] = round(time.time() - t0, 1)
             sys_meta["finished_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
-            if xunfei is not None:
-                sys_meta["xunfei_stats"] = xunfei.describe_stats()
+            if client is not None:
+                sys_meta["xunfei_stats"] = client.describe_stats()
             if adapter is not None and hasattr(adapter, "stats"):
                 try:
                     sys_meta["adapter_stats"] = adapter.stats()
@@ -321,13 +396,13 @@ def main(argv: list[str] | None = None) -> int:
                     pass
             run_meta["systems"][system] = sys_meta
             save_json(run_meta_path, run_meta)
-            if xunfei is not None:
-                st = xunfei.describe_stats()
+            if client is not None:
+                st = client.describe_stats()
                 print(
-                    f"[{system}] 完成：请求={st.get('requests')} 缓存命中={st.get('cache_hits')} "
-                    f"HTTP={st.get('http_calls')} token_in={st.get('prompt_tokens')} "
-                    f"token_out={st.get('completion_tokens')} 失败={st.get('failures')} "
-                    f"耗时={sys_meta['elapsed_seconds']}s",
+                    f"[{system}] 完成：请求={st.get('requests')} "
+                    f"缓存命中={st.get('cache_hits')} HTTP={st.get('http_calls')} "
+                    f"token_in={st.get('prompt_tokens')} token_out={st.get('completion_tokens')} "
+                    f"失败={st.get('failures')} 耗时={sys_meta['elapsed_seconds']}s",
                     flush=True,
                 )
     print(f"\n全部完成；输出：{out_dir}", flush=True)

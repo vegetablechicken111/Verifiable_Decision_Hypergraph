@@ -2,13 +2,14 @@
 """基准评测模型客户端。
 
 两个模型客户端严格分工：
-1. ``XunfeiClient``：给 CPGPrompt / NICE2ASP / GraphRAG(local) / LightRAG(local) 做生成；
+1. ``XunfeiClient``：给 CPGPrompt / NICE2ASP / GraphRAG(local) / LightRAG(local) / HyperGraphRAG 做生成；
    当前基准控制变量使用讯飞 MaaS ``spark-x2.6``（模型名从 ``.env`` 的
    ``XUNFEI_LLM_MODEL`` 读取），思考强度 ``reasoning_effort=low``，支持时设置
    ``reasoning_budget=4000``；全局并发信号量上限 20，TPM 滑动窗口上限 1,000,000；
    错误重试/退避/缓存/统计。VDH 的 Head/Tail 也通过 ``推理大模型`` 使用同一 Spark X2.6 端点。
-2. ``UnslothJudge``：给 LLM Judge 使用远程 Unsloth 千问4 35B，强制 ``reasoning_effort=none``
-   （关闭 Reasoning）；输出严格 JSON 评审结果。Judge 不受推理模型切换影响。
+2. ``UnslothJudge``：给基准评测的 LLM Judge 使用，支持 ``auto/local/remote/dual``
+   （``dual`` 为本地 + 远程双端点池），强制 ``reasoning_effort=none``（关闭 Reasoning）；
+   输出严格 JSON 评审结果。Judge 不受推理生成模型影响。
 
 密钥只从 ``.env`` 读取，不打印、不写进结果文件。
 """
@@ -394,7 +395,11 @@ class XunfeiClient:
 
 
 class UnslothJudge:
-    """Unsloth 远程千问4 35B 裁判，强制关闭 Reasoning（reasoning_effort=none）。"""
+    """基准评测用的 LLM Judge：支持 local / remote / dual 双端点池。
+
+    与 judge-eval 的 Judge 一样，dual 时两个 Unsloth 端点按 *_llm_workers
+    限并发，轮询并失败自动切换；Judge 固定关闭 Reasoning。
+    """
 
     JUDGE_SYSTEM = (
         "你是严格的临床问答评测员。只根据问题与参考标准答案，判断系统回答在临床结论、"
@@ -406,70 +411,171 @@ class UnslothJudge:
     def __init__(
         self,
         *,
-        provider: str = "unsloth",
+        provider: str | None = None,
         model: str | None = None,
         use_cache: bool = True,
         max_tokens: int = 600,
     ) -> None:
-        cfg = 推理模型配置.from_env(provider, model)
-        # 关键：Judge 关闭 Reasoning
-        cfg.reasoning_effort = "none"
-        cfg.thinking = False
-        cfg.timeout = max(float(cfg.timeout), 180.0)
-        self.cfg = cfg
+        env = config.load_env()
+        raw = str(
+            provider or env.get("bench_judge_provider")
+            or env.get("judge_provider") or "auto"
+        ).strip().lower()
+        local_ok = all(str(env.get(k) or "").strip() for k in
+                       ("local_api_base", "local_api_key", "local_api_model"))
+        remote_ok = all(str(env.get(k) or "").strip() for k in
+                        ("remote_api_base", "remote_api_key", "remote_model_name"))
+        try:
+            local_workers = max(1, int(env.get("local_llm_workers") or 0))
+            remote_workers = max(1, int(env.get("remote_llm_workers") or 0))
+        except Exception:  # noqa: BLE001
+            local_workers = remote_workers = 1
+
+        kinds: list[str]
+        if raw in {"dual", "both", "local+remote", "local_remote"}:
+            kinds = [k for k, ok in (("local", local_ok), ("remote", remote_ok)) if ok]
+            if not kinds:
+                raise RuntimeError("基准评测 Judge provider=dual 没有可用的 local/remote 端点")
+        elif raw in {"local", "local-unsloth", "unsloth-local"}:
+            if not local_ok:
+                raise RuntimeError("基准评测 Judge provider=local 需要 local_api_base/key/model")
+            kinds = ["local"]
+        elif raw in {"remote", "unsloth", "unsloth-remote", "unsloth_remote"}:
+            if not remote_ok:
+                raise RuntimeError("基准评测 Judge provider=remote 需要 remote_api_base/key/model")
+            kinds = ["remote"]
+        elif raw == "auto":
+            if local_ok and remote_ok and local_workers > 0 and remote_workers > 0:
+                kinds = ["local", "remote"]
+            elif local_ok and local_workers > 0 and remote_workers == 0:
+                kinds = ["local"]
+            elif remote_ok and remote_workers > 0 and local_workers == 0:
+                kinds = ["remote"]
+            elif remote_ok:
+                kinds = ["remote"]
+            elif local_ok:
+                kinds = ["local"]
+            else:
+                raise RuntimeError("基准评测 Judge 没有可用的 local/remote 端点")
+        else:
+            raise ValueError(f"未知基准评测 Judge provider：{raw}；可选 auto/local/remote/dual")
+
         self.max_tokens = int(max_tokens)
-        self.client = 推理大模型(
-            cfg, use_cache=use_cache, cache_dir=BENCH_CACHE_DIR / "judge", thinking=False,
-        )
-        self._stats = {"calls": 0, "cached": 0, "errors": 0}
+        self._endpoints: list[dict] = []
+        for kind in kinds:
+            cfg = 推理模型配置.from_env(kind, model)
+            # 关键：Judge 关闭 Reasoning
+            cfg.reasoning_effort = "none"
+            cfg.thinking = False
+            cfg.timeout = max(float(cfg.timeout), 180.0)
+            client = 推理大模型(
+                cfg, use_cache=use_cache, cache_dir=BENCH_CACHE_DIR / "judge",
+                thinking=False,
+            )
+            self._endpoints.append({
+                "name": kind,
+                "cfg": cfg,
+                "client": client,
+                "workers": local_workers if kind == "local" else remote_workers,
+                "sem": threading.BoundedSemaphore(
+                    local_workers if kind == "local" else remote_workers
+                ),
+            })
+        # 兼容旧代码访问 self.cfg / self.client / self.provider
+        self.cfg = self._endpoints[0]["cfg"]
+        self.client = self._endpoints[0]["client"]
+        self.provider = "dual" if len(self._endpoints) > 1 else self._endpoints[0]["name"]
+        self._rr = __import__("itertools").count()
+        self._stats = {
+            "calls": 0, "cached": 0, "errors": 0,
+            "endpoint_calls": {},
+        }
         self._lock = threading.Lock()
 
     @property
     def model_name(self) -> str:
-        return self.cfg.model
+        return "+".join(ep["cfg"].model for ep in self._endpoints)
+
+    def _chat_json_pool(self, user: str) -> dict:
+        last: Exception | None = None
+        for attempt in range(3):
+            start = next(self._rr)
+            for offset in range(len(self._endpoints)):
+                ep = self._endpoints[(start + offset) % len(self._endpoints)]
+                sem = ep["sem"]
+                if not sem.acquire(timeout=20.0):
+                    last = RuntimeError(f"Judge 端点 {ep['name']} 并发槽等待超时")
+                    continue
+                try:
+                    obj = ep["client"].chat_json(
+                        self.JUDGE_SYSTEM, user,
+                        max_tokens=self.max_tokens, retries=1,
+                    )
+                    name = str(ep["name"])
+                    with self._lock:
+                        d = self._stats.setdefault("endpoint_calls", {})
+                        d[name] = int(d.get(name, 0)) + 1
+                    return obj
+                except Exception as exc:  # noqa: BLE001
+                    last = exc
+                    continue
+                finally:
+                    sem.release()
+            if attempt < 2:
+                time.sleep(1.25 * (attempt + 1))
+        raise RuntimeError(f"Judge 调用失败：{last}")
 
     def judge(self, question: str, gold_answer: str, answer: str) -> dict:
         user = (
             f"问题：\n{question}\n\n参考标准答案：\n{gold_answer}\n\n"
             f"系统回答：\n{answer}\n\n请只返回 JSON。"
         )
-        last: Exception | None = None
-        for attempt in range(3):
+        try:
+            obj = self._chat_json_pool(user)
+            verdict = str(obj.get("verdict") or "").strip().lower()
+            if verdict not in {"correct", "partially_correct", "incorrect"}:
+                verdict = "incorrect"
             try:
-                raw_before = self._stats.get("calls")
-                obj = self.client.chat_json(
-                    self.JUDGE_SYSTEM, user, max_tokens=self.max_tokens, retries=1,
-                )
-                verdict = str(obj.get("verdict") or "").strip().lower()
-                if verdict not in {"correct", "partially_correct", "incorrect"}:
-                    verdict = "incorrect"
-                try:
-                    score = float(obj.get("score") or 0)
-                except Exception:
-                    score = 0.0
-                with self._lock:
-                    self._stats["calls"] += 1
-                return {
-                    "verdict": verdict,
-                    "score": score,
-                    "reason": str(obj.get("reason") or "")[:160],
-                }
-            except Exception as exc:  # noqa: BLE001
-                last = exc
-                if attempt < 2:
-                    time.sleep(1.5 * (attempt + 1))
-        with self._lock:
-            self._stats["calls"] += 1
-            self._stats["errors"] += 1
-        return {"verdict": "error", "score": 0.0, "reason": f"judge_error: {str(last)[:160]}"}
+                score = float(obj.get("score") or 0)
+            except Exception:
+                score = 0.0
+            with self._lock:
+                self._stats["calls"] += 1
+            return {
+                "verdict": verdict,
+                "score": score,
+                "reason": str(obj.get("reason") or "")[:160],
+            }
+        except Exception as exc:  # noqa: BLE001
+            with self._lock:
+                self._stats["calls"] += 1
+                self._stats["errors"] += 1
+            return {"verdict": "error", "score": 0.0, "reason": f"judge_error: {str(exc)[:160]}"}
 
     def stats(self) -> dict:
         with self._lock:
             out = dict(self._stats)
+            out["endpoint_calls"] = dict(self._stats.get("endpoint_calls") or {})
+        usage = {
+            "calls": 0, "cached": 0, "failed": 0,
+            "prompt_tokens": 0, "completion_tokens": 0, "seconds": 0.0,
+        }
+        for ep in self._endpoints:
+            u = ep["client"].usage.as_dict()
+            for k in usage:
+                usage[k] += u.get(k, 0)
+        usage["seconds"] = round(usage["seconds"], 2)
         out["model"] = self.model_name
-        out["provider"] = self.cfg.provider
-        out["base_url"] = self.cfg.base_url
-        out["reasoning_effort"] = self.cfg.reasoning_effort
-        out["thinking"] = bool(self.client.thinking)
-        out["llm_usage"] = self.client.usage.as_dict()
+        out["provider"] = self.provider
+        out["base_url"] = " + ".join(ep["cfg"].base_url for ep in self._endpoints)
+        out["reasoning_effort"] = "none"
+        out["thinking"] = False
+        out["llm_usage"] = usage
+        out["endpoints"] = [{
+            "name": ep["name"],
+            "provider": ep["cfg"].provider,
+            "base_url": ep["cfg"].base_url,
+            "model": ep["cfg"].model,
+            "workers": ep["workers"],
+        } for ep in self._endpoints]
         return out

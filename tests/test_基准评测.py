@@ -19,9 +19,16 @@ class TestBenchSchema(unittest.TestCase):
     def test_system_list_and_books(self):
         self.assertEqual(parse_system_list("all"), [
             "vdh", "cpgprompt", "nice2asp", "graphrag_local", "lightrag_local",
+            "hypergraphrag", "naive_rag",
         ])
         self.assertEqual(parse_system_list("VDH, CPGPrompt, graphrag"), [
             "vdh", "cpgprompt", "graphrag_local",
+        ])
+        self.assertEqual(parse_system_list("hypergraphrag_local, hgr"), [
+            "hypergraphrag",
+        ])
+        self.assertEqual(parse_system_list("naiverag, naive_rag"), [
+            "naive_rag",
         ])
         q = {"guidelines": ["AF", "CAD"]}
         self.assertEqual(select_books(q), ["af", "cad1", "cad2"])
@@ -45,7 +52,69 @@ class TestBenchSchema(unittest.TestCase):
         self.assertTrue(audit_complete([{"type": "exit", "quote": "stop", "section_path": []}]))
 
 
+class TestHyperGraphRAGBasics(unittest.TestCase):
+    def test_judge_loader_reads_graphml(self):
+        import tempfile
+        import networkx as nx
+        from hgx.裁判评测 import load_hypergraphrag
+
+        with tempfile.TemporaryDirectory() as tmp:
+            book_dir = Path(tmp) / "hypergraphrag" / "htn"
+            book_dir.mkdir(parents=True)
+            g = nx.Graph()
+            hyper_name = "<hyperedge>Hypertension treatment recommendation high blood pressure"
+            g.add_node(hyper_name, role="hyperedge", weight=1.0, source_id="chunk-1")
+            g.add_node(
+                "HYPERTENSION", role="entity", entity_type="DISEASE",
+                description="High blood pressure", source_id="chunk-1",
+            )
+            g.add_edge(hyper_name, "HYPERTENSION", weight=1.0, source_id="chunk-1")
+            nx.write_graphml(g, book_dir / "graph_chunk_entity_relation.graphml")
+            recs = [{
+                "id": "HTN-R001", "guideline_short": "HTN",
+                "text": "Hypertension treatment recommendation high blood pressure",
+            }]
+            system = load_hypergraphrag(Path(tmp), recs)
+        self.assertIn("HTN-R001", system.units)
+        unit = system.units["HTN-R001"][0]
+        self.assertEqual(unit.origin, "hypergraphrag")
+        self.assertIn("HyperGraphRAG", unit.uid)
+
+    def test_build_book_specs_resolve_five_inputs(self):
+        from 构建HyperGraphRAG import BOOK_SPECS, find_guideline_md
+
+        seen = set()
+        for book, (folder, pattern) in BOOK_SPECS.items():
+            p = find_guideline_md(folder, pattern)
+            self.assertTrue(p.exists(), book)
+            self.assertNotIn(str(p), seen, f"{book} 与其它 book 解析到同一个文件")
+            seen.add(str(p))
+        self.assertEqual(len(seen), 5)
+
+    def test_naiverag_book_specs_resolve_five_inputs(self):
+        from 构建NaiveRAG import BOOK_SPECS, find_guideline_md
+
+        seen = set()
+        for book, (folder, pattern) in BOOK_SPECS.items():
+            p = find_guideline_md(folder, pattern)
+            self.assertTrue(p.exists(), book)
+            self.assertNotIn(str(p), seen, f"{book} 与其它 book 解析到同一个文件")
+            seen.add(str(p))
+        self.assertEqual(len(seen), 5)
+
+
 class TestLightRAGSpeed(unittest.TestCase):
+    def test_bench_judge_dual_endpoints(self):
+        from hgx.基准评测.模型 import UnslothJudge
+
+        j = UnslothJudge(provider="dual", use_cache=False)
+        st = j.stats()
+        self.assertEqual(st["provider"], "dual")
+        names = {ep["name"] for ep in st["endpoints"]}
+        self.assertTrue({"local", "remote"} <= names)
+        self.assertEqual(st["reasoning_effort"], "none")
+        self.assertFalse(st["thinking"])
+        self.assertTrue(all(ep.get("workers", 0) >= 1 for ep in st["endpoints"]))
     def test_local_keywords_skip_llm(self):
         from hgx.基准评测.LightRAG适配 import _local_keywords
         kws = _local_keywords("60 岁男性，房颤伴预激，快速心室率，血流动力学稳定。问题：能否用维拉帕米？", ["AF"])
@@ -106,6 +175,111 @@ class TestBenchMetrics(unittest.TestCase):
         self.assertIn("HQ-001", md)
         self.assertIn("92.0", md)
         self.assertIn("结论正确且有依据", md)
+
+
+class TestBenchEvalInputResolution(unittest.TestCase):
+    def test_resolve_input_from_run_meta(self):
+        import json
+        import tempfile
+        from hgx.基准评测.评测入口 import _resolve_input_path
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pred_dir = root / "out" / "消融实验"
+            pred_dir.mkdir(parents=True)
+            dataset = root / "data" / "疑难评测pilot_1000题.json"
+            dataset.parent.mkdir(parents=True)
+            dataset.write_text(json.dumps({"questions": [{"id": "HQ-001"}]}), encoding="utf-8")
+            (pred_dir / "运行元信息.json").write_text(
+                json.dumps({"input": str(dataset)}), encoding="utf-8"
+            )
+            path, source = _resolve_input_path(pred_dir, None)
+            self.assertEqual(path, dataset.resolve())
+            self.assertEqual(source, "运行元信息.json")
+
+    def test_resolve_input_by_prediction_ids_prefers_1000(self):
+        import json
+        import tempfile
+        from hgx.基准评测.评测入口 import _resolve_input_path
+
+        with tempfile.TemporaryDirectory() as td:
+            pred_dir = Path(td) / "out" / "消融实验"
+            pred_dir.mkdir(parents=True)
+            (pred_dir / "推理_ablation_retrieval_rerank.jsonl").write_text(
+                "\n".join(json.dumps({"question_id": qid}) for qid in ("HQ-001", "HQ-500", "HQ-1000"))
+                + "\n",
+                encoding="utf-8",
+            )
+            path, source = _resolve_input_path(pred_dir, None)
+            self.assertEqual(path.name, "疑难评测pilot_1000题.json")
+            self.assertEqual(source, "按预测题号自动匹配")
+
+    def test_reuse_existing_scored_rows_when_predictions_match(self):
+        import json
+        import tempfile
+        from hgx.基准评测.评测入口 import _find_reusable_system_rows
+
+        questions = [{"id": "HQ-001"}, {"id": "HQ-002"}]
+        predictions = {
+            "HQ-001": {"answer": "A1", "executable": True, "safe_exit": False},
+            "HQ-002": {"answer": "A2", "executable": False, "safe_exit": True},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            pred_dir = Path(td) / "out" / "消融实验"
+            pred_dir.mkdir(parents=True)
+            formal = Path(td) / "out" / "基准1000"
+            formal.mkdir(parents=True)
+            report = {
+                "rows": {
+                    "vdh": [
+                        {"question_id": "HQ-001", "answer": "A1", "executable": True,
+                         "safe_exit": False, "verdict": "correct", "score": 90.0},
+                        {"question_id": "HQ-002", "answer": "A2", "executable": False,
+                         "safe_exit": True, "verdict": "partially_correct", "score": 60.0},
+                    ]
+                }
+            }
+            (formal / "评测报告.json").write_text(json.dumps(report), encoding="utf-8")
+            rows, source = _find_reusable_system_rows("vdh", pred_dir, questions, predictions, {})
+            self.assertIsNotNone(rows)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(source.parent.name, "基准1000")
+
+            changed = {**predictions, "HQ-001": {**predictions["HQ-001"], "answer": "changed"}}
+            rows, source = _find_reusable_system_rows("vdh", pred_dir, questions, changed, {})
+            self.assertIsNone(rows)
+            self.assertIsNone(source)
+
+            report["rows"]["vdh"][0]["verdict"] = "error"
+            (formal / "评测报告.json").write_text(json.dumps(report), encoding="utf-8")
+            rows, source = _find_reusable_system_rows("vdh", pred_dir, questions, predictions, {})
+            self.assertIsNone(rows)
+            self.assertIsNone(source)
+
+    def test_resolve_missing_vdh_prediction_from_sibling_dir(self):
+        import json
+        import tempfile
+        from hgx.基准评测.评测入口 import _resolve_prediction_path
+
+        questions = [{"id": "HQ-001"}, {"id": "HQ-500"}, {"id": "HQ-1000"}]
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "out"
+            pred_dir = root / "消融实验"
+            pred_dir.mkdir(parents=True)
+            for name, ids in (
+                ("基准200", ("HQ-001",)),
+                ("基准1000", ("HQ-001", "HQ-500", "HQ-1000")),
+            ):
+                d = root / name
+                d.mkdir(parents=True)
+                (d / "推理_vdh.jsonl").write_text(
+                    "\n".join(json.dumps({"question_id": qid}) for qid in ids) + "\n",
+                    encoding="utf-8",
+                )
+            path, source = _resolve_prediction_path("vdh", pred_dir, questions)
+            self.assertIsNotNone(path)
+            self.assertEqual(source, "fallback")
+            self.assertEqual(path.parent.name, "基准1000")
 
 
 if __name__ == "__main__":

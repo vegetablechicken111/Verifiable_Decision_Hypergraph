@@ -23,6 +23,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -33,6 +34,7 @@ from hgx import (  # noqa: E402
     校验 as validate, 不变量 as verify,
 )
 from hgx import 超图库导入 as hgdb_mod  # noqa: E402
+from hgx import 本地模型 as nlp_models  # noqa: E402
 from hgx.模式定义 import Atom, Guard, Hyperedge, RuleLink  # noqa: E402
 
 
@@ -826,6 +828,128 @@ class TestDeepAudit(unittest.TestCase):
         out = buf.getvalue()
         self.assertIn("没检测到 tqdm", out)
         self.assertIn("1/1 组", out)
+
+
+class TestDecisionProvider(unittest.TestCase):
+    """决策模型 provider：默认 Ollama d3:9b，同时保留 TypeSafe/远程兼容与原有输出。"""
+
+    def test_from_env_defaults_to_ollama(self):
+        env = {
+            "local_ollama_base": "http://localhost:11434",
+            "ollama_decision_model": "d3:9b",
+        }
+        with patch.object(nlp_models.config, "load_env", return_value=env):
+            s = nlp_models.NlpSettings.from_env()
+        self.assertEqual(s.decision_provider, "ollama")
+        self.assertEqual(s.decision_base, "http://localhost:11434")
+        self.assertEqual(s.decision_model, "d3:9b")
+
+    def test_from_env_keeps_typesafe_and_remote(self):
+        env = {
+            "decision_provider": "unsloth",
+            "local_decision_base": "http://127.0.0.1:8888",
+            "local_api_key": "local-key",
+        }
+        with patch.object(nlp_models.config, "load_env", return_value=env):
+            s = nlp_models.NlpSettings.from_env()
+        self.assertEqual(
+            (s.decision_provider, s.decision_base, s.decision_key),
+            ("unsloth", "http://127.0.0.1:8888", "local-key"),
+        )
+
+        env = {
+            "decision_provider": "remote",
+            "remote_decision_base": "http://127.0.0.1:18888",
+            "remote_decision_key": "remote-key",
+        }
+        with patch.object(nlp_models.config, "load_env", return_value=env):
+            s = nlp_models.NlpSettings.from_env()
+        self.assertEqual(
+            (s.decision_provider, s.decision_base, s.decision_key),
+            ("remote", "http://127.0.0.1:18888", "remote-key"),
+        )
+
+    def test_ollama_choose_score_noul_mapping(self):
+        settings = nlp_models.NlpSettings(
+            decision_provider="ollama",
+            decision_base="http://localhost:11434",
+            decision_model="d3:9b",
+            retries=1,
+        )
+        client = nlp_models.DecisionClient(settings, nlp_models.NullCache())
+
+        def fake_systemone(state, question):
+            if question["type"] == "choice":
+                return {"model": "d3:9b", "answers": {"judgement": {
+                    "type": "choice", "choice": "technical", "confidence": 0.8,
+                    "probabilities": {"billing": 0.1, "technical": 0.8, "other": 0.1},
+                }}}
+            if question["type"] == "score":
+                return {"model": "d3:9b", "answers": {"judgement": {
+                    "type": "score", "score": 2.5, "confidence": 0.7,
+                    "probabilities": {"0": 0.1, "1": 0.1, "2": 0.8},
+                }}}
+            return {"model": "d3:9b", "answers": {"judgement": {
+                "type": "noul", "noul": 0.9,
+            }}}
+
+        with patch.object(client, "_ollama_systemone", side_effect=fake_systemone):
+            chose = client.choose(
+                "state", "question?",
+                {"billing": "a", "technical": "b", "other": "c"},
+            )
+            scored = client.score("state", ["bad", "ok", "good"], instructions="Rate")
+            noul = client.noul("state", "this holds")
+        self.assertEqual(chose["label"], "technical")
+        self.assertAlmostEqual(chose["confidence"], 0.8)
+        self.assertEqual(chose["probabilities"]["technical"], 0.8)
+        self.assertEqual(chose["model"], "d3:9b")
+        self.assertAlmostEqual(scored["score"], 2.5)
+        self.assertEqual(scored["confidence"], 0.7)
+        self.assertAlmostEqual(noul, 0.9)
+        self.assertEqual(client.calls, 3)
+
+    def test_ollama_http_payload_shape(self):
+        settings = nlp_models.NlpSettings(
+            decision_provider="ollama",
+            decision_base="http://localhost:11434",
+            decision_model="d3:9b",
+            retries=1,
+            timeout=5,
+        )
+        client = nlp_models.DecisionClient(settings, nlp_models.NullCache())
+        captured = {}
+
+        class FakeResp:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"model": "d3:9b", "answers": {"judgement": {
+                    "type": "choice", "choice": "a", "confidence": 0.5,
+                    "probabilities": {"a": 0.5},
+                }}}
+
+        class FakeSession:
+            def __init__(self):
+                self.trust_env = True
+
+            def post(self, url, json=None, timeout=None):
+                captured.update(url=url, json=json, timeout=timeout,
+                                trust_env=self.trust_env)
+                return FakeResp()
+
+            def close(self):
+                captured["closed"] = True
+
+        with patch.object(nlp_models.requests, "Session", FakeSession):
+            result = client.choose("state", "question?", {"a": "A", "b": "B"})
+        self.assertEqual(result["label"], "a")
+        self.assertEqual(captured["url"], "http://localhost:11434/v1/systemone")
+        self.assertEqual(captured["json"]["model"], "d3:9b")
+        self.assertEqual(captured["json"]["questions"]["judgement"]["type"], "choice")
+        self.assertTrue(captured["closed"])
+        self.assertFalse(captured["trust_env"])
 
 
 if __name__ == "__main__":

@@ -19,6 +19,8 @@ NICE_ROOT = Path(r"D:\NICE2ASP")
 KG_ROOT = ROOT / "KG_LightRAG_GraphRAG_完整包_2026-12-16"
 KG_GRAPHRAG = KG_ROOT / "graphrag"
 KG_LIGHTRAG = KG_ROOT / "lightrag"
+KG_HYPERGRAPHRAG = ROOT / "kg" / "hypergraphrag"
+KG_NAIVERAG = ROOT / "kg" / "naiverag"
 
 SYSTEMS: "OrderedDict[str, dict]" = OrderedDict([
     ("vdh", {"label": "我们的工作(VDH-Low/Spark X2.6)", "short": "VDH", "desc": "VDH-Low（Head/Tail Spark X2.6 + 本地 NLP/Beam）"}),
@@ -26,7 +28,30 @@ SYSTEMS: "OrderedDict[str, dict]" = OrderedDict([
     ("nice2asp", {"label": "NICE2ASP", "short": "NICE", "desc": "facts + 现有 ASP 规则 + clingo + LLM 翻译（讯飞 Spark X2.6）"}),
     ("graphrag_local", {"label": "GraphRAG(local)", "short": "GraphRAG", "desc": "GraphRAG local 检索上下文 + 统一回答器（讯飞 Spark X2.6）"}),
     ("lightrag_local", {"label": "LightRAG(local)", "short": "LightRAG", "desc": "LightRAG local 检索上下文 + 统一回答器（讯飞 Spark X2.6）"}),
+    ("hypergraphrag", {"label": "HyperGraphRAG(hybrid)", "short": "HyperGraphRAG", "desc": "HyperGraphRAG 官方 hybrid 检索上下文 + 统一回答器（讯飞 Spark X2.6）"}),
+    ("naive_rag", {"label": "Naive RAG(召回+重排)", "short": "NaiveRAG", "desc": "LangChain 切块 + BGE-M3 向量召回 + BGE Reranker 重排 + 统一回答器（讯飞 Spark X2.6）"}),
+    ("ablation_keyword_symbolic", {
+        "label": "消融1 关键词检索+符号推理(无神经模型)",
+        "short": "Abl-KeywordSym",
+        "desc": "纯关键词 BM25 检索 + VDH 符号推理；不调用 LLM/Embedding/Reranker/Decision",
+    }),
+    ("ablation_decision_only", {
+        "label": "消融2 纯 Decision 推理(无符号逻辑)",
+        "short": "Abl-Decision",
+        "desc": "Embedding 召回 + Reranker + Decision model 直接选规则；不做符号规则求值",
+    }),
+    ("ablation_retrieval_rerank", {
+        "label": "消融3 纯检索+重排(类似GraphRAG/LightRAG)",
+        "short": "Abl-Retrieval",
+        "desc": "Embedding 召回 + BGE Reranker + 统一回答器；不做 Decision/符号核心",
+    }),
 ])
+
+# `--systems all` 只包含主表系统；三组消融实验需显式指定，避免误把消融加进主表。
+DEFAULT_SYSTEM_KEYS = (
+    "vdh", "cpgprompt", "nice2asp", "graphrag_local", "lightrag_local",
+    "hypergraphrag", "naive_rag",
+)
 
 SYSTEM_ALIASES = {
     "vdh": "vdh", "vhd": "vdh", "我们的工作": "vdh", "我们的工作(vdh)": "vdh", "ours": "vdh",
@@ -36,6 +61,22 @@ SYSTEM_ALIASES = {
     "graphrag-local": "graphrag_local", "graphrag(local)": "graphrag_local",
     "lightrag": "lightrag_local", "lightrag_local": "lightrag_local",
     "lightrag-local": "lightrag_local", "lightrag(local)": "lightrag_local",
+    "hypergraphrag": "hypergraphrag", "hypergraph_rag": "hypergraphrag",
+    "hypergraphrag_local": "hypergraphrag", "hypergraphrag-local": "hypergraphrag",
+    "hypergraphrag_hybrid": "hypergraphrag", "hypergraphrag(hybrid)": "hypergraphrag",
+    "hypergraphrag(local)": "hypergraphrag", "hgr": "hypergraphrag",
+    "naive_rag": "naive_rag", "naiverag": "naive_rag", "naive-rag": "naive_rag",
+    "naive_rag_recall_rerank": "naive_rag", "naiverag_recall_rerank": "naive_rag",
+    "naive": "naive_rag",
+    "ablation_keyword_symbolic": "ablation_keyword_symbolic",
+    "keyword_symbolic": "ablation_keyword_symbolic",
+    "keyword_symbolic_only": "ablation_keyword_symbolic",
+    "ablation_decision_only": "ablation_decision_only",
+    "decision_only": "ablation_decision_only",
+    "decision_only_reasoning": "ablation_decision_only",
+    "ablation_retrieval_rerank": "ablation_retrieval_rerank",
+    "retrieval_rerank": "ablation_retrieval_rerank",
+    "retrieval_rerank_only": "ablation_retrieval_rerank",
 }
 
 # 指南 -> 工作区目录
@@ -46,7 +87,7 @@ GUIDELINE_TO_CPG = {"AF": "AF", "HF": "HF", "HTN": "HTN", "CAD": "CAD", "ACS": "
 
 def parse_system_list(text: str | None) -> list[str]:
     if not text or str(text).strip().lower() in {"all", "全部", "*"}:
-        return list(SYSTEMS.keys())
+        return list(DEFAULT_SYSTEM_KEYS)
     out: list[str] = []
     for raw in str(text).replace("，", ",").split(","):
         key = raw.strip().lower()

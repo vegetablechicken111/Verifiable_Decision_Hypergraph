@@ -2,7 +2,7 @@
 import ollama
 
 response = ollama.systemone(
-    model="nemotron-3.5-decision",
+    model="d3:9b",
     state="这个票务系统又出错了",
     questions={
         "category": {

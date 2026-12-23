@@ -268,7 +268,7 @@ def build_report(
             "systems": {sid: SYSTEMS[sid] for sid in system_rows},
             "judge": judge_stats,
             "scoring": {
-                "source": "Unsloth LLM Judge（reasoning_effort=none）",
+                "source": "Unsloth LLM Judge（local/remote/dual，reasoning_effort=none）",
                 "scale": [0, 100],
                 "per_item_fields": ["score", "verdict", "judge_reason"],
                 "aggregate_fields": [
@@ -307,8 +307,9 @@ def render_markdown(report: dict) -> str:
         if m:
             models.add(str(m))
     if len(models) == 1:
+        one_model = next(iter(models))
         model_line = (
-            f"- 推理生成模型：五组推理统一使用讯飞 MaaS `{next(iter(models))}`，"
+            f"- 推理生成模型：五组推理统一使用讯飞 MaaS `{one_model}`，"
             f"`reasoning_effort=low`，`reasoning_budget=4000`"
         )
     elif models:
@@ -320,7 +321,8 @@ def render_markdown(report: dict) -> str:
         "",
         f"- 题库：{meta.get('dataset')}（共 {meta.get('total')} 题）",
         model_line,
-        f"- Judge：远程 Unsloth `{judge.get('model', '')}`，`reasoning_effort={judge.get('reasoning_effort', 'none')}`（关闭 Reasoning）",
+        f"- Judge：{('双端点 Unsloth（local + remote）' if judge.get('provider') == 'dual' else ('本地 Unsloth' if judge.get('provider') == 'local' else '远程 Unsloth'))} `{judge.get('model', '')}`，`reasoning_effort={judge.get('reasoning_effort', 'none')}`（关闭 Reasoning）"
+        + (f"，端点调用分布：{judge.get('endpoint_calls')}" if judge.get('endpoint_calls') else ""),
         f"- Judge 调用统计：{judge.get('calls', 0)} 次，底层 LLM 缓存命中 {((judge.get('llm_usage') or {}).get('cached', 0))} 次；Judge error={judge.get('errors', 0)}",
         "",
         "## 1. 指标定义",

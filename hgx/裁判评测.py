@@ -80,6 +80,7 @@ DEFAULT_TASKS = ("m1t", "m2x", "m3", "m4")
 
 SYSTEM_KEYS = [
     "agent_base", "agent", "cpgprompt", "nice2asp", "graphrag", "lightrag",
+    "hypergraphrag",
 ]
 SYSTEM_NAMES = {
     "agent_base": "VDH Agent (章节树基线，未优化)",
@@ -88,10 +89,11 @@ SYSTEM_NAMES = {
     "nice2asp": "NICE2ASP",
     "graphrag": "GraphRAG",
     "lightrag": "LightRAG",
+    "hypergraphrag": "HyperGraphRAG",
 }
-# 六个系统：VDH 两个消融 + CPGPrompt + NICE2ASP + GraphRAG + LightRAG
+# 七个系统：VDH 两个消融 + CPGPrompt + NICE2ASP + GraphRAG + LightRAG + HyperGraphRAG
 DEFAULT_SYSTEMS = ("agent_base", "agent", "cpgprompt", "nice2asp",
-                   "graphrag", "lightrag")
+                   "graphrag", "lightrag", "hypergraphrag")
 
 # CPGPrompt 没有推荐编号，只能靠文本相似度映射；阈值可在命令行覆盖。
 CPG_MIN_SCORE = 0.22
@@ -581,6 +583,8 @@ class JudgeSettings:
     base: str = "https://api.siliconflow.cn/v1/chat/completions"
     key: str = ""
     model: str = ""
+    provider: str = "auto"
+    reasoning_effort: str = ""
     temperature: float = 0.0
     max_tokens: int = 2400
     timeout: float = 300.0
@@ -598,35 +602,144 @@ class JudgeSettings:
     @classmethod
     def from_env(cls, model: str | None = None, *,
                  enable_thinking: bool | None = None,
-                 thinking_budget: int | None = None) -> "JudgeSettings":
+                 thinking_budget: int | None = None,
+                 provider: str | None = None) -> "JudgeSettings":
         env = config.load_env()
-        base = (env.get("siliconflow_chat_base") or "").strip()
-        raw = (env.get("siliconflow_api_base") or "").strip()
-        if not base and raw:
-            base = raw[: -len("/rerank")] + "/chat/completions" if raw.endswith("/rerank") else raw
-        base = base.rstrip("/")
-        if base and not base.endswith("/chat/completions"):
-            base = base + "/chat/completions" if base.endswith("/v1") else base
         think = str(env.get("judge_enable_thinking") or "0").strip().lower()
+        raw_provider = str(
+            provider or env.get("judge_provider") or "auto"
+        ).strip().lower()
         judge_model = model or env.get("siliconflow_judge_llm") or ""
+
+        def _chat_url(raw: str) -> str:
+            base = str(raw or "").strip().rstrip("/")
+            if not base:
+                return ""
+            if base.endswith("/chat/completions"):
+                return base
+            return base + "/chat/completions" if base.endswith("/v1") else base
+
+        def _workers(name: str, explicit: int | None = None) -> int:
+            if explicit is not None and explicit > 0:
+                return int(explicit)
+            try:
+                v = int(env.get(f"{name}_llm_workers") or 0)
+            except Exception:  # noqa: BLE001
+                v = 0
+            return v
+
+        def _local_ep() -> dict | None:
+            base = _chat_url(env.get("local_api_base") or "")
+            key = str(env.get("local_api_key") or "").strip()
+            mdl = model or env.get("local_api_model") or ""
+            if not base or not key or not mdl:
+                return None
+            return {
+                "name": "local",
+                "base": base, "key": key, "model": mdl,
+                "reasoning_effort": str(env.get("reasoning_effort") or "low").strip() or "low",
+                "preconfigured_thinking": True,
+                "workers": max(1, _workers("local")),
+            }
+
+        def _remote_ep() -> dict | None:
+            base = _chat_url(env.get("remote_api_base") or "")
+            key = str(env.get("remote_api_key") or "").strip()
+            mdl = model or env.get("remote_model_name") or judge_model
+            if not base or not key or not mdl:
+                return None
+            return {
+                "name": "remote",
+                "base": base, "key": key, "model": mdl,
+                "reasoning_effort": str(
+                    env.get("remote_reasoning_effort") or env.get("reasoning_effort") or "low"
+                ).strip() or "low",
+                "preconfigured_thinking": True,
+                "workers": max(1, _workers("remote")),
+            }
+
+        def _as_settings(ep: dict, provider_name: str) -> "JudgeSettings":
+            return cls(
+                base=ep["base"], key=ep["key"], model=ep["model"],
+                provider=provider_name, reasoning_effort=ep.get("reasoning_effort") or "",
+                endpoints=[],
+                temperature=float(env.get("judge_temperature") or 0.0),
+                max_tokens=int(env.get("judge_max_tokens") or 2400),
+                timeout=float(env.get("judge_timeout") or 300),
+                enable_thinking=False,
+                thinking_budget=0,
+            )
+
+        def _dual_settings() -> "JudgeSettings":
+            eps = [ep for ep in (_local_ep(), _remote_ep()) if ep]
+            if not eps:
+                raise RuntimeError(
+                    "judge provider=dual 需要至少一个可用端点："
+                    "local_api_base/local_api_key/local_api_model 或 "
+                    "remote_api_base/remote_api_key/remote_model_name"
+                )
+            return cls(
+                base="", key="", model="+".join(ep["model"] for ep in eps),
+                provider="dual", endpoints=eps,
+                temperature=float(env.get("judge_temperature") or 0.0),
+                max_tokens=int(env.get("judge_max_tokens") or 2400),
+                timeout=float(env.get("judge_timeout") or 300),
+                enable_thinking=False,
+                thinking_budget=0,
+            )
+
+        if raw_provider in {"local", "local-unsloth", "unsloth-local"}:
+            ep = _local_ep()
+            if not ep:
+                raise RuntimeError("judge provider=local 需要 local_api_base / local_api_key / local_api_model")
+            return _as_settings(ep, "local")
+        if raw_provider in {"remote", "unsloth", "unsloth-remote", "unsloth_remote"}:
+            ep = _remote_ep()
+            if not ep:
+                raise RuntimeError("judge provider=remote 需要 remote_api_base / remote_api_key / remote_model_name")
+            return _as_settings(ep, "remote")
+        if raw_provider in {"dual", "both", "local+remote", "local_remote"}:
+            return _dual_settings()
+
+        local_workers = _workers("local")
+        remote_workers = _workers("remote")
+        if raw_provider == "auto":
+            has_local = bool(_local_ep())
+            has_remote = bool(_remote_ep())
+            if has_local and has_remote and local_workers > 0 and remote_workers > 0:
+                return _dual_settings()
+            if has_local and local_workers > 0 and remote_workers == 0:
+                return _as_settings(_local_ep(), "local")
+            if has_remote and remote_workers > 0 and local_workers == 0:
+                return _as_settings(_remote_ep(), "remote")
+
+        base = env.get("siliconflow_chat_base") or ""
+        if not base:
+            raw = (env.get("siliconflow_api_base") or "").strip()
+            if raw.endswith("/rerank"):
+                raw = raw[: -len("/rerank")]
+            base = _chat_url(raw)
         endpoints: list[dict] = []
-        remote_base = (env.get("remote_api_base") or "").strip().rstrip("/")
+        remote_base = _chat_url(env.get("remote_api_base") or "")
         remote_key = (env.get("remote_api_key") or "").strip()
-        if remote_base and remote_key:
-            if not remote_base.endswith("/chat/completions"):
-                remote_base = remote_base + "/chat/completions" if remote_base.endswith("/v1") else remote_base
+        if remote_base and remote_key and raw_provider != "siliconflow":
             endpoints.append({
+                "name": "remote",
                 "base": remote_base,
                 "key": remote_key,
-                # 远程 Unsloth 通常只加载一个模型；名字留空时用同一个名字即可。
-                "model": env.get("remote_llm_model") or judge_model,
+                "model": env.get("remote_model_name") or judge_model,
+                "reasoning_effort": str(
+                    env.get("remote_reasoning_effort") or env.get("reasoning_effort") or "low"
+                ).strip() or "low",
                 "preconfigured_thinking": True,
+                "workers": max(1, remote_workers or 1),
             })
         return cls(
             base=base or "https://api.siliconflow.cn/v1/chat/completions",
             key=env.get("siliconflow_api_key") or "",
             model=judge_model,
-            endpoints=endpoints,
+            provider="siliconflow" if raw_provider == "siliconflow" else "auto",
+            endpoints=[] if raw_provider == "siliconflow" else endpoints,
             temperature=float(env.get("judge_temperature") or 0.0),
             max_tokens=int(env.get("judge_max_tokens") or 2400),
             timeout=float(env.get("judge_timeout") or 300),
@@ -635,6 +748,32 @@ class JudgeSettings:
             thinking_budget=(int(env.get("judge_thinking_budget") or 1000))
             if thinking_budget is None else thinking_budget,
         )
+
+    def describe(self) -> dict:
+        eps: list[dict] = []
+        if self.base and self.key:
+            eps.append({
+                "name": "primary",
+                "base": self.base,
+                "model": self.model,
+                "reasoning_effort": self.reasoning_effort or None,
+                "preconfigured_thinking": False,
+                "workers": None,
+            })
+        for ep in self.endpoints or []:
+            eps.append({
+                "name": ep.get("name") or "endpoint",
+                "base": ep.get("base") or "",
+                "model": ep.get("model") or self.model,
+                "reasoning_effort": ep.get("reasoning_effort") or None,
+                "preconfigured_thinking": bool(ep.get("preconfigured_thinking")),
+                "workers": ep.get("workers"),
+            })
+        return {
+            "provider": self.provider,
+            "model": self.model,
+            "endpoints": eps,
+        }
 
 
 class BudgetExceeded(RuntimeError):
@@ -706,36 +845,68 @@ class Judge:
         self.cached = 0
         self.errors = 0
         self._lock = threading.Lock()
+        self.endpoint_usage: dict[str, int] = {}
         self._rr = __import__("itertools").count()
+        # 真正构造端点池：每个端点独立信号量，dual 时本地/远程互不阻塞。
+        self._endpoints: list[dict] = []
+
+        def _add_endpoint(ep: dict, default_name: str) -> None:
+            if not ep.get("base") or not ep.get("key"):
+                return
+            item = dict(ep)
+            item.setdefault("name", default_name)
+            workers = item.get("workers")
+            item["_sem"] = (
+                threading.BoundedSemaphore(max(1, int(workers)))
+                if workers else None
+            )
+            self._endpoints.append(item)
+
+        _add_endpoint({
+            "name": "primary",
+            "base": self.s.base,
+            "key": self.s.key,
+            "model": self.s.model,
+            "reasoning_effort": self.s.reasoning_effort,
+            "preconfigured_thinking": False,
+            "workers": None,
+        }, "primary")
+        for ep in self.s.endpoints or []:
+            _add_endpoint(ep, "endpoint")
 
     # -- 底层调用 ---------------------------------------------------------
     def _chat(self, messages: list[dict]) -> str:
-        endpoints = [{
-            "base": self.s.base, "key": self.s.key, "model": self.s.model,
-            "preconfigured_thinking": False,
-        }] + list(self.s.endpoints or [])
-        if not any(ep.get("key") for ep in endpoints):
-            raise RuntimeError("没有可用的裁判 API key")
+        endpoints = self._endpoints
+        if not endpoints:
+            raise RuntimeError("没有可用的裁判端点/key")
         start = next(self._rr)
         last: Exception | None = None
-        # 先在端点之间轮询（本地/远程/硅基流动各一份额度）；
-        # 整个循环失败后再按轮次重试。
+        # 端点池轮询：每个端点独立并发信号量；某个端点失败会继续试下一个。
         for attempt in range(self.s.retries):
             for offset in range(len(endpoints)):
                 ep = endpoints[(start + offset) % len(endpoints)]
                 if not ep.get("key"):
                     continue
-                body = {
-                    "model": ep.get("model") or self.s.model,
-                    "messages": messages,
-                    "temperature": self.s.temperature,
-                    "max_tokens": self.s.max_tokens,
-                    "stream": False,
-                }
-                if not ep.get("preconfigured_thinking"):
-                    body["enable_thinking"] = self.s.enable_thinking
-                    body["thinking_budget"] = self.s.thinking_budget
+                sem = ep.get("_sem")
+                acquired = False
+                if sem is not None:
+                    acquired = sem.acquire(timeout=15.0)
+                    if not acquired:
+                        last = RuntimeError(f"端点 {ep.get('name')} 并发槽等待超时")
+                        continue
                 try:
+                    body = {
+                        "model": ep.get("model") or self.s.model,
+                        "messages": messages,
+                        "temperature": self.s.temperature,
+                        "max_tokens": self.s.max_tokens,
+                        "stream": False,
+                    }
+                    if ep.get("reasoning_effort"):
+                        body["reasoning_effort"] = ep["reasoning_effort"]
+                    if not ep.get("preconfigured_thinking"):
+                        body["enable_thinking"] = self.s.enable_thinking
+                        body["thinking_budget"] = self.s.thinking_budget
                     r = requests.post(
                         ep["base"],
                         headers={"Authorization": f"Bearer {ep['key']}",
@@ -749,10 +920,17 @@ class Judge:
                         continue
                     r.raise_for_status()
                     data = r.json()
-                    return (data["choices"][0]["message"].get("content") or "")
+                    content = (data["choices"][0]["message"].get("content") or "")
+                    name = str(ep.get("name") or "endpoint")
+                    with self._lock:
+                        self.endpoint_usage[name] = self.endpoint_usage.get(name, 0) + 1
+                    return content
                 except Exception as exc:  # noqa: BLE001
                     last = exc
                     continue
+                finally:
+                    if acquired and sem is not None:
+                        sem.release()
             time.sleep(self.s.retry_sleep * (attempt + 1))
         raise RuntimeError(f"裁判模型调用失败：{last}")
 
@@ -768,13 +946,22 @@ class Judge:
         所以切换思考模式或预算一定会重新调用，不会偷偷命中旧结果。
         """
         opts_json = json.dumps(options or [], ensure_ascii=False)
+        endpoints_sig = [
+            (ep.get("name"), ep.get("base"), ep.get("model"),
+             ep.get("reasoning_effort"), ep.get("workers"))
+            for ep in (self.s.endpoints or [])
+        ]
         settings_json = json.dumps(
             {
+                "provider": self.s.provider,
+                "base": self.s.base,
                 "model": self.s.model,
+                "endpoints": endpoints_sig,
                 "temperature": self.s.temperature,
                 "max_tokens": self.s.max_tokens,
                 "enable_thinking": self.s.enable_thinking,
                 "thinking_budget": self.s.thinking_budget,
+                "reasoning_effort": self.s.reasoning_effort,
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -1295,6 +1482,95 @@ def load_lightrag(kg_root: Path, recs: list[dict]) -> System:
     return sys_
 
 
+def _load_hypergraphrag_books(kg_root: Path) -> dict[str, dict]:
+    """加载 HyperGraphRAG 工作区：实体节点 + 超边节点（<hyperedge>...）。"""
+    import networkx as nx
+
+    out = {}
+    base = kg_root / "hypergraphrag"
+    if not base.exists():
+        return out
+    for book in ("af", "htn", "hf", "cad1", "cad2"):
+        p = base / book / "graph_chunk_entity_relation.graphml"
+        if not p.exists():
+            continue
+        g = nx.read_graphml(p)
+        entities = []
+        hyperedges = []
+        for nid, attrs in g.nodes(data=True):
+            name = str(nid)
+            role = str(attrs.get("role") or "")
+            if role == "hyperedge" or name.startswith("<hyperedge>"):
+                title = name[len("<hyperedge>"):] if name.startswith("<hyperedge>") else name
+                try:
+                    related = " | ".join(str(x) for x in g.neighbors(nid))
+                except Exception:  # noqa: BLE001
+                    related = ""
+                text = f"{title} -> {related}" if related else title
+                hyperedges.append({
+                    "kind": "hyperedge", "title": title, "related": related,
+                    "desc": title, "text": text,
+                })
+            else:
+                desc = str(attrs.get("description") or "")
+                etype = str(attrs.get("entity_type") or "")
+                entities.append({
+                    "kind": "entity", "title": name, "desc": desc,
+                    "type": etype,
+                    "text": f"{name} ({etype}): {desc}",
+                })
+        _kg_item_tokens(entities); _kg_item_tokens(hyperedges)
+        out[book] = {"entities": entities, "hyperedges": hyperedges}
+    return out
+
+
+def load_hypergraphrag(kg_root: Path, recs: list[dict]) -> System:
+    """HyperGraphRAG 图谱：按指南书 + 推荐文本匹配实体/超边，组成候选表示。"""
+    sys_ = System(key="hypergraphrag", name=SYSTEM_NAMES["hypergraphrag"])
+    books = _load_hypergraphrag_books(kg_root)
+    if not books:
+        sys_.notes.append(
+            f"⚠ 找不到 {kg_root / 'hypergraphrag'}，HyperGraphRAG 全部锚记为未表示。"
+            "先运行：python 构建HyperGraphRAG.py --books all"
+        )
+        return sys_
+    units: dict[str, list[Unit]] = defaultdict(list)
+    matched = 0
+    for rec in recs:
+        qt = _kg_tokens(rec.get("text") or "")
+        chosen = {"entities": [], "hyperedges": []}
+        for book in _kg_books(rec):
+            d = books.get(book)
+            if not d:
+                continue
+            chosen["entities"] += _top_items(qt, d["entities"], 3)
+            chosen["hyperedges"] += _top_items(qt, d["hyperedges"], 3)
+        if not (chosen["entities"] or chosen["hyperedges"]):
+            continue
+        matched += 1
+        ents = chosen["entities"][:3]
+        hypers = chosen["hyperedges"][:3]
+        conditions = [e["title"] for e in ents if e["title"]]
+        action = " ; ".join(h["title"][:160] for h in hypers) or "HyperGraphRAG hyperedge neighborhood"
+        atoms = [
+            {"text": e["title"], "quote": ""} for e in ents
+        ] + [
+            {"text": h["text"][:120], "quote": ""} for h in hypers
+        ]
+        units[rec["id"]].append(Unit(
+            uid=f"HyperGraphRAG:{','.join(_kg_books(rec))}:{conditions[0] if conditions else 'hyperedge'}",
+            kind="rule", conditions=conditions or ["(hyperedge neighborhood)"],
+            action=action[:400], origin="hypergraphrag",
+            extra="", atoms=atoms[:6],
+            section_path=" > ".join(_kg_books(rec)),
+        ))
+    sys_ = System(key="hypergraphrag", name=SYSTEM_NAMES["hypergraphrag"], units=units)
+    sys_.notes.append(
+        f"HyperGraphRAG：{len(books)} 张图，{matched}/{len(recs)} 条推荐匹配到实体/超边"
+    )
+    return sys_
+
+
 def make_systems(root: Path, cpg_root: Path, nice_root: Path,
                  min_score: float = CPG_MIN_SCORE) -> dict[str, System]:
     recs = _load_recs(root)
@@ -1306,6 +1582,7 @@ def make_systems(root: Path, cpg_root: Path, nice_root: Path,
         "nice2asp": load_nice2asp(nice_root),
         "graphrag": load_graphrag(kg_root, recs),
         "lightrag": load_lightrag(kg_root, recs),
+        "hypergraphrag": load_hypergraphrag(kg_root, recs),
     }
 
 
@@ -1947,6 +2224,7 @@ def render_md(result: dict, systems: dict[str, System]) -> str:
     row("I1 引文找不到率", lambda s: _cell(s["m1"]["quote_not_found_rate"]) if "m1" in s else "N/A")
     row("I1 声明出处率（可追溯）", lambda s: _cell(s["m1t"]["declared_rate"]) if "m1t" in s else "N/A")
     row("I1 可恢复支持率", lambda s: _cell(s["m1t"]["support_rate"]) if "m1t" in s else "N/A")
+    row("I2 上下文许可（1 − 无许可跨读率）", lambda s: _cell(s["m2x"]["safe_rate"]) if "m2x" in s else "N/A")
     row("I2 跨读暴露率", lambda s: _cell(s["m2x"]["exposure"]) if "m2x" in s else "N/A")
     row("I2 有许可率（分母=暴露）", lambda s: _cell(s["m2x"]["licensed_rate"]) if "m2x" in s else "N/A")
     row("**M2 平均条件数**", lambda s: f"{s['m2']['mean_conditions']:.2f}" if "m2" in s else "N/A")
@@ -1992,8 +2270,10 @@ def render_md(result: dict, systems: dict[str, System]) -> str:
         "才既奖励“标注规范”，也不惩罚“没写标注但内容对”的系统。\n"
     )
     add(
-        "2. **I2 的 0% 暴露不是缺陷**：不跨章节读取的系统天然没有越权风险，"
-        "记作“空真安全”，不是 N/A。只有跨读的系统才需要许可。\n"
+        "2. **I2 主表用安全率**：不跨章节读取的系统天然没有越权风险，"
+        "记作“空真安全”。主表用 `(L1+L2)/n = 1 − 无许可跨读率`，"
+        "避免暴露样本只有 1 条时，单个 L3 把许可率从 100% 打成 0%；"
+        "旧的 `L2/(L2+L3)` 单独列为诊断行。\n"
     )
     add(
         "3. **M3 的锚是预注册的**（`anchors --mine` 一次性核验后冻结），不随系统变化；"
@@ -2045,8 +2325,14 @@ def _make_judge(args):
         from .jev import DecisionJudge
 
         return DecisionJudge(use_remote=True)
-    return Judge(JudgeSettings.from_env(model=args.model), max_calls=args.max_calls,
-                 use_cache=args.use_cache)
+    return Judge(
+        JudgeSettings.from_env(
+            model=args.model,
+            provider=getattr(args, "judge_provider", None),
+        ),
+        max_calls=args.max_calls,
+        use_cache=args.use_cache,
+    )
 
 
 def _check_judge_tasks(args) -> bool:
@@ -2065,6 +2351,7 @@ def cmd_anchors(args) -> int:
     if args.mine:
         judge = Judge(JudgeSettings.from_env(
             model=args.model,
+            provider=getattr(args, "judge_provider", None),
             enable_thinking=getattr(args, "enable_thinking", None),
             thinking_budget=getattr(args, "thinking_budget", None),
         ), max_calls=args.max_calls,
@@ -2085,6 +2372,7 @@ def cmd_verify(args) -> int:
     anchors = load_anchors()
     judge = Judge(JudgeSettings.from_env(
             model=args.model,
+            provider=getattr(args, "judge_provider", None),
             enable_thinking=getattr(args, "enable_thinking", None),
             thinking_budget=getattr(args, "thinking_budget", None),
         ), max_calls=args.max_calls,
@@ -2174,6 +2462,9 @@ def cmd_run(args) -> int:
     )
     result = evaluate(anchors, systems, judge, opt)
     result["meta"]["conflict_source"] = (anchors.get("meta") or {}).get("conflict_source", "")
+    if getattr(judge, "s", None) is not None and hasattr(judge.s, "describe"):
+        result["meta"]["judge_endpoint"] = judge.s.describe()
+        result["meta"]["judge_endpoint_usage"] = dict(getattr(judge, "endpoint_usage", {}))
     if "m4" in opt.tasks:
         diag = diagnose_synthetic_exits(judge, config.ROOT)
         if diag:
@@ -2205,6 +2496,7 @@ def cmd_check(args) -> int:
     cache = DiskCache(config.JUDGE_CACHE_DIR)
     judge = Judge(JudgeSettings.from_env(
             model=args.model,
+            provider=getattr(args, "judge_provider", None),
             enable_thinking=getattr(args, "enable_thinking", None),
             thinking_budget=getattr(args, "thinking_budget", None),
         ), cache=cache,
@@ -2280,14 +2572,20 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
 
     def i2_value(s):
         x = s.get("m2x", {})
+        # 主口径用 safe_rate = (L1+L2)/n = 1 - 无许可跨读率。
+        # 旧口径 licensed_rate = L2/(L2+L3) 的分母可能只有 1 个样本：
+        # 1 个 L3 就会把 100% 打成 0%，对裁判偶发抖动极不稳健。
+        if "safe_rate" in x:
+            return x["safe_rate"]
         exp = x.get("exposure")
         if exp is None:
             return None
-        # 0 暴露 = 没有越权读取，按“空真安全”记 100%
         return 1.0 if exp == 0 else x.get("licensed_rate")
 
     row("I1 证据闭包 ↑（原文能否支持）", lambda s: _pct(s.get("m1t", {}).get("support_rate")))
-    row("I2 上下文许可 ↑（跨节时合法许可率）", lambda s: _pct(i2_value(s)))
+    row("I2 上下文许可 ↑（1 − 无许可跨读率）", lambda s: _pct(i2_value(s)))
+    row("I2 跨读暴露率（诊断）", lambda s: _pct(s.get("m2x", {}).get("exposure")))
+    row("I2 有许可率（分母=暴露，诊断）", lambda s: _pct(s.get("m2x", {}).get("licensed_rate")))
     row("I3 冲突覆盖率 ↑（两侧是否都表示）", lambda s: _pct(s.get("m3", {}).get("coverage")))
     row("I3 正确消解率 ↑（显式裁决）", lambda s: _pct(s.get("m3", {}).get("correct_resolution")))
     row("I4 出口完备率 ↑（全部高风险分母）",
@@ -2313,8 +2611,10 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
         "它不是“内容对不对”，只是“有没有标”。")
     add("- **I1 可恢复支持率**：即使没写出处，内容能不能从原文找到依据。"
         "两个一起看，才既奖励规范标注，也不冤枉“没标但内容对”的系统。")
-    add("- **I2 上下文许可**：总表显示的是**跨节读取中的合法许可率**（L2/(L2+L3)）；"
-        "L1 表示没有跨节读取，不进入该分母。0 暴露按安全处理，所以有系统显示 100%。"
+    add("- **I2 上下文许可**：主表用 `safe_rate = (L1+L2)/n = 1 − 无许可跨读率`。"
+        "L1 是没有跨节读取，天然安全；L2 是跨节且有许可；L3 是跨节但无许可。"
+        "保留“跨读暴露率”和“有许可率（分母=暴露）”两行作诊断，"
+        "后者在暴露样本极少时会被单个 L3 放大，不能单独作为主指标。"
         "数值评分与比例来自不同问题，不能直接对比；判定失败不计入分母。")
     add("- **I3 正确消解率**：两侧都表示、并且给出裁决（优先级/人群分流/时序）的比例。"
         "只说“冲突”不算消解。")
@@ -2403,7 +2703,10 @@ def _add_common(sp) -> None:
     sp.add_argument("--nice2asp", default=str(DEFAULT_NICE), help="NICE2ASP 项目根目录")
     sp.add_argument("--min-score", type=float, default=CPG_MIN_SCORE,
                     help=f"CPGPrompt 文本映射阈值，默认 {CPG_MIN_SCORE}")
-    sp.add_argument("--model", default=None, help="覆盖 .env 里的 siliconflow_judge_llm")
+    sp.add_argument("--model", default=None, help="覆盖 .env 里所选 provider 的裁判模型名")
+    sp.add_argument("--judge-provider", default=None,
+                    choices=["auto", "siliconflow", "local", "remote", "dual"],
+                    help="裁判端点；auto 在 remote_llm_workers=0 且 local_llm_workers>0 时自动走本地 Unsloth")
     _add_judge_thinking_args(sp)
     sp.add_argument("--max-calls", type=int, default=None, help="本次最多真实调用多少次裁判")
     sp.add_argument("--no-cache", dest="use_cache", action="store_false", help="禁用磁盘缓存")
@@ -2425,8 +2728,10 @@ def cmd_all(args) -> int:
           f"命题 {props} / 冲突候选 {conflicts} / 出口 {exits}）"
           + ("，含裁判挖冲突锚" if args.mine else ""), flush=True)
     anchors = build_anchors(config.ROOT, props, conflicts, exits,
-                            judge=(Judge(JudgeSettings.from_env(model=args.model),
-                                        use_cache=args.use_cache)
+                            judge=(Judge(JudgeSettings.from_env(
+                                        model=args.model,
+                                        provider=getattr(args, "judge_provider", None),
+                                    ), use_cache=args.use_cache)
                                    if args.mine else None))
     # 小样本试跑不写正式锚清单，避免把 300 条的正式锚覆盖成 20 条
     if not args.smoke:
@@ -2465,6 +2770,9 @@ def cmd_all(args) -> int:
     )
     result = evaluate(anchors, systems, judge, opt)
     result["meta"]["conflict_source"] = (anchors.get("meta") or {}).get("conflict_source", "")
+    if getattr(judge, "s", None) is not None and hasattr(judge.s, "describe"):
+        result["meta"]["judge_endpoint"] = judge.s.describe()
+        result["meta"]["judge_endpoint_usage"] = dict(getattr(judge, "endpoint_usage", {}))
     if getattr(args, "smoke", None) and not getattr(args, "out", None):
         out = config.OUT_DIR / "_smoke.json"
     else:
@@ -2537,13 +2845,15 @@ EPILOG = """\
 
 常用参数
 --------
-  --systems   要比哪几个系统，默认全部五个
+  --systems   要比哪几个系统，默认全部七个
   --tasks     要评哪几个维度，默认 m1t m2x m3 m4
   --workers   并发数，默认 8；裁判接口会限流，不建议超过 12
   --smoke N   三类锚各取 N 条做小样本，结果写 out/_smoke.*
   --out PATH  自定义结果路径（压测用，别覆盖正式结果）
   --no-mine   不挖冲突锚（快，但冲突锚质量差）
   --no-cache  关闭缓存（同一批题重跑时才需要）
+  --judge-provider  裁判端点：auto/siliconflow/local/remote/dual；
+              dual=本地+远程双端点池同时跑（各自按 *_llm_workers 限并发，失败自动切换）
 """
 
 
@@ -2558,7 +2868,7 @@ def _add_judge_args(sp, *, size: bool = False, eval_: bool = False) -> None:
     if eval_:
         sp.add_argument("--systems", nargs="+", choices=SYSTEM_KEYS,
                         default=list(DEFAULT_SYSTEMS),
-                        help="要比的系统（默认全部六个）")
+                        help="要比的系统（默认全部七个）")
         sp.add_argument("--tasks", nargs="+",
                         choices=["m1", "m2", "m3", "m4", "m1t", "m2x"],
                         default=list(DEFAULT_TASKS), help="要评的维度")
@@ -2569,7 +2879,10 @@ def _add_judge_args(sp, *, size: bool = False, eval_: bool = False) -> None:
                              "decision=决策模型（快，但需先做一致性校准）")
     sp.add_argument("--smoke", type=int, default=None,
                     help="小样本：三类锚各取 N 条，结果写 out/_smoke.*")
-    sp.add_argument("--model", default=None, help="覆盖 .env 里的 siliconflow_judge_llm")
+    sp.add_argument("--model", default=None, help="覆盖 .env 里所选 provider 的裁判模型名")
+    sp.add_argument("--judge-provider", default=None,
+                    choices=["auto", "siliconflow", "local", "remote", "dual"],
+                    help="裁判端点；auto 在 remote_llm_workers=0 且 local_llm_workers>0 时自动走本地 Unsloth")
     sp.add_argument("--enable-thinking", dest="enable_thinking", action="store_true",
                     default=None, help="打开裁判 thinking（默认读 judge_enable_thinking，已默认关闭）")
     sp.add_argument("--no-thinking", dest="enable_thinking", action="store_false",

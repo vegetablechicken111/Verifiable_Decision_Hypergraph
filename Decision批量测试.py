@@ -8,7 +8,7 @@ import ollama
 from typesafe_sdk import TypeSafeClient
 
 DATA = r"D:\validation.jsonl"
-OLLAMA_MODEL = "nimble-v3"
+OLLAMA_MODEL = "d3:9b"
 UNSLOTH_BASE_URL = "http://127.0.0.1:8888"
 
 # unsloth 决策模型服务（复用同一个客户端，httpx 连接池线程安全）
@@ -87,7 +87,7 @@ def fmt(r):
 
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    workers = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    workers = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     records = load_records(DATA, limit)
     print(f"记录数: {len(records)}")
 
@@ -101,11 +101,11 @@ def main():
 
     # 2. 单模型并发：各自开 workers 个并发请求
     print(f"\n=== 2. 单模型并发（各 {workers} 并发）===")
-    r=run_workers("unsloth", records, workers)
-    print(f"[unsloth ] {fmt(r)}")
-    # for backend in ("ollama", "unsloth"):
-    #     r = run_workers(backend, records, workers)
-    #     print(f"[{backend:8s}] {fmt(r)}")
+    # r=run_workers("ollama", records, workers)
+    # print(f"[ollama ] {fmt(r)}")
+    for backend in ("ollama", "unsloth"):
+        r = run_workers(backend, records, workers)
+        print(f"[{backend:8s}] {fmt(r)}")
 
     # # 3. 双模型同时并发：看是否互相拖慢
     # print(f"\n=== 3. 双模型同时并发（各 {workers} 并发，同时跑）===")
