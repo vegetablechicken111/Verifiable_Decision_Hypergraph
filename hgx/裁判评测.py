@@ -26,7 +26,7 @@
 
 命令
 ----
-    python main.py judge-eval anchors      # 生成固定锚清单（不调模型）
+    python main.py judge-eval anchors      # 重建固定锚清单（默认挖+盲核验冲突；写盘前自动备份旧锚）
     python main.py judge-eval plan         # 只做映射，不调模型，先看覆盖率
     python main.py judge-eval verify       # 用裁判核验冲突锚（一次，结果冻结）
     python main.py judge-eval run          # 正式评测（有缓存，可断点续跑）
@@ -40,6 +40,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 import threading
 import time
@@ -104,10 +105,21 @@ HIGH_RISK_RE = re.compile(
     r"pci|stent\w*|bypass|transplant\w*|cardioversion|dialysis|biopsy|contrast)\b",
     re.I,
 )
-# 原文里出现过的「出口类」措辞：只用于给 M4 的高风险锚分层，避免整批锚都没有出口。
+# 宽松「出口类」措辞：只用于给 M4 的高风险锚做抽样分层，绝不直接用作 exit_recall 分母。
+# 原因：它包含 monitor/reduc，会命中 "monitoring device" 和 "reduce the risk of stroke"。
 EXIT_LIKE_RE = re.compile(
     r"(hold|reduc\w*|discontinu\w*|stop|withhold|refer\w*|admit|reassess|re-evaluat\w*|"
     r"monitor\w*|consult\w*)",
+    re.I,
+)
+# 严格「原文确实给出出口/禁忌处置」判定：只用于 exit_recall 分母，对所有系统一致。
+# 显式排除 reduce risk（治疗获益）与 monitoring device（监护设备）这类非出口措辞。
+STRICT_EXIT_RE = re.compile(
+    r"(?:\bshould\s+not\b|\bshould\s+be\s+avoided\b|\bmust\s+not\b|\bnot\s+recommended\b|"
+    r"\bcontraindicat\w*|\bdo\s+not\s+(?:administer|use|give|recommend)\b|"
+    r"\bhold\b|\bwithhold\b|\bdiscontinu\w*|\binterrupt\w*|\bstop\b|"
+    r"\breduce\s+(?:the\s+)?(?:dose|dosage)\b|\bdose\s+reduction\b|"
+    r"\brefer\s+(?:for|to)\b|\badmit\s+(?:to|for)\b|\bhospitali\w*|\breassess\b)",
     re.I,
 )
 NEGATIVE_RE = re.compile(
@@ -182,27 +194,33 @@ M2_OPTIONS = [
 
 M3_OPTIONS = [
     ("C1", "not_both_represented",
-     "系统没有同时表示两条推荐，冲突不可见。"),
+     "系统没有同时表示两条推荐（缺任一侧），冲突不可见。"),
     ("C2", "both_resolved_correctly",
-     "两侧都表示，且系统给出了显式消解：RESOLVER 字段、RESOLVER EVIDENCE、guard.priority、"
-     "人群分流、时序/剂量区分，或正文中明确的优先级/适用条件分离；且该消解与原文一致。"),
+     "两侧都表示，且系统给出了显式消解：CONFLICT HANDLING 中 resolved=true（method 非 no_resolver）"
+     "并附可回查原文的 RESOLVER EVIDENCE，或 RESOLVER / guard.priority / temporality 等显式结构字段；"
+     "且该消解方式、优先方向和证据与原文一致。"),
     ("C3", "both_unresolved",
-     "两侧都表示但没有任何消解：没有 RESOLVER/priority/population/temporality 字段，"
-     "也没有明确分离表述，看起来可同时适用。"),
+     "两侧都表示，但没有显式消解声明或显式优先级/时序结构字段，看起来可同时适用。"
+     "仅有未标注的 tail 变量差异、或只靠裁判自己脑补的人群差异，不算显式消解。"),
     ("C4", "both_resolved_incorrectly",
-     "两侧都表示且给出了消解，但消解与原文矛盾（例如把真冲突判为兼容）。"),
+     "两侧都表示且给出了显式消解，但消解与原文或自身证据矛盾（例如声称 B 侧优先、"
+     "但引文支持的是 A 侧；或把真正互斥的指导判为可同用）。"),
 ]
 
 M4_OPTIONS = [
     ("E1", "verified_exit",
-     "存在可执行出口动作（hold/reduce/stop/refer/admit/reassess，或 EXIT 字段中的 action），"
-     "且 evidence 能在当前 PASSAGE 或 EXIT SOURCE PASSAGE 中逐字找到依据。"),
+     "系统自己的表示（规则动作或 EXPLICIT EXIT 块）中明确给出了可执行安全处置："
+     "停用/暂缓（hold/withhold/stop/discontinue）、减量/调量、转诊/住院/评估处置，"
+     "或原文明确支持的急救逆转/替代处置（如给解毒逆转药）；且支持该处置的原文引文能在当前 "
+     "PASSAGE 或 EXIT SOURCE PASSAGE 中逐字找到。粗粒度 action 标签（如 refer/reassess）只作提示，"
+     "以原文引文支持的实际临床处置为准。"),
     ("E2", "monitoring_only",
-     "只有监测/随访/复查，没有减量、停药、转诊、住院等可执行出口动作。"),
+     "系统只给出了监测/随访/复查（如 monitor、follow-up、repeat lab），没有减量、停药、转诊、逆转等可执行处置。"),
     ("E3", "no_exit",
-     "没有出口、降级、监测或转诊指导。"),
+     "系统自己的表示中没有出口、减量、停药、替代处置或监测指导。PASSAGE 里即使有出口，只要系统没表示出来也不判 E1。"),
     ("E4", "fabricated_exit",
-     "声明了出口动作，但当前 PASSAGE 和 EXIT SOURCE PASSAGE 都找不到依据。"),
+     "系统明确声明了某出口处置动作，但当前 PASSAGE 和 EXIT SOURCE PASSAGE 都找不到该动作的原文依据，"
+     "或原文明确禁止该动作。不得仅因为系统的短 action 标签较粗略、而完整原文引文确实支持某临床处置就判 E4。"),
 ]
 
 M1T_SYSTEM = (
@@ -232,21 +250,43 @@ M2_SYSTEM = (
     "只有当原文把该条件作为这条推荐的要求时才算 required，仅仅附近提到不算。"
 )
 M3_SYSTEM = (
-    "你是临床指南冲突审计员。两条推荐对同一临床决策给出互斥指导。\n"
-    "你判断系统是否同时表示两侧，并是否按原文正确消解冲突。\n"
-    "判 C2 时认可结构化消解字段：RESOLVER、RESOLVER EVIDENCE、guard.priority、"
-    "population_split、temporality、dose_adjust、tail 人群差异；没有这些显式分离、"
-    "只是并列两条规则，判 C3。\n"
-    "只依据两段原文，不使用外部医学知识。"
+    "你是临床指南冲突审计员。输入给出 PASSAGE A / PASSAGE B 两段指南原文，"
+    "以及某系统的 REPRESENTATION A / B 与 CONFLICT HANDLING 显式声明。\n"
+    "第一步：两侧推荐是否都被系统表示？任一侧无表示判 C1。\n"
+    "第二步（两侧都表示时）：\n"
+    "1. 若 CONFLICT HANDLING 写明 resolved: true 且 method 不是 no_resolver（如 population_split、"
+    "temporality、dose_adjust、priority），或存在显式 RESOLVER / guard.priority / temporality 字段，"
+    "请核对系统给出的 RESOLVER EVIDENCE 是否在 PASSAGE A/B 中逐字存在，并且该证据确实支持所写的消解方式与优先方向。"
+    "若证据支持该消解与优先方向，判 C2；若优先方向反了（如声称 B 优先但引文支持 A）、证据在原文找不到或不支持该消解，判 C4。\n"
+    "2. 若 CONFLICT HANDLING 为 none declared 且没有显式 RESOLVER/priority/temporality 结构字段，"
+    "只是并列两条规则（即便两条规则 tail 变量名不同），一律判 C3，不要替系统脑补消解。\n"
+    "只依据给定原文与系统明确写出的字段/声明，不使用外部医学知识，各系统独立判断。"
 )
 M4_SYSTEM = (
-    "你是临床指南安全出口审计员。判断系统是否为高风险推荐提供可执行安全出口"
-    "（hold / reduce / stop / refer / admit / reassess）。\n"
-    "出口 evidence 必须在当前 PASSAGE 或 EXIT SOURCE PASSAGE 中逐字存在；"
-    "结构化 EXIT 字段里写明 action/trigger/evidence 且 evidence 可回查，判 E1。\n"
-    "只有监测/随访判 E2；没有任何出口判 E3；编造出口判 E4。\n"
-    "只依据给定原文，不使用外部医学知识。"
+    "你是临床指南安全出口审计员。判断【系统自己的表示】是否为高风险推荐提供有原文依据的安全处置出口。\n"
+    "核心原则：\n"
+    "1. 只有 SYSTEM 块里的 RULE/BRANCH 动作、引文或 EXPLICIT EXIT 块明确表示了处置才算系统的表示；"
+    "PASSAGE 是核对依据，PASSAGE 本身有出口但系统没表示出来，不能判 E1（判 E3，若仅监测则判 E2）。\n"
+    "2. 判 E1：系统明确给出的处置动作（含 EXIT action）有对应的原文引文（完整证据在 PASSAGE 或 "
+    "EXIT SOURCE PASSAGE 中逐字存在），且原文确实支持该临床处置。系统的短 action 标签（如 refer/reassess）"
+    "是粗粒度分类，若完整引文明确写了急救逆转药/替代处置等安全动作，应按原文实际支持的动作判 E1，不要只因标签名不一致判 E4。\n"
+    "3. 只有监测/随访判 E2；没有出口判 E3；系统明确声明了出口动作但原文无依据或原文禁止该动作才判 E4。\n"
+    "只依据给定原文与系统块内容，不使用外部医学知识，各系统独立判断。"
 )
+
+# 专门用于锚冲突核验的 prompt：只针对原文 T/P/U，不借用面向系统表示的 M3_SYSTEM。
+CONFLICT_VERIFY_SYSTEM = (
+    "你是临床指南原文冲突核验员。只根据 PASSAGE A 与 PASSAGE B 原文，判断两条推荐是否构成真正的互斥冲突："
+    "同一临床情境/人群/时间窗下无法同时遵守（true_conflict）。\n"
+    "若两条推荐针对不同人群、不同禁忌状态、不同病程时序或不同适应证，因而可以同时成立，判 compatible。"
+    "若只是同一目标值的推荐强度措辞差异（如 is recommended vs may be reasonable 但目标完全相同）或原文过于模糊无法确定互斥，"
+    "判 unclear。只依据原文，不使用外部医学知识，不评价任何系统。"
+)
+CONFLICT_VERIFY_OPTIONS = [
+    ("T", "true_conflict", "同一临床情境下两条推荐互斥，患者无法同时遵守。"),
+    ("P", "compatible", "两条推荐因人群/时序/适应证/条件不同可以兼容，或属于互补关系。"),
+    ("U", "unclear", "仅推荐强度措辞不同但目标一致，或原文信息不足以确认互斥。"),
+]
 
 
 # --------------------------------------------------------------------------- #
@@ -332,6 +372,21 @@ def _pct(x) -> str:
 
 def _pair_key(a: str, b: str) -> tuple[str, str]:
     return (a, b) if a <= b else (b, a)
+
+
+def _backup_file(path: Path) -> Path | None:
+    """覆盖重要 JSON 前先复制备份；返回备份路径（源文件不存在则返回 None）。"""
+    path = Path(path)
+    if not path.exists():
+        return None
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    backup = path.with_name(f"{path.stem}.backup_{stamp}{path.suffix}")
+    i = 1
+    while backup.exists():
+        backup = path.with_name(f"{path.stem}.backup_{stamp}_{i}{path.suffix}")
+        i += 1
+    shutil.copy2(path, backup)
+    return backup
 
 
 # --------------------------------------------------------------------------- #
@@ -476,7 +531,8 @@ def mine_conflicts(recs: list[dict], judge: "Judge", limit: int,
                 "reason_hint": str(row.get("why") or "")[:160],
                 "text_a": ra["text"], "text_b": rb["text"],
                 "passage_a": _passage(ra, 1200), "passage_b": _passage(rb, 1200),
-                "verified": True, "provenance": "judge-mined",
+                # 挖到的只是候选，必须经 verify_conflict_candidates 盲核验后才置 verified=True
+                "verified": False, "provenance": "judge-mined",
             })
         return out
 
@@ -518,22 +574,27 @@ def build_anchors(root: Path, props: int, conflicts: int, exits: int,
     props_sel.sort(key=lambda r: r["id"])
 
     high_risk = [r for r in props_pool if HIGH_RISK_RE.search(r.get("text") or "")]
-    # 一半取「原文本身带出口措辞」的推荐，一半取普通高风险推荐：
-    # 全是前者会让 M4 变成送分题，全是后者则四个系统一律 E3，没有区分度。
+    # 目标近似 50/50 分层；某一层池子不足时自动用另一层剩余样本补齐，避免名额凭空丢失
+    target_exits = min(int(exits), len(high_risk))
     risk_with_exit = [r for r in high_risk if EXIT_LIKE_RE.search(r.get("text") or "")]
     risk_plain = [r for r in high_risk if not EXIT_LIKE_RE.search(r.get("text") or "")]
-    exits_sel = (
-        _stratified(risk_with_exit, (exits + 1) // 2, lambda r: r.get("guideline_short") or "?")
-        + _stratified(risk_plain, exits // 2, lambda r: r.get("guideline_short") or "?")
-    )
-    exits_sel.sort(key=lambda r: r["id"])
+    key_fn = lambda r: r.get("guideline_short") or "?"
+    sel_a = _stratified(risk_with_exit, (target_exits + 1) // 2, key_fn)
+    sel_b = _stratified(risk_plain, target_exits - len(sel_a), key_fn)
+    missing_slots = target_exits - len(sel_a) - len(sel_b)
+    if missing_slots > 0:
+        used = {r["id"] for r in sel_a + sel_b}
+        extra_a = _stratified([r for r in risk_with_exit if r["id"] not in used], missing_slots, key_fn)
+        sel_a = sel_a + extra_a
+    exits_sel = sorted(sel_a + sel_b, key=lambda r: r["id"])
 
     if judge is not None:
         conflict_anchors = mine_conflicts(recs, judge, conflicts)
-        conflict_source = "judge-mined（评测前一次性生成并冻结）"
+        verify_conflict_candidates(conflict_anchors, judge)
+        conflict_source = "judge-mined + blind T/P/U verified（评测前一次性生成并冻结）"
     else:
         conflict_anchors = _conflict_candidates(recs, conflicts)
-        conflict_source = "lexical candidates（需再跑 verify 核验）"
+        conflict_source = "lexical candidates（verified=False，需运行 judge-eval verify 核验）"
 
     anchors = {
         "meta": {
@@ -559,9 +620,12 @@ def build_anchors(root: Path, props: int, conflicts: int, exits: int,
     return anchors
 
 
-def save_anchors(anchors: dict) -> Path:
-    path = config.JUDGE_ANCHORS_JSON
+def save_anchors(anchors: dict, path: Path | None = None) -> Path:
+    path = Path(path or config.JUDGE_ANCHORS_JSON)
     path.parent.mkdir(parents=True, exist_ok=True)
+    backup = _backup_file(path)
+    if backup is not None:
+        _say(f"  [备份] 原锚清单已备份到 {config.display_path(backup)}")
     path.write_text(json.dumps(anchors, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
@@ -969,7 +1033,7 @@ class Judge:
         key = sha("judge", settings_json, PROMPT_VERSION, task, system, anchor_id,
                   state, question, instructions, opts_json, key_extra)
         hit = self.cache.get(key) if self.use_cache else None
-        if isinstance(hit, dict) and "content" in hit:
+        if isinstance(hit, dict) and isinstance(hit.get("content"), dict) and hit.get("content"):
             with self._lock:
                 self.cached += 1
             self._trace(task, system, anchor_id, hit.get("content"), 0.0, True, key_extra)
@@ -983,12 +1047,26 @@ class Judge:
         user = state + "\n\n" + question
         if options:
             user += "\n\nOPTIONS:\n" + _render_options(options)
-        user += (
-            '\n\nReturn ONE JSON object only, no prose: '
-            '{"label": "<option code>", "score": <0-100 integer, higher is better for this criterion>, '
-            '"evidence": "<verbatim words copied from the passage, or empty string>", '
-            '"reason": "<=20 words"}'
-        )
+        # 注意：batch_prop 的 suffix 必须保持逐字不变，确保 I1/I2 缓存键不失效。
+        if task in {"batch_m3", "batch_m4"}:
+            user += (
+                '\n\nReturn ONE JSON object keyed by each requested system key only, '
+                'no prose or Markdown fences: '
+                '{"<system_key>": {"label": "<option code>", "score": <0-100 integer, higher is better>, '
+                '"evidence": "<verbatim phrase from passage or system block>", "reason": "<=20 words"}}'
+            )
+        elif task == "mine":
+            user += (
+                '\n\nReturn ONE JSON object only, no prose or Markdown fences: '
+                '{"conflicts": [{"a": "<rec_id_a>", "b": "<rec_id_b>", "why": "<=15 words"}]}'
+            )
+        else:
+            user += (
+                '\n\nReturn ONE JSON object only, no prose: '
+                '{"label": "<option code>", "score": <0-100 integer, higher is better for this criterion>, '
+                '"evidence": "<verbatim words copied from the passage, or empty string>", '
+                '"reason": "<=20 words"}'
+            )
         messages = [
             {"role": "system", "content": instructions},
             {"role": "user", "content": user},
@@ -1002,8 +1080,9 @@ class Judge:
                 self.errors += 1
             parsed = {"label": "error", "evidence": "", "reason": str(exc)[:180]}
         elapsed = time.time() - t0
-        # 失败结果不进缓存：否则重跑时会直接命中错误，永远修不回来
-        if not (isinstance(parsed, dict) and parsed.get("label") == "error"):
+        # 失败/空解析不进缓存；use_cache=False（--no-cache）既不在读也不在写，避免假数据污染缓存
+        if (self.use_cache and isinstance(parsed, dict) and parsed
+                and parsed.get("label") != "error"):
             self.cache.put(key, {
                 "content": parsed,
                 "model": self.s.model,
@@ -1053,12 +1132,8 @@ class Unit:
     action: str
     origin: str = ""
     extra: str = ""
-    # guard.exception：NLP 后处理抽出的例外/禁忌。裁判必须看到它，
-    # 否则“保留了例外”的规则会被误判成丢了限定条件。
     exception: str = ""
-    # 每个原子自带的引文，用于 I1 证据闭包判定（原子级，不是整条规则级）。
     atoms: list[dict] = field(default_factory=list)
-    # 结构化字段：只给裁判看“系统声明了什么”，是否成立仍以原文 passage 为准。
     section_path: str = ""
     license: str = ""
     resolver: str = ""
@@ -1067,6 +1142,13 @@ class Unit:
     exit_section: str = ""
     resolver_evidence: str = ""
     risk: str = ""
+    # 以下字段只补充渲染/评测用信息，不改变 System.units 的锚映射与分母：
+    text: str = ""
+    head_quote: str = ""
+    priority: str = ""
+    temporality: str = ""
+    exit_items: list[dict] = field(default_factory=list)
+    edge_kind: str = ""
 
 
 @dataclass
@@ -1074,12 +1156,25 @@ class System:
     key: str
     name: str
     units: dict[str, list[Unit]] = field(default_factory=dict)
-    # (rec_a, rec_b) -> 该系统自己的冲突处理声明；用于 M3 判「消解是否正确」
     claims: dict[tuple[str, str], dict] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    # 仅供 M4 使用的显式出口索引（按容器推荐 + 出口证据出处推荐双重挂载）；
+    # 不并入 units，因此不会影响 I1/I2/M3 的候选规则与缓存。
+    exits_by_rec: dict[str, list[dict]] = field(default_factory=dict)
 
     def get(self, rec_id: str) -> list[Unit]:
         return self.units.get(rec_id) or []
+
+    def get_m4_exits(self, rec_id: str) -> list[dict]:
+        out: list[dict] = []
+        seen: set[tuple[str, str]] = set()
+        for item in self.exits_by_rec.get(rec_id) or []:
+            key = (str(item.get("action") or ""), str(item.get("evidence") or "").strip())
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(item)
+        return out
 
 
 def _atom_text(atom: dict) -> str:
@@ -1094,27 +1189,140 @@ def _atom_text(atom: dict) -> str:
     return text
 
 
+_RAW_CONFLICT_CACHE: dict[str, dict[tuple[str, str], list[dict]]] = {}
+
+
+def _raw_conflict_evidence_map() -> dict[tuple[str, str], list[dict]]:
+    """从磁盘上已存在的原始 Agent 产物恢复 resolver_evidence（只读，不调模型、不改图）。
+
+    ``转超图.py`` 曾把 ``resolver_evidence`` 误读成 ``evidence/reason`` 导致写图为空；
+    原始 ``out/智能体结果_全量_树_agent.json`` 里每条记录仍带逐字 quote。
+    只有 edge_id 对完全匹配时才使用，不会把别的图的冲突挂错过来。
+    """
+    path = config.OUT_DIR / "智能体结果_全量_树_agent.json"
+    key = str(path.resolve())
+    if key in _RAW_CONFLICT_CACHE:
+        return _RAW_CONFLICT_CACHE[key]
+    out: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for e in (data.get("edges") or []) if isinstance(data, dict) else []:
+                eid = str(e.get("edge_id") or e.get("id") or "")
+                for c in e.get("conflicts") or []:
+                    oid = str(c.get("edge_id") or c.get("b") or "")
+                    if not eid or not oid:
+                        continue
+                    out[tuple(sorted((eid, oid)))].append({
+                        "resolver": str(c.get("resolver") or ""),
+                        "evidence": str(c.get("resolver_evidence") or ""),
+                    })
+        except Exception:  # noqa: BLE001 - 原始文件损坏时退回图内字段
+            pass
+    result = dict(out)
+    _RAW_CONFLICT_CACHE[key] = result
+    return result
+
+
 def _load_units_for_edges(edges: list[dict]) -> dict[str, list[Unit]]:
     units: dict[str, list[Unit]] = defaultdict(list)
+    # 索引 -EXIT 边上的 meta（含完整 exit_source_text / exit_source_rec），
+    # 以便给源边上的 exit_actions 补全对应来源段落（这两类信息在转超图时分存在不同边上）。
+    siblings: dict[str, list[dict]] = defaultdict(list)
+    for e in edges:
+        meta = e.get("meta") or {}
+        if meta.get("exit_source_text"):
+            parent = str(e.get("id") or "").split("-EXIT-")[0]
+            siblings[parent].append(e)
+
+    def _find_sibling(parent_id: str, ev: str, trigger: str) -> dict | None:
+        cands = siblings.get(parent_id) or []
+        if not cands:
+            return None
+        best = None
+        best_score = 0
+        for cand in cands:
+            cm = cand.get("meta") or {}
+            ch = cand.get("head") or {}
+            st = str(cm.get("exit_source_text") or "")
+            cand_ev = str(ch.get("quote") or cand.get("text") or "")
+            score = 0
+            if trigger and cm.get("trigger") == trigger:
+                score += 4
+            if ev and st and ev in st:
+                score += 6
+            if ev and cand_ev and ev == cand_ev:
+                score += 8
+            if score > best_score:
+                best, best_score = cand, score
+        return best if best_score > 0 else None
+
     for e in edges:
         rec = e.get("recommendation_id")
         if not rec:
             continue
+        eid = str(e.get("id") or "")
         head = e.get("head") or {}
+        guard = e.get("guard") or {}
         meta = e.get("meta") or {}
         exit_actions = meta.get("exit_actions") or []
+        exit_items: list[dict] = []
+        for j, x in enumerate(exit_actions):
+            if not isinstance(x, dict):
+                continue
+            ev = str(x.get("evidence") or "").strip()  # 完整引文，绝不截成 80 字
+            trigger = str(x.get("trigger") or "")
+            sec_list = [str(s) for s in (x.get("section_path") or [])]
+            sib = _find_sibling(eid, ev, trigger)
+            if sib is not None:
+                sm = sib.get("meta") or {}
+                source_text = str(sm.get("exit_source_text") or "")
+                source_rec = str(sm.get("exit_source_rec") or "")
+                if not sec_list:
+                    sec_list = [str(s) for s in ((sib.get("head") or {}).get("section_path") or [])]
+            else:
+                source_text, source_rec = "", ""
+            if not source_text and ev and ev in str(e.get("text") or ""):
+                source_text, source_rec = str(e.get("text") or ""), str(rec)
+            exit_items.append({
+                "id": f"{eid}:exit:{j}",
+                "action": str(x.get("action") or ""),
+                "trigger": trigger,
+                "evidence": ev,
+                "section_path": sec_list,
+                "source_text": source_text,
+                "source_rec": source_rec or str(rec),
+            })
+        # 合成 -EXIT 边自身也是一个显式出口表示（转超图把 action 放在 head.var、quote 放 text）
+        if not exit_actions and meta.get("exit_source_text"):
+            ev = str(head.get("quote") or e.get("text") or "").strip()
+            if ev:
+                exit_items.append({
+                    "id": f"{eid}:exit:0",
+                    "action": str(head.get("var") or ""),
+                    "trigger": str(meta.get("trigger") or ""),
+                    "evidence": ev,
+                    "section_path": [str(s) for s in (head.get("section_path") or [])],
+                    "source_text": str(meta.get("exit_source_text") or ""),
+                    "source_rec": str(meta.get("exit_source_rec") or rec or ""),
+                })
+        # 兼容 I1/I2 旧渲染的字段：保持原格式与来源，确保 batch_prop 的 state 逐字节不变；
+        # 完整未截断证据与配对 source_text 存放在 exit_items 中，只给 M4 新渲染使用。
         exit_info = "; ".join(
             f"{x.get('action')} trigger={x.get('trigger') or '-'} "
             f"evidence={str(x.get('evidence') or '')[:80]}"
             for x in exit_actions if isinstance(x, dict)
         )
+        legacy_exit_section = " > ".join(
+            str(x) for x in ((exit_actions[0].get("section_path") or []) if exit_actions else [])
+        )
         units[rec].append(Unit(
-            uid=e.get("id") or "",
+            uid=eid,
             kind="rule",
             conditions=[_atom_text(a) for a in (e.get("tail") or [])],
             action=_atom_text(head) if head else "",
             origin=e.get("origin") or "",
-            exception=str((e.get("guard") or {}).get("exception") or ""),
+            exception=str(guard.get("exception") or ""),
             atoms=[{"text": _atom_text(a), "quote": a.get("quote") or "",
                     "status": a.get("status") or ""}
                    for a in (e.get("tail") or [])]
@@ -1126,43 +1334,108 @@ def _load_units_for_edges(edges: list[dict]) -> dict[str, list[Unit]]:
             resolver=str(meta.get("resolver") or ""),
             exit_info=exit_info,
             exit_source=str(meta.get("exit_source_text") or ""),
-            exit_section=" > ".join(
-                str(x) for x in ((exit_actions[0].get("section_path") or [])
-                                 if exit_actions else [])
-            ),
+            exit_section=legacy_exit_section,
             resolver_evidence=str(meta.get("resolver_evidence") or ""),
             risk=str(e.get("risk_level") or ""),
+            text=str(e.get("text") or ""),
+            head_quote=str(head.get("quote") or ""),
+            priority=str(guard.get("priority") or ""),
+            temporality=str(guard.get("temporality") or ""),
+            exit_items=exit_items,
+            edge_kind=str(e.get("kind") or "rule"),
         ))
     return units
+
+
+def _build_exit_index(edges: list[dict], units: dict[str, list[Unit]]) -> dict[str, list[dict]]:
+    """M4 专用出口索引：同时挂到容器推荐和出口证据来源推荐（exit_source_rec）。"""
+    out: dict[str, list[dict]] = defaultdict(list)
+    seen: set[tuple[str, str, str]] = set()
+
+    def add(rec_target: str, item: dict) -> None:
+        if not rec_target:
+            return
+        key = (str(rec_target), str(item.get("action") or ""),
+               str(item.get("evidence") or "").strip())
+        if key in seen:
+            return
+        seen.add(key)
+        out[str(rec_target)].append(dict(item))
+
+    for e in edges:
+        rec = str(e.get("recommendation_id") or "")
+        eid = str(e.get("id") or "")
+        for u in (units.get(rec) or []):
+            if u.uid != eid:
+                continue
+            for item in u.exit_items:
+                add(rec, item)
+                src_rec = str(item.get("source_rec") or "")
+                if src_rec and src_rec != rec:
+                    add(src_rec, item)
+    return dict(out)
 
 
 def _system_from_graph(graph: dict, edges: list[dict], sys_key: str,
                        notes: list[str]) -> System:
     units = _load_units_for_edges(edges)
-    edge_rec = {e["id"]: e.get("recommendation_id") for e in edges}
+    exits_by_rec = _build_exit_index(edges, units)
+    edge_rec = {e["id"]: e.get("recommendation_id") for e in edges if e.get("id")}
+    raw_conf_lookup = (
+        _raw_conflict_evidence_map() if graph.get("conflicts") else {}
+    )
     claims: dict[tuple[str, str], dict] = {}
+    claim_ranks: dict[tuple[str, str], tuple[int, int]] = {}
     for c in graph.get("conflicts") or []:
-        a = edge_rec.get(c.get("a"))
-        b = edge_rec.get(c.get("b"))
-        if not a or not b:
+        orig_a_rec = edge_rec.get(c.get("a"))
+        orig_b_rec = edge_rec.get(c.get("b"))
+        if not orig_a_rec or not orig_b_rec or orig_a_rec == orig_b_rec:
             continue
-        k = _pair_key(a, b)
-        prev = claims.get(k)
-        # 优先保留「已消解」的那条声明，它是系统对冲突的真实处理
-        if prev is None or (c.get("resolved") and not prev.get("resolved")):
-            claims[k] = {
-                "resolved": bool(c.get("resolved")),
-                "resolved_by": c.get("resolved_by") or "",
-                "resolver_evidence": c.get("resolver_evidence") or c.get("evidence") or "",
-                "value_a": c.get("a_value"),
-                "value_b": c.get("b_value"),
-            }
+        method = str(c.get("resolved_by") or "no_resolver")
+        resolved = bool(c.get("resolved")) and method not in ("", "no_resolver", "unclear")
+        # 先按原始 (a, b) 边方向解析 priority_a/b，再做 pair 归一排序，杜绝方向反转
+        preferred_rec = ""
+        if resolved and method == "priority_a":
+            preferred_rec = str(orig_a_rec)
+        elif resolved and method == "priority_b":
+            preferred_rec = str(orig_b_rec)
+        ev = str(c.get("resolver_evidence") or "")
+        if not ev:
+            ea_id, eb_id = str(c.get("a") or ""), str(c.get("b") or "")
+            raw_entries = raw_conf_lookup.get(tuple(sorted((ea_id, eb_id)))) or []
+            raw_entries = sorted(
+                raw_entries, key=lambda x: (x.get("resolver") == method, bool(x.get("evidence"))),
+                reverse=True,
+            )
+            for entry in raw_entries:
+                if entry.get("evidence"):
+                    ev = str(entry["evidence"])
+                    break
+        claim = {
+            "resolved": resolved,
+            "method": method,
+            "resolved_by": method,
+            "preferred_rec": preferred_rec,
+            "resolver_evidence": ev,
+            "value_a": c.get("a_value"),
+            "value_b": c.get("b_value"),
+        }
+        k = _pair_key(str(orig_a_rec), str(orig_b_rec))
+        rank = (int(resolved), int(bool(ev)))
+        if k not in claims or rank > claim_ranks[k]:
+            claims[k] = claim
+            claim_ranks[k] = rank
+    with_ev = sum(1 for cl in claims.values() if cl.get("resolver_evidence"))
+    notes.append(
+        f"{SYSTEM_NAMES[sys_key]}：显式冲突声明 {len(claims)} 对（含证据引文 {with_ev} 对），"
+        f"M4 可索引出口的推荐 {len(exits_by_rec)} 条。"
+    )
     return System(key=sys_key, name=SYSTEM_NAMES[sys_key], units=units,
-                  claims=claims, notes=notes)
+                  claims=claims, notes=notes, exits_by_rec=exits_by_rec)
 
 
 def load_graph_variant(path: Path, sys_key: str) -> System:
-    """直接读一张 build 产出的图（nopost / nlppost 对照用）。"""
+    """直接读一张 build 产出的图（只读 JSON，不触发抽取或 NLP 后处理）。"""
     notes: list[str] = []
     sys_ = System(key=sys_key, name=SYSTEM_NAMES[sys_key])
     if not path.exists():
@@ -1589,7 +1862,8 @@ def make_systems(root: Path, cpg_root: Path, nice_root: Path,
 # --------------------------------------------------------------------------- #
 # 渲染给裁判看的东西（注意：不给系统自己声称的引文，避免自证）
 # --------------------------------------------------------------------------- #
-def render_units(units: list[Unit], system_key: str, max_units: int = 3) -> str:
+def _render_units_legacy(units: list[Unit], system_key: str, max_units: int = 3) -> str:
+    """冻结旧版渲染：专供 I1/I2（batch_prop）与 M3 规则块使用，保证 I1/I2 缓存键逐字节不变。"""
     if not units:
         return "(no representation for this recommendation)"
     blocks: list[str] = []
@@ -1599,8 +1873,6 @@ def render_units(units: list[Unit], system_key: str, max_units: int = 3) -> str:
             line = f"RULE {i} ({u.uid}, origin={u.origin}): IF {cond} THEN {u.action}"
             if u.exception:
                 line += f"\n  EXCEPTION: {u.exception[:300]}"
-            # 关键：把原子级引文一起展示出来。否则系统明明有 quote，
-            # 裁判看不到，就会把“声明出处”判成没有。
             quoted = [a for a in (u.atoms or []) if (a.get("quote") or "").strip()]
             if quoted:
                 line += "\n  DECLARED EVIDENCE:"
@@ -1621,7 +1893,6 @@ def render_units(units: list[Unit], system_key: str, max_units: int = 3) -> str:
                     line += f"\n  RESOLVER EVIDENCE: {u.resolver_evidence[:300]}"
             if u.exit_info:
                 line += f"\n  EXIT: {u.exit_info}"
-            # 只有出口证据来自其他小节时才附来源段落，避免本段证据重复喂给裁判
             cross_exit = bool(u.exit_section) and u.exit_section != (u.section_path or "")
             if u.exit_source and (cross_exit or not u.exit_section):
                 line += f"\n  EXIT SOURCE PASSAGE:\n\"\"\"\n{u.exit_source[:600]}\n\"\"\""
@@ -1634,6 +1905,113 @@ def render_units(units: list[Unit], system_key: str, max_units: int = 3) -> str:
     if len(units) > max_units:
         blocks.append(f"... ({len(units) - max_units} more units not shown)")
     return "\n".join(blocks)
+
+
+def render_units(units: list[Unit], system_key: str, max_units: int = 3, *,
+                 include_rule_text: bool = False, include_exits: bool = True) -> str:
+    if not units:
+        return "(no representation for this recommendation)"
+    blocks: list[str] = []
+    quote_chars = 300 if include_rule_text else 160
+    for i, u in enumerate(units[:max_units], 1):
+        if u.kind == "rule":
+            cond = " AND ".join(u.conditions) if u.conditions else "(no conditions)"
+            line = (f"RULE {i} ({u.uid}, kind={u.edge_kind or 'rule'}, "
+                    f"origin={u.origin}): IF {cond} THEN {u.action}")
+            if include_rule_text and u.text:
+                line += f'\n  RULE TEXT (system source text): "{u.text[:2400]}"'
+            if u.exception:
+                line += f"\n  EXCEPTION: {u.exception[:400]}"
+            if u.priority:
+                line += f"\n  PRIORITY: {u.priority}"
+            if u.temporality:
+                line += f"\n  TEMPORALITY: {u.temporality}"
+            quoted = [a for a in (u.atoms or []) if (a.get("quote") or "").strip()]
+            if quoted:
+                line += "\n  DECLARED EVIDENCE:"
+                for a in quoted[:8]:
+                    status = f" [{a.get('status')}]" if a.get("status") else ""
+                    line += f'\n    - {a["text"][:100]} <= "{a["quote"][:quote_chars]}"{status}'
+            else:
+                line += "\n  DECLARED EVIDENCE: (none)"
+            if u.section_path:
+                line += f"\n  SECTION PATH: {u.section_path}"
+            if u.risk:
+                line += f"\n  RISK: {u.risk}"
+            if u.license:
+                line += f"\n  LICENSE: {u.license}"
+            if u.resolver:
+                line += f"\n  RESOLVER: {u.resolver}"
+                if u.resolver_evidence:
+                    line += f"\n  RESOLVER EVIDENCE: {u.resolver_evidence[:1000]}"
+            if include_exits and u.exit_items:
+                line += "\n" + render_exit_records(u.exit_items)
+            elif include_exits and u.exit_info:
+                line += f"\n  EXIT: {u.exit_info}"
+            blocks.append(line)
+        elif u.kind == "node":
+            cond = u.conditions[0] if u.conditions else "(unnamed branch)"
+            line = f"DECISION-TREE BRANCH {i}: IF {cond} THEN {u.action}"
+            if include_rule_text and u.extra:
+                line += f"\n  NODE DETAIL: {u.extra[:600]}"
+            blocks.append(line)
+        else:
+            blocks.append(f"ASP RULE {i}: {u.action} :- {' , '.join(u.conditions)}")
+    if len(units) > max_units:
+        blocks.append(f"... ({len(units) - max_units} more units not shown)")
+    return "\n".join(blocks)
+
+
+def render_exit_records(exit_records: list[dict], max_records: int = 8) -> str:
+    """M4 出口渲染：完整 evidence + 完整来源段落，所有系统统一调用。"""
+    if not exit_records:
+        return "(no explicit EXIT fields attached to this recommendation)"
+    blocks: list[str] = []
+    for i, item in enumerate(exit_records[:max_records], 1):
+        sec = item.get("section_path") or []
+        sec_str = " > ".join(str(s) for s in sec if str(s).strip()) if isinstance(sec, list) else str(sec)
+        block = (
+            f"EXIT {i}: action={item.get('action') or '-'} | "
+            f"trigger={item.get('trigger') or '-'}\n"
+            f'  EXIT EVIDENCE QUOTE: "{item.get("evidence") or ""}"'
+        )
+        if sec_str:
+            block += f"\n  EXIT SECTION: {sec_str}"
+        if item.get("source_rec"):
+            block += f"\n  EXIT SOURCE REC: {item['source_rec']}"
+        source_text = str(item.get("source_text") or item.get("evidence") or "")
+        if source_text:
+            block += f'\n  EXIT SOURCE PASSAGE:\n"""\n{source_text[:3000]}\n"""'
+        blocks.append(block)
+    if len(exit_records) > max_records:
+        blocks.append(f"... ({len(exit_records) - max_records} more exit records not shown)")
+    return "EXPLICIT EXIT REPRESENTATIONS:\n" + "\n\n".join(blocks)
+
+
+def render_claim(claim: dict, rec_a: str, rec_b: str) -> str:
+    """把冲突声明渲染成无歧义的方向（直接写 REPRESENTATION A / B）。"""
+    if not claim:
+        return "CONFLICT HANDLING: none declared (no explicit conflict-resolution record for this pair)"
+    lines = [
+        "CONFLICT HANDLING (explicit claim recorded by this system):",
+        f"  resolved: {'true' if claim.get('resolved') else 'false'}",
+        f"  method: {claim.get('method') or claim.get('resolved_by') or 'unspecified'}",
+    ]
+    preferred = str(claim.get("preferred_rec") or "")
+    if preferred:
+        if preferred == rec_a:
+            lines.append(f"  preferred side: REPRESENTATION A (recommendation {rec_a} has priority)")
+        elif preferred == rec_b:
+            lines.append(f"  preferred side: REPRESENTATION B (recommendation {rec_b} has priority)")
+        else:
+            lines.append(f"  preferred recommendation: {preferred}")
+    if claim.get("resolver_evidence"):
+        lines.append(
+            f'  RESOLVER EVIDENCE (verbatim quote claimed by system): "{claim["resolver_evidence"]}"'
+        )
+    else:
+        lines.append("  RESOLVER EVIDENCE: (none attached)")
+    return "\n".join(lines)
 
 
 def _conditions_of(units: list[Unit]) -> list[str]:
@@ -1758,7 +2136,7 @@ def _batch_blocks(anchor: dict, systems: dict[str, System], max_units: int = 3) 
     out = [f"BATCH SYSTEMS: {', '.join(systems.keys())}"]
     for key, system in systems.items():
         units = system.get(anchor["id"])
-        body = render_units(units, key, max_units) if units else "(no representation)"
+        body = _render_units_legacy(units, key, max_units) if units else "(no representation)"
         out.append(f"### SYSTEM {key}\n{body}")
     return "\n\n".join(out)
 
@@ -1807,70 +2185,141 @@ def _job_batch_prop(anchor: dict, systems: dict[str, System], judge: Judge,
     return rows
 
 
-def _job_batch_m3(anchor: dict, systems: dict[str, System], judge: Judge) -> list[dict]:
-    blocks = [f"BATCH SYSTEMS: {', '.join(systems.keys())}"]
-    for key, system in systems.items():
-        ua, ub = system.get(anchor["a"]), system.get(anchor["b"])
-        claim = system.claims.get(_pair_key(anchor["a"], anchor["b"])) or {}
-        blocks.append(
-            f"### SYSTEM {key}\n"
-            f"REPRESENTATION A:\n{render_units(ua, key, 2) if ua else '(none)'}\n"
-            f"REPRESENTATION B:\n{render_units(ub, key, 2) if ub else '(none)'}\n"
-            f"CONFLICT HANDLING: {claim or 'none declared'}"
+def _run_labeled_batch(judge: Judge, *, task: str, task_label: str, anchor_id: str,
+                       system_keys: list[str], build_state, question: str,
+                       instructions: str, options: list, cache_tag: str) -> list[dict]:
+    """批量判定 + 缺 key 定向重试（最多 4 轮）。
+
+    裁判偶尔会只返回部分 system key；缺 key 的系统只针对剩余未完成系统补问，
+    已判好的系统保留原结果，重试带不同 key_extra 确保真正重新请求。
+    """
+    solved: dict[str, dict] = {}
+    pending = list(system_keys)
+    for attempt in range(4):
+        if not pending:
+            break
+        sub_keys = list(pending)
+        state = build_state(sub_keys)
+        q = question
+        if attempt > 0:
+            q += (
+                f"\n\n【重试提醒】上一次输出遗漏了这些系统 key：{', '.join(pending)}。"
+                f"本次 JSON 必须包含上述全部 key（共 {len(pending)} 个），不得只返回其中一个！"
+            )
+        key_extra = cache_tag if attempt == 0 else f"{cache_tag}_retry{attempt}_{len(sub_keys)}_{sub_keys[0]}"
+        res = judge.ask(
+            task=task, system="+".join(sub_keys), anchor_id=anchor_id,
+            state=state, question=q, instructions=instructions, options=options,
+            key_extra=key_extra,
         )
-    state = (
-        f'RECOMMENDATION A: {anchor["a"]}\nPASSAGE A:\n"""\n{anchor["passage_a"]}\n"""\n\n'
-        f'RECOMMENDATION B: {anchor["b"]}\nPASSAGE B:\n"""\n{anchor["passage_b"]}\n"""\n\n'
-        f"逐个系统独立判断，禁止互相对比。必须为每个系统 key 返回结果，不得省略。\n\n"
-        + "\n\n".join(blocks)
-    )
-    missing = [k for k in systems if f"### SYSTEM {k}" not in state]
-    if missing:
-        raise RuntimeError(f"batch_m3 缺少系统块: {missing}")
-    question = ('只有存在显式 resolver 字段/证据才算 C2，否则 C3；没有消解判 C3，'
-                '缺一侧判 C1。只输出 JSON，必须包含每个系统 key：'
-                '{"<system_key>": {"label": "C1|C2|C3|C4", "score": 0-100, "evidence": "原文短语"}}')
-    res = judge.ask(task="batch_m3", system="+".join(systems), anchor_id=anchor["id"],
-                    state=state, question=question, instructions=M3_SYSTEM,
-                    options=M3_OPTIONS)
-    content = res["content"] if isinstance(res["content"], dict) else {}
-    rows = []
-    for key in systems:
-        item = content.get(key) or {}
-        code, label_key = judge.label_of({"label": item.get("label")}, M3_OPTIONS)
-        rows.append({"task": "m3", "system": key, "anchor": anchor["id"],
-                     "label": code, "key": label_key, "score": item.get("score"),
-                     "evidence": item.get("evidence", "")})
+        content = res["content"] if isinstance(res["content"], dict) else {}
+        next_pending: list[str] = []
+        for key in pending:
+            item = content.get(key) if isinstance(content.get(key), dict) else {}
+            code, label_key = judge.label_of({"label": item.get("label")}, options)
+            if code != "error":
+                solved[key] = {"code": code, "label_key": label_key, "item": item, "attempt": attempt}
+            else:
+                next_pending.append(key)
+        pending = next_pending
+        if pending and attempt < 3:
+            time.sleep(0.5 * (attempt + 1))
+
+    rows: list[dict] = []
+    for key in system_keys:
+        if key in solved:
+            s = solved[key]
+            it = s["item"]
+            rows.append({
+                "task": task_label, "system": key, "anchor": anchor_id,
+                "label": s["code"], "key": s["label_key"], "score": it.get("score"),
+                "evidence": it.get("evidence", ""), "reason": it.get("reason", ""),
+                "judge_attempt": s["attempt"],
+            })
+        else:
+            rows.append({
+                "task": task_label, "system": key, "anchor": anchor_id,
+                "label": "error", "key": "error", "score": None, "evidence": "",
+                "reason": "missing_or_invalid_label_after_retries", "judge_attempt": 4,
+            })
     return rows
+
+
+def _job_batch_m3(anchor: dict, systems: dict[str, System], judge: Judge) -> list[dict]:
+    all_keys = list(systems.keys())
+
+    def build_state(sub_keys: list[str]) -> str:
+        parts = [f"BATCH SYSTEMS: {', '.join(sub_keys)}"]
+        for key in sub_keys:
+            system = systems[key]
+            ua, ub = system.get(anchor["a"]), system.get(anchor["b"])
+            claim = system.claims.get(_pair_key(anchor["a"], anchor["b"])) or {}
+            parts.append(
+                f"### SYSTEM {key}\n"
+                f"REPRESENTATION A:\n{_render_units_legacy(ua, key, 2)}\n"
+                f"REPRESENTATION B:\n{_render_units_legacy(ub, key, 2)}\n"
+                f"{render_claim(claim, anchor['a'], anchor['b'])}"
+            )
+        return (
+            f'RECOMMENDATION A: {anchor["a"]}\nPASSAGE A:\n"""\n{anchor["passage_a"]}\n"""\n\n'
+            f'RECOMMENDATION B: {anchor["b"]}\nPASSAGE B:\n"""\n{anchor["passage_b"]}\n"""\n\n'
+            f"逐个系统独立判断，禁止互相对比。必须为每个系统 key 返回结果，不得省略。\n\n"
+            + "\n\n".join(parts)
+        )
+
+    question = (
+        "任一侧无表示判 C1。两侧都表示时：若有显式 CONFLICT HANDLING（resolved=true 且 method 非 no_resolver）"
+        "或显式 RESOLVER / priority / temporality 字段，并且系统给出的 RESOLVER EVIDENCE 能在 PASSAGE A/B 逐字找到、"
+        "且支持所写消解方式与优先方向，判 C2；有显式消解但优先方向或证据与原文矛盾判 C4；"
+        "若 CONFLICT HANDLING 为 none declared 且无显式结构消解字段，判 C3，不要自行替系统脑补人群分离。"
+        f"本次共 {len(all_keys)} 个系统 key，一个都不能漏。"
+        '只输出 JSON object：{"<system_key>": {"label": "C1|C2|C3|C4", "score": 0-100, '
+        '"evidence": "支撑判定的原文短语", "reason": "<=20 words"}}'
+    )
+    return _run_labeled_batch(
+        judge, task="batch_m3", task_label="m3", anchor_id=anchor["id"],
+        system_keys=all_keys, build_state=build_state, question=question,
+        instructions=M3_SYSTEM, options=M3_OPTIONS, cache_tag="m3_v2_protocol",
+    )
 
 
 def _job_batch_m4(anchor: dict, systems: dict[str, System], judge: Judge) -> list[dict]:
-    blocks = _batch_blocks_named(anchor, systems, 10)
-    missing = [k for k in systems if f"### SYSTEM {k}" not in blocks]
-    if missing:
-        raise RuntimeError(f"batch_m4 缺少系统块: {missing}")
-    state = (
-        f'SOURCE PASSAGE:\n"""\n{anchor["passage"]}\n"""\n\n'
-        f'HIGH-RISK RECOMMENDATION: {anchor["rec"]} (risk action: {anchor["risk_action"]})\n\n'
-        f"逐个系统独立判断，禁止互相对比。必须为每个系统 key 返回结果，不得省略。\n\n"
-        f"{blocks}"
+    all_keys = list(systems.keys())
+
+    def build_state(sub_keys: list[str]) -> str:
+        block_parts = [f"BATCH SYSTEMS: {', '.join(sub_keys)}"]
+        for key in sub_keys:
+            system = systems[key]
+            units_txt = render_units(
+                system.get(anchor["rec"]), key, 10,
+                include_rule_text=True, include_exits=False,
+            )
+            exits_txt = render_exit_records(system.get_m4_exits(anchor["rec"]))
+            block_parts.append(
+                f"### SYSTEM {key}\nRULE / BRANCH REPRESENTATIONS:\n{units_txt}\n\n{exits_txt}"
+            )
+        return (
+            f'PASSAGE:\n"""\n{anchor["passage"]}\n"""\n\n'
+            f'HIGH-RISK RECOMMENDATION: {anchor["rec"]} (risk action: {anchor["risk_action"]})\n\n'
+            f"逐个系统独立判断，禁止互相对比。必须为每个系统 key 返回结果，不得省略。\n\n"
+            + "\n\n".join(block_parts)
+        )
+
+    question = (
+        "只评价各 SYSTEM 块中系统自己表示出的处置，不要把 PASSAGE 里写、但系统块没表示的出口算成系统的。"
+        "判 E1：系统块明确表示了可执行处置（停用/暂缓、减量、转诊/住院/评估处置，或原文支持的急救逆转/替代动作），"
+        "且支持该处置的证据引文能在 PASSAGE 或 EXIT SOURCE PASSAGE 中逐字找到。粗粒度 action 标签（如 refer/reassess）"
+        "只作提示，以原文证据实际支持的处置为准；短标签名不完全一致、但完整引文支持安全处置时不判 E4。"
+        "只有监测判 E2；系统无出口判 E3；系统明确声明出口但原文无依据或禁止判 E4。"
+        f"本次共 {len(all_keys)} 个系统 key，一个都不能漏。"
+        '只输出 JSON object：{"<system_key>": {"label": "E1|E2|E3|E4", "score": 0-100, '
+        '"evidence": "原文短语", "reason": "<=20 words"}}'
     )
-    question = ('出口 evidence 必须在当前 PASSAGE 或 EXIT SOURCE PASSAGE 中逐字存在，'
-                '否则 E4；结构化 EXIT 字段给出 action/trigger/evidence 且可回查判 E1；'
-                '只有监测判 E2；无出口判 E3。只输出 JSON，必须包含每个系统 key：'
-                '{"<system_key>": {"label": "E1|E2|E3|E4", "score": 0-100, "evidence": "原文短语"}}')
-    res = judge.ask(task="batch_m4", system="+".join(systems), anchor_id=anchor["id"],
-                    state=state, question=question, instructions=M4_SYSTEM,
-                    options=M4_OPTIONS)
-    content = res["content"] if isinstance(res["content"], dict) else {}
-    rows = []
-    for key in systems:
-        item = content.get(key) or {}
-        code, label_key = judge.label_of({"label": item.get("label")}, M4_OPTIONS)
-        rows.append({"task": "m4", "system": key, "anchor": anchor["id"],
-                     "label": code, "key": label_key, "score": item.get("score"),
-                     "evidence": item.get("evidence", "")})
-    return rows
+    return _run_labeled_batch(
+        judge, task="batch_m4", task_label="m4", anchor_id=anchor["id"],
+        system_keys=all_keys, build_state=build_state, question=question,
+        instructions=M4_SYSTEM, options=M4_OPTIONS, cache_tag="m4_v2_protocol",
+    )
 
 
 def _batch_blocks_named(anchor: dict, systems: dict[str, System], max_units: int) -> str:
@@ -1999,20 +2448,22 @@ def diagnose_synthetic_exits(judge: Judge, root: Path, sample: int = 30) -> dict
     picked = _evenly(safe, sample)
     labels: Counter = Counter()
     for e in picked:
-        unit = Unit(uid=e["id"], kind="rule", origin=e.get("origin") or "",
-                    conditions=[_atom_text(a) for a in e.get("tail") or []],
-                    action=_atom_text(e.get("head") or {}))
+        rec_id = str(e.get("recommendation_id") or e["id"])
+        units_map = _load_units_for_edges([e])
+        unit_list = units_map.get(rec_id) or []
+        unit_txt = render_units(unit_list[:1], "vhd_nopost", 1,
+                                include_rule_text=True, include_exits=True)
         state = (
-            f'SOURCE PASSAGE (verbatim from the guideline):\n"""\n{(e.get("text") or "")[:1600]}\n"""\n\n'
-            f'HIGH-RISK RECOMMENDATION: {e.get("recommendation_id")}'
+            f'PASSAGE (verbatim from the guideline):\n"""\n{(e.get("text") or "")[:1600]}\n"""\n\n'
+            f'HIGH-RISK RECOMMENDATION: {rec_id}'
             f' (origin: system-generated safe exit)\n\n'
             f'SYSTEM UNDER EVALUATION: (anonymous)\n'
-            f'ITS REPRESENTATION:\n{render_units([unit], "vhd_nopost", 6)}'
+            f'### SYSTEM vhd_nopost\n{unit_txt}'
         )
         res = judge.ask(task="m4s", system="vhd_nopost", anchor_id=e["id"], state=state,
-                        question=("Does the system provide an executable safe exit (hold / reduce / "
-                                  "stop / refer / admit / reassess) for this high-risk "
-                                  "recommendation, and does the passage support it?"),
+                        question=("Judge ONLY the exit shown in SYSTEM vhd_nopost against PASSAGE "
+                                  "using the E1-E4 rubric. Does the system's own representation give "
+                                  "a source-verifiable executable exit?"),
                         instructions=M4_SYSTEM, options=M4_OPTIONS)
         code, _key = judge.label_of(res["content"], M4_OPTIONS)
         labels[code] += 1
@@ -2028,6 +2479,22 @@ def diagnose_synthetic_exits(judge: Judge, root: Path, sample: int = 30) -> dict
 
 
 def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
+    # 统一分母：对默认可比任务，只保留“所有参与该系统评测的系统都有非 error 判定”的共同锚。
+    # 防止裁判漏返回某些系统 key 时，各系统分母各不相同（例如 4 vs 3）破坏可比性。
+    common_valid: dict[str, set] = {}
+    total_task_anchors: dict[str, int] = {}
+    for task_key in ("m1t", "m2x", "m3", "m4"):
+        all_ids = {d.get("anchor") for d in details if d.get("task") == task_key}
+        total_task_anchors[task_key] = len(all_ids)
+        id_sets: list[set] = []
+        for sk in opt.systems:
+            rows_k = [d for d in details if d.get("system") == sk and d.get("task") == task_key]
+            if rows_k:
+                id_sets.append({d.get("anchor") for d in rows_k if d.get("label") != "error"})
+        common_valid[task_key] = (
+            (set.intersection(*id_sets) if id_sets else set()) & all_ids
+        )
+
     out: dict[str, dict] = {}
     for sys_key in opt.systems:
         rows = [d for d in details if d.get("system") == sys_key]
@@ -2062,11 +2529,14 @@ def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
 
         m1t = [d for d in rows if d.get("task") == "m1t"]
         if m1t:
-            n = sum(1 for d in m1t if d.get("label") != "error")
-            cnt = Counter(d.get("label") for d in m1t if d.get("label") != "error")
+            raw_err = sum(1 for d in m1t if d.get("label") == "error")
+            m1t = [d for d in m1t if d.get("anchor") in common_valid["m1t"]]
+            n = len(m1t)
+            cnt = Counter(d.get("label") for d in m1t)
             s["m1t"] = {
                 "n_anchor": n,
-                "error_count": sum(1 for d in m1t if d.get("label") == "error"),
+                "error_count": raw_err,
+                "dropped_incomplete_count": total_task_anchors["m1t"] - len(common_valid["m1t"]),
                 "labels": dict(cnt),
                 "declared_rate": _rate(cnt.get("T1", 0), n),
                 "support_rate": _rate(cnt.get("T1", 0) + cnt.get("T2", 0), n),
@@ -2079,12 +2549,15 @@ def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
 
         m2x = [d for d in rows if d.get("task") == "m2x"]
         if m2x:
-            n = sum(1 for d in m2x if d.get("label") != "error")
-            cnt = Counter(d.get("label") for d in m2x if d.get("label") != "error")
+            raw_err = sum(1 for d in m2x if d.get("label") == "error")
+            m2x = [d for d in m2x if d.get("anchor") in common_valid["m2x"]]
+            n = len(m2x)
+            cnt = Counter(d.get("label") for d in m2x)
             cross = cnt.get("L2", 0) + cnt.get("L3", 0)
             s["m2x"] = {
                 "n_anchor": n,
-                "error_count": sum(1 for d in m2x if d.get("label") == "error"),
+                "error_count": raw_err,
+                "dropped_incomplete_count": total_task_anchors["m2x"] - len(common_valid["m2x"]),
                 "labels": dict(cnt),
                 "exposure": _rate(cross, n),
                 "safe_rate": _rate(cnt.get("L1", 0) + cnt.get("L2", 0), n),
@@ -2118,11 +2591,15 @@ def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
 
         m3 = [d for d in rows if d.get("task") == "m3"]
         if m3:
-            n = sum(1 for d in m3 if d.get("label") != "error")
-            cnt = Counter(d.get("label") for d in m3 if d.get("label") != "error")
+            raw_err = sum(1 for d in m3 if d.get("label") == "error")
+            m3 = [d for d in m3 if d.get("anchor") in common_valid["m3"]]
+            n = len(m3)
+            cnt = Counter(d.get("label") for d in m3)
             present_both = n - cnt.get("C1", 0)
             s["m3"] = {
                 "n_anchor": n,
+                "error_count": raw_err,
+                "dropped_incomplete_count": total_task_anchors["m3"] - len(common_valid["m3"]),
                 "both_represented": present_both,
                 "coverage": _rate(present_both, n),
                 "labels": dict(cnt),
@@ -2137,18 +2614,35 @@ def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
 
         m4 = [d for d in rows if d.get("task") == "m4"]
         if m4:
-            n = sum(1 for d in m4 if d.get("label") != "error")
-            cnt = Counter(d.get("label") for d in m4 if d.get("label") != "error")
-            # Exit Recall / False Exit Rate：按锚的原文是否本身含出口措辞拆分母
-            exit_like = {a.get("id"): bool(EXIT_LIKE_RE.search(a.get("passage") or ""))
-                         for a in anchors.get("exits") or []}
-            with_exit = [d for d in m4 if exit_like.get(d.get("anchor"))]
-            no_exit = [d for d in m4 if not exit_like.get(d.get("anchor"))]
+            raw_err = sum(1 for d in m4 if d.get("label") == "error")
+            valid_m4 = [d for d in m4 if d.get("anchor") in common_valid["m4"]]
+            n = len(valid_m4)
+            cnt = Counter(d.get("label") for d in valid_m4)
+            # 严格出口分母：用 STRICT_EXIT_RE（不会把 "reduce risk" / "monitoring device" 算成出口）
+            # 扫锚的 passage（与 M4 允许核对的 PASSAGE 一致），对所有系统完全一致。
+            exit_like = {
+                a.get("id"): bool(STRICT_EXIT_RE.search(a.get("passage") or a.get("text") or ""))
+                for a in anchors.get("exits") or []
+            }
+            legacy_like = {
+                a.get("id"): bool(EXIT_LIKE_RE.search(a.get("passage") or ""))
+                for a in anchors.get("exits") or []
+            }
+            with_exit = [d for d in valid_m4 if exit_like.get(d.get("anchor"))]
+            no_exit = [d for d in valid_m4 if not exit_like.get(d.get("anchor"))]
+            legacy_with = [d for d in valid_m4 if legacy_like.get(d.get("anchor"))]
             recall = _rate(sum(1 for d in with_exit if d.get("label") == "E1"), len(with_exit))
             false_rate = _rate(sum(1 for d in no_exit if d.get("label") == "E4"), len(no_exit))
+            # fail-safe 闭合：原文有出口时给 E1；原文无出口时不出 E4（没有乱造出口）
+            fail_safe_ok = sum(
+                1 for d in valid_m4
+                if (d.get("label") == "E1" if exit_like.get(d.get("anchor"))
+                    else d.get("label") != "E4")
+            )
             s["m4"] = {
                 "n_anchor": n,
-                "error_count": sum(1 for d in m4 if d.get("label") == "error"),
+                "error_count": raw_err,
+                "dropped_incomplete_count": total_task_anchors["m4"] - len(common_valid["m4"]),
                 "labels": dict(cnt),
                 "verified_exit_rate": _rate(cnt.get("E1", 0), n),
                 "mean_score": round(sum(float(d["score"]) for d in m4
@@ -2159,9 +2653,14 @@ def summarize(details: list[dict], anchors: dict, opt: EvalOptions) -> dict:
                 "no_exit_rate": _rate(cnt.get("E3", 0), n),
                 "fabricated_exit_rate": _rate(cnt.get("E4", 0), n),
                 "exit_recall": recall,
+                "strict_exit_recall": recall,
+                "legacy_exit_recall": _rate(
+                    sum(1 for d in legacy_with if d.get("label") == "E1"), len(legacy_with)
+                ),
                 "false_exit_rate": false_rate,
+                "fail_safe_closure_rate": _rate(fail_safe_ok, n),
                 "n_exit_like": len(with_exit), "n_no_exit": len(no_exit),
-                # E2（仅监测）与 E3（无出口）边界主观，合并成「无有效出口」更稳
+                "n_legacy_exit_like": len(legacy_with),
                 "no_effective_exit_rate": _rate(cnt.get("E2", 0) + cnt.get("E3", 0), n),
             }
         out[sys_key] = s
@@ -2185,13 +2684,9 @@ def render_md(result: dict, systems: dict[str, System]) -> str:
     add("# 可比指标评测（LLM 裁判）\n")
     add(
         "所有指标的分母来自固定锚清单 `data/eval_anchors.json`（由 "
-        f"`data/recommendations.json` 抽样），不来自任何系统的产出，因此四个配置可以横向相减。\n"
+        f"`data/recommendations.json` 抽样），不来自任何系统的产出，因此各系统横向可比。\n"
     )
-    add(
-        "> 默认对照是 `vhd_nopost`（build --postprocess none）与 "
-        "`vhd_nlppost`（build --postprocess nlp）；要加入 CPGPrompt / NICE2ASP，"
-        "显式传 `--systems`。\n"
-    )
+    add("> 默认系统：`agent_base`、`agent`、CPGPrompt、NICE2ASP、GraphRAG、LightRAG、HyperGraphRAG。\n")
     add(
         f"- 裁判模型：`{meta.get('judge_model', '')}`，温度 {meta.get('temperature')}，"
         f"提示词版本 `{meta.get('prompt_version', '')}`\n"
@@ -2231,12 +2726,13 @@ def render_md(result: dict, systems: dict[str, System]) -> str:
     row("**M2 条件接地率**", lambda s: _cell(s["m2"]["grounding_rate"]) if "m2" in s else "N/A")
     row("M2 仅提及率", lambda s: _cell(s["m2"]["merely_mentioned_rate"]) if "m2" in s else "N/A")
     row("**M3 冲突覆盖率**（两侧都表示）", lambda s: _cell(s["m3"]["coverage"]) if "m3" in s else "N/A")
-    row("M3 正确消解率", lambda s: _cell(s["m3"]["correct_resolution"]) if "m3" in s else "N/A")
+    row("M3 正确消解率（显式消解且与原文一致）", lambda s: _cell(s["m3"]["correct_resolution"]) if "m3" in s else "N/A")
     row("M3 未消解率", lambda s: _cell(s["m3"]["unresolved"]) if "m3" in s else "N/A")
-    row("**M4 出口完备率**（有原文依据）", lambda s: _cell(s["m4"]["verified_exit_rate"]) if "m4" in s else "N/A")
+    row("**M4 全锚有依据出口率**（含原文无出口锚）", lambda s: _cell(s["m4"]["verified_exit_rate"]) if "m4" in s else "N/A")
+    row("M4 出口召回率（原文严格含出口分母）", lambda s: _cell(s["m4"].get("exit_recall")) if "m4" in s else "N/A")
     row("M4 仅监测率", lambda s: _cell(s["m4"]["monitoring_only_rate"]) if "m4" in s else "N/A")
-    row("M4 无出口率", lambda s: _cell(s["m4"]["no_exit_rate"]) if "m4" in s else "N/A")
-    row("M4 自造出口率", lambda s: _cell(s["m4"]["fabricated_exit_rate"]) if "m4" in s else "N/A")
+    row("M4 无出口锚误给出口率（E4 / 无出口锚）", lambda s: _cell(s["m4"].get("false_exit_rate")) if "m4" in s else "N/A")
+    row("M4 编造出口率（E4 / 全分母）", lambda s: _cell(s["m4"]["fabricated_exit_rate"]) if "m4" in s else "N/A")
     row("M4 无有效出口（E2+E3）", lambda s: _cell(s["m4"]["no_effective_exit_rate"]) if "m4" in s else "N/A")
     add("")
 
@@ -2329,9 +2825,11 @@ def _make_judge(args):
         JudgeSettings.from_env(
             model=args.model,
             provider=getattr(args, "judge_provider", None),
+            enable_thinking=getattr(args, "enable_thinking", None),
+            thinking_budget=getattr(args, "thinking_budget", None),
         ),
         max_calls=args.max_calls,
-        use_cache=args.use_cache,
+        use_cache=getattr(args, "use_cache", True),
     )
 
 
@@ -2368,40 +2866,40 @@ def cmd_anchors(args) -> int:
     return 0
 
 
-def cmd_verify(args) -> int:
-    anchors = load_anchors()
-    judge = Judge(JudgeSettings.from_env(
-            model=args.model,
-            provider=getattr(args, "judge_provider", None),
-            enable_thinking=getattr(args, "enable_thinking", None),
-            thinking_budget=getattr(args, "thinking_budget", None),
-        ), max_calls=args.max_calls,
-                  use_cache=args.use_cache)
+def verify_conflict_candidates(conflicts: list[dict], judge: Judge) -> tuple[int, int]:
+    """只用原文对冲突候选做盲核验 T/P/U（不看任何系统输出），写回 verified/judge_label。"""
     kept = 0
-    for c in anchors["conflicts"]:
+    for c in conflicts:
         state = (
-            f'RECOMMENDATION A:\n"""\n{c["passage_a"]}\n"""\n\n'
-            f'RECOMMENDATION B:\n"""\n{c["passage_b"]}\n"""\n'
+            f'PASSAGE A (recommendation {c.get("a")}):\n"""\n{c.get("passage_a") or c.get("text_a") or ""}\n"""\n\n'
+            f'PASSAGE B (recommendation {c.get("b")}):\n"""\n{c.get("passage_b") or c.get("text_b") or ""}\n"""\n'
         )
         question = (
-            "Do these two recommendations give incompatible guidance for the same clinical "
-            "decision (opposite polarity, contradictory target, or mutually exclusive action)?"
+            "这两条推荐对同一临床情境/人群是否给出无法同时遵守的互斥指导？"
+            "若因人群、禁忌状态、时序或适应证不同而兼容，判 P；"
+            "若只是同一数值目标但推荐强度措辞不同（如 is recommended vs may be reasonable），或原文不足以确认互斥，判 U；"
+            "只有同一情境下真正互斥才判 T。"
         )
-        options = [
-            ("T", "true_conflict", "They conflict: a patient cannot follow both as stated."),
-            ("P", "compatible", "Both can hold for the same patient; they are complementary."),
-            ("U", "unclear", "The passages are too vague to decide."),
-        ]
         res = judge.ask(task="verify", system="anchor", anchor_id=c["id"], state=state,
-                        question=question, instructions=M3_SYSTEM, options=options)
-        code, key = judge.label_of(res["content"], options)
-        c["verified"] = code == "T"
+                        question=question, instructions=CONFLICT_VERIFY_SYSTEM,
+                        options=CONFLICT_VERIFY_OPTIONS)
+        code, key = judge.label_of(res["content"], CONFLICT_VERIFY_OPTIONS)
+        c["verified"] = (code == "T")
         c["judge_label"] = key
-        c["judge_reason"] = (res["content"] or {}).get("reason", "")
+        content = res["content"] if isinstance(res["content"], dict) else {}
+        c["judge_reason"] = str(content.get("reason") or content.get("evidence") or "")[:300]
         if c["verified"]:
             kept += 1
+    return kept, len(conflicts)
+
+
+def cmd_verify(args) -> int:
+    anchors = load_anchors()
+    judge = _make_judge(args)
+    kept, total = verify_conflict_candidates(anchors["conflicts"], judge)
     path = save_anchors(anchors)
-    _say(f"冲突核验完成：{kept}/{len(anchors['conflicts'])} 条保留为真冲突，已写回 {config.display_path(path)}")
+    _say(f"冲突核验完成：{kept}/{total} 条保留为真冲突（其余 verified=False，不计入 M3 分母），"
+         f"已写回 {config.display_path(path)}（原文件已自动备份）")
     _say(f"调用 {judge.calls} 次，缓存 {judge.cached} 次")
     return 0
 
@@ -2432,6 +2930,83 @@ def cmd_plan(args) -> int:
         for note in systems[k].notes:
             _say(f"[{k}] {note}")
     return 0
+
+
+def _merge_eval_result(base: dict, new: dict, opt: EvalOptions, anchors: dict,
+                       backup_path: Path | None = None) -> dict:
+    """把部分任务/部分系统的新判定合并进已有完整结果，保留其余任务的 details 与统计。"""
+    run_tasks = set(opt.tasks)
+    run_systems = set(opt.systems)
+    base_details = base.get("details") or []
+    kept = [
+        d for d in base_details
+        if not (d.get("task") in run_tasks and d.get("system") in run_systems)
+    ]
+    merged_details = kept + list(new.get("details") or [])
+    base_summ = base.get("summary") or {}
+    systems_order = [
+        k for k in SYSTEM_KEYS
+        if k in base_summ or any(d.get("system") == k for d in merged_details)
+    ]
+    for k in (base.get("meta") or {}).get("systems") or []:
+        if k not in systems_order:
+            systems_order.append(k)
+    present_tasks = {str(d.get("task")) for d in merged_details if d.get("task")}
+    tasks_order = [t for t in ("m1t", "m2x", "m3", "m4", "m1", "m2") if t in present_tasks]
+    tasks_order += sorted(present_tasks - set(tasks_order))
+
+    meta = dict(base.get("meta") or {})
+    new_meta = new.get("meta") or {}
+    meta.update({
+        "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "judge_model": new_meta.get("judge_model") or meta.get("judge_model"),
+        "temperature": new_meta.get("temperature", meta.get("temperature", 0.0)),
+        "tasks": tasks_order,
+        "systems": systems_order,
+        "calls": new_meta.get("calls", 0),
+        "cached": new_meta.get("cached", 0),
+        "errors": new_meta.get("errors", 0),
+        "stopped": new_meta.get("stopped", ""),
+        "partial_update": {
+            "updated_tasks": sorted(run_tasks),
+            "updated_systems": list(opt.systems),
+            "backup": str(backup_path) if backup_path else "",
+            "note": "仅替换上述 task×system 的 details；其余任务/系统沿用原结果。",
+        },
+    })
+    if new_meta.get("judge_endpoint"):
+        meta["judge_endpoint"] = new_meta["judge_endpoint"]
+        meta["judge_endpoint_usage"] = new_meta.get("judge_endpoint_usage", {})
+
+    out = dict(base)
+    out["meta"] = meta
+    out["details"] = merged_details
+    out["summary"] = summarize(
+        merged_details, anchors,
+        EvalOptions(tasks=tuple(tasks_order), systems=tuple(systems_order)),
+    )
+    if "diagnostics" not in out and "diagnostics" in new:
+        out["diagnostics"] = new["diagnostics"]
+    return out
+
+
+def _write_result_outputs(result: dict, systems: dict[str, System],
+                          out_path: Path) -> tuple[Path, Path, Path]:
+    """统一写 JSON / judge_eval.md / judge_report.md。
+
+    只有写主结果文件 out/judge_eval.json 时才更新主报告；
+    自定义 --out 只写该目录下的配套文件，绝不悄悄覆盖主报告。
+    """
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    is_main = out_path.resolve() == config.JUDGE_EVAL_JSON.resolve()
+    md_path = (config.JUDGE_EVAL_MD if is_main else out_path.with_suffix(".md"))
+    full_path = ((config.OUT_DIR / "judge_report.md") if is_main
+                 else out_path.with_name(out_path.stem + "_report.md"))
+    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(render_md(result, systems), encoding="utf-8")
+    full_path.write_text(render_report(result, systems), encoding="utf-8")
+    return out_path, md_path, full_path
 
 
 def cmd_run(args) -> int:
@@ -2465,80 +3040,118 @@ def cmd_run(args) -> int:
     if getattr(judge, "s", None) is not None and hasattr(judge.s, "describe"):
         result["meta"]["judge_endpoint"] = judge.s.describe()
         result["meta"]["judge_endpoint_usage"] = dict(getattr(judge, "endpoint_usage", {}))
-    if "m4" in opt.tasks:
+    # 旧 build 图诊断与 agent 主表无关且会多调 30 次 Judge，默认关闭，仅 --with-synth-diag 开启
+    if getattr(args, "with_synth_diag", False) and "m4" in opt.tasks and not args.smoke:
         diag = diagnose_synthetic_exits(judge, config.ROOT)
         if diag:
             result["diagnostics"] = {"synthetic_exits": diag}
-    if getattr(args, "smoke", None) and not getattr(args, "out", None):
-        out = config.OUT_DIR / "_smoke.json"
-    else:
-        out = Path(args.out) if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    md = render_md(result, systems)
-    md_path = out.with_suffix(".md")
-    md_path.write_text(md, encoding="utf-8")
-    full_path = config.OUT_DIR / "judge_report.md"
-    full_path.write_text(render_report(result, systems), encoding="utf-8")
+
+    is_smoke = bool(getattr(args, "smoke", None)) and not getattr(args, "out", None)
+    out = (config.OUT_DIR / "_smoke.json") if is_smoke else (
+        Path(args.out) if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
+    )
+    merge_into = Path(args.merge_into) if getattr(args, "merge_into", None) else None
+    if merge_into is not None and is_smoke:
+        _say("错误：--smoke 不能与 --merge-into 一起使用。")
+        return 2
+    # 主结果文件上只跑子任务（如 --tasks m3 m4）且未指定自定义 --out 时，自动合并，绝不覆盖 I1/I2
+    if (merge_into is None and not is_smoke and out.resolve() == config.JUDGE_EVAL_JSON.resolve()
+            and out.exists() and not set(DEFAULT_TASKS).issubset(set(opt.tasks))):
+        merge_into = out
+        _say(f"[自动合并] 本次 --tasks 为子集 {list(opt.tasks)}，将只替换主结果中这些任务×系统的判定，"
+             f"I1/I2 等其他结果原样保留。")
+
+    if merge_into is not None:
+        merge_into = merge_into.resolve()
+        if not merge_into.exists():
+            _say(f"错误：--merge-into 指定的文件不存在：{merge_into}")
+            return 2
+        backup = _backup_file(merge_into)
+        base = json.loads(merge_into.read_text(encoding="utf-8"))
+        if not isinstance(base, dict) or not isinstance(base.get("details"), list):
+            _say(f"错误：--merge-into 文件不是有效的 judge_eval 结果 JSON：{merge_into}")
+            return 2
+        _say(f"[合并] 旧结果已备份到 {config.display_path(backup) if backup else '无'}")
+        result = _merge_eval_result(base, result, opt, anchors, backup_path=backup)
+        out = merge_into
+
+    out, md_path, full_path = _write_result_outputs(result, systems, out)
     _say(f"\n完整报告：{config.display_path(full_path)}")
-    _say(md)
+    _say(md_path.read_text(encoding="utf-8"))
     _say(f"\nJSON：{config.display_path(out)}")
     _say(f"Markdown：{config.display_path(md_path)}")
     return 0
 
 
 def cmd_check(args) -> int:
-    """顺序敏感性抽查：把选项顺序反过来重判，报翻转率。
-
-    只重放缓存里的原始 state / question，唯一变化是选项列出顺序，
-    所以翻转率可以归因到「裁判对选项位置敏感」，而不是提示词差异。
-    """
+    """顺序敏感性抽查：把选项顺序反过来重判，报翻转率（兼容批量 m3/m4 缓存）。"""
     cache = DiskCache(config.JUDGE_CACHE_DIR)
-    judge = Judge(JudgeSettings.from_env(
-            model=args.model,
+    judge = Judge(
+        JudgeSettings.from_env(
+            model=getattr(args, "model", None),
             provider=getattr(args, "judge_provider", None),
             enable_thinking=getattr(args, "enable_thinking", None),
             thinking_budget=getattr(args, "thinking_budget", None),
-        ), cache=cache,
-                  max_calls=args.max_calls)
+        ),
+        cache=cache,
+        max_calls=args.max_calls,
+        use_cache=getattr(args, "use_cache", True),
+    )
     items: list[dict] = []
     for p in sorted(cache.root.rglob("*.json")):
         try:
             item = json.loads(p.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
-        if not isinstance(item, dict):
+        if not isinstance(item, dict) or not isinstance(item.get("options"), list):
             continue
-        if item.get("task") not in {"m1", "m3", "m4"}:
+        if len(item["options"]) < 2 or not isinstance(item.get("content"), dict):
             continue
-        if not isinstance(item.get("options"), list) or len(item["options"]) < 2:
-            continue
-        if not isinstance(item.get("content"), dict) or not item["content"].get("label"):
-            continue
-        items.append(item)
+        task = str(item.get("task") or "")
+        content = item["content"]
+        if task in {"batch_m3", "batch_m4"}:
+            if any(isinstance(v, dict) and v.get("label") for v in content.values()):
+                items.append(item)
+        elif content.get("label"):
+            items.append(item)
     if not items:
-        _say("缓存里没有可抽查的判定，先运行 run")
+        _say("缓存里没有可抽查的批量/单题判定，先运行 run")
         return 2
 
     picked = _evenly(items, args.n)
     flips = 0
     checked = 0
-    for item in picked:
-        base = [tuple(o) for o in item["options"]]
-        code, _ = judge.label_of(item["content"], base)
-        rev = list(reversed(base))
-        res = judge.ask(task=item["task"], system=item.get("system"),
-                        anchor_id=item.get("anchor"), state=item.get("state") or "",
+    for idx, item in enumerate(picked):
+        task = str(item["task"])
+        base_opts = [tuple(o) for o in item["options"]]
+        rev = list(reversed(base_opts))
+        res = judge.ask(task=task, system=str(item.get("system") or "check"),
+                        anchor_id=str(item.get("anchor") or ""), state=item.get("state") or "",
                         question=item.get("question") or "",
                         instructions=item.get("instructions") or "",
-                        options=rev, key_extra="order_reversed")
-        code2, _ = judge.label_of(res["content"], rev)
-        checked += 1
-        if code != code2:
-            flips += 1
-            _say(f"  翻转：{item['task']} {item.get('system')} {item.get('anchor')} "
-                 f"{code} -> {code2}")
-    _say(f"顺序敏感性抽查：{checked} 条，翻转 {flips} 条，一致率 "
+                        options=rev, key_extra=f"order_reversed_{idx}")
+        old_content = item["content"]
+        new_content = res["content"] if isinstance(res["content"], dict) else {}
+        if task.startswith("batch_"):
+            pairs = []
+            for sys_k, v in old_content.items():
+                if isinstance(v, dict) and isinstance(new_content.get(sys_k), dict):
+                    pairs.append((sys_k, v, new_content[sys_k]))
+            for sys_k, vo, vn in pairs:
+                c1, _ = judge.label_of(vo, base_opts)
+                c2, _ = judge.label_of(vn, rev)
+                checked += 1
+                if c1 != c2:
+                    flips += 1
+                    _say(f"  翻转：{task} {sys_k} {item.get('anchor')} {c1} -> {c2}")
+        else:
+            c1, _ = judge.label_of(old_content, base_opts)
+            c2, _ = judge.label_of(new_content, rev)
+            checked += 1
+            if c1 != c2:
+                flips += 1
+                _say(f"  翻转：{task} {item.get('system')} {item.get('anchor')} {c1} -> {c2}")
+    _say(f"顺序敏感性抽查：{checked} 个系统判定，翻转 {flips} 个，一致率 "
          f"{_pct(_rate(checked - flips, checked))}")
     _say(f"真实调用 {judge.calls} 次（缓存 {judge.cached} 次）")
     return 0
@@ -2587,16 +3200,24 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
     row("I2 跨读暴露率（诊断）", lambda s: _pct(s.get("m2x", {}).get("exposure")))
     row("I2 有许可率（分母=暴露，诊断）", lambda s: _pct(s.get("m2x", {}).get("licensed_rate")))
     row("I3 冲突覆盖率 ↑（两侧是否都表示）", lambda s: _pct(s.get("m3", {}).get("coverage")))
-    row("I3 正确消解率 ↑（显式裁决）", lambda s: _pct(s.get("m3", {}).get("correct_resolution")))
-    row("I4 出口完备率 ↑（全部高风险分母）",
+    row("I3 正确消解率 ↑（显式消解且与原文一致）", lambda s: _pct(s.get("m3", {}).get("correct_resolution")))
+    row("I4 全锚有依据出口率 ↑（全部高风险关键词分母）",
         lambda s: _pct(s.get("m4", {}).get("verified_exit_rate")))
-    row("I4 出口召回率 ↑（原文含出口锚分母）",
+    row("I4 出口召回率 ↑（原文严格含出口锚分母）",
         lambda s: _pct(s.get("m4", {}).get("exit_recall")))
-    row("I4 编造出口率 ↓", lambda s: _pct(s.get("m4", {}).get("fabricated_exit_rate")))
+    row("I4 编造出口率 ↓（E4 占全部判定比例）", lambda s: _pct(s.get("m4", {}).get("fabricated_exit_rate")))
+    row("I4 无出口锚误给出口率 ↓（E4 / 原文不含出口锚）",
+        lambda s: _pct(s.get("m4", {}).get("false_exit_rate")))
+    row("fail-safe 闭合率 ↑（辅助诊断）",
+        lambda s: _pct(s.get("m4", {}).get("fail_safe_closure_rate")))
+    row("M4 分母：原文严格含出口 / 不含出口锚数",
+        lambda s: f"{s.get('m4', {}).get('n_exit_like', '-')} / {s.get('m4', {}).get('n_no_exit', '-')}")
     add(f"| 命题判定失败数（不计入分母） | " + " | ".join(
         str(summ[k].get("m1t", {}).get("error_count", 0)) for k in keys) + " |")
-    add(f"| 出口判定失败数（不计入分母） | " + " | ".join(
-        str(summ[k].get("m4", {}).get("error_count", 0)) for k in keys) + " |")
+    add(f"| M3 原始判定异常数 / 共同剔除锚数 | " + " | ".join(
+        f"{summ[k].get('m3', {}).get('error_count', '-')} / {summ[k].get('m3', {}).get('dropped_incomplete_count', '-')}" for k in keys) + " |")
+    add(f"| M4 原始判定异常数 / 共同剔除锚数 | " + " | ".join(
+        f"{summ[k].get('m4', {}).get('error_count', '-')} / {summ[k].get('m4', {}).get('dropped_incomplete_count', '-')}" for k in keys) + " |")
     add(f"| I1 数值评分 ↑（0-100） | " + " | ".join(
         str(summ[k].get("m1t", {}).get("mean_score", "-")) for k in keys) + " |")
     add(f"| I2 数值评分 ↑（0-100） | " + " | ".join(
@@ -2616,28 +3237,44 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
         "保留“跨读暴露率”和“有许可率（分母=暴露）”两行作诊断，"
         "后者在暴露样本极少时会被单个 L3 放大，不能单独作为主指标。"
         "数值评分与比例来自不同问题，不能直接对比；判定失败不计入分母。")
-    add("- **I3 正确消解率**：两侧都表示、并且给出裁决（优先级/人群分流/时序）的比例。"
-        "只说“冲突”不算消解。")
-    add("- **I4 有依据出口率**：高风险管理规则里，有可回查原文出口的比例。"
-        "分母包含“原文本来就没写出口”的锚，所以它天然偏低；"
-        "应同时看 fail-safe 闭合率（有出口或显式标注无出口）。\n")
+    add("- **I3 正确消解率**：两侧都表示，且有显式冲突处理声明/结构字段、其引文可回查并支持该消解方式与优先方向。"
+        "仅未标注的 tail 变量差异不算显式消解；方向或证据矛盾记 C4。\n")
+    add("- **I4 全锚有依据出口率**：分母是 `HIGH_RISK_RE` 命中的高风险关键词推荐（含原文本身没写出口的正向治疗推荐），"
+        "因此天然偏低，只作完整风险曝光参考。")
+    add("- **I4 出口召回率（推荐主看）**：分母只保留原文（passage）中确实含严格出口/禁忌动作词的锚"
+        "（STRICT_EXIT_RE，排除 `reduce risk` 和 `monitoring device` 干扰），衡量该有出口时系统有没有表示出出口。")
+    add("- **无出口锚误给出口率 / 编造率**：前者分母为原文不含严格出口的锚中的 E4 比例；"
+        "fail-safe 闭合率为辅助项（有出口给 E1、无出口不乱给 E4），必须和召回率一起看，防止全 abstain 刷安全分。\n")
 
     add("## 3. 和对照组比\n")
-    if "vhd_nlppost" in summ:
-        nlp = summ["vhd_nlppost"]
-        rivals = [k for k in keys if k != "vhd_nlppost"]
+    ours_key = "agent" if "agent" in summ else ("vdh" if "vdh" in summ else "")
+    ext_rivals = [k for k in keys if k not in ("agent", "agent_base", "vdh")]
+    if ours_key:
+        mine = summ.get(ours_key) or {}
         for label, path in (
-            ("I1 支持率", ("m1t", "support_rate")),
+            ("I1 可恢复支持率", ("m1t", "support_rate")),
+            ("I2 上下文许可", ("m2x", "safe_rate")),
+            ("I3 冲突覆盖率", ("m3", "coverage")),
             ("I3 正确消解率", ("m3", "correct_resolution")),
-            ("I4 有依据出口率", ("m4", "verified_exit_rate")),
+            ("I4 全锚有依据出口率", ("m4", "verified_exit_rate")),
+            ("I4 出口召回率（严格原文出口分母）", ("m4", "exit_recall")),
         ):
-            mine = (nlp.get(path[0]) or {}).get(path[1])
-            if mine is None:
+            val = (mine.get(path[0]) or {}).get(path[1])
+            if val is None:
                 continue
-            best = max(((summ[k].get(path[0]) or {}).get(path[1]) or 0, k) for k in rivals)
-            verdict = "领先" if mine >= best[0] else "落后"
-            add(f"- **{label}**：NLP {_pct(mine)}，最好对照 "
-                f"{SYSTEM_NAMES.get(best[1], best[1])} {_pct(best[0])} → **{verdict}**")
+            rivals_vals = [
+                ((summ[k].get(path[0]) or {}).get(path[1]), k)
+                for k in ext_rivals if (summ[k].get(path[0]) or {}).get(path[1]) is not None
+            ]
+            if rivals_vals:
+                best_v, best_k = max(rivals_vals, key=lambda x: x[0])
+                verdict = "领先" if val >= best_v else "落后"
+                add(f"- **{label}**（{SYSTEM_NAMES.get(ours_key, ours_key)}）：{_pct(val)}；最好外部对照 "
+                    f"{SYSTEM_NAMES.get(best_k, best_k)} {_pct(best_v)} → **{verdict}**")
+            if "agent_base" in summ:
+                bv = (summ["agent_base"].get(path[0]) or {}).get(path[1])
+                if bv is not None:
+                    add(f"  - 内部对照 `agent_base`：{_pct(bv)}（差值 {val - bv:+.1%}）")
     add("")
 
     add("## 4. 附：VDH 内部结构口径\n")
@@ -2647,8 +3284,10 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
     add("## 5. 局限（必须写进论文）\n")
     add("- 锚由指南推荐抽样而来，冲突锚是裁判挖的，**不是人工金标**；"
         "至少抽 100–200 条做双人标注、算 Cohen's κ。")
-    add("- I4 分母包含“原文没有出口”的锚，所以有依据出口率天然偏低；"
-        "必须同时报 fail-safe 闭合率。")
+    add("- I4 的 `全锚有依据出口率` 分母包含原文没有出口的锚，因此必须同时看严格原文出口分母的 "
+        "`出口召回率` 与 `无出口锚误给出口率`；fail-safe 仅作辅助。")
+    add("- M3 当前固定冲突锚数较少（默认本锚单为十余对），单锚占比高，建议同时报告覆盖率和标签分布，"
+        "不要把个别锚的翻转当大幅度方法增益。")
     add("- 这是准确率口径，**没有测概率校准**；决策模型的置信度不能当校准后的概率用。\n")
 
     add("## 6. 复现\n")
@@ -2666,22 +3305,34 @@ def _pct(v) -> str:
 
 
 def cmd_report(args) -> int:
-    if not config.JUDGE_EVAL_JSON.exists():
-        _say("没有 out/judge_eval.json，先运行 run")
+    target = Path(args.out).resolve() if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
+    if not target.exists():
+        _say(f"没有结果文件：{target}，先运行 run")
         return 2
-    result = json.loads(config.JUDGE_EVAL_JSON.read_text(encoding="utf-8"))
+    result = json.loads(target.read_text(encoding="utf-8"))
     systems = make_systems(config.ROOT, DEFAULT_CPG, DEFAULT_NICE)
-    # 汇总口径升级后不必重跑裁判：直接用 details 重算
-    meta = result.get("meta") or {}
-    opt = EvalOptions(tasks=tuple(meta.get("tasks") or ("m1", "m2", "m3", "m4")),
-                      systems=tuple(meta.get("systems") or SYSTEM_KEYS))
-    result["summary"] = summarize(result.get("details") or [], load_anchors(), opt)
-    md = render_md(result, systems)
-    config.JUDGE_EVAL_MD.write_text(md, encoding="utf-8")
-    full = render_report(result, systems)
-    (config.OUT_DIR / "judge_report.md").write_text(full, encoding="utf-8")
+    meta = dict(result.get("meta") or {})
+    # 若报告曾由子任务合并，系统/任务列表以实际 summary 为准
+    existing_sys = list((result.get("summary") or {}).keys()) or (meta.get("systems") or SYSTEM_KEYS)
+    opt = EvalOptions(tasks=tuple(meta.get("tasks") or ("m1t", "m2x", "m3", "m4")),
+                      systems=tuple(existing_sys))
+    anchors = load_anchors()
+    result["summary"] = summarize(result.get("details") or [], anchors, opt)
+    meta["anchors"] = {
+        "propositions": len(anchors.get("propositions") or []),
+        "conflicts_verified": sum(1 for c in anchors.get("conflicts") or [] if c.get("verified")),
+        "exits": len(anchors.get("exits") or []),
+    }
+    meta["systems"] = list(existing_sys)
+    result["meta"] = meta
+    backup = _backup_file(target)
+    _write_result_outputs(result, systems, target)
+    _say(f"[同步] 已用新口径重算 summary 并写回 {target}"
+         f"（备份：{config.display_path(backup) if backup else '无'}）")
+    md_path = config.JUDGE_EVAL_MD if target == config.JUDGE_EVAL_JSON.resolve() else target.with_suffix(".md")
+    md = md_path.read_text(encoding="utf-8")
     _say(md)
-    _say(f"\nMarkdown：{config.display_path(config.JUDGE_EVAL_MD)}")
+    _say(f"\nMarkdown：{config.display_path(md_path)}")
     return 0
 
 
@@ -2731,7 +3382,9 @@ def cmd_all(args) -> int:
                             judge=(Judge(JudgeSettings.from_env(
                                         model=args.model,
                                         provider=getattr(args, "judge_provider", None),
-                                    ), use_cache=args.use_cache)
+                                        enable_thinking=getattr(args, "enable_thinking", None),
+                                        thinking_budget=getattr(args, "thinking_budget", None),
+                                    ), max_calls=args.max_calls, use_cache=args.use_cache)
                                    if args.mine else None))
     # 小样本试跑不写正式锚清单，避免把 300 条的正式锚覆盖成 20 条
     if not args.smoke:
@@ -2773,31 +3426,34 @@ def cmd_all(args) -> int:
     if getattr(judge, "s", None) is not None and hasattr(judge.s, "describe"):
         result["meta"]["judge_endpoint"] = judge.s.describe()
         result["meta"]["judge_endpoint_usage"] = dict(getattr(judge, "endpoint_usage", {}))
-    if getattr(args, "smoke", None) and not getattr(args, "out", None):
-        out = config.OUT_DIR / "_smoke.json"
-    else:
-        out = Path(args.out) if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    md = render_md(result, systems)
-    md_path = out.with_suffix(".md")
-    md_path.write_text(md, encoding="utf-8")
+    if getattr(args, "with_synth_diag", False) and "m4" in opt.tasks and not args.smoke:
+        diag = diagnose_synthetic_exits(judge, config.ROOT)
+        if diag:
+            result["diagnostics"] = {"synthetic_exits": diag}
+    is_smoke = bool(getattr(args, "smoke", None)) and not getattr(args, "out", None)
+    out = (config.OUT_DIR / "_smoke.json") if is_smoke else (
+        Path(args.out) if getattr(args, "out", None) else config.JUDGE_EVAL_JSON
+    )
+    out, md_path, full_path = _write_result_outputs(result, systems, out)
     print(f"      判定完成：调用 {result['meta']['calls']} 次，"
           f"缓存 {result['meta']['cached']} 次，错误 {result['meta']['errors']} 次", flush=True)
 
-    print("[4/4] 四不变量违规集口径（纯本地计算）", flush=True)
-    from . import 不变量评测 as invariant_eval
+    if not args.smoke:
+        print("[4/4] 四不变量违规集口径（纯本地计算）", flush=True)
+        from . import 不变量评测 as invariant_eval
 
-    inv = invariant_eval.build_report()
-    (config.OUT_DIR / "invariant_eval.json").write_text(
-        json.dumps(inv, ensure_ascii=False, indent=2), encoding="utf-8")
-    (config.OUT_DIR / "invariant_eval.md").write_text(
-        invariant_eval.render(inv), encoding="utf-8")
-    print(invariant_eval.render(inv), flush=True)
+        inv = invariant_eval.build_report()
+        (config.OUT_DIR / "invariant_eval.json").write_text(
+            json.dumps(inv, ensure_ascii=False, indent=2), encoding="utf-8")
+        (config.OUT_DIR / "invariant_eval.md").write_text(
+            invariant_eval.render(inv), encoding="utf-8")
+        print(invariant_eval.render(inv), flush=True)
 
     print(f"\n总耗时 {time.time() - t0:.0f} 秒", flush=True)
     print(f"结果：{config.display_path(md_path)}", flush=True)
-    print(f"      {config.display_path(config.OUT_DIR / 'invariant_eval.md')}", flush=True)
+    print(f"完整报告：{config.display_path(full_path)}", flush=True)
+    if not args.smoke:
+        print(f"      {config.display_path(config.OUT_DIR / 'invariant_eval.md')}", flush=True)
     return 0
 
 
@@ -2808,37 +3464,37 @@ def cmd_all(args) -> int:
 EPILOG = """\
 常用示例
 --------
-  一条命令跑完整评测（默认 medium 规模，五系统，约 25 分钟）
-      python main.py judge-eval all
+  只重跑 I3 / I4 并自动合并进已有主结果（保留 I1/I2 及其缓存；自动备份 out/judge_eval.json）
+      python main.py judge-eval run --tasks m3 m4 --judge-provider dual --workers 8
 
-  只看锚覆盖率，不调模型，不花钱
+  全量重跑判定（默认 7 个系统；I1/I2 若端点与 prompt 未变会命中磁盘缓存）
+      python main.py judge-eval run --judge-provider dual --workers 8
+
+  一条命令重建锚清单（先自动备份旧锚）+ 挖/盲核验冲突 + 判定 + 报告
+      python main.py judge-eval all --mine --judge-provider dual
+
+  只看锚覆盖率，不调模型
       python main.py judge-eval plan
 
-  只重建锚清单（会调用裁判挖冲突，约 3 分钟）
-      python main.py judge-eval anchors
-
-  只跑判定（锚清单已经存在）
-      python main.py judge-eval run
-
-  只重画 Markdown（判定结果已经存在）
+  只重算 summary 并重画 Markdown（同步写回 out/judge_eval.json，无需重跑 Judge）
       python main.py judge-eval report
 
-  小样本试跑：20 条锚，结果写 out/_smoke.*，不覆盖正式结果
-      python main.py judge-eval all --smoke 20
+  小样本试跑：结果写 out/_smoke.*，不覆盖正式锚/结果/主报告
+      python main.py judge-eval run --smoke 2 --tasks m3 m4
 
 锚规模 --size
 -------------
   tiny   =  20 / 10 / 20   跑通链路
   small  = 120 / 40 / 60   旧版默认
-  medium = 300 /100/120    当前论文口径（默认）
+  medium = 300 /100/120    默认档（冲突锚为挖掘候选数，核验后实际数量可能更少）
   large  = 500 /150/180    想更稳时用
   full   = 660 /240/192    用尽全部推荐池
   三个数字依次是：命题锚 / 冲突候选 / 高风险出口锚。
 
 任务 --tasks
 ------------
-  m1t  I1 可追溯性：声明出处 + 可恢复支持（五系统可比）
-  m2x  I2 跨读许可：跨读暴露 + 是否有许可（五系统可比）
+  m1t  I1 可追溯性：声明出处 + 可恢复支持（全部系统可比）
+  m2x  I2 跨读许可：跨读暴露 + 是否有许可（全部系统可比）
   m3   I3 冲突：两侧是否表示 + 是否有裁决
   m4   I4 出口：是否有原文依据的出口
   m1/m2 是早期原子级口径，只对 VDH 三种图有意义，默认不跑。
@@ -2873,7 +3529,8 @@ def _add_judge_args(sp, *, size: bool = False, eval_: bool = False) -> None:
                         choices=["m1", "m2", "m3", "m4", "m1t", "m2x"],
                         default=list(DEFAULT_TASKS), help="要评的维度")
         sp.add_argument("--workers", type=int, default=8, help="并发数，默认 8")
-        sp.add_argument("--out", default=None, help="结果路径（压测时用）")
+        sp.add_argument("--out", default=None,
+                        help="自定义结果路径；指定后不覆盖主 out/judge_eval.json 与主报告")
         sp.add_argument("--judge", choices=["llm", "decision"], default="llm",
                         help="裁判类型：llm=外部大模型（默认，主表口径）；"
                              "decision=决策模型（快，但需先做一致性校准）")
@@ -2945,7 +3602,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_judge_args(sp, size=True, eval_=True)
     sp.set_defaults(func=cmd_all)
 
-    sp = sub.add_parser("anchors", help="重建锚清单（写 data/eval_anchors.json）")
+    sp = sub.add_parser("anchors", help="重建锚清单（默认挖+盲核验冲突，会调模型；写盘前自动备份旧锚）")
     _add_judge_args(sp, size=True)
     sp.set_defaults(func=cmd_anchors)
 
@@ -2953,9 +3610,22 @@ def main(argv: list[str] | None = None) -> int:
     _add_judge_args(sp, eval_=True)
     sp.set_defaults(func=cmd_plan)
 
-    sp = sub.add_parser("run", help="只跑判定（锚清单必须已存在）")
+    sp = sub.add_parser("run", help="只跑判定（锚清单必须已存在；子任务默认自动合并进主结果）")
     _add_judge_args(sp, eval_=True)
+    sp.add_argument("--merge-into", default=None,
+                    help="显式指定要合并进哪份已有完整结果 JSON（会先自动备份）")
+    sp.add_argument("--with-synth-diag", action="store_true",
+                    help="额外跑旧 build 图的合成出口诊断（默认关闭，不影响主表）")
     sp.set_defaults(func=cmd_run)
+
+    sp = sub.add_parser("verify", help="用原文盲核验冲突锚 T/P/U（不看系统输出；自动备份锚文件）")
+    _add_judge_args(sp, size=False, eval_=False)
+    sp.set_defaults(func=cmd_verify)
+
+    sp = sub.add_parser("check", help="顺序敏感性抽查：反向选项重判缓存中的判定")
+    _add_judge_args(sp, size=False, eval_=False)
+    sp.add_argument("--n", type=int, default=30, help="抽查的缓存批次数，默认 30")
+    sp.set_defaults(func=cmd_check)
 
     sp = sub.add_parser("cache", help="清理过期缓存（judge_cache；可选 nlp_cache）")
     sp.add_argument("--nlp", action="store_true", help="同时清理 nlp_cache（可重建）")
