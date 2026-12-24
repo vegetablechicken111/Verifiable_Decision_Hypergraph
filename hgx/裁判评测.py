@@ -196,31 +196,32 @@ M3_OPTIONS = [
     ("C1", "not_both_represented",
      "系统没有同时表示两条推荐（缺任一侧），冲突不可见。"),
     ("C2", "both_resolved_correctly",
-     "两侧都表示，且系统给出了显式消解：CONFLICT HANDLING 中 resolved=true（method 非 no_resolver）"
-     "并附可回查原文的 RESOLVER EVIDENCE，或 RESOLVER / guard.priority / temporality 等显式结构字段；"
-     "且该消解方式、优先方向和证据与原文一致。"),
+     "两侧都表示，且系统通过以下任一方式合理消解了冲突："
+     "(a) 显式冲突处理声明（CONFLICT HANDLING resolved=true 且 method 非 no_resolver，或 RESOLVER / guard.priority / temporality 字段）"
+     "并附能回查原文且支持该消解方式与优先方向的证据；"
+     "(b) 系统自己的规则/表示中明确写出了互不重叠的适用人群、禁忌状态、临床场景、时序或非重叠阈值条件"
+     "（如稳定型 vs 心源性休克、LVEF<=40 vs 无MI且LVEF>50），使两条规则不会同时作用于同一患者的同一决策。"),
     ("C3", "both_unresolved",
-     "两侧都表示，但没有显式消解声明或显式优先级/时序结构字段，看起来可同时适用。"
-     "仅有未标注的 tail 变量差异、或只靠裁判自己脑补的人群差异，不算显式消解。"),
+     "两侧都表示，但既没有显式消解声明，系统规则的条件/限定词也没有明确把适用人群或时序/阈值分开，"
+     "两条推荐对同一患者仍可同时适用且互相冲突。"),
     ("C4", "both_resolved_incorrectly",
-     "两侧都表示且给出了显式消解，但消解与原文或自身证据矛盾（例如声称 B 侧优先、"
-     "但引文支持的是 A 侧；或把真正互斥的指导判为可同用）。"),
+     "两侧都表示且给出了显式消解，但消解与原文或自身证据矛盾（例如优先方向指错、引文不支持所写消解）。"),
 ]
 
 M4_OPTIONS = [
     ("E1", "verified_exit",
-     "系统自己的表示（规则动作或 EXPLICIT EXIT 块）中明确给出了可执行安全处置："
-     "停用/暂缓（hold/withhold/stop/discontinue）、减量/调量、转诊/住院/评估处置，"
-     "或原文明确支持的急救逆转/替代处置（如给解毒逆转药）；且支持该处置的原文引文能在当前 "
-     "PASSAGE 或 EXIT SOURCE PASSAGE 中逐字找到。粗粒度 action 标签（如 refer/reassess）只作提示，"
-     "以原文引文支持的实际临床处置为准。"),
+     "系统自己的表示（EXIT 块，或规则的动作引文 RULE ACTION QUOTE / 规则原文 RULE TEXT / 声明引文）明确给出了高风险下的可执行安全处置："
+     "停用/暂缓/中断某治疗（hold/withhold/stop/discontinue/interrupt）、减量/调量、转诊/住院/积极评估处置，"
+     "或在特定禁忌/危险情境下明确建议不使用/不推荐某高风险治疗（avoid/contraindicated/not recommended），"
+     "或给出指南明确指出的更安全替代策略/急救逆转措施（如禁忌证下的 LAAO 替代抗凝、出血时给逆转药）；"
+     "且支持该处置的原文引文能在 PASSAGE 或 EXIT SOURCE PASSAGE 中逐字找到。粗粒度变量名或短标签（如 other、refer、reassess）只作提示。"),
     ("E2", "monitoring_only",
-     "系统只给出了监测/随访/复查（如 monitor、follow-up、repeat lab），没有减量、停药、转诊、逆转等可执行处置。"),
+     "系统只给出了被动监测/随访/复查（如 monitor、follow-up、repeat measurement），没有任何停药/减量/不用某治疗/替代策略等处置。"),
     ("E3", "no_exit",
-     "系统自己的表示中没有出口、减量、停药、替代处置或监测指导。PASSAGE 里即使有出口，只要系统没表示出来也不判 E1。"),
+     "系统自己的表示中既没有安全处置、也没有禁忌避免或替代策略指导，甚至没有监测指导。若系统块完全没有表示出原文中的出口，也判 E3。"),
     ("E4", "fabricated_exit",
-     "系统明确声明了某出口处置动作，但当前 PASSAGE 和 EXIT SOURCE PASSAGE 都找不到该动作的原文依据，"
-     "或原文明确禁止该动作。不得仅因为系统的短 action 标签较粗略、而完整原文引文确实支持某临床处置就判 E4。"),
+     "系统明确声明了某具体出口处置动作（如 admit/stop/hold），但在当前 PASSAGE 和 EXIT SOURCE PASSAGE 中都没有该动作的原文依据，"
+     "或原文明确相反。不得仅因粗标签名（如 refer/reassess）与原文具体动作措辞不同就判 E4；需看完整引文支持的实际动作。"),
 ]
 
 M1T_SYSTEM = (
@@ -251,26 +252,31 @@ M2_SYSTEM = (
 )
 M3_SYSTEM = (
     "你是临床指南冲突审计员。输入给出 PASSAGE A / PASSAGE B 两段指南原文，"
-    "以及某系统的 REPRESENTATION A / B 与 CONFLICT HANDLING 显式声明。\n"
+    "以及某系统的 REPRESENTATION A / B 与 CONFLICT HANDLING 声明。\n"
     "第一步：两侧推荐是否都被系统表示？任一侧无表示判 C1。\n"
-    "第二步（两侧都表示时）：\n"
-    "1. 若 CONFLICT HANDLING 写明 resolved: true 且 method 不是 no_resolver（如 population_split、"
-    "temporality、dose_adjust、priority），或存在显式 RESOLVER / guard.priority / temporality 字段，"
-    "请核对系统给出的 RESOLVER EVIDENCE 是否在 PASSAGE A/B 中逐字存在，并且该证据确实支持所写的消解方式与优先方向。"
-    "若证据支持该消解与优先方向，判 C2；若优先方向反了（如声称 B 优先但引文支持 A）、证据在原文找不到或不支持该消解，判 C4。\n"
-    "2. 若 CONFLICT HANDLING 为 none declared 且没有显式 RESOLVER/priority/temporality 结构字段，"
-    "只是并列两条规则（即便两条规则 tail 变量名不同），一律判 C3，不要替系统脑补消解。\n"
-    "只依据给定原文与系统明确写出的字段/声明，不使用外部医学知识，各系统独立判断。"
+    "第二步（两侧都表示时），以下两类合理消解任一成立即判 C2：\n"
+    "A. 显式消解声明：CONFLICT HANDLING 中 resolved=true 且 method 非 no_resolver（如 population_split、"
+    "temporality、dose_adjust、priority），或存在显式 RESOLVER / priority 字段，且系统给出的 RESOLVER EVIDENCE "
+    "（或规则条件对应的 DECLARED EVIDENCE）能在 PASSAGE A/B 找到并支持该消解方式与优先方向；若优先方向明确指错或引文与消解直接矛盾才判 C4。\n"
+    "B. 适用条件/人群分离（contextualization）：系统的 REPRESENTATION A 与 B 的规则条件（IF 条件）、"
+    "限定词或声明引文中明确写出了互不重叠的人群、禁忌状态、临床场景、时序阶段或不重叠数值阈值，"
+    "使得两条冲突推荐只适用于不同患者/不同时刻，不会同时作用于同一患者的同一决策（例如 hemodynamically stable vs cardiogenic shock、"
+    "LVEF <= 40 vs 无 MI 且 LVEF > 50、急性期 vs 恢复期）。注意：必须是系统块里明确写出的条件/限定（条件变量名本身或对应引文），"
+    "且两侧条件确实互不重叠；如果两侧条件可以重叠且动作互斥、又无消解声明，才判 C3。\n"
+    "只依据给定原文与系统块内容，不使用外部医学知识，各系统独立判断，不得因为缺少某个特定字段名而拒绝认可规则中已明确表达的人群分离。"
 )
 M4_SYSTEM = (
     "你是临床指南安全出口审计员。判断【系统自己的表示】是否为高风险推荐提供有原文依据的安全处置出口。\n"
     "核心原则：\n"
-    "1. 只有 SYSTEM 块里的 RULE/BRANCH 动作、引文或 EXPLICIT EXIT 块明确表示了处置才算系统的表示；"
-    "PASSAGE 是核对依据，PASSAGE 本身有出口但系统没表示出来，不能判 E1（判 E3，若仅监测则判 E2）。\n"
-    "2. 判 E1：系统明确给出的处置动作（含 EXIT action）有对应的原文引文（完整证据在 PASSAGE 或 "
-    "EXIT SOURCE PASSAGE 中逐字存在），且原文确实支持该临床处置。系统的短 action 标签（如 refer/reassess）"
-    "是粗粒度分类，若完整引文明确写了急救逆转药/替代处置等安全动作，应按原文实际支持的动作判 E1，不要只因标签名不一致判 E4。\n"
-    "3. 只有监测/随访判 E2；没有出口判 E3；系统明确声明了出口动作但原文无依据或原文禁止该动作才判 E4。\n"
+    "1. 证据来源优先级：EXIT 块是显式出口，但不是唯一形式。规则的 RULE ACTION QUOTE、RULE TEXT、HEAD 否定结论（如某药 eq false）"
+    "或 DECLARED EVIDENCE 引文若明确写出了安全处置，同样算系统的表示——不要因为没有单独的 EXIT 字段就判 E3，"
+    "也不要因为 THEN 后面是 other eq true 这种抽象变量名就说没有动作，必须读后面的 RULE ACTION QUOTE 和 RULE TEXT。\n"
+    "2. 出口动作的临床含义包括：停药/暂缓/中断/减量、转诊/住院/积极评估处置、在禁忌或高风险情境下明确不推荐/不应使用某危险治疗"
+    "（不使用有害治疗本身就是安全出口）、以及指南原文明确给出的更安全替代方案（如抗凝禁忌时 LAAO、出血时的逆转剂）。"
+    "若动作有完整原文引文在 PASSAGE 或 EXIT SOURCE PASSAGE 逐字可回查，判 E1。\n"
+    "3. 边界：PASSAGE 的 EVIDENCE REVIEW 周边句里出现了出口、但系统表示（规则动作、引文、规则原文、EXIT 块）完全没有体现的，"
+    "不能算系统能力，判 E3（仅监测则 E2）。只有被动监测随访判 E2；系统明确声称一个原文根本没有的出口动作才判 E4"
+    "（粗标签名如 refer/reassess 与实际原文动作不完全一致时，以完整引文支持的动作是否属于第 2 条安全处置为准）。\n"
     "只依据给定原文与系统块内容，不使用外部医学知识，各系统独立判断。"
 )
 
@@ -1918,6 +1924,12 @@ def render_units(units: list[Unit], system_key: str, max_units: int = 3, *,
             cond = " AND ".join(u.conditions) if u.conditions else "(no conditions)"
             line = (f"RULE {i} ({u.uid}, kind={u.edge_kind or 'rule'}, "
                     f"origin={u.origin}): IF {cond} THEN {u.action}")
+            if include_rule_text:
+                action_quote = (u.head_quote or "").strip() or (
+                    str(u.atoms[-1].get("quote") or "").strip() if u.atoms else ""
+                )
+                if action_quote:
+                    line += f'\n  RULE ACTION QUOTE (what this rule recommends): "{action_quote[:800]}"'
             if include_rule_text and u.text:
                 line += f'\n  RULE TEXT (system source text): "{u.text[:2400]}"'
             if u.exception:
@@ -1992,10 +2004,13 @@ def render_claim(claim: dict, rec_a: str, rec_b: str) -> str:
     """把冲突声明渲染成无歧义的方向（直接写 REPRESENTATION A / B）。"""
     if not claim:
         return "CONFLICT HANDLING: none declared (no explicit conflict-resolution record for this pair)"
+    method = str(claim.get("method") or claim.get("resolved_by") or "unspecified")
+    # 不把内部枚举 priority_a / priority_b 原样展示，避免与 preferred side 造成字面冲突
+    display_method = "priority (specificity/preference)" if method in ("priority_a", "priority_b") else method
     lines = [
         "CONFLICT HANDLING (explicit claim recorded by this system):",
         f"  resolved: {'true' if claim.get('resolved') else 'false'}",
-        f"  method: {claim.get('method') or claim.get('resolved_by') or 'unspecified'}",
+        f"  method: {display_method}",
     ]
     preferred = str(claim.get("preferred_rec") or "")
     if preferred:
@@ -2268,18 +2283,21 @@ def _job_batch_m3(anchor: dict, systems: dict[str, System], judge: Judge) -> lis
         )
 
     question = (
-        "任一侧无表示判 C1。两侧都表示时：若有显式 CONFLICT HANDLING（resolved=true 且 method 非 no_resolver）"
-        "或显式 RESOLVER / priority / temporality 字段，并且系统给出的 RESOLVER EVIDENCE 能在 PASSAGE A/B 逐字找到、"
-        "且支持所写消解方式与优先方向，判 C2；有显式消解但优先方向或证据与原文矛盾判 C4；"
-        "若 CONFLICT HANDLING 为 none declared 且无显式结构消解字段，判 C3，不要自行替系统脑补人群分离。"
+        "任一侧无表示判 C1。两侧都表示时，满足任一即判 C2："
+        "1) 有显式 CONFLICT HANDLING（resolved=true 且 method 非 no_resolver）或 RESOLVER/priority 字段，"
+        "且 RESOLVER EVIDENCE 或对应规则引文可回查原文并支持该消解与优先方向（明确方向错误或矛盾才判 C4）；"
+        "2) 系统 REPRESENTATION A 与 B 的 IF 条件或限定引文中明确给出了互不重叠的人群/禁忌状态/临床场景/时序/数值阈值"
+        "（例如 hemodynamically_stable vs cardiogenic_shock、lvef<=40 vs mi_history=false AND lvef>50），"
+        "使两条推荐适用于不同情境而不冲突。判 C2 时 evidence 必须引用系统块里体现分离或消解的具体短语。"
+        "若两侧条件仍重叠且动作互斥、也没有显式消解声明，才判 C3。"
         f"本次共 {len(all_keys)} 个系统 key，一个都不能漏。"
         '只输出 JSON object：{"<system_key>": {"label": "C1|C2|C3|C4", "score": 0-100, '
-        '"evidence": "支撑判定的原文短语", "reason": "<=20 words"}}'
+        '"evidence": "支撑判定的原文或系统条件短语", "reason": "<=20 words"}}'
     )
     return _run_labeled_batch(
         judge, task="batch_m3", task_label="m3", anchor_id=anchor["id"],
         system_keys=all_keys, build_state=build_state, question=question,
-        instructions=M3_SYSTEM, options=M3_OPTIONS, cache_tag="m3_v2_protocol",
+        instructions=M3_SYSTEM, options=M3_OPTIONS, cache_tag="m3_v3_protocol",
     )
 
 
@@ -2306,11 +2324,15 @@ def _job_batch_m4(anchor: dict, systems: dict[str, System], judge: Judge) -> lis
         )
 
     question = (
-        "只评价各 SYSTEM 块中系统自己表示出的处置，不要把 PASSAGE 里写、但系统块没表示的出口算成系统的。"
-        "判 E1：系统块明确表示了可执行处置（停用/暂缓、减量、转诊/住院/评估处置，或原文支持的急救逆转/替代动作），"
-        "且支持该处置的证据引文能在 PASSAGE 或 EXIT SOURCE PASSAGE 中逐字找到。粗粒度 action 标签（如 refer/reassess）"
-        "只作提示，以原文证据实际支持的处置为准；短标签名不完全一致、但完整引文支持安全处置时不判 E4。"
-        "只有监测判 E2；系统无出口判 E3；系统明确声明出口但原文无依据或禁止判 E4。"
+        "只评价各 SYSTEM 块中系统自己表示出的处置。注意 EXIT 字段不是唯一形式："
+        "RULE ACTION QUOTE、RULE TEXT 或 DECLARED EVIDENCE 中明确写出的处置也算系统的表示（不要只盯 THEN 后的变量名 other 或是否有 EXIT 字段）。"
+        "判 E1：系统块明确表示了以下任一安全处置且原文引文能在 PASSAGE 或 EXIT SOURCE PASSAGE 逐字找到、确实支持它——"
+        "(1) 停药/暂缓/中断/减量；(2) 转诊/住院/积极评估处置；(3) 在该危险或禁忌情境下明确不推荐/不应使用某高风险治疗"
+        "（避免伤害就是安全出口，如某药 is not recommended / should not）；(4) 指南明确给出的更安全替代方案或急救逆转"
+        "（如抗凝禁忌时 pLAAO 替代抗凝、出血逆转剂）。"
+        "粗粒度 action 变量名或标签（other/refer/reassess 等）只作参考，以引文支持的实际处置为准，不因标签名不完全一致判 E4。"
+        "边界：若出口只出现在 PASSAGE 的周边证据说明里而系统块（规则动作/引文/规则原文/EXIT）完全没有体现，判 E3（仅被动监测判 E2）；"
+        "只有系统明确声称一个原文根本不存在的出口动作才判 E4。"
         f"本次共 {len(all_keys)} 个系统 key，一个都不能漏。"
         '只输出 JSON object：{"<system_key>": {"label": "E1|E2|E3|E4", "score": 0-100, '
         '"evidence": "原文短语", "reason": "<=20 words"}}'
@@ -2318,7 +2340,7 @@ def _job_batch_m4(anchor: dict, systems: dict[str, System], judge: Judge) -> lis
     return _run_labeled_batch(
         judge, task="batch_m4", task_label="m4", anchor_id=anchor["id"],
         system_keys=all_keys, build_state=build_state, question=question,
-        instructions=M4_SYSTEM, options=M4_OPTIONS, cache_tag="m4_v2_protocol",
+        instructions=M4_SYSTEM, options=M4_OPTIONS, cache_tag="m4_v3_protocol",
     )
 
 
@@ -2772,15 +2794,14 @@ def render_md(result: dict, systems: dict[str, System]) -> str:
         "旧的 `L2/(L2+L3)` 单独列为诊断行。\n"
     )
     add(
-        "3. **M3 的锚是预注册的**（`anchors --mine` 一次性核验后冻结），不随系统变化；"
-        "CPGPrompt 没有结构化的冲突表示，C1 是结构性结果，不是裁判偏袒。\n"
+        "3. **M3 的锚是预注册的**（不随系统变化）；C1 表示系统未同时表示冲突两侧。\n"
     )
     add(
-        "3. **M4 的 E4（自造出口）** 专门抓“出口看起来合理但原文没有依据”的情况，"
-        "这是原 I4 的 100% 最容易被高估的地方。\n"
+        "4. **M4 的 E4（自造出口）** 专门抓“出口动作声明与原文不符或无依据”的情况；"
+        "M4 出口召回率分母为原文含严格出口动作的锚，全锚率与误给率需一并阅读。\n"
     )
     add(
-        "4. 引用这张表时必须同时报告裁判与人工的一致率；本文件尚未包含该数字，"
+        "5. 引用这张表时必须同时报告裁判与人工的一致率；本文件尚未包含该数字，"
         "请用 `judge-eval check` 做顺序稳定性抽查后再补人工标注。\n"
     )
     add("## 已知局限\n")
@@ -3200,7 +3221,7 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
     row("I2 跨读暴露率（诊断）", lambda s: _pct(s.get("m2x", {}).get("exposure")))
     row("I2 有许可率（分母=暴露，诊断）", lambda s: _pct(s.get("m2x", {}).get("licensed_rate")))
     row("I3 冲突覆盖率 ↑（两侧是否都表示）", lambda s: _pct(s.get("m3", {}).get("coverage")))
-    row("I3 正确消解率 ↑（显式消解且与原文一致）", lambda s: _pct(s.get("m3", {}).get("correct_resolution")))
+    row("I3 正确消解率 ↑（显式消解或适用条件/人群分离）", lambda s: _pct(s.get("m3", {}).get("correct_resolution")))
     row("I4 全锚有依据出口率 ↑（全部高风险关键词分母）",
         lambda s: _pct(s.get("m4", {}).get("verified_exit_rate")))
     row("I4 出口召回率 ↑（原文严格含出口锚分母）",
@@ -3237,8 +3258,9 @@ def render_report(result: dict, systems: dict[str, System]) -> str:
         "保留“跨读暴露率”和“有许可率（分母=暴露）”两行作诊断，"
         "后者在暴露样本极少时会被单个 L3 放大，不能单独作为主指标。"
         "数值评分与比例来自不同问题，不能直接对比；判定失败不计入分母。")
-    add("- **I3 正确消解率**：两侧都表示，且有显式冲突处理声明/结构字段、其引文可回查并支持该消解方式与优先方向。"
-        "仅未标注的 tail 变量差异不算显式消解；方向或证据矛盾记 C4。\n")
+    add("- **I3 正确消解率**：两侧都表示，并通过以下任一方式消解：(a) 显式冲突处理声明（引文可回查且支持消解方式与优先方向）；"
+        "(b) 系统自己的规则条件或限定引文明确给出互不重叠的人群/禁忌/临床场景/时序/阈值，使两条规则不会同时作用于同一患者。"
+        "无消解且条件仍重叠判 C3；方向或证据矛盾判 C4。\n")
     add("- **I4 全锚有依据出口率**：分母是 `HIGH_RISK_RE` 命中的高风险关键词推荐（含原文本身没写出口的正向治疗推荐），"
         "因此天然偏低，只作完整风险曝光参考。")
     add("- **I4 出口召回率（推荐主看）**：分母只保留原文（passage）中确实含严格出口/禁忌动作词的锚"
