@@ -20,7 +20,7 @@ from typing import Any
 from .. import 变量表 as registry
 from .. import 配置 as config
 from ..模式定义 import Hyperedge
-from ..推理引擎 import UNKNOWN, TRUE, FALSE, eval_tail
+from ..推理引擎 import UNKNOWN, TRUE, FALSE, eval_tail, eval_atom
 from .推理证据 import 本地NLP服务, 证据项, 规则证据库
 from .光束搜索 import Jev光束搜索器, 汇总光束轨迹
 
@@ -36,6 +36,15 @@ _COMPARISON_PATTERN = re.compile(
     r"(依据哪条规则|裁决依据|目标与.*差异|有何差异|如何权衡)",
     re.IGNORECASE,
 )
+
+# Jev Score 原语的有序等级描述：每一级独立描述证据充分度（不依赖“比上一级差”等相对措辞）
+_BEAM_SCORE_RUBRIC = [
+    "当前证据明确指向相反结论，或存在与结论冲突的禁忌或限制条件",
+    "支撑该结论的关键临床条件未记录或仅有微弱线索，证据不足以支持给出该结论",
+    "部分临床前件得到满足，但仍存在尚未排除的不确定前件",
+    "多数核心前件有明确证据支持，结论具有较好依据，但仍有次要条件未完全核实",
+    "规则所需核心前件均有明确证据支持，临床结论直接且充分地适用于该患者",
+]
 
 
 def _is_missing_value(v: Any) -> bool:
@@ -263,19 +272,33 @@ def _enrich_tail_details(edge: Hyperedge, details: list[dict], facts: dict[str, 
         str(d.get("var") or ""): str(d.get("status") or UNKNOWN)
         for d in (details or []) if isinstance(d, dict)
     }
+    # 带 atom_key（"{edge_id}:{idx}"）时按精确下标匹配，避免同一变量多个不同前件互相覆盖
+    by_key: dict[int, dict] = {}
+    for d in details or []:
+        if isinstance(d, dict) and d.get("atom_key"):
+            try:
+                idx = int(str(d["atom_key"]).rsplit(":", 1)[1])
+                by_key[idx] = d
+            except Exception:  # noqa: BLE001
+                pass
     out: list[dict] = []
-    for atom in edge.tail or []:
+    for idx, atom in enumerate(edge.tail or []):
         var = str(atom.var or "")
-        out.append({
+        st = (str(by_key[idx].get("status") or UNKNOWN) if idx in by_key
+              else status_by_var.get(var, UNKNOWN))
+        item = {
             "atom": atom.text(),
             "var": var,
             "op": str(atom.op or ""),
             "value": atom.value,
             "negated": bool(atom.negated),
             "quote": str(atom.quote or ""),
-            "status": status_by_var.get(var, UNKNOWN),
+            "status": st,
             "fact_value": facts.get(var),
-        })
+        }
+        if idx in by_key and by_key[idx].get("inferred_by_beam"):
+            item["inferred_by_beam"] = True
+        out.append(item)
     return out
 
 
@@ -358,12 +381,14 @@ class VDH低参与控制器:
         beam_width: int = 3,
         beam_depth: int | None = None,
         beam_seed_candidates: int | None = None,
+        noul_accept_threshold: float = 0.70,
     ) -> None:
         self.store = evidence_store
         self.nlp = nlp or evidence_store.nlp
         self.enable_decision = bool(enable_decision)
         self.max_decision_calls = max(0, int(max_decision_calls))
         self.decision_threshold = float(decision_confidence_threshold)
+        self.noul_accept_threshold = float(noul_accept_threshold)
         self.top_k = max(1, int(top_k))
         self.evidence_packet_k = max(0, int(evidence_packet_k))
         self.use_beam = bool(use_beam)
@@ -400,6 +425,87 @@ class VDH低参与控制器:
                 return status, details
         status, details = eval_tail(edge.tail, facts)
         return status, details
+
+    def _eval_edge_overridden(
+        self, edge: Hyperedge, facts: dict[str, Any], overrides: dict[str, str]
+    ) -> tuple[str, list[dict]]:
+        """按路径私有原子覆盖重算三值状态，不修改病历 facts 字典。
+
+        overrides 的键为 ``f"{edge.id}:{idx}"``，值为 ``T`` 或 ``F``。只覆盖当前规则
+        对应下标的那一条前件，因此：数值条件（如 lvef < 40）判 supported 不会写 lvef=40
+        导致重算反变 F，也不会污染其它共用同一变量的规则。
+        """
+        is_exit = str(getattr(edge, "kind", "")) == "safety_exit"
+        details: list[dict] = []
+        for idx, atom in enumerate(edge.tail or []):
+            var = str(atom.var or "")
+            if is_exit and var == "exit_trigger":
+                continue
+            key = f"{edge.id}:{idx}"
+            st_val = eval_atom(atom, facts)
+            item = {
+                "atom": atom.text() if hasattr(atom, "text") else str(atom),
+                "var": var,
+                "status": st_val,
+                "atom_key": key,
+            }
+            ov = overrides.get(key)
+            if ov in (TRUE, FALSE):
+                item["status"] = ov
+                item["inferred_by_beam"] = True
+            details.append(item)
+        if not details:
+            return self._eval_edge(edge, facts)
+        statuses = [str(d["status"]) for d in details]
+        if all(s == TRUE for s in statuses):
+            return TRUE, details
+        if any(s == FALSE for s in statuses):
+            return FALSE, details
+        return UNKNOWN, details
+
+    def _build_beam_terminal_state(
+        self, query_text: str, edge: Hyperedge, overrides: dict[str, str], branch: list[dict]
+    ) -> str:
+        outcome_zh = {"supported": "条件成立", "contradicted": "条件不成立", "not_documented": "未记录"}
+        notes: list[str] = []
+        for b in (branch or [])[-8:]:
+            out = str(b.get("outcome") or "")
+            notes.append(f"{b.get('var')} -> {outcome_zh.get(out, out)}（分支概率 {b.get('prob')}）")
+        hyp_text = "；".join(notes) if notes else "（无补证，仅使用原始病历事实）"
+        rule_text = str(getattr(edge, "text", "") or "")[:700]
+        return (
+            f"患者与问题：\n{query_text[:2200]}\n\n"
+            f"候选指南规则（{getattr(edge, 'guideline', '')} / {getattr(edge, 'section', '')}）：\n{rule_text}\n\n"
+            f"本路径的补证假设（非病历原文直接数值，仅供假设检验参考）：\n{hyp_text}\n"
+            f"当前路径生效的原子覆盖数：{len(overrides or {})}"
+        )
+
+    def _ask_beam_noul(
+        self, query_text: str, edge: Hyperedge, overrides: dict[str, str], branch: list[dict]
+    ) -> float:
+        """Noul 原语终态复核：返回规则结论成立的 Yes 概率（0~1）。"""
+        state = self._build_beam_terminal_state(query_text, edge, overrides, branch)
+        rule_text = str(getattr(edge, "text", "") or "")[:600]
+        statement = f"基于上述证据，该指南建议适用于该患者：{rule_text}"
+        instructions = (
+            "判断陈述是否为真并给出 Yes 的校准概率：证据明确支持接近 1，证据明确反对接近 0；"
+            "证据模糊、模棱两可或不足时概率接近 0.5。补证假设不等于已证实的病历事实，请审慎评估。"
+        )
+        return self.nlp.noul(state, statement, instructions=instructions)
+
+    def _ask_beam_score(
+        self, query_text: str, edge: Hyperedge, overrides: dict[str, str], branch: list[dict]
+    ) -> float | None:
+        """Score 原语终态复核：按 5 档证据充分度打质量分并归一化到 [0,1]。"""
+        state = self._build_beam_terminal_state(query_text, edge, overrides, branch)
+        out = self.nlp.score(
+            state, list(_BEAM_SCORE_RUBRIC),
+            instructions="评估上述患者证据对该指南结论的支持充分程度，选择最贴合的等级。",
+        )
+        if not isinstance(out, dict) or out.get("score") is None:
+            return None
+        norm = float(out["score"]) / max(1, len(_BEAM_SCORE_RUBRIC) - 1)
+        return max(0.0, min(1.0, norm))
 
     def _candidate_edges(self, evidence_items: list[证据项]) -> list[tuple[int, 证据项, Hyperedge]]:
         out: list[tuple[int, 证据项, Hyperedge]] = []
@@ -516,10 +622,13 @@ class VDH低参与控制器:
         decision_audit: list[dict] = []
         beam_trace: dict | None = None
 
-        def _重新求值() -> list[规则判断]:
+        def _重新求值(overrides: dict[str, str] | None = None) -> list[规则判断]:
             out: list[规则判断] = []
             for rank, item, edge in candidates:
-                status, details = self._eval_edge(edge, facts)
+                if overrides:
+                    status, details = self._eval_edge_overridden(edge, facts, overrides)
+                else:
+                    status, details = self._eval_edge(edge, facts)
                 out.append(规则判断(
                     rank=rank, item=item, edge=edge, status=status, details=details,
                     negative=_rule_is_negative(edge), action=_rule_action(edge),
@@ -527,24 +636,39 @@ class VDH低参与控制器:
                 ))
             return out
 
-        # Jev/Decision-guided AND-OR Beam：分支由本地 Decision 给概率，状态由 VDH 三值引擎验证。
-        # Beam 只决定探索/保留顺序；最后仍用冻结事实快照上的确定性决策策略。
+        # Jev/Decision-guided AND-OR Beam：原子补证分支来自本地 Choice，终态用 Noul+Score 复核，
+        # T/F/U 由确定性符号核心在原子级覆盖上求值；不伪造化验数值污染原始病历 facts。
+        beam_overrides: dict[str, str] = {}
         if self.use_beam and self.beam is not None:
             budget = self.max_decision_calls if self.enable_decision else 0
+            base_facts_for_beam = dict(facts)
+
+            def _reval(edge, ov):
+                return self._eval_edge_overridden(edge, base_facts_for_beam, ov or {})
+
             beam_res = self.beam.搜索(
                 candidates=candidates,
                 initial_judged=judged,
-                base_facts=facts,
+                base_facts=base_facts_for_beam,
                 评估=self._eval_edge,
                 判断=lambda atom, edge: self._ask_local_decision(query_text, atom, edge.text),
                 应用=self._apply_outcome,
                 max_decisions=budget,
+                重算=_reval,
+                终态真伪=(
+                    (lambda edge, ov, br: self._ask_beam_noul(query_text, edge, ov, br))
+                    if self.enable_decision else None
+                ),
+                终态评分=(
+                    (lambda edge, ov, br: self._ask_beam_score(query_text, edge, ov, br))
+                    if self.enable_decision else None
+                ),
             )
             beam_trace = 汇总光束轨迹(beam_res)
-            if beam_res.get("best_facts"):
-                facts = dict(beam_res["best_facts"])
+            beam_overrides = dict(beam_res.get("best_overrides") or {})
             decision_audit = list(beam_res.get("audit") or [])
-            judged = _重新求值()
+            judged = _重新求值(beam_overrides)
+            beam_trace["applied_overrides"] = beam_overrides
         # 关闭 Beam 时的兼容路径：仍只用本地 Decision 对最高排名未知条件补证。
         elif self.enable_decision and self.max_decision_calls > 0:
             for _ in range(self.max_decision_calls):
@@ -634,6 +758,25 @@ class VDH低参与控制器:
                     if j.status != FALSE:
                         primary = j
                         break
+                # 解除“排名靠前 U 卡死后续已证实 T”：默认主规则仍为 U 时，
+                # 若 Beam 胜出路径的目标规则已被符号验证为 T 且 Noul 终态概率达标，提升该规则。
+                beam_promoted_rule = ""
+                if self.use_beam and primary is not None and primary.status == UNKNOWN and beam_trace:
+                    best_b = beam_trace.get("best") or {}
+                    best_rid = str(best_b.get("focus_rule_id") or "")
+                    best_status = str(best_b.get("focus_status") or "")
+                    best_p_noul = best_b.get("p_noul")
+                    if (
+                        best_rid and best_status == TRUE and best_p_noul is not None
+                        and float(best_p_noul) >= self.noul_accept_threshold
+                    ):
+                        cand_j = next(
+                            (j for j in judged if j.edge.id == best_rid and j.status == TRUE), None
+                        )
+                        if cand_j is not None:
+                            primary = cand_j
+                            beam_promoted_rule = best_rid
+                            beam_trace["promoted_rule"] = best_rid
                 if primary is None:
                     decision = "abstain"
                     basis = "未找到可触发的明确规则，保守拒绝"
@@ -822,6 +965,7 @@ class VDH低参与控制器:
             "evidence_packet_error": evidence_packet_error,
             "beam": beam_trace,
             "use_beam": self.use_beam,
+            "beam_overrides": beam_overrides if self.use_beam else {},
             "local_decision_audit": decision_audit,
             "decision": decision,
             "action": action,

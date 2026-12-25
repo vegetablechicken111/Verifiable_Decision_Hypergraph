@@ -24,6 +24,7 @@ ABLATION_SYSTEM_NAMES = {
     "ablation_keyword_symbolic": "Ablation-1 关键词检索+符号推理（无神经模型）",
     "ablation_decision_only": "Ablation-2 纯 Decision 推理（无符号逻辑）",
     "ablation_retrieval_rerank": "Ablation-3 纯检索+重排（类似 GraphRAG/LightRAG）",
+    "ablation_greedy_decode": "Ablation-4 Greedy Decode 贪婪补证（无 Beam）",
 }
 
 # 中文临床词 -> 英文术语：关键词检索没有 Embedding，必须靠这张表把中文病历

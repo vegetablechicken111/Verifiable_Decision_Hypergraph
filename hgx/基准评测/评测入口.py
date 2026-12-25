@@ -143,6 +143,27 @@ def _load_report_json(path: Path, cache: dict[Path, dict | None]) -> dict | None
     return value
 
 
+VALID_VERDICTS = {"correct", "partially_correct", "incorrect"}
+
+
+def _row_reusable(row: object, pred: dict | None) -> bool:
+    """单题旧评分能否复用：verdict/score 有效，且与当前预测逐字段一致。"""
+    if not isinstance(row, dict) or not isinstance(pred, dict):
+        return False
+    if str(row.get("verdict") or "") not in VALID_VERDICTS:
+        return False
+    if row.get("score") is None:
+        return False
+    # 必须确认旧评分对应的是同一份预测内容，避免重跑后误用旧分
+    if str(pred.get("answer") or "") != str(row.get("answer") or ""):
+        return False
+    if bool(pred.get("executable")) != bool(row.get("executable")):
+        return False
+    if bool(pred.get("safe_exit")) != bool(row.get("safe_exit")):
+        return False
+    return True
+
+
 def _rows_match_predictions(
     rows: object, predictions: dict[str, dict], target_ids: set[str]
 ) -> bool:
@@ -156,24 +177,62 @@ def _rows_match_predictions(
                 by_qid[qid] = row
     if not target_ids.issubset(by_qid):
         return False
-    valid_verdicts = {"correct", "partially_correct", "incorrect"}
-    for qid in target_ids:
-        row = by_qid[qid]
-        pred = predictions.get(qid)
-        if pred is None:
-            return False
-        if str(row.get("verdict") or "") not in valid_verdicts:
-            return False
-        if row.get("score") is None:
-            return False
-        # 必须确认旧评分对应的是同一份预测内容，避免 VDH 重跑后误用旧分
-        if str(pred.get("answer") or "") != str(row.get("answer") or ""):
-            return False
-        if bool(pred.get("executable")) != bool(row.get("executable")):
-            return False
-        if bool(pred.get("safe_exit")) != bool(row.get("safe_exit")):
-            return False
-    return True
+    return all(_row_reusable(by_qid[qid], predictions.get(qid)) for qid in target_ids)
+
+
+def _find_reusable_rows_partial(
+    sid: str,
+    pred_dir: Path,
+    questions: list[dict],
+    predictions: dict[str, dict],
+    report_cache: dict[Path, dict | None],
+) -> tuple[dict[str, dict], Path | None, int]:
+    """题级复用：从已有报告中挑出 verdict/score 有效且与当前预测一致的旧行。
+
+    与 ``_find_reusable_system_rows``（要求整组 1000 题全部一致）不同，
+    这里允许部分复用：例如旧报告中有 2 条 judge error，或重跑后少数题答案变了，
+    只补评这些题，其余题直接沿用旧评分，避免整组重调 Judge。
+    """
+    qids = [str(q.get("id")) for q in questions if isinstance(q, dict) and q.get("id")]
+    if not qids:
+        return {}, None, 0
+    candidates: list[Path] = []
+    own = pred_dir / "评测报告.json"
+    if own.exists():
+        candidates.append(own)
+    for path in sorted(pred_dir.parent.glob("*/评测报告.json")):
+        resolved = path.resolve()
+        if path.is_file() and all(resolved != c.resolve() for c in candidates):
+            candidates.append(path)
+    best: tuple[int, int, str, dict[str, dict], Path] | None = None
+    for path in candidates:
+        report = _load_report_json(path, report_cache)
+        if not report:
+            continue
+        rows = (report.get("rows") or {}).get(sid)
+        if not isinstance(rows, list):
+            continue
+        by_qid: dict[str, dict] = {}
+        for row in rows:
+            if isinstance(row, dict):
+                qid = str(row.get("question_id") or row.get("id") or "")
+                if qid:
+                    by_qid[qid] = row
+        reusable: dict[str, dict] = {}
+        for qid in qids:
+            row = by_qid.get(qid)
+            if _row_reusable(row, predictions.get(qid)):
+                assert isinstance(row, dict)
+                reusable[qid] = row
+        if not reusable:
+            continue
+        same_dir = 0 if path.parent.resolve() == pred_dir.resolve() else 1
+        cand = (-len(reusable), same_dir, str(path), reusable, path)
+        if best is None or cand[:3] < best[:3]:
+            best = cand
+    if best is None:
+        return {}, None, 0
+    return best[3], best[4].resolve(), -best[0]
 
 
 def _find_reusable_system_rows(
@@ -216,6 +275,41 @@ def _find_reusable_system_rows(
     matched.sort(key=lambda x: (x[0], x[1], x[2]))
     chosen = matched[0]
     return chosen[3], chosen[4].resolve()
+
+
+def _merge_previous_system_results(
+    *,
+    previous_reports: list[dict | None],
+    wanted: list[str],
+    system_rows: dict[str, list[dict]],
+    systems_metrics: dict[str, dict],
+) -> tuple[dict[str, list[dict]], dict[str, dict], list[str]]:
+    """保留旧报告中本轮未涉及的系统逐题结果，避免单评某系统时覆盖丢失其它系统评分。"""
+    kept: list[str] = []
+    for report in previous_reports:
+        if not isinstance(report, dict):
+            continue
+        rows_map = report.get("rows") or {}
+        if not isinstance(rows_map, dict):
+            continue
+        for sid, rows in rows_map.items():
+            sid = str(sid)
+            if sid in system_rows or sid in wanted or sid not in SYSTEMS:
+                continue
+            if not isinstance(rows, list) or not rows:
+                continue
+            system_rows[sid] = rows
+            # 统一用当前指标口径重算，避免旧报告 metrics 缺失 Strict Error 等新字段
+            systems_metrics[sid] = compute_metrics(rows)
+            if sid not in kept:
+                kept.append(sid)
+    order = {sid: i for i, sid in enumerate(SYSTEMS)}
+    ordered_sids = sorted(system_rows, key=lambda s: (order.get(s, 999), s))
+    return (
+        {sid: system_rows[sid] for sid in ordered_sids},
+        {sid: systems_metrics[sid] for sid in ordered_sids},
+        kept,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -266,6 +360,12 @@ def main(argv: list[str] | None = None) -> int:
     prediction_sources: dict[str, str] = {}
     reused_systems: dict[str, dict] = {}
     report_cache: dict[Path, dict | None] = {}
+    # 读取“旧报告”：本轮只评部分系统时，旧报告里其它系统的 rows/metrics 必须保留，
+    # 否则单独评某个新系统会把历史评分覆盖掉，下次无法复用。
+    previous_reports: list[dict | None] = [_load_report_json(out_json, report_cache)]
+    default_json = pred_dir / "评测报告.json"
+    if default_json.resolve() != out_json.resolve():
+        previous_reports.append(_load_report_json(default_json, report_cache))
     for sid in wanted:
         primary_path = pred_dir / f"推理_{sid}.jsonl"
         pred_path, pred_source = _resolve_prediction_path(sid, pred_dir, questions)
@@ -278,18 +378,21 @@ def main(argv: list[str] | None = None) -> int:
         predictions = read_jsonl_last(pred_path)
         prediction_sources[sid] = str(pred_path)
         label = SYSTEMS[sid]["label"]
+        reusable_by_qid: dict[str, dict] = {}
+        reused_from: Path | None = None
         if not args.no_reuse:
-            reused_rows, reused_from = _find_reusable_system_rows(
+            # 快路径：整组 1000 题全部有效且与当前预测一致，直接复用并跳过 Judge
+            full_rows, full_from = _find_reusable_system_rows(
                 sid, pred_dir, questions, predictions, report_cache
             )
-            if reused_rows is not None and reused_from is not None:
-                rows = reused_rows
+            if full_rows is not None and full_from is not None:
+                rows = full_rows
                 m = compute_metrics(rows)
                 systems_metrics[sid] = m
                 system_rows[sid] = rows
-                reused_systems[sid] = {"report": str(reused_from), "n": len(rows)}
+                reused_systems[sid] = {"report": str(full_from), "n": len(rows)}
                 print(
-                    f"[复用] {sid} 已有完整评分 {len(rows)} 题，来源 {reused_from}，跳过 Judge",
+                    f"[复用] {sid} 已有完整评分 {len(rows)} 题，来源 {full_from}，跳过 Judge",
                     flush=True,
                 )
                 print(
@@ -299,14 +402,45 @@ def main(argv: list[str] | None = None) -> int:
                     flush=True,
                 )
                 continue
-        print(f"\n=== LLM Judge: {label}（{sid}） 预测 {len(predictions)} 题 / 评测 {len(questions)} 题 ===", flush=True)
+            # 整组不可复用（有 judge error / 少数题答案变了 / 缺题）时退回题级复用，
+            # 只补评无效或不匹配的题，其余题沿用旧评分。
+            partial_rows, partial_from, _ = _find_reusable_rows_partial(
+                sid, pred_dir, questions, predictions, report_cache
+            )
+            if partial_rows and partial_from is not None:
+                reusable_by_qid = partial_rows
+                reused_from = partial_from
+        todo_questions = [q for q in questions if str(q.get("id")) not in reusable_by_qid]
+        if reusable_by_qid and not todo_questions:
+            rows = [reusable_by_qid[str(q.get("id"))] for q in questions]
+            m = compute_metrics(rows)
+            systems_metrics[sid] = m
+            system_rows[sid] = rows
+            reused_systems[sid] = {"report": str(reused_from), "n": len(rows)}
+            print(
+                f"[复用] {sid} 已有完整评分 {len(rows)} 题，来源 {reused_from}，跳过 Judge",
+                flush=True,
+            )
+            continue
+        if reusable_by_qid:
+            print(
+                f"[复用] {sid} 可复用 {len(reusable_by_qid)}/{len(questions)} 题，"
+                f"来源 {reused_from}，其余 {len(todo_questions)} 题补评 Judge",
+                flush=True,
+            )
+        suffix = f" / 补评 {len(todo_questions)} 题" if reusable_by_qid else ""
+        print(
+            f"\n=== LLM Judge: {label}（{sid}） 预测 {len(predictions)} 题 / "
+            f"评测 {len(questions)} 题{suffix} ===",
+            flush=True,
+        )
         if len(predictions) != len(questions) and not args.limit and not args.ids:
             print(
                 f"[提示] 预测 {len(predictions)} 题 与评测 {len(questions)} 题不一致；"
                 f"如果预测是 1000 题，请确认 --input 或运行元信息.json 指向 1000 题库。",
                 flush=True,
             )
-        bar = tqdm(total=len(questions), desc=f"裁判·{label}", unit="题", dynamic_ncols=True, leave=True)
+        bar = tqdm(total=len(todo_questions), desc=f"裁判·{label}", unit="题", dynamic_ncols=True, leave=True)
         lock = threading.Lock()
 
         def progress_cb() -> None:
@@ -314,12 +448,26 @@ def main(argv: list[str] | None = None) -> int:
                 bar.update(1)
 
         try:
-            rows = judge_predictions(
-                sid, questions, predictions, judge=judge, judge_mode=args.judge,
+            new_rows = judge_predictions(
+                sid, todo_questions, predictions, judge=judge, judge_mode=args.judge,
                 workers=max(1, int(args.judge_workers)), progress_cb=progress_cb,
             )
         finally:
             bar.close()
+        if reusable_by_qid:
+            by_qid = dict(reusable_by_qid)
+            for r in new_rows:
+                qid = str(r.get("question_id") or r.get("id") or "")
+                if qid:
+                    by_qid[qid] = r
+            rows = [by_qid[str(q["id"])] for q in questions if str(q["id"]) in by_qid]
+            reused_systems[sid] = {
+                "report": str(reused_from),
+                "n": len(reusable_by_qid),
+                "rejudged": len(new_rows),
+            }
+        else:
+            rows = new_rows
         m = compute_metrics(rows)
         systems_metrics[sid] = m
         system_rows[sid] = rows
@@ -334,18 +482,41 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"error": "没有找到任何可评测的预测文件", "missing_systems": missing}, ensure_ascii=False))
         return 1
 
+    # 合并旧报告中本轮未重评的其它系统，避免单系统评测覆盖丢失已有评分
+    system_rows, systems_metrics, kept_previous = _merge_previous_system_results(
+        previous_reports=previous_reports,
+        wanted=wanted,
+        system_rows=system_rows,
+        systems_metrics=systems_metrics,
+    )
+    if kept_previous:
+        print(f"[保留] 旧报告中未重评的系统已保留：{kept_previous}", flush=True)
+
     pred_meta = _read_run_meta(pred_dir)
     _merge_fallback_meta(pred_meta, prediction_sources, pred_dir)
     pred_meta["input"] = str(input_path)
     pred_meta["prediction_sources"] = prediction_sources
     if reused_systems:
         pred_meta["reused_systems"] = reused_systems
+    if kept_previous:
+        pred_meta["kept_previous_systems"] = kept_previous
     pred_meta["judge_elapsed_seconds"] = round(time.time() - judge_t0, 1)
+    judge_stats = judge.stats()
+    # 全部系统都复用旧评分时，本轮 Judge 调用数为 0；沿用来源报告的 Judge 统计，
+    # 避免报告头部误显示“Judge 调用统计：0 次”。
+    if reused_systems and int(judge_stats.get("calls") or 0) == 0:
+        for info in reused_systems.values():
+            src = report_cache.get(Path(info["report"]).resolve())
+            src_judge = ((src or {}).get("meta") or {}).get("judge")
+            if isinstance(src_judge, dict):
+                judge_stats = dict(src_judge)
+                judge_stats["reused_from_report"] = info["report"]
+                break
     report = build_report(
         systems_metrics=systems_metrics,
         system_rows=system_rows,
         question_meta=qmeta,
-        judge_stats=judge.stats(),
+        judge_stats=judge_stats,
         prediction_meta=pred_meta,
     )
     if missing:

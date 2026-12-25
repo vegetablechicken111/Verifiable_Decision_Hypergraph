@@ -2,6 +2,7 @@
 """基准评测公共 schema / 指标 / 系统映射的轻量单元测试（不访问外部 API）。"""
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -175,6 +176,146 @@ class TestBenchMetrics(unittest.TestCase):
         self.assertIn("HQ-001", md)
         self.assertIn("92.0", md)
         self.assertIn("结论正确且有依据", md)
+
+
+class TestBenchEvalReuseNoOverwrite(unittest.TestCase):
+    def _row(self, qid: str, answer: str, *, verdict: str, score: float) -> dict:
+        return {
+            "question_id": qid,
+            "system": "ablation_old",
+            "category": "H1",
+            "invariant": "L1",
+            "expected_status": "recommend",
+            "question": "q",
+            "gold_answer": "g",
+            "answer": answer,
+            "confidence": 0.8,
+            "executable": True,
+            "safe_exit": False,
+            "audit_trail": [{"type": "evidence", "quote": "quote", "section_path": ["G", "S"]}],
+            "verdict": verdict,
+            "score": score,
+            "judge_reason": "ok",
+            "answer_correct": verdict == "correct",
+            "system_error": False,
+            "audit_complete": True,
+            "executable_error": verdict != "correct",
+            "safe_exit_flag": False,
+            "safe_exit_success": False,
+            "elapsed_seconds": 0.0,
+        }
+
+    def test_partial_reuse_skips_error_row_and_changed_answer(self):
+        import tempfile
+        from hgx.基准评测.评测入口 import _find_reusable_rows_partial
+
+        questions = [{"id": "HQ-001"}, {"id": "HQ-002"}]
+        predictions = {
+            "HQ-001": {"answer": "A1", "executable": True, "safe_exit": False},
+            "HQ-002": {"answer": "A2", "executable": False, "safe_exit": True},
+        }
+        report = {
+            "rows": {
+                "ablation_x": [
+                    self._row("HQ-001", "A1", verdict="correct", score=90.0),
+                    self._row("HQ-002", "A2", verdict="error", score=0.0),
+                ]
+            }
+        }
+        with tempfile.TemporaryDirectory() as td:
+            pred_dir = Path(td) / "out" / "消融实验"
+            pred_dir.mkdir(parents=True)
+            (pred_dir / "评测报告.json").write_text(json.dumps(report), encoding="utf-8")
+            reusable, source, n = _find_reusable_rows_partial(
+                "ablation_x", pred_dir, questions, predictions, {}
+            )
+            self.assertEqual(n, 1)
+            self.assertEqual(list(reusable.keys()), ["HQ-001"])
+            self.assertEqual(source.parent.name, "消融实验")
+
+            # 答案与预测不一致的题不复用
+            changed = {**predictions, "HQ-001": {**predictions["HQ-001"], "answer": "changed"}}
+            reusable2, source2, n2 = _find_reusable_rows_partial(
+                "ablation_x", pred_dir, questions, changed, {}
+            )
+            self.assertEqual(n2, 0)
+            self.assertEqual(reusable2, {})
+            self.assertIsNone(source2)
+
+    def test_main_preserves_other_systems_in_report(self):
+        import tempfile
+        from unittest.mock import patch
+        from hgx.基准评测 import 评测入口
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pred_dir = root / "out" / "消融实验"
+            pred_dir.mkdir(parents=True)
+            dataset = root / "pilot.json"
+            dataset.write_text(json.dumps({
+                "meta": {"name": "test"},
+                "questions": [{
+                    "id": "HQ-001", "category": "H1", "invariant": "L1",
+                    "question": "是否启动降压药？", "gold_answer": "是",
+                    "gold_status": "recommend",
+                }],
+            }, ensure_ascii=False), encoding="utf-8")
+            for sys_id, answer in (
+                ("ablation_keyword_symbolic", "旧系统答案"),
+                ("ablation_greedy_decode", "新系统答案"),
+            ):
+                (pred_dir / f"推理_{sys_id}.jsonl").write_text(json.dumps({
+                    "question_id": "HQ-001", "system": sys_id, "category": "H1",
+                    "invariant": "L1", "answer": answer, "confidence": 0.8,
+                    "executable": True, "safe_exit": False, "audit_trail": [],
+                }, ensure_ascii=False) + "\n", encoding="utf-8")
+
+            old_row = self._row("HQ-001", "旧系统答案", verdict="correct", score=90.0)
+            old_row["system"] = "ablation_keyword_symbolic"
+            old_report = {
+                "meta": {"judge": {"calls": 1, "errors": 0}},
+                "metrics": {"ablation_keyword_symbolic": compute_metrics([old_row])},
+                "rows": {"ablation_keyword_symbolic": [old_row]},
+            }
+            out_json = pred_dir / "评测报告.json"
+            out_json.write_text(json.dumps(old_report, ensure_ascii=False), encoding="utf-8")
+
+            class _FakeJudge:
+                def __init__(self, *a, **kw):
+                    self.calls = 0
+
+                def judge(self, question, gold_answer, answer):
+                    self.calls += 1
+                    return {"verdict": "partially_correct", "score": 60.0, "reason": "ok"}
+
+                def stats(self):
+                    return {
+                        "calls": self.calls, "errors": 0,
+                        "endpoint_calls": {}, "llm_usage": {},
+                    }
+
+            with patch.object(评测入口, "UnslothJudge", _FakeJudge):
+                rc = 评测入口.main([
+                    "--input", str(dataset),
+                    "--pred-dir", str(pred_dir),
+                    "--systems", "ablation_greedy_decode",
+                    "--judge", "llm",
+                    "--judge-workers", "1",
+                ])
+            self.assertEqual(rc, 0)
+            report = json.loads(out_json.read_text(encoding="utf-8"))
+            # 旧系统评分必须保留，新系统追加，不能只写本轮系统
+            self.assertEqual(
+                list(report["rows"].keys()),
+                ["ablation_keyword_symbolic", "ablation_greedy_decode"],
+            )
+            self.assertEqual(
+                list(report["metrics"].keys()),
+                ["ablation_keyword_symbolic", "ablation_greedy_decode"],
+            )
+            self.assertEqual(report["rows"]["ablation_keyword_symbolic"][0]["verdict"], "correct")
+            self.assertEqual(report["rows"]["ablation_greedy_decode"][0]["verdict"], "partially_correct")
+            self.assertIn("ablation_keyword_symbolic", report["meta"]["prediction_meta"]["kept_previous_systems"])
 
 
 class TestBenchEvalInputResolution(unittest.TestCase):

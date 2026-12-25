@@ -90,6 +90,10 @@ def _build_adapter(system: str, args: argparse.Namespace, client: Any | None,
             provider=args.vdh_provider,
             top_k=args.vdh_top_k,
             evidence_packet_k=args.vdh_evidence_packet_k,
+            use_beam=not args.vdh_no_beam,
+            beam_width=args.vdh_beam_width,
+            beam_depth=args.vdh_beam_depth,
+            beam_seed_candidates=args.vdh_beam_seed_candidates,
         )
     if system == "cpgprompt":
         from .CPGPrompt适配 import CPGPrompt适配器
@@ -181,10 +185,26 @@ def _build_adapter(system: str, args: argparse.Namespace, client: Any | None,
             top_k=args.ablation_top_k,
             use_cache=not args.no_cache,
         )
+    if system == "ablation_greedy_decode":
+        from ..消融实验.贪婪解码 import GreedyDecodeBaseline
+        # 默认与本轮 VDH 使用相同的 Decision 补证预算，保证“只换 Beam -> Greedy”单变量对比
+        greedy_calls = (
+            args.vdh_max_decision_calls
+            if args.ablation_greedy_max_decision_calls is None
+            else args.ablation_greedy_max_decision_calls
+        )
+        return GreedyDecodeBaseline(
+            workers=args.workers, on_result=on_result,
+            max_decision_calls=greedy_calls,
+            provider=args.vdh_provider,
+            top_k=args.ablation_top_k,
+            evidence_packet_k=args.vdh_evidence_packet_k,
+            use_cache=not args.no_cache,
+        )
     raise ValueError(f"未知系统：{system}")
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="python main.py 基准推理",
         description="合成疑难 QA：VDH/CPGPrompt/NICE2ASP/GraphRAG-local/LightRAG-local/HyperGraphRAG/NaiveRAG 统一推理",
@@ -194,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--systems", default="all",
                     help="all 或逗号分隔：vdh,cpgprompt,nice2asp,graphrag_local,lightrag_local,"
                          "hypergraphrag,naive_rag；消融需显式指定 ablation_keyword_symbolic,"
-                         "ablation_decision_only,ablation_retrieval_rerank")
+                         "ablation_decision_only,ablation_retrieval_rerank,ablation_greedy_decode")
     ap.add_argument("--workers", type=int, default=4, help="每个系统的并发题目数（默认 4；讯飞平台上限 20，不可超过）")
     ap.add_argument("--limit", type=int, default=None, help="只跑前 N 题（冒烟测试）")
     ap.add_argument("--ids", default=None, help="只跑指定题号，如 HQ-001,HQ-050")
@@ -203,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-cache", action="store_true",
                     help="完全重跑：禁用 LLM/NLP 缓存，并自动忽略已有 JSONL（持久向量库仍作为索引读取）")
     ap.add_argument("--xunfei-max-tokens", type=int, default=8192, help="讯飞 spark max_tokens，默认 8192")
-    ap.add_argument("--reasoning-effort", default="none", help="讯飞思考强度，默认 low")
+    ap.add_argument("--reasoning-effort", default="low", help="讯飞思考强度，默认 low")
     ap.add_argument("--reasoning-budget", type=int, default=4000, help="讯飞 reasoning_budget，默认 4000")
     ap.add_argument("--max-context-chars", type=int, default=24000, help="GraphRAG/LightRAG 上下文最大字符数，默认 24000")
     ap.add_argument("--answer-max-tokens", type=int, default=8192, help="统一回答器 max_tokens，默认 8192")
@@ -259,9 +279,20 @@ def main(argv: list[str] | None = None) -> int:
                     help="Naive RAG Reranker 本地 TPM 上限，默认 420000")
     ap.add_argument("--ablation-top-k", type=int, default=12,
                     help="消融 Baseline 的检索 top_k，默认 12（与 VDH 保持一致）")
-    ap.add_argument("--ablation-decision-options", type=int, default=6,
-                    help="消融2（纯 Decision）送给 Decision model 的候选规则数，默认 6")
-    ap.add_argument("--vdh-max-decision-calls", type=int, default=2, help="VDH Beam 本地 Decision 补证预算，默认 2")
+    ap.add_argument("--ablation-decision-options", type=int, default=3,
+                    help="消融2（纯 Decision）送给 Decision model 的候选规则数，默认 3")
+    ap.add_argument("--ablation-greedy-max-decision-calls", type=int, default=None,
+                    help="消融4（Greedy Decode）的 Decision 补证次数上限；默认 None=跟随 --vdh-max-decision-calls")
+    ap.add_argument("--vdh-max-decision-calls", type=int, default=4,
+                    help="VDH 每题最多本地 Decision 补证次数（补证预算，同时是默认 Beam 深度），默认 4")
+    ap.add_argument("--vdh-beam-width", type=int, default=3,
+                    help="VDH Beam 宽度 K（每层保留的最高分分支数），默认 3")
+    ap.add_argument("--vdh-beam-depth", type=int, default=None,
+                    help="VDH Beam 最大补证深度；默认 None=等于 --vdh-max-decision-calls")
+    ap.add_argument("--vdh-beam-seed-candidates", type=int, default=None,
+                    help="VDH Beam 初始播种候选规则数；默认 None=max(beam_width+2, 4)")
+    ap.add_argument("--vdh-no-beam", action="store_true",
+                    help="关闭 VDH Beam（退回贪心补证路径；正常对比请用 ablation_greedy_decode）")
     ap.add_argument("--vdh-provider", choices=["xunfei", "unsloth", "nvidia", "local"], default="xunfei",
                     help="VDH Head/Tail LLM provider；默认 xunfei（.env spark-x2.6，控制变量用）")
     ap.add_argument("--vdh-top-k", type=int, default=12, help="VDH 规则检索 top-k，默认 12")
@@ -269,6 +300,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="VDH Tail 只读 evidence_packet 再召回条数，默认 8；0 关闭")
     ap.add_argument("--doctor", action="store_true", help="检查环境/路径/依赖后退出")
     ap.add_argument("--doctor-live", action="store_true", help="doctor 时额外真实 ping 讯飞与 Unsloth Judge")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = build_arg_parser()
     args = ap.parse_args(argv)
     # 用户说 --no-cache 时，直觉上就是要“完全重跑”，不能只关 LLM 缓存却继续读旧 JSONL。
     if args.no_cache:
@@ -284,6 +320,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.workers < 1 or args.workers > 20:
         ap.error("--workers 必须在 1..20 之间（讯飞平台并发上限 20；建议先用 4）")
+    if args.vdh_max_decision_calls < 0:
+        ap.error("--vdh-max-decision-calls 必须 >= 0")
+    if args.vdh_beam_width < 1:
+        ap.error("--vdh-beam-width 必须 >= 1")
+    if args.vdh_beam_depth is not None and args.vdh_beam_depth < 0:
+        ap.error("--vdh-beam-depth 必须 >= 0")
+    if args.vdh_beam_seed_candidates is not None and args.vdh_beam_seed_candidates < 1:
+        ap.error("--vdh-beam-seed-candidates 必须 >= 1")
+    if args.ablation_greedy_max_decision_calls is not None and args.ablation_greedy_max_decision_calls < 0:
+        ap.error("--ablation-greedy-max-decision-calls 必须 >= 0")
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     questions = load_questions(args.input, limit=args.limit, ids=args.ids)
@@ -333,9 +379,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         if not todo:
             continue
-        # 为当前系统创建生成客户端（VDH 与纯符号/Decision 消融不需要生成 LLM）
+        # 为当前系统创建生成客户端（VDH 及自带头尾 LLM 的基线不需要外部统一回答器客户端）
         client: XunfeiClient | None = None
-        if system not in {"vdh", "ablation_keyword_symbolic", "ablation_decision_only"}:
+        if system not in {
+            "vdh", "ablation_keyword_symbolic", "ablation_decision_only", "ablation_greedy_decode",
+        }:
             client = XunfeiClient(
                 settings=XunfeiSettings.from_env(),
                 use_cache=not args.no_cache,

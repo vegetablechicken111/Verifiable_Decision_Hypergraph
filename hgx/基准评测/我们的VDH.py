@@ -29,6 +29,10 @@ class VDH_adapter:
         provider: str = "xunfei",
         top_k: int = 12,
         evidence_packet_k: int = 8,
+        use_beam: bool = True,
+        beam_width: int = 3,
+        beam_depth: int | None = None,
+        beam_seed_candidates: int | None = None,
         **_: dict,
     ) -> None:
         self.workers = max(1, int(workers))
@@ -44,8 +48,12 @@ class VDH_adapter:
             max_decision_calls=max(0, int(max_decision_calls)),
             top_k=max(1, int(top_k)),
             evidence_packet_k=max(0, int(evidence_packet_k)),
-            use_beam=True,
-            beam_width=3,
+            use_beam=bool(use_beam),
+            beam_width=max(1, int(beam_width)),
+            beam_depth=None if beam_depth is None else max(0, int(beam_depth)),
+            beam_seed_candidates=(
+                None if beam_seed_candidates is None else max(1, int(beam_seed_candidates))
+            ),
         )
         self.top_k = max(1, int(top_k))
         self.evidence_packet_k = max(0, int(evidence_packet_k))
@@ -112,6 +120,12 @@ class VDH_adapter:
             "vector_db": self.runner.store.vector_db.stats(),
             "use_beam": self.runner.use_beam,
             "beam_width": self.runner.beam_width,
+            "beam_depth": self.runner.controller.beam_depth,
+            "beam_seed_candidates": (
+                self.runner.controller.beam.seed_limit
+                if self.runner.controller.beam is not None else None
+            ),
+            "max_decision_calls": self.runner.controller.max_decision_calls,
             "top_k": self.top_k,
             "evidence_packet_k": self.evidence_packet_k,
         }

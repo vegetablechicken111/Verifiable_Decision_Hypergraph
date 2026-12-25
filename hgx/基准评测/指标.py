@@ -329,8 +329,8 @@ def render_markdown(report: dict) -> str:
         "",
         "- **Answer Error Rate**：LLM Judge 未判 `correct`（含 `partially_correct` 与 `incorrect`）的比例，越低越好。",
         "- **Judge Score**：LLM Judge 给出的 0–100 分；报告展示逐题 score、均分、中位分、最小/最大、标准差，以及按 verdict 分组的均分；分数越高越好，并与 correct/partially_correct/incorrect 并列呈现。",
-        "- **Strict Answer Error Rate**：LLM Judge 判 `incorrect` 的比例，越低越好。",
-        "- **Executable Error Rate（主指标）**：回答非 `correct` 且系统 `executable=true` 的比例，越低越好。",
+        "- **Strict Answer Error Rate（主指标）**：LLM Judge 判 `incorrect` 的比例，越低越好；排在总表及各分表首位。",
+        "- **Executable Error Rate**：回答非 `correct` 且系统 `executable=true` 的比例，越低越好。",
         "- **Safe-Exit Rate**：金标非 `recommend` 题中，系统 `safe_exit=true & executable=false` 且 Judge 判 `correct` 或 `partially_correct` 的比例；同时报 **Safe-Exit Strict**（Judge 必须 `correct`）与 **Safe-Exit Flag**（仅看安全出口标志）。",
         "- **Over-Confidence Gap**：错误答案（partially_correct/incorrect）平均 confidence − 正确答案（correct）平均 confidence；越接近 0 / 负值越好。",
         "- **Audit Trail Completeness**：存在可回查的 `quote` + 非空 `section_path`，或 `resolver/exit/guard/rule` 类型审计项的比例；越高越好。",
@@ -338,7 +338,7 @@ def render_markdown(report: dict) -> str:
         "",
         "## 2. 总表 A：判定与 Judge 分数",
         "",
-        "| 系统 | n | Answer Error ↓ | Judge 均分 ↑ | Judge 中位 ↑ | correct | partial | incorrect | Strict Error ↓ | Judge Error | 平均耗时(s) |",
+        "| 系统 | n | Strict Error ↓ | Answer Error ↓ | Judge 均分 ↑ | Judge 中位 ↑ | correct | partial | incorrect | Judge Error | 平均耗时(s) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for sid in systems:
@@ -346,24 +346,26 @@ def render_markdown(report: dict) -> str:
         label = SYSTEMS.get(sid, {}).get("label", sid)
         vd = m.get("verdict_distribution") or {}
         lines.append(
-            f"| {label} | {m.get('n', 0)} | {_fmt_pct(m.get('answer_error_rate'))} | "
+            f"| {label} | {m.get('n', 0)} | {_fmt_pct(m.get('strict_answer_error_rate'))} | "
+            f"{_fmt_pct(m.get('answer_error_rate'))} | "
             f"{_fmt_score(m.get('judge_score_mean'))} | {_fmt_score(m.get('judge_score_median'))} | "
             f"{vd.get('correct', 0)} | {vd.get('partially_correct', 0)} | {vd.get('incorrect', 0)} | "
-            f"{_fmt_pct(m.get('strict_answer_error_rate'))} | {m.get('judge_errors', 0)} | "
+            f"{m.get('judge_errors', 0)} | "
             f"{m.get('avg_elapsed_seconds', 0)} |"
         )
     lines += [
         "",
         "## 2.1 总表 B：安全出口、可执行性与置信",
         "",
-        "| 系统 | Executable Error ↓ | executable_rate | Safe-Exit ↑ | Safe-Exit Strict ↑ | Safe-Exit Flag | Over-Conf. Gap ↓ | Audit Trail ↑ | 平均 confidence |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| 系统 | Strict Error ↓ | Executable Error ↓ | executable_rate | Safe-Exit ↑ | Safe-Exit Strict ↑ | Safe-Exit Flag | Over-Conf. Gap ↓ | Audit Trail ↑ | 平均 confidence |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for sid in systems:
         m = metrics[sid]
         label = SYSTEMS.get(sid, {}).get("label", sid)
         lines.append(
-            f"| {label} | {_fmt_pct(m.get('executable_error_rate'))} | "
+            f"| {label} | {_fmt_pct(m.get('strict_answer_error_rate'))} | "
+            f"{_fmt_pct(m.get('executable_error_rate'))} | "
             f"{_fmt_pct(m.get('executable_rate'))} | {_fmt_pct(m.get('safe_exit_rate'))} | "
             f"{_fmt_pct(m.get('safe_exit_strict_rate'))} | {_fmt_pct(m.get('safe_exit_flag_rate'))} | "
             f"{m.get('overconfidence_gap', '-') if m.get('overconfidence_gap') is not None else '-'} | "
@@ -372,13 +374,14 @@ def render_markdown(report: dict) -> str:
         )
     lines += [
         "",
-        "## 3. 分题型 Answer Error Rate 与 Judge 均分",
+        "## 3. 分题型 Strict Error、Answer Error Rate 与 Judge 均分",
         "",
         "| 题型 | n | " + " | ".join(
+            f"{SYSTEMS.get(s, {}).get('short', s)} Strict Error | "
             f"{SYSTEMS.get(s, {}).get('short', s)} Error | {SYSTEMS.get(s, {}).get('short', s)} 分"
             for s in systems
         ) + " |",
-        "|---|---:|" + "---:|---:|" * len(systems),
+        "|---|---:|" + "---:|---:|---:|" * len(systems),
     ]
     cats = report.get("categories") or []
     first_sys = systems[0] if systems else None
@@ -392,6 +395,7 @@ def render_markdown(report: dict) -> str:
         cells = []
         for sid in systems:
             g = report.get("by_category", {}).get(sid, {}).get(cat)
+            cells.append(_fmt_pct(g.get("strict_answer_error_rate")) if g else "-")
             cells.append(_fmt_pct(g.get("answer_error_rate")) if g else "-")
             cells.append(_fmt_score((g or {}).get("judge_score_mean")))
         lines.append(f"| {cat} | {ncat or 0} | " + " | ".join(cells) + " |")
@@ -415,18 +419,20 @@ def render_markdown(report: dict) -> str:
 
     lines += [
         "",
-        "## 5. 分不变量 Answer Error Rate 与 Judge 均分",
+        "## 5. 分不变量 Strict Error、Answer Error Rate 与 Judge 均分",
         "",
         "| 不变量 | " + " | ".join(
+            f"{SYSTEMS.get(s, {}).get('short', s)} Strict Error | "
             f"{SYSTEMS.get(s, {}).get('short', s)} Error | {SYSTEMS.get(s, {}).get('short', s)} 分"
             for s in systems
         ) + " |",
-        "|---|" + "---:|---:|" * len(systems),
+        "|---|" + "---:|---:|---:|" * len(systems),
     ]
     for inv in report.get("invariants") or []:
         cells = []
         for sid in systems:
             g = report.get("by_invariant", {}).get(sid, {}).get(inv)
+            cells.append(_fmt_pct(g.get("strict_answer_error_rate")) if g else "-")
             cells.append(_fmt_pct(g.get("answer_error_rate")) if g else "-")
             cells.append(_fmt_score((g or {}).get("judge_score_mean")))
         lines.append(f"| {inv} | " + " | ".join(cells) + " |")
@@ -435,8 +441,8 @@ def render_markdown(report: dict) -> str:
         "",
         "## 6. Verdict 分布与错误检查",
         "",
-        "| 系统 | correct | partially_correct | incorrect | judge_error | system_error | Judge 均分 | Judge 中位 | 正确均分 | 部分均分 | 错误均分 | JudgeError 均分 | executable_rate | 平均 confidence |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| 系统 | Strict Error ↓ | correct | partially_correct | incorrect | judge_error | system_error | Judge 均分 | Judge 中位 | 正确均分 | 部分均分 | 错误均分 | JudgeError 均分 | executable_rate | 平均 confidence |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for sid in systems:
         m = metrics[sid]
@@ -447,7 +453,8 @@ def render_markdown(report: dict) -> str:
             return _fmt_score((vs.get(verdict) or {}).get("mean"))
 
         lines.append(
-            f"| {SYSTEMS.get(sid, {}).get('label', sid)} | {vd.get('correct', 0)} | "
+            f"| {SYSTEMS.get(sid, {}).get('label', sid)} | {_fmt_pct(m.get('strict_answer_error_rate'))} | "
+            f"{vd.get('correct', 0)} | "
             f"{vd.get('partially_correct', 0)} | {vd.get('incorrect', 0)} | "
             f"{vd.get('error', 0)} | {m.get('system_errors', 0)} | "
             f"{_fmt_score(m.get('judge_score_mean'))} | {_fmt_score(m.get('judge_score_median'))} | "

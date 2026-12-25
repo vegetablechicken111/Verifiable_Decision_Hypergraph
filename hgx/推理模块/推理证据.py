@@ -67,6 +67,8 @@ class 本地NLP服务:
             "rerank_cached": 0,
             "decision_cached": 0,
         }
+        # 若端点不支持某原语，第一次失败后在本次运行内直接走回退，避免反复重试拖慢
+        self._primitive_supported = {"noul": True, "score": True}
 
     def close(self) -> None:
         try:
@@ -110,6 +112,57 @@ class 本地NLP服务:
             self.stats["decision_calls"] += self.services.decision.calls - before_calls
             self.stats["decision_cached"] += self.services.decision.cached - before_cached
             return out
+
+    def noul(self, state: str, statement: str, *, instructions: str = "") -> float:
+        """Noul 原语：返回陈述成立（Yes）的概率 p ∈ [0,1]，近 0.5 代表模棱两可。
+
+        端点不支持 Noul 时自动回退到二选一 Choice 概率，保证不同部署均可运行。
+        """
+        if self._primitive_supported.get("noul", True):
+            with self._lock:
+                before_calls = self.services.decision.calls
+                before_cached = self.services.decision.cached
+                try:
+                    p = self.services.decision.noul(state, statement, instructions=instructions)
+                    self.stats["decision_calls"] += self.services.decision.calls - before_calls
+                    self.stats["decision_cached"] += self.services.decision.cached - before_cached
+                    return max(0.0, min(1.0, float(p)))
+                except Exception:  # noqa: BLE001
+                    self.stats["decision_calls"] += self.services.decision.calls - before_calls
+                    self.stats["decision_cached"] += self.services.decision.cached - before_cached
+                    self._primitive_supported["noul"] = False
+        # 回退：二选一 Choice 取 supported 概率
+        options = {
+            "supported": "陈述成立 / Yes",
+            "not_supported": "陈述不成立 / No",
+        }
+        q = (instructions + "\n" + statement).strip() if instructions else statement
+        ans = self.decide(state, q, options)
+        probs = ans.get("probabilities") or {}
+        p_sup = probs.get("supported")
+        if p_sup is not None:
+            return max(0.0, min(1.0, float(p_sup)))
+        conf = float(ans.get("confidence") or 0.5)
+        label = str(ans.get("label") or "").strip().lower()
+        return max(0.0, min(1.0, conf if label == "supported" else 1.0 - conf))
+
+    def score(self, state: str, rubric: list[str], *, instructions: str = "") -> dict | None:
+        """Score 原语：返回 {"score": 0..len(rubric)-1 的期望值, ...}；不支持时返回 None。"""
+        if not self._primitive_supported.get("score", True):
+            return None
+        with self._lock:
+            before_calls = self.services.decision.calls
+            before_cached = self.services.decision.cached
+            try:
+                out = self.services.decision.score(state, rubric, instructions=instructions)
+                self.stats["decision_calls"] += self.services.decision.calls - before_calls
+                self.stats["decision_cached"] += self.services.decision.cached - before_cached
+                return out
+            except Exception:  # noqa: BLE001
+                self.stats["decision_calls"] += self.services.decision.calls - before_calls
+                self.stats["decision_cached"] += self.services.decision.cached - before_cached
+                self._primitive_supported["score"] = False
+                return None
 
 
 class 规则证据库:

@@ -45,9 +45,14 @@ SYSTEMS: "OrderedDict[str, dict]" = OrderedDict([
         "short": "Abl-Retrieval",
         "desc": "Embedding 召回 + BGE Reranker + 统一回答器；不做 Decision/符号核心",
     }),
+    ("ablation_greedy_decode", {
+        "label": "消融4 Greedy Decode 贪婪补证(无Beam)",
+        "short": "Abl-Greedy",
+        "desc": "保留 Embedding/Reranker/Decision/符号核心与 Head/Tail，仅将 Beam Search 替换为 Greedy Decoding",
+    }),
 ])
 
-# `--systems all` 只包含主表系统；三组消融实验需显式指定，避免误把消融加进主表。
+# `--systems all` 只包含主表系统；消融实验需显式指定，避免误把消融加进主表。
 DEFAULT_SYSTEM_KEYS = (
     "vdh", "cpgprompt", "nice2asp", "graphrag_local", "lightrag_local",
     "hypergraphrag", "naive_rag",
@@ -77,6 +82,11 @@ SYSTEM_ALIASES = {
     "ablation_retrieval_rerank": "ablation_retrieval_rerank",
     "retrieval_rerank": "ablation_retrieval_rerank",
     "retrieval_rerank_only": "ablation_retrieval_rerank",
+    "ablation_greedy_decode": "ablation_greedy_decode",
+    "ablation_greedy": "ablation_greedy_decode",
+    "greedy_decode": "ablation_greedy_decode",
+    "greedy_decoding": "ablation_greedy_decode",
+    "greedy": "ablation_greedy_decode",
 }
 
 # 指南 -> 工作区目录

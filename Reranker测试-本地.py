@@ -1,6 +1,6 @@
 from sentence_transformers import CrossEncoder
 
-model = CrossEncoder("D:\\zerank-2-reranker",device='cuda:0')
+model = CrossEncoder("C:\\zerank-2-reranker",device='cuda:0')
 
 query_documents = [
 ("What is 2+2?", "4"),
